@@ -1,0 +1,21 @@
+id,source,date,group_type,text,url_or_note
+1,reddit,2026-08-10,trip,"Went to Goa with 6 friends. I paid for the Airbnb and added it on Splitwise. Everyone saw it but two people still haven't settled after 3 weeks. It's awkward to keep asking.",synthetic sample
+2,play_store,2026-07-02,flatmates,"Bangalore flatmates: App is good for tracking rent and utilities but my flatmates mark things as settled in chat and forget to actually pay. The balance keeps confusing us.",synthetic sample
+3,app_store,2026-09-14,couples,"My partner and I use it for groceries. Small amounts pile up and we settle once a month. Not urgent but sometimes we forget what was included.",synthetic sample
+4,reddit,2026-06-21,trip,"After office trip one person paid for cabs and food. On Splitwise the split looked wrong because someone was added twice. Took days to figure out and nobody paid till it was fixed.",synthetic sample
+5,youtube,2026-05-18,flatmates,"I love that I can see who owes what. But when someone pays by UPI directly they don't always record it in the app so balances look wrong.",synthetic sample
+6,reddit,2026-09-01,colleagues,"Bangalore office Friday lunch bills are easy to add but settling is random. People say I'll GPay later and then it stays open forever unless the payer follows up.",synthetic sample
+7,play_store,2026-08-28,trip,"The math is fine. The real problem is social - I don't want to look cheap reminding friends after a trip. Wish the app made it clearer without me nagging.",synthetic sample
+8,reddit,2026-07-30,flatmates,"We split wifi electricity and maid. One roommate always settles same day. Another waits until month end and says he'll do it together. Creates tension.",synthetic sample
+9,app_store,2026-04-11,family,"Used for family function expenses. Older relatives don't check the app much so balances remain pending even though they are willing to pay.",synthetic sample
+10,social,2026-09-05,trip,"Best part is adding expenses during trip. Worst part is after trip nobody opens the app again and I end up paying for everyone's drinks.",synthetic sample
+11,reddit,2026-08-19,flatmates,"My roommate paid the electricity bill and added it. I paid him on UPI immediately but he forgot to mark settled for 10 days so app kept showing I owe.",synthetic sample
+12,play_store,2026-06-03,colleagues,"For office team outings it works okay. But when amount is small like 120 rupees people ignore it and it clutters the group.",synthetic sample
+13,reddit,2026-09-10,trip,"Splitwise showed I owed 1800 after weekend trip. I didn't trust the number because some expenses were split unequally and I couldn't remember. I waited to ask before paying.",synthetic sample
+14,youtube,2026-07-07,flatmates,"Settling rent is quick because amount is big and clear. Groceries and small random spends stay open for months.",synthetic sample
+15,app_store,2026-08-02,couples,"We can see balances but deciding who should settle when is confusing. Sometimes both of us paid for different things and netting off is not obvious.",synthetic sample
+16,reddit,2026-05-25,trip,"I was the one who booked everything for Manali trip. Everyone paid me back within 2 days because I shared the full breakdown in the group and amounts were clear.",synthetic sample
+17,play_store,2026-09-12,flatmates,"Too many notifications would be annoying. But I do want a clear view of what I personally still owe and whether the split is right.",synthetic sample
+18,social,2026-06-15,colleagues,"After team dinner the manager paid. We all settled next day because he posted screenshot and UPI in WhatsApp. App balance was secondary.",synthetic sample
+19,reddit,2026-08-08,trip,"People settle fast when they trust the payer and the amount is obvious. If there are missing receipts or weird splits they delay.",synthetic sample
+20,blog,2026-07-19,flatmates,"In Indian flats, one person often pays the landlord or utility and others reimburse. The delay usually comes from confusion about who was included in which bill.",synthetic sample

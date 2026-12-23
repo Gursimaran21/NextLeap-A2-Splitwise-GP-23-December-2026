@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+import json
+import os
+from typing import Any, Tuple, Type
+
+import streamlit as st
+from pydantic import BaseModel
+
+
+def get_api_key() -> str | None:
+    try:
+        key = st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        key = None
+    return key or os.getenv("GEMINI_API_KEY")
+
+
+def has_api_key() -> bool:
+    key = get_api_key()
+    return bool(key and key != "your-gemini-api-key-here")
+
+
+def _get_model(system: str, model_name: str = "gemini-1.5-pro"):
+    import google.generativeai as genai
+
+    genai.configure(api_key=get_api_key())
+    return genai.GenerativeModel(model_name=model_name, system_instruction=system)
+
+
+def generate_text(prompt: str, system: str = "", model: str = "gemini-1.5-pro", temperature: float = 0.3) -> str:
+    """Generate plain text from Gemini."""
+    if not has_api_key():
+        raise RuntimeError("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml or environment.")
+    model_client = _get_model(system=system, model_name=model)
+    resp = model_client.generate_content(prompt, generation_config={"temperature": temperature})
+    return (resp.text or "").strip()
+
+
+def generate_structured(
+    prompt: str,
+    system: str,
+    schema_model: Type[BaseModel],
+    model: str = "gemini-1.5-pro",
+    model_name: str | None = None,
+    temperature: float = 0.2,
+) -> Tuple[BaseModel, str]:
+    """Return (validated_model, raw_json_text). Retries once on parse/validation failure."""
+    if not has_api_key():
+        raise RuntimeError("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml or environment.")
+
+    resolved_model = model_name or model
+    model_client = _get_model(system=system, model_name=resolved_model)
+    schema_hint = json.dumps(schema_model.model_json_schema(), ensure_ascii=False)
+    full_prompt = (
+        prompt
+        + "\n\nReturn ONLY valid JSON. No markdown fences. JSON must conform to this schema:\n"
+        + schema_hint
+    )
+
+    def _call(p: str, temp: float) -> str:
+        resp = model_client.generate_content(
+            p,
+            generation_config={"temperature": temp, "response_mime_type": "application/json"},
+        )
+        return (resp.text or "").strip()
+
+    raw = _call(full_prompt, temperature)
+    try:
+        return schema_model.model_validate_json(raw), raw
+    except Exception as e:
+        fix_prompt = (
+            full_prompt
+            + "\n\nYour previous JSON failed validation. Fix it and return ONLY valid JSON.\n"
+            + f"Validation error: {e}\nPrevious JSON:\n{raw}"
+        )
+        raw2 = _call(fix_prompt, 0)
+        return schema_model.model_validate_json(raw2), raw2
+
+
+def safe_json_loads(text: str) -> Any:
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        if text.lower().startswith("json"):
+            text = text[4:].strip()
+    return json.loads(text)
