@@ -150,9 +150,10 @@
           <div class="small" style="margin-top:8px;">Before/after: extracted fields prefill the form for review.</div>
         </div>
       </div>
-      <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
-      <div class="row r2">
-        <div>
+
+      <div class="row r2" style="margin-top:12px;">
+        <div class="card">
+          <h3>Expense Form</h3>
           <label>Group type</label>
           <select id="groupType"><option>Trip</option><option>Flatmates</option><option>Couple</option><option>Colleagues</option><option>Family</option><option>Other</option></select>
           <label>Expense description</label>
@@ -163,8 +164,11 @@
           <input id="participantCount" type="number" value="4" oninput="updateValidator(); applyTemplate();" />
           <label>Date added</label>
           <input id="dateAdded" type="date" oninput="updateValidator()" />
+          <label>Extra context / notes (optional)</label>
+          <textarea id="extraContext">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
         </div>
-        <div>
+        <div class="card">
+          <h3>Payment / Shares</h3>
           <label>Who paid initially</label>
           <select id="whoPaid"><option>Me</option><option>Participant 2</option><option>Participant 3</option><option>Participant 4</option></select>
           <label>Individual shares (one per line)</label>
@@ -178,27 +182,37 @@ Participant 4: 1250</textarea>
           <select id="paymentStatus" onchange="updateValidator()"><option>Unsettled</option><option selected>Partially settled</option><option>Settled (all paid/recorded)</option><option>Not sure / needs review</option></select>
         </div>
       </div>
-      <label>Extra context / notes (optional)</label>
-      <textarea id="extraContext">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
 
-      <div class="row r4" style="margin-top:12px;">
-        <div class="metric"><div class="l">Days since added</div><div class="v" id="vDaysSince">0</div></div>
-        <div class="metric"><div class="l">Days left to day 7</div><div class="v" id="vDaysLeft">-</div></div>
-        <div class="metric"><div class="l">7-day status</div><div class="v" id="vDayStatus" style="font-size:20px;">On track</div></div>
-        <div class="metric"><div class="l">Shares sum</div><div class="v" id="vShareSum">Rs. 0</div></div>
-      </div>
-      <div class="small" style="margin-top:6px;">Difference (total - sum): <strong id="vDiff">Rs. 0</strong></div>
-      <div id="validatorBox" class="ok" style="margin-top:12px;">Validator: ready.</div>
-      <div id="piiBox" class="warn hidden" style="margin-top:8px;"></div>
-      <div id="dupBox" class="warn hidden" style="margin-top:8px;"></div>
-      <div style="margin-top:12px;">
-        <button class="btn" onclick="analyze()">Analyze expense with AI (demo)</button>
-        <button class="btn ghost" onclick="applySuggestedFix()">Apply suggested split fix</button>
-      </div>
-      <div id="analyzeMsg" class="small"></div>
-      <div class="card" style="margin-top:12px;">
-        <h3>Context Engineering (what the AI receives)</h3>
-        <pre id="contextPreview">{}</pre>
+      <div class="row r2" style="margin-top:12px;">
+        <div class="card">
+          <h3>7-day Tracker + Validator</h3>
+          <div class="row r2">
+            <div class="metric"><div class="l">Days since added</div><div class="v" id="vDaysSince">0</div></div>
+            <div class="metric"><div class="l">Days left to day 7</div><div class="v" id="vDaysLeft">-</div></div>
+            <div class="metric"><div class="l">7-day status</div><div class="v" id="vDayStatus" style="font-size:20px;">On track</div></div>
+            <div class="metric"><div class="l">Shares sum</div><div class="v" id="vShareSum">Rs. 0</div></div>
+          </div>
+          <div class="small" style="margin-top:6px;">Difference (total - sum): <strong id="vDiff">Rs. 0</strong></div>
+          <div id="validatorBox" class="ok" style="margin-top:12px;">Validator / contradictions: ready.</div>
+          <div id="piiBox" class="warn hidden" style="margin-top:8px;"></div>
+          <div id="dupBox" class="warn hidden" style="margin-top:8px;"></div>
+          <div style="margin-top:14px;">
+            <h3>Context Engineering (what the AI receives)</h3>
+            <pre id="contextPreview">{}</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Auto-suggested Fix + Analyze</h3>
+          <label>Suggested split (deterministic)</label>
+          <pre id="suggestedSplit"></pre>
+          <div class="small">Deterministic equal-split suggestion based on total and participant count. Review before applying.</div>
+          <div style="margin-top:12px;">
+            <button class="btn" onclick="analyze()">Analyze expense with AI (demo)</button>
+            <button class="btn ghost" onclick="applySuggestedFix()">Apply suggested split fix</button>
+          </div>
+          <div id="analyzeMsg" class="small"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -433,6 +447,7 @@ Participant 4: 1250</textarea>
     else { dupBox.className='warn hidden'; dupBox.innerHTML=''; }
     const cp = document.getElementById('contextPreview');
     if(cp) cp.textContent = JSON.stringify({group_type:document.getElementById('groupType').value,description:document.getElementById('description').value,total_amount:Number(document.getElementById('totalAmount').value||0),participant_count:Number(document.getElementById('participantCount').value||0),who_paid:document.getElementById('whoPaid').value,individual_shares:document.getElementById('shares').value,external_payment:document.getElementById('externalPayment').value,payment_status:document.getElementById('paymentStatus').value,date_added:document.getElementById('dateAdded').value,days_since_added:di.daysSince,days_left_to_day7:di.daysLeft,day_status:di.status,settlement_rules:['Every share must be paid/recorded','External payments count only when confirmed/recorded','Mismatches/ambiguity => needs_review','Target: within 7 days']}, null, 2);
+    renderSuggestedSplit();
     return v;
   }
 
@@ -456,13 +471,20 @@ Participant 4: 1250</textarea>
     updateValidator();
   }
 
-  function applySuggestedFix(){
+  function suggestedSplitText(){
     const total = Number(document.getElementById('totalAmount').value||0);
     const n = Math.max(1, Number(document.getElementById('participantCount').value||4));
     const per = Math.round((total/n)*100)/100;
     const lines=[]; let sum=0;
     for(let i=0;i<n;i++){ let amt = (i===n-1) ? +(total-sum).toFixed(2) : per; sum += amt; lines.push(`${i===0?'Me':'Participant '+(i+1)}: ${amt}`); }
-    document.getElementById('shares').value = lines.join('\n');
+    return lines.join('\n');
+  }
+  function renderSuggestedSplit(){
+    const el = document.getElementById('suggestedSplit');
+    if(el) el.textContent = suggestedSplitText();
+  }
+  function applySuggestedFix(){
+    document.getElementById('shares').value = suggestedSplitText();
     updateValidator();
     document.getElementById('analyzeMsg').textContent = 'Suggested split applied. Review and analyze.';
   }
