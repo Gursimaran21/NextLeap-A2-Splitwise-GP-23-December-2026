@@ -72,7 +72,7 @@ If `GEMINI_API_KEY` is not set, the app runs in demo mode using sample/cached ou
 | AI Discovery Engine link | `Discovery Engine` page |
 | AI Evidence Log link | `AI Evidence Log` page |
 | Deployed AI-Native MVP link | `MVP` page |
-| 10-slide deck | Export helper in `Report Export` (final polish in Slides/Figma/Canva) |
+| 10-slide deck | Assembled from evidence across the pages above (final polish in Slides/Figma/Canva) |
 
 ## Safety / privacy
 - Do not enter UPI IDs, bank details, payment screenshots, phone numbers, or names of people in respondents' groups.

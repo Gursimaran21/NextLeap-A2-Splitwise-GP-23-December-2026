@@ -17,7 +17,6 @@ st.markdown(
 8. **Success Metrics** — success metrics, guardrails, and measurement plan.
 9. **Risks & Mitigation** — risks and mitigation plan.
 10. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
-11. **Report Export** — assemble a 10-slide-ready summary.
 
 ## Project constraints
 - No automated reminders/nudges to people who owe money.
