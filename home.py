@@ -7,16 +7,17 @@ st.markdown(
     """
 ## What this app contains
 
-1. **Discovery Engine** — analyze public feedback at scale, identify themes and opportunity areas.
-2. **Metric Decomposition** — break the business metric into product outcomes and behaviors.
-3. **Research** — capture primary research and synthesis.
-4. **Problem Definition** — define target segment, root cause, and problem statement.
-5. **MVP (Settle Clarity)** — AI-native workflow that helps a user move a real shared expense toward settlement.
-6. **User Testing** — document tests with 3+ target users.
-7. **Metrics** — success metrics, guardrails, and measurement plan.
-8. **Risks** — risks and mitigation plan.
-9. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
-10. **Report Export** — assemble a 10-slide-ready summary.
+1. **Splitwise Competitors** — competitive landscape in India (direct apps, payment-app features, informal substitutes).
+2. **Discovery Engine** — analyze public feedback at scale, identify themes and opportunity areas.
+3. **Metric Decomposition** — break the business metric into product outcomes and behaviors.
+4. **Research** — capture primary research and synthesis.
+5. **Problem Definition** — define target segment, root cause, and problem statement.
+6. **MVP (Settle Clarity)** — AI-native workflow that helps a user move a real shared expense toward settlement.
+7. **User Testing** — document tests with 3+ target users.
+8. **Metrics** — success metrics, guardrails, and measurement plan.
+9. **Risks** — risks and mitigation plan.
+10. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
+11. **Report Export** — assemble a 10-slide-ready summary.
 
 ## Project constraints
 - No automated reminders/nudges to people who owe money.

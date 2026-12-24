@@ -3,7 +3,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-st.title("2) Metric Decomposition")
+st.title("3) Metric Decomposition")
 st.caption("Business metric → product outcomes → user behaviors (slide-ready)")
 
 st.markdown("""

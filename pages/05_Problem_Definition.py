@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title("4) Problem Definition")
+st.title("5) Problem Definition")
 st.caption("Define the problem based on discovery + primary research.")
 
 problem = st.session_state.get("problem", {})

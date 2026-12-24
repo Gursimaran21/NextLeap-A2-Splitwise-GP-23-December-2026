@@ -8,7 +8,7 @@ from src.discovery import analyze_item
 from src.llm import has_api_key
 from src.schemas import FeedbackItem
 
-st.title("9) AI Evidence Log")
+st.title("10) AI Evidence Log")
 st.caption("Sources, golden set, agreement, failures, and rejected/corrected AI outputs. Share with view access.")
 
 GOLDEN_PATH = Path("data/golden_set.csv")

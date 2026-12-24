@@ -1,7 +1,7 @@
 import json
 import streamlit as st
 
-st.title("3) Research & Synthesis")
+st.title("4) Research & Synthesis")
 st.caption("Validate AI discovery with primary research. No PII/payment details.")
 
 st.warning("Do not collect UPI IDs, bank details, payment screenshots, phone numbers, or names of people in respondents' groups.")

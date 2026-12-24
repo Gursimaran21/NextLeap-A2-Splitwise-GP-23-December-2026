@@ -8,7 +8,7 @@ import streamlit as st
 from src.discovery import analyze_item, df_to_items, load_feedback_csv, synthesize
 from src.llm import has_api_key
 
-st.title("1) AI Discovery Engine")
+st.title("2) AI Discovery Engine")
 st.caption("Analyze public user feedback at scale to find why shared expenses settle (or don't) within 7 days.")
 
 st.info(
