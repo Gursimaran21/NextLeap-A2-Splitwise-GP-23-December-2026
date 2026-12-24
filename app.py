@@ -23,14 +23,14 @@ st.markdown(
     }
     [data-testid="stTopNav"] {
         width: max-content !important;
-        min-width: 1400px !important;
+        min-width: 1450px !important;
         flex-shrink: 0 !important;
         padding-inline: 0.5rem !important;
         justify-content: center !important;
     }
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"],
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"] span {
-        font-size: 0.8rem !important;
+        font-size: 0.88rem !important;
         white-space: nowrap !important;
     }
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"] {
@@ -39,7 +39,7 @@ st.markdown(
     [data-testid="stTopNav"] [data-testid="stTopNavSection"] {
         display: none !important;
     }
-    @media (min-width: 1400px) {
+    @media (min-width: 1450px) {
         [data-testid="stHeader"] [data-testid="stToolbar"] > div {
             justify-content: center !important;
         }
