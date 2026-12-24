@@ -65,22 +65,28 @@ class DiscoverySynthesis(StrictModel):
     recommended_focus: str = Field(description="Single highest-potential focus with rationale")
 
 
-class BalanceRow(StrictModel):
-    person: str = Field(description="Role label like Me/Friend A (no real names)")
-    role: str = Field(description="payer/ower/participant")
-    amount: str = Field(description="Amount/share text")
-    status: str = Field(description="paid/unpaid/disputed/unknown/recorded etc.")
-
-
 class MVPOutput(StrictModel):
-    plain_language_summary: str = Field(description="Plain-language explanation of who owes what")
-    balance_table: List[BalanceRow] = Field(default_factory=list, description="Per-person balance breakdown")
-    ambiguity_flags: List[str] = Field(default_factory=list, description="Inconsistencies or unclear inputs")
-    trust_checks: List[str] = Field(default_factory=list, description="Checks the user can do to trust the numbers")
-    user_next_actions: List[str] = Field(default_factory=list, description="Actions for the current user only; no nudging others")
-    copy_ready_message_drafts: List[str] = Field(default_factory=list, description="Drafts user may copy/send manually if they choose")
-    settle_plan_7_day: List[str] = Field(default_factory=list, description="Personal 7-day checklist for the current user")
-    missing_info_questions: List[str] = Field(default_factory=list, description="Questions to resolve ambiguity")
-    safe_assumptions: List[str] = Field(default_factory=list, description="Safe assumptions made; empty if none")
+    expense_status: Literal["settled", "partially_settled", "unsettled", "needs_review"] = Field(
+        description="Overall expense settlement status"
+    )
+    expense_accuracy: Literal["accurate", "needs_review", "unclear"] = Field(
+        description="Whether the expense details add up / are consistent"
+    )
+    payment_status: Literal["settled", "partially_settled", "unsettled", "unknown"] = Field(
+        description="Payment status based on provided information"
+    )
+    total_expense: float = Field(ge=0, description="Total expense amount in INR")
+    settled_amount: float = Field(ge=0, description="Amount already settled/confirmed in INR")
+    outstanding_amount: float = Field(ge=0, description="Outstanding amount in INR")
+    settlement_readiness: Literal["ready", "not_ready", "needs_review"] = Field(
+        description="Whether the expense is ready to be treated as fully settled"
+    )
+    discrepancies: List[str] = Field(default_factory=list, description="Potential discrepancies or contradictions found")
+    missing_information: List[str] = Field(default_factory=list, description="Information needed before confirming settlement")
+    recommendations: List[str] = Field(default_factory=list, description="Actions for the current user only; no nudging/contacting others")
+    clarifying_questions: List[str] = Field(default_factory=list, description="Questions to ask when input is ambiguous")
+    summary: str = Field(description="Plain-language summary for the user")
     confidence_0_1: float = Field(ge=0, le=1, default=0.5, description="Confidence from 0 to 1")
-    safety_note: str = Field(default="This plan does not move money, contact anyone, or change payments. It uses only the information you provided.")
+    safety_note: str = Field(
+        default="This analysis does not move money, contact anyone, or change payments. It uses only the information you provided."
+    )

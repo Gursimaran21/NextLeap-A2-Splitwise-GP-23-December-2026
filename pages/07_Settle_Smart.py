@@ -1,4 +1,4 @@
-import json
+﻿import json
 from pathlib import Path
 
 import pandas as pd
@@ -8,8 +8,171 @@ from src.llm import generate_structured, has_api_key
 from src.prompts import MVP_SYSTEM_PROMPT, MVP_USER_PROMPT
 from src.schemas import MVPOutput
 
-st.title("7) Settle Smart")
-st.caption("AI-native workflow to help a user move a real shared expense toward settlement within 7 days. No nudges. No payments. No contact.")
+st.title("SettleSmart AI")
+st.caption(
+    "An AI-native MVP that helps a user understand shared-expense settlement status and what needs review. "
+    "No money movement, no reminders, no contacting anyone."
+)
+
+# -----------------------------
+# Session state
+# -----------------------------
+if "ss_expenses" not in st.session_state:
+    st.session_state["ss_expenses"] = []  # saved analyzed expenses
+if "ss_last_analysis" not in st.session_state:
+    st.session_state["ss_last_analysis"] = None
+if "ss_last_input" not in st.session_state:
+    st.session_state["ss_last_input"] = None
+
+# -----------------------------
+# Helpers
+# -----------------------------
+def money(v):
+    try:
+        return f"Rs.{float(v):,.0f}"
+    except Exception:
+        return f"Rs.{v}"
+
+
+def demo_output(payload: dict) -> dict:
+    total = float(payload.get("total_amount") or 5000)
+    external = payload.get("external_payment") == "Yes"
+    status = str(payload.get("payment_status") or "")
+    # Illustrative, deterministic demo aligned to the spec
+    if "Partially" in status or external:
+        settled = round(total * 0.7)
+        outstanding = round(total - settled)
+        return {
+            "expense_status": "partially_settled",
+            "expense_accuracy": "needs_review",
+            "payment_status": "partially_settled",
+            "total_expense": total,
+            "settled_amount": settled,
+            "outstanding_amount": outstanding,
+            "settlement_readiness": "needs_review",
+            "discrepancies": [
+                "One external payment is reported but not confirmed/recorded.",
+                "Individual shares should be confirmed against the total before marking settled."
+            ],
+            "missing_information": [
+                "Confirmation of the external payment (amount and who it was for).",
+                "Payment status of the remaining participant share(s)."
+            ],
+            "recommendations": [
+                "Review the expense split and confirm the total matches all participant shares.",
+                "Confirm whether the external payment actually happened, then record it yourself.",
+                "Check your own share and settle/record it if pending.",
+                "Mark the expense settled only after every participant share is paid or recorded."
+            ],
+            "clarifying_questions": [
+                "Which participant's external payment needs confirmation, and for how much?",
+                "Do the individual shares add up exactly to the total amount?",
+                "Has every participant's share been paid or recorded as paid?"
+            ],
+            "summary": (
+                f"{payload.get('description','This expense')} totals {money(total)}. "
+                f"Based on the information provided, about {money(settled)} appears settled and {money(outstanding)} is still outstanding. "
+                "Because an external payment needs confirmation, this expense needs review before it can be considered fully settled."
+            ),
+            "confidence_0_1": 0.74,
+            "safety_note": "This analysis does not move money, contact anyone, or change payments. It uses only the information you provided."
+        }
+    return {
+        "expense_status": "needs_review",
+        "expense_accuracy": "unclear",
+        "payment_status": "unknown",
+        "total_expense": total,
+        "settled_amount": 0,
+        "outstanding_amount": total,
+        "settlement_readiness": "needs_review",
+        "discrepancies": [
+            "Payment/settlement evidence is incomplete."
+        ],
+        "missing_information": [
+            "Which participants have paid their shares.",
+            "Whether any payment happened outside the app and was recorded."
+        ],
+        "recommendations": [
+            "Confirm each participant's share against the total.",
+            "Record any payment you have already made/received.",
+            "Review missing information before treating this expense as settled."
+        ],
+        "clarifying_questions": [
+            "Do the individual shares add up to the total?",
+            "Which shares are already paid or recorded as paid?"
+        ],
+        "summary": (
+            f"{payload.get('description','This expense')} totals {money(total)}. "
+            "The provided information is not enough to confirm settlement, so the expense needs review."
+        ),
+        "confidence_0_1": 0.55,
+        "safety_note": "This analysis does not move money, contact anyone, or change payments. It uses only the information you provided."
+    }
+
+
+def compute_dashboard(expenses: list[dict]) -> dict:
+    total_shared = len(expenses)
+    settled = [e for e in expenses if e.get("expense_status") == "settled"]
+    unresolved = [e for e in expenses if e.get("expense_status") != "settled"]
+    outstanding = sum(float(e.get("outstanding_amount") or 0) for e in expenses)
+    total_amount = sum(float(e.get("total_expense") or 0) for e in expenses)
+    settled_amount = sum(float(e.get("settled_amount") or 0) for e in expenses)
+    if total_shared == 0:
+        status = "No expenses analyzed yet"
+    elif not unresolved:
+        status = "All analyzed expenses reconciled"
+    else:
+        status = f"{len(unresolved)} of {total_shared} expense(s) need review/reconciliation"
+    return {
+        "total_shared": total_shared,
+        "total_outstanding": outstanding,
+        "settled_count": len(settled),
+        "unresolved_count": len(unresolved),
+        "reconciliation_status": status,
+        "total_amount": total_amount,
+        "settled_amount": settled_amount,
+    }
+
+# -----------------------------
+# AI-native evidence (required)
+# -----------------------------
+with st.expander("What makes this AI-native? (required)"):
+    st.markdown(
+        """
+**1. System Prompt** - instructions telling the AI how to analyse expense information (accuracy, status, discrepancies, missing info) and what it must never do.
+**2. Context Engineering** - the user's expense details, participant shares, payment status, and settlement rules are passed as structured context.
+**3. Structured Output** - the model returns predictable JSON validated against a schema (`expense_status`, amounts, discrepancies, missing info, recommendations, etc.).
+**4. Ambiguous Input Handling** - when information is missing or contradictory, the AI flags it, sets status to `needs_review`, and asks clarifying questions instead of inventing an answer.
+"""
+    )
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("**System prompt (actual)**")
+        st.code(MVP_SYSTEM_PROMPT, language="text")
+    with c2:
+        st.markdown("**Structured output schema (example)**")
+        st.code(
+            json.dumps(
+                {
+                    "expense_status": "partially_settled",
+                    "expense_accuracy": "needs_review",
+                    "payment_status": "partially_settled",
+                    "total_expense": 5000,
+                    "settled_amount": 3500,
+                    "outstanding_amount": 1500,
+                    "settlement_readiness": "needs_review",
+                    "discrepancies": ["External payment requires confirmation"],
+                    "missing_information": ["Payment status of participant 3"],
+                    "recommendations": ["Action the current user can review"],
+                    "clarifying_questions": ["Question to resolve ambiguity"],
+                    "summary": "...",
+                    "confidence_0_1": 0.0,
+                    "safety_note": "..."
+                },
+                indent=2,
+            ),
+            language="json",
+        )
 
 with st.expander("Safety & constraints (must hold)"):
     st.markdown(
@@ -18,132 +181,277 @@ with st.expander("Safety & constraints (must hold)"):
 - Does **not** send reminders/nudges to people who owe money.
 - No monetary incentives, rewards, or gamification. No payment/UPI changes.
 - Works only from information you provide. Do not enter UPI IDs, bank details, payment screenshots, phone numbers, or names of people in your group.
-- Draft messages are for you to copy/send manually **only if you choose**.
 """
     )
 
-with st.expander("Why AI? (non-AI baseline)"):
-    st.markdown(
-        """
-**Non-AI version:** a static split calculator / FAQ can compute totals but cannot parse messy real-world input, detect inconsistencies, explain trust gaps, or generate a personalized personal-action plan.
-**AI version:** parses messy expense context, produces structured outputs (balances, ambiguity flags, trust checks, user-only next actions, 7-day checklist), and asks clarifying questions when input is incomplete.
-"""
-    )
+# -----------------------------
+# MVP pages (tabs)
+# -----------------------------
+tab1, tab2, tab3, tab4 = st.tabs(
+    ["1) Home Dashboard", "2) Add Expense Information", "3) AI Expense Analysis", "4) Settlement Summary"]
+)
 
-with st.expander("Mentor test script (sample task)"):
-    st.markdown(
-        """
-1. Select **Trip**, total `12000`, who paid `Me`, days since added `3`.
-2. Participants: `Me 3000, Friend A 3000, Friend B 3000, Friend C 3000` (Friend C not in cab).
-3. Paid/recorded: `Friend A paid UPI to me (not recorded), Friend B not paid, Friend C says split is wrong`.
-4. Goal: `I want to understand what's pending and settle my side`.
-5. Click **Generate plan** and verify: ambiguity flags, trust checks, user-only actions, manual-copy drafts, 7-day checklist.
-"""
-    )
+# =============================
+# Page 1: Home Dashboard
+# =============================
+with tab1:
+    st.subheader("Home Dashboard")
+    metrics = compute_dashboard(st.session_state["ss_expenses"])
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Total shared expenses", metrics["total_shared"])
+    m2.metric("Total outstanding balance", money(metrics["total_outstanding"]))
+    m3.metric("Settled expenses", metrics["settled_count"])
+    m4.metric("Unresolved expenses", metrics["unresolved_count"])
+    st.info(f"**Expense reconciliation status:** {metrics['reconciliation_status']}")
 
-# Inputs
-col1, col2 = st.columns(2)
-with col1:
-    group_type = st.selectbox("Group type", ["trip", "flatmates", "couple", "colleagues", "family", "other"])
-    description = st.text_input("Expense description", "Goa Airbnb booking")
-    total_amount = st.text_input("Total amount (INR)", "12000")
-    who_paid = st.text_input("Who paid (use role labels like Me/Friend A)", "Me")
-    days_since_added = st.number_input("Days since added", min_value=0, max_value=365, value=3)
-with col2:
-    participants = st.text_area("Participants and shares (messy is OK)", "Me - 3000\nFriend A - 3000\nFriend B - 3000\nFriend C - 3000")
-    paid_status = st.text_area("What has been paid/recorded so far", "Friend A paid me by UPI but I didn't record it. Friend B hasn't paid. Friend C disputes cab split.")
-    user_goal = st.selectbox("Your goal", ["I want to understand what's pending", "I want to settle my share", "I want to record/confirm settlements", "I want to check if the split is fair"])
-    extra_context = st.text_area("Extra context (optional, messy notes)", "Cab was 2400 and Friend C didn't take cab. Some people may have paid cash.")
-
-opportunity_focus = st.text_input("Chosen opportunity focus (from discovery)", value=st.session_state.get("metric_focus", {}).get("step", "Pre-settlement clarity & trust check"))
-pain_points = st.text_input("Relevant pain points (from discovery)", "Split confusion, trust in balance, outside-UPI not recorded, social awkwardness")
-
-model_name = st.text_input("Gemini model", value="gemini-1.5-pro")
-generate = st.button("Generate plan", type="primary")
-
-def demo_output() -> dict:
-    return {
-        "plain_language_summary": "You paid INR 12000 for Goa Airbnb (added 3 days ago). The intended split is INR 3000 each for 4 people, but Friend C disputes the cab-related part and one payment may have happened outside the app but is not recorded. The expense is not fully settled yet.",
-        "balance_table": [
-            {"person":"Me","role":"payer","amount":"paid 12000 / share 3000","status":"owed 9000 net"},
-            {"person":"Friend A","role":"participant","amount":"owes 3000","status":"says paid by UPI; not recorded"},
-            {"person":"Friend B","role":"participant","amount":"owes 3000","status":"not paid"},
-            {"person":"Friend C","role":"participant","amount":"owes 3000 (disputed)","status":"disputed split"}
-        ],
-        "ambiguity_flags": ["Total shares equal 12000 but cab exclusion for Friend C is mentioned and not reflected in split.","Friend A payment is reported as done outside app but not recorded.","Cash payments may exist but are unspecified."],
-        "trust_checks": ["Confirm whether cab (INR 2400) should exclude Friend C and recalculate shares.","Confirm with Friend A whether UPI payment was completed and for which expense.","Check if any cash payments were made and by whom before updating records."],
-        "user_next_actions": ["Recalculate split with cab exclusion and confirm the final numbers yourself.","Record Friend A's payment only after you confirm you received it.","Decide if you want to settle/adjust your own share based on corrected split.","Use a copy-ready message below if you choose to ask for clarification manually."],
-        "copy_ready_message_drafts": ["[Manual copy] Hi all — quick check so we settle the Goa Airbnb correctly: total is INR 12000. Friend C mentioned not taking the cab (INR 2400). Can we confirm the final split before settling? I'll update the record once confirmed.","[Manual copy] Hey Friend A — I think you sent UPI for the Goa Airbnb. Can you confirm the amount/date so I can mark it as recorded?"],
-        "settle_plan_7_day": ["Day 1: Verify receipt/split and fix ambiguity.", "Day 2: Confirm your own share and record any confirmed payment you received.", "Day 3: If you choose, share the clarified split manually.", "Day 4-6: Record confirmed settlements as they happen.", "Day 7: Check whether all shares are paid/recorded; note remaining blockers."],
-        "missing_info_questions": ["Was Friend C included in the cab cost?", "Did Friend A pay INR 3000 by UPI and was it received?", "Are there any other expenses in this trip that should be netted?"],
-        "safe_assumptions": ["Assumed total INR 12000 and 4 equal shares of INR 3000 unless cab exclusion is confirmed.","Assumed Friend A's UPI payment is unconfirmed/unrecorded until you verify receipt."],
-        "confidence_0_1": 0.62,
-        "safety_note": "This plan does not move money, contact anyone, or change payments. It uses only the information you provided."
-    }
-
-if generate:
-    if not description.strip() or not total_amount.strip() or not participants.strip():
-        st.error("Please enter at least expense description, total amount, and participants/shares.")
-        st.stop()
-    payload = dict(
-        opportunity_focus=opportunity_focus,
-        pain_points=pain_points,
-        group_type=group_type,
-        description=description,
-        total_amount=total_amount,
-        who_paid=who_paid,
-        participants=participants,
-        paid_status=paid_status,
-        days_since_added=days_since_added,
-        user_goal=user_goal,
-        extra_context=extra_context,
-    )
-    if not has_api_key():
-        st.warning("No GEMINI_API_KEY found. Showing demo output (sample cached plan).")
-        out = demo_output()
-        raw = json.dumps(out, indent=2)
+    if st.session_state["ss_expenses"]:
+        st.markdown("### Analyzed expenses")
+        rows = []
+        for i, e in enumerate(st.session_state["ss_expenses"], start=1):
+            rows.append(
+                {
+                    "#": i,
+                    "Description": e.get("description", ""),
+                    "Total": money(e.get("total_expense", 0)),
+                    "Settled": money(e.get("settled_amount", 0)),
+                    "Outstanding": money(e.get("outstanding_amount", 0)),
+                    "Status": e.get("expense_status", ""),
+                    "Readiness": e.get("settlement_readiness", ""),
+                }
+            )
+        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        if st.button("Clear dashboard data"):
+            st.session_state["ss_expenses"] = []
+            st.session_state["ss_last_analysis"] = None
+            st.session_state["ss_last_input"] = None
+            st.rerun()
     else:
-        prompt = MVP_USER_PROMPT.format(**payload)
-        try:
-            parsed, raw = generate_structured(prompt=prompt, system=MVP_SYSTEM_PROMPT, schema_model=MVPOutput, model_name=model_name)
-            out = parsed.model_dump()
-        except Exception as e:
-            st.error(f"LLM error: {e}. Check your GEMINI_API_KEY/model, or use demo mode by removing the key.")
-            st.stop()
-    st.session_state["mvp_output"] = out
-    st.session_state["mvp_raw"] = raw
-    st.session_state["mvp_input"] = payload
-    Path("data/last_mvp_output.json").write_text(json.dumps({"input": payload, "output": out, "raw": raw}, ensure_ascii=False, indent=2), encoding="utf-8")
+        st.caption("No expenses yet. Add one in **Add Expense Information** and run AI analysis.")
 
-out = st.session_state.get("mvp_output")
-if out:
-    st.divider()
-    st.subheader("Plan")
-    st.markdown(f"**Summary:** {out.get('plain_language_summary','')}")
-    st.markdown("### Balance table")
-    st.dataframe(pd.DataFrame(out.get("balance_table", [])), use_container_width=True)
+# =============================
+# Page 2: Add Expense Information
+# =============================
+with tab2:
+    st.subheader("Add Expense Information")
+    st.caption("Enter details. Use role labels (Me, Participant 2) - no real names, phone numbers, UPI IDs, or bank details.")
+
+    with st.form("expense_form"):
+        c1, c2 = st.columns(2)
+        with c1:
+            group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"])
+            description = st.text_input("Expense description", value="Dinner at restaurant")
+            total_amount = st.number_input("Total amount (INR)", min_value=0.0, value=5000.0, step=100.0)
+            participant_count = st.number_input("Number of participants", min_value=1, max_value=50, value=4, step=1)
+        with c2:
+            who_paid = st.selectbox("Who paid initially", ["Me", "Participant 2", "Participant 3", "Participant 4", "Another participant", "Multiple people"])
+            external_payment = st.selectbox("Was an external payment made? (cash/UPI outside app)", ["No", "Yes", "Not sure"])
+            payment_status = st.selectbox(
+                "Current payment status",
+                ["Unsettled", "Partially settled", "Settled (all paid/recorded)", "Not sure / needs review"],
+            )
+            individual_shares = st.text_area(
+                "Individual shares (one per line)",
+                value="Me: Rs.1250\nParticipant 2: Rs.1250\nParticipant 3: Rs.1250\nParticipant 4: Rs.1250",
+                height=120,
+            )
+        extra_context = st.text_area(
+            "Extra context / notes (optional, messy is OK)",
+            value="Participant 3 said they paid Rs.1250 by UPI outside the app, but I have not confirmed it.",
+            height=90,
+        )
+        model_name = st.text_input("Gemini model", value="gemini-1.5-pro")
+        submitted = st.form_submit_button("Analyze expense with AI", type="primary")
+
+    if submitted:
+        if not description.strip() or total_amount <= 0:
+            st.error("Please enter an expense description and a total amount greater than 0.")
+        else:
+            payload = {
+                "group_type": group_type,
+                "description": description.strip(),
+                "total_amount": float(total_amount),
+                "participant_count": int(participant_count),
+                "who_paid": who_paid,
+                "individual_shares": individual_shares.strip(),
+                "external_payment": external_payment,
+                "payment_status": payment_status,
+                "extra_context": extra_context.strip(),
+            }
+
+            if not has_api_key():
+                st.warning("No GEMINI_API_KEY found. Showing demo AI output (illustrative).")
+                out = demo_output(payload)
+                raw = json.dumps(out, indent=2)
+            else:
+                prompt = MVP_USER_PROMPT.format(**payload)
+                try:
+                    with st.spinner("Analyzing expense..."):
+                        parsed, raw = generate_structured(
+                            prompt=prompt,
+                            system=MVP_SYSTEM_PROMPT,
+                            schema_model=MVPOutput,
+                            model_name=model_name,
+                        )
+                    out = parsed.model_dump()
+                except Exception as e:
+                    st.error(f"LLM error: {e}. Check GEMINI_API_KEY/model, or remove the key to use demo mode.")
+                    st.stop()
+
+            # persist
+            record = {**out, "description": payload["description"], "group_type": payload["group_type"], "input": payload}
+            st.session_state["ss_last_analysis"] = out
+            st.session_state["ss_last_input"] = payload
+            st.session_state["ss_last_raw"] = raw
+            # replace same-description entry or append
+            replaced = False
+            for idx, ex in enumerate(st.session_state["ss_expenses"]):
+                if ex.get("description") == payload["description"] and ex.get("total_expense") == out.get("total_expense"):
+                    st.session_state["ss_expenses"][idx] = record
+                    replaced = True
+                    break
+            if not replaced:
+                st.session_state["ss_expenses"].append(record)
+            Path("data/last_mvp_output.json").write_text(
+                json.dumps({"input": payload, "output": out, "raw": raw}, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            st.success("Analysis complete. Open **AI Expense Analysis** and **Settlement Summary** tabs.")
+
+    # show the context that will be/was sent (context engineering)
+    st.markdown("### Context engineering (what the AI receives)")
+    ctx_preview = {
+        "group_type": locals().get("group_type", "Trip"),
+        "description": locals().get("description", ""),
+        "total_amount_inr": locals().get("total_amount", 0),
+        "participant_count": locals().get("participant_count", 0),
+        "who_paid_initially": locals().get("who_paid", ""),
+        "individual_shares": locals().get("individual_shares", ""),
+        "external_payment_made": locals().get("external_payment", ""),
+        "current_payment_status": locals().get("payment_status", ""),
+        "extra_context": locals().get("extra_context", ""),
+        "settlement_rules": [
+            "Expense is fully settled only when every participant's share is paid or recorded as paid.",
+            "External payments count only when confirmed and recorded by the user.",
+            "If shares don't add up or payment is unconfirmed, treat as needs review.",
+            "Target: settle/confirm within 7 days of being added."
+        ],
+    }
+    st.json(ctx_preview)
+
+# =============================
+# Page 3: AI Expense Analysis
+# =============================
+with tab3:
+    st.subheader("AI Expense Analysis")
+    out = st.session_state.get("ss_last_analysis")
+    inp = st.session_state.get("ss_last_input")
+    if not out:
+        st.info("Run an analysis from **Add Expense Information** first. Showing illustrative example below.")
+        out = demo_output({"total_amount": 5000, "external_payment": "Yes", "payment_status": "Partially settled", "description": "Dinner at restaurant"})
+        inp = {"description": "Dinner at restaurant (illustrative)"}
+
+    st.markdown(f"**Expense:** {inp.get('description','') if inp else ''}")
+    # Result table as requested
+    analysis_rows = [
+        {"Analysis": "Expense accuracy", "Result": out.get("expense_accuracy", "-")},
+        {"Analysis": "Payment status", "Result": out.get("payment_status", "-")},
+        {"Analysis": "Missing information", "Result": "; ".join(out.get("missing_information", [])) or "None"},
+        {"Analysis": "Outstanding amount", "Result": money(out.get("outstanding_amount", 0))},
+        {"Analysis": "Settlement readiness", "Result": out.get("settlement_readiness", "-")},
+    ]
+    st.table(pd.DataFrame(analysis_rows))
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown("### Ambiguity flags")
-        for x in out.get("ambiguity_flags", []): st.write(f"- {x}")
-        st.markdown("### Trust checks")
-        for x in out.get("trust_checks", []): st.write(f"- {x}")
+        st.markdown("### Discrepancies")
+        discs = out.get("discrepancies", [])
+        if discs:
+            for d in discs:
+                st.warning(d)
+        else:
+            st.success("No discrepancies flagged.")
     with c2:
-        st.markdown("### Your next actions (user only)")
-        for x in out.get("user_next_actions", []): st.write(f"- {x}")
-        st.markdown("### Missing info questions")
-        for x in out.get("missing_info_questions", []): st.write(f"- {x}")
-        st.markdown("### Safe assumptions (if any)")
-        for x in out.get("safe_assumptions", []): st.write(f"- {x}")
+        st.markdown("### Missing information / clarifying questions")
+        missing = out.get("missing_information", [])
+        questions = out.get("clarifying_questions", [])
+        if missing:
+            for m in missing:
+                st.write(f"- {m}")
+        if questions:
+            st.markdown("**Clarifying questions (asked because input is ambiguous):**")
+            for q in questions:
+                st.write(f"- {q}")
+        if not missing and not questions:
+            st.success("No missing information.")
 
-    st.markdown("### 7-day personal checklist")
-    for x in out.get("settle_plan_7_day", []): st.write(f"- {x}")
+    st.markdown("### Plain-language summary")
+    st.write(out.get("summary", ""))
 
-    st.markdown("### Copy-ready drafts (manual — you choose whether to send)")
-    for i, msg in enumerate(out.get("copy_ready_message_drafts", []), start=1):
-        st.text_area(f"Draft {i}", msg, height=100)
+    st.markdown("### Structured JSON output (predictable)")
+    st.json(out)
 
-    st.info(out.get("safety_note", ""))
+# =============================
+# Page 4: Settlement Summary
+# =============================
+with tab4:
+    st.subheader("Settlement Summary")
+    out = st.session_state.get("ss_last_analysis")
+    inp = st.session_state.get("ss_last_input")
+    if not out:
+        st.info("Run an analysis from **Add Expense Information** first. Showing illustrative example below.")
+        out = demo_output({"total_amount": 5000, "external_payment": "Yes", "payment_status": "Partially settled", "description": "Dinner at restaurant"})
+
+    s1, s2, s3 = st.columns(3)
+    s1.metric("Total expenses", money(out.get("total_expense", 0)))
+    s2.metric("Amount already settled", money(out.get("settled_amount", 0)))
+    s3.metric("Outstanding amount", money(out.get("outstanding_amount", 0)))
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("### Potential discrepancies")
+        discs = out.get("discrepancies", [])
+        if discs:
+            for d in discs:
+                st.write(f"- {d}")
+        else:
+            st.write("- None flagged")
+
+        st.markdown("### Missing information")
+        missing = out.get("missing_information", [])
+        if missing:
+            for m in missing:
+                st.write(f"- {m}")
+        else:
+            st.write("- None")
+    with c2:
+        st.markdown("### Actions the user can review")
+        recs = out.get("recommendations", [])
+        if recs:
+            for r in recs:
+                st.write(f"- {r}")
+        else:
+            st.write("- No actions suggested.")
+
+        st.markdown("### Settlement readiness")
+        readiness = out.get("settlement_readiness", "needs_review")
+        if readiness == "ready":
+            st.success("Ready - all shares appear paid/recorded based on provided info.")
+        elif readiness == "not_ready":
+            st.error("Not ready - outstanding amount or unresolved items remain.")
+        else:
+            st.warning("Needs review - confirm missing/ambiguous information before treating as settled.")
+
+    st.caption(out.get("safety_note", ""))
     st.caption(f"Confidence: {out.get('confidence_0_1', 0)}")
-    st.download_button("Download MVP JSON", data=json.dumps(out, ensure_ascii=False, indent=2), file_name="mvp_output.json", mime="application/json")
+
+    st.download_button(
+        "Download structured JSON output",
+        data=json.dumps(out, ensure_ascii=False, indent=2),
+        file_name="settlesmart_ai_output.json",
+        mime="application/json",
+    )
+
+    raw = st.session_state.get("ss_last_raw")
+    if raw:
+        with st.expander("Raw model response (evidence)"):
+            st.code(raw, language="json")
