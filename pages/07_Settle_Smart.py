@@ -583,6 +583,34 @@ def case_snapshot(payload: dict, out: dict, model_used: str):
 st.session_state["ss_expenses"] = [migrate_expense(e) for e in st.session_state.get("ss_expenses", [])]
 
 
+def _status_badge(readiness, day_status, user_status):
+    if user_status == "Settled" or readiness == "ready":
+        return "🟢 Ready/Settled"
+    if day_status == "Over 7 days":
+        return "🔴 Over 7 days"
+    if readiness == "not_ready":
+        return "🟠 Not ready"
+    return "🟡 Needs review"
+
+
+def _deadline_badge(days_left):
+    if not isinstance(days_left, int):
+        return "D-?"
+    if days_left < 0:
+        return f"Overdue by {abs(days_left)} day(s)"
+    return f"D-{days_left}"
+
+
+def _risk_level(out, inp):
+    score = 0
+    if out.get("settlement_readiness") == "needs_review": score += 2
+    if float(out.get("outstanding_amount") or 0) > 0: score += 1
+    dl = inp.get("days_left_to_day7")
+    if isinstance(dl, int) and dl <= 2: score += 2
+    if isinstance(dl, int) and dl < 0: score += 2
+    return "High" if score >= 4 else "Medium" if score >= 2 else "Low"
+
+
 # -----------------------------
 # AI-native evidence (required)
 # -----------------------------
@@ -1316,7 +1344,68 @@ with tab3:
         out = demo_output(sample_inp, sample_val)
         inp = sample_inp
 
-    st.markdown(f"**Expense:** {inp.get('description','') if inp else ''}")
+    # Selected-expense banner (sticky context)
+    inp = inp or {}
+    case_id = (st.session_state.get('ss_selected_idx') + 1) if isinstance(st.session_state.get('ss_selected_idx'), int) else "-"
+    day_status = inp.get('day_status') or ('Over 7 days' if isinstance(inp.get('days_since_added'), int) and inp.get('days_since_added')>7 else 'On track')
+    days_left = inp.get('days_left_to_day7', (7-int(inp.get('days_since_added',0))) if inp.get('days_since_added') is not None else None)
+    badge = _status_badge(out.get('settlement_readiness'), day_status, out.get('user_status'))
+    deadline = _deadline_badge(days_left)
+    st.markdown(f"### Selected expense: {inp.get('description','(none)')}  ")
+    b1,b2,b3,b4,b5,b6 = st.columns(6)
+    b1.metric("Case ID", case_id)
+    b2.metric("Total", money(out.get('total_expense',0)))
+    b3.metric("Status", badge)
+    b4.metric("Readiness", out.get('settlement_readiness','-'))
+    b5.metric("Days left", days_left if days_left is not None else '-')
+    b6.metric("Deadline", deadline)
+    st.caption(f"Risk: {_risk_level(out, inp)} | Last updated: {str(date.today())} | Local scope: {len(st.session_state.get('ss_expenses',[]))} case(s) in session/workspace")
+
+    with st.expander("Status legend / glossary / mentor view"):
+        st.markdown("""
+- 🟢 **Ready/Settled**: all shares appear paid/recorded.
+- 🟡 **Needs review**: missing/ambiguous info or rule issue.
+- 🟠 **Not ready**: outstanding remains.
+- 🔴 **Over 7 days**: past 7-day window (personal tracker).
+**Glossary:** *Settled* = every share paid/recorded. *Recorded* = user confirmed and logged it. *Outstanding* = amount not yet settled. *Needs review* = clarify before trusting. *External payment* = paid outside app; counts only when confirmed/recorded.
+""")
+        st.info(f"Mentor view: Metric = increase % shared expenses fully settled within 7 days. Focus = pre-settlement clarity/trust. Case outcome = {out.get('settlement_readiness')}. AI used for messy-input extraction, ambiguity detection, and structured explanation (math is rule-verified).")
+
+    # Inputs used for this analysis
+    with st.expander("Inputs used for this analysis (traceability)"):
+        st.json({k: inp.get(k) for k in ["group_type","description","total_amount","participant_count","who_paid","individual_shares","external_payment","payment_status","date_added","days_since_added","extra_context"] if k in inp})
+        st.caption("PII should not be entered. Values shown are user-provided inputs.")
+
+    # Blockers-at-a-glance + totals
+    v_now = validate_splits(float(inp.get("total_amount", out.get("total_expense",0)) or 0), int(inp.get("participant_count", 0) or len(parse_shares(inp.get("individual_shares","")) ) or 0), inp.get("individual_shares",""))
+    mismatches = sum(1 for i in v_now.get("issues",[]) if i.get("type")=="math mismatch")
+    missing_conf = sum(1 for m in out.get("missing_information",[]) if "confirm" in str(m).lower())
+    missing_rec = sum(1 for m in out.get("missing_information",[]) if "record" in str(m).lower() or "missing" in str(m).lower())
+    overdue = 1 if day_status == "Over 7 days" else 0
+    g1,g2,g3,g4,g5 = st.columns(5)
+    g1.metric("Math mismatches", mismatches)
+    g2.metric("Missing confirmations", missing_conf)
+    g3.metric("Missing records/info", max(missing_rec, len([m for m in out.get('missing_information',[]) if m and m!='None identified from provided input.'])))
+    g4.metric("Overdue items", overdue)
+    g5.metric("Blockers total", len([d for d in out.get('discrepancies',[]) if d and d!='No major discrepancy detected from the provided fields.']))
+    t1,t2,t3 = st.columns(3)
+    t1.metric("Entered total", money(inp.get('total_amount', out.get('total_expense',0))))
+    t2.metric("Shares sum", money(v_now.get('share_sum',0)))
+    t3.metric("Difference", money(abs(float(v_now.get('share_sum',0)) - float(inp.get('total_amount', out.get('total_expense',0)) or 0))))
+
+    # Progress visual
+    st.markdown("**Settlement progress**")
+    total_amt = float(out.get('total_expense',0) or 0)
+    settled_amt = float(out.get('settled_amount',0) or 0)
+    pct = (settled_amt/total_amt*100) if total_amt else 0
+    st.progress(min(max(pct/100,0),1), text=f"Settled {money(settled_amt)} / {money(total_amt)} ({pct:.0f}%)")
+    if isinstance(days_left,int):
+        day_pos = min(max(7-days_left,0),7)
+        st.write(f"7-day timeline: Day {day_pos}/7  {'🟢'*(day_pos)}{'⚪'*(7-day_pos)}")
+
+    # Assumption/confidence summary chips
+    chips = [f"Confidence {float(out.get('confidence_0_1',0)):.2f}", f"{len([m for m in out.get('missing_information',[]) if m and m!='None identified from provided input.'])} missing info", f"{len(out.get('discrepancies',[]))} discrepancy item(s)", "Rule-verified math", f"Risk { _risk_level(out, inp)}"]
+    st.info(" | ".join(chips))
 
     # Readiness score + next best action + proof
     payload_for_score = inp or {}
@@ -1413,6 +1502,77 @@ with tab3:
                 st.write(f"- {q}")
         if not missing and not questions:
             st.success("No missing information.")
+
+    # Participant status matrix + blocker priority + readiness checklist
+    st.markdown("### Participant status matrix")
+    rows = parse_shares((inp or {}).get('individual_shares',''))
+    mat = []
+    for r in rows:
+        label=r.get('label','Participant'); amt=r.get('amount')
+        status='unknown'
+        line=r.get('line','').lower()
+        if 'paid' in line or 'recorded' in line: status='paid/recorded (mentioned)'
+        if 'unconfirmed' in line or 'not confirmed' in line: status='needs confirmation'
+        mat.append({"Participant":label,"Share":money(amt) if amt is not None else "unclear","Status":status,"Source":"User input"})
+    if mat:
+        st.dataframe(pd.DataFrame(mat), use_container_width=True, hide_index=True)
+    else:
+        st.caption("No participant rows parsed.")
+
+    st.markdown("### Blocker priority (ranked)")
+    blockers = []
+    for d in out.get('discrepancies',[]):
+        if d and d!='No major discrepancy detected from the provided fields.':
+            blockers.append((3 if severity_for(d)=='High' else 1, d, 'Blocks settlement clarity' if severity_for(d)=='High' else 'May delay settlement'))
+    for m in out.get('missing_information',[]):
+        if m and m!='None identified from provided input.':
+            blockers.append((2, m, 'Missing confirmation/record'))
+    blockers = sorted(blockers, key=lambda x:-x[0])[:3]
+    if blockers:
+        for i,(sc,b,why) in enumerate(blockers, start=1):
+            st.write(f"{i}. **{b}** — {why}")
+    else:
+        st.success("No blocking items.")
+
+    st.markdown("### Readiness checklist")
+    checks = {
+        "Shares match total": not v_now.get('has_blocking'),
+        "No pending confirmations": not any('confirm' in str(m).lower() for m in out.get('missing_information',[])),
+        "All recorded/settled": float(out.get('outstanding_amount',0) or 0)==0,
+        "Within 7 days": not (isinstance(days_left,int) and days_left < 0)
+    }
+    for k,v in checks.items():
+        st.write(("✅ " if v else "❌ ") + k)
+
+    # Data-quality warnings / confirmed vs assumed / diff / action history
+    with st.expander("Data quality, confirmed vs assumed, changes, action history"):
+        comp_pct, comp_checks = input_completeness(inp or {})
+        st.write(f"Input completeness: **{comp_pct}%**")
+        st.write(comp_checks)
+        if pii_warnings(" ".join([str((inp or {}).get('description','')), str((inp or {}).get('individual_shares','')), str((inp or {}).get('extra_context',''))])):
+            st.warning("PII-like patterns detected in inputs (redaction/masking recommended).")
+        cA,cB = st.columns(2)
+        with cA:
+            st.markdown("**Confirmed facts**")
+            for k in ['total_amount','participant_count','date_added','who_paid']:
+                if (inp or {}).get(k): st.write(f"- {k}: {(inp or {}).get(k)}")
+        with cB:
+            st.markdown("**Unconfirmed / assumed**")
+            for a in assumptions_panel(inp or {}, out): st.write(f"- {a}")
+        idxh = st.session_state.get('ss_selected_idx')
+        if isinstance(idxh,int) and idxh < len(st.session_state.get('ss_expenses',[])):
+            tr = st.session_state['ss_expenses'][idxh].get('audit_trail',[])
+            st.markdown("**Last 3 actions**")
+            for e in tr[-3:]:
+                st.write(f"- {e.get('time','')} {e.get('event','')}")
+        prev = st.session_state.get('ss_prev_analysis')
+        if prev:
+            st.markdown("**Recent changes (previous vs current)**")
+            for k in ['expense_status','outstanding_amount','settlement_readiness']:
+                if prev.get(k)!=out.get(k): st.write(f"- {k}: {prev.get(k)} -> {out.get(k)}")
+        st.session_state['ss_prev_analysis'] = out.copy()
+    st.caption("Safe to mark settled? " + ("✅ Yes (no blocking clarifications detected)" if not (out.get('settlement_readiness')=='needs_review' or any(m for m in out.get('missing_information',[]) if m and m!='None identified from provided input.')) else "❌ No - resolve blockers/clarifications first"))
+    st.caption("Version/change log: v2 adds 7-day tracker, AI+rules validation, readiness scoring, blockers, simulation, evidence exports, and demo tools.")
 
     # Blocker-based next actions
     st.markdown("### Blocker-based next actions (user-only)")
@@ -1549,6 +1709,22 @@ with tab4:
         sample_val = validate_splits(5000, 4, sample_inp["individual_shares"])
         out = demo_output(sample_inp, sample_val)
         inp = sample_inp
+    inp = inp or {}
+    case_id = (st.session_state.get('ss_selected_idx') + 1) if isinstance(st.session_state.get('ss_selected_idx'), int) else "-"
+    day_status = inp.get('day_status') or ('Over 7 days' if isinstance(inp.get('days_since_added'), int) and inp.get('days_since_added')>7 else 'On track')
+    days_left = inp.get('days_left_to_day7', (7-int(inp.get('days_since_added',0))) if inp.get('days_since_added') is not None else None)
+    badge = _status_badge(out.get('settlement_readiness'), day_status, out.get('user_status'))
+    deadline = _deadline_badge(days_left)
+    b1,b2,b3,b4,b5,b6 = st.columns(6)
+    b1.metric("Case ID", case_id)
+    b2.metric("Total", money(out.get('total_expense',0)))
+    b3.metric("Status", badge)
+    b4.metric("Readiness", out.get('settlement_readiness','-'))
+    b5.metric("Days left", days_left if days_left is not None else '-')
+    b6.metric("Deadline", deadline)
+    st.caption(f"Risk: {_risk_level(out, inp)} | Last updated: {str(date.today())} | Local scope: {len(st.session_state.get('ss_expenses',[]))} case(s)")
+    with st.expander("Inputs used / submission snapshot"):
+        st.json({"input": {k: inp.get(k) for k in ["group_type","description","total_amount","participant_count","who_paid","individual_shares","external_payment","payment_status","date_added","days_since_added","extra_context"] if k in inp}, "snapshot": case_snapshot(inp,out,st.session_state.get('ss_last_model','demo/unknown'))})
 
     s1, s2, s3 = st.columns(3)
     s1.metric("Total expenses", money(out.get("total_expense", 0)))
