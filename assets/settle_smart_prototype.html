@@ -63,11 +63,10 @@
         <div class="metric"><div class="l">Settled expenses</div><div class="v" id="mSettled">0</div></div>
         <div class="metric"><div class="l">Unresolved expenses</div><div class="v" id="mUnresolved">0</div></div>
       </div>
-      <div class="banner" id="reconStatus" style="margin-top:12px;"><strong>Expense reconciliation status:</strong> No expenses analyzed yet</div>
       <div class="row r3" style="margin-top:12px;">
+        <div class="metric" style="background:#E8F8F2;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;">No expenses analyzed yet</div></div>
         <div class="metric"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7">0%</div></div>
         <div class="metric"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;">None</div></div>
-        <div class="metric"><div class="l">Do this today (personal focus)</div><div class="v" id="mFocus" style="font-size:16px;">Run a demo case</div></div>
       </div>
     </div>
     <div class="row r2">
@@ -76,7 +75,6 @@
         <label>Filter</label>
         <select id="dashFilter" onchange="renderAll()"><option value="all">All</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
         <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
-        <div id="focusCard" class="banner">Do this today: run a demo case.</div>
       </div>
       <div class="card">
         <h3>Metric Dashboard Panel</h3>
@@ -562,14 +560,13 @@ Participant 4: 1250</textarea>
     const within7 = exps.filter(e=>e.inp.days_since_added<=7);
     const settled7 = within7.filter(e=>e.user_status==='Settled' || e.out.expense_status==='settled').length;
     document.getElementById('mPct7').textContent = (within7.length?Math.round(settled7/within7.length*100):0) + '%';
-    document.getElementById('reconStatus').innerHTML = `<strong>Expense reconciliation status:</strong> ${exps.length? (unsettled.length?`${unsettled.length} of ${exps.length} expense(s) need review/reconciliation`:'All analyzed expenses reconciled') : 'No expenses analyzed yet'}`;
+    document.getElementById('reconStatus').textContent = exps.length? (unsettled.length?`${unsettled.length} of ${exps.length} expense(s) need review/reconciliation`:'All analyzed expenses reconciled') : 'No expenses analyzed yet';
     const blockerCounts = {Math:0,Confirm:0,Record:0};
     exps.forEach(e=>{ const t=(e.out.discrepancies.join(' ')+' '+e.out.missing_information.join(' ')).toLowerCase(); if(/mismatch|sum|difference/.test(t)) blockerCounts.Math++; if(/confirm/.test(t)) blockerCounts.Confirm++; if(/record|missing|unknown/.test(t)) blockerCounts.Record++; });
     const top = Object.entries(blockerCounts).sort((a,b)=>b[1]-a[1])[0];
     document.getElementById('mBlocker').textContent = top && top[1]>0 ? `${top[0]} (${top[1]})` : 'None';
     const focus = unsettled[0];
-    document.getElementById('mFocus').textContent = focus ? `${focus.inp.description}: ${nextAction(focus).title}` : 'All clear';
-    const focusCard = document.getElementById('focusCard'); if(focusCard) focusCard.innerHTML = `<strong>Do this today (personal focus):</strong> ${focus ? `${focus.inp.description} -> ${nextAction(focus).title}` : 'All clear / run a demo case'}`;
+    const focusEl = document.getElementById('mFocus'); if(focusEl) focusEl.textContent = focus ? `${focus.inp.description}: ${nextAction(focus).title}` : 'All clear';
     const due = exps.filter(e=>e.user_status!=='Settled' && e.inp.days_left_to_day7<=2 && e.inp.days_left_to_day7>=0);
     const dueQueue = document.getElementById('dueQueue'); if(dueQueue) dueQueue.innerHTML = `<strong>Due-soon queue:</strong> ${due.length? due.map(e=>`${e.inp.description} (D-${e.inp.days_left_to_day7})`).join(', ') : 'none'}`;
     const panel = document.getElementById('metricPanel'); if(panel) panel.innerHTML = `<li>Expenses analyzed: ${exps.length}</li><li>Resolved within 7 days: ${settled7}</li><li>Blocked (math): ${blockerCounts.Math}</li><li>Blocked (confirmation): ${blockerCounts.Confirm}</li><li>Blocked (record/missing): ${blockerCounts.Record}</li>`;
