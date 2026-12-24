@@ -394,11 +394,13 @@ Participant 4: 1250</textarea>
     return (text||'').replace(/\b[\w.-]+@[\w.-]+\.\w+\b/g,'[redacted-email]').replace(/\b(?:\+91[-\s]?)?[6-9]\d{9}\b/g,'[redacted-phone]').replace(/\b[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}\b/g,'[redacted-upi]').replace(/\b\d{9,18}\b/g,'[redacted-number]');
   }
   function sanitizeNote(){
-    const raw = document.getElementById('sanitizeInput').value || '';
-    const cleaned = sanitizeText(raw);
-    document.getElementById('sanitizeInput').value = cleaned;
+    const rawSan = document.getElementById('sanitizeInput').value || '';
+    const messy = document.getElementById('messyNote').value || '';
+    const source = rawSan.trim() ? rawSan : messy;
+    const cleaned = sanitizeText(source);
+    if(rawSan.trim()) document.getElementById('sanitizeInput').value = cleaned;
     document.getElementById('messyNote').value = cleaned;
-    document.getElementById('sanitizeMsg').textContent = ' Sanitized and copied to messy note.';
+    document.getElementById('sanitizeMsg').textContent = source.trim() ? ' Sanitized PII and updated the messy note (original note preserved only in this field).' : ' Nothing to sanitize.';
   }
   function applyGroupPreset(){
     const v = document.getElementById('groupPreset').value; if(!v) return;
