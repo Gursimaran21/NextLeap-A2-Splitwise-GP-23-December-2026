@@ -12,7 +12,7 @@ st.markdown(
 3. **Metric Decomposition** — break the business metric into product outcomes and behaviors.
 4. **User Research** — capture primary research and synthesis.
 5. **Problem Definition** — define target segment, root cause, and problem statement.
-6. **MVP (Settle Clarity)** — AI-native workflow that helps a user move a real shared expense toward settlement.
+6. **Settle Smart (MVP)** — AI-native workflow that helps a user move a real shared expense toward settlement.
 7. **User Testing** — document tests with 3+ target users.
 8. **Success Metrics** — success metrics, guardrails, and measurement plan.
 9. **Risks & Mitigation** — risks and mitigation plan.

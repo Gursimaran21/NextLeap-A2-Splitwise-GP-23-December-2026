@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-st.title("Splitwise Competitors")
+st.title("1) Splitwise Competitors")
 st.caption("Competitive landscape in India — context for the 7-day settlement metric and MVP positioning")
 
 st.info(

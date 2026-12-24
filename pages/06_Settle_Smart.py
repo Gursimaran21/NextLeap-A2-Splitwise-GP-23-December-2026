@@ -8,7 +8,7 @@ from src.llm import generate_structured, has_api_key
 from src.prompts import MVP_SYSTEM_PROMPT, MVP_USER_PROMPT
 from src.schemas import MVPOutput
 
-st.title("4) MVP — Settle Clarity")
+st.title("6) Settle Smart")
 st.caption("AI-native workflow to help a user move a real shared expense toward settlement within 7 days. No nudges. No payments. No contact.")
 
 with st.expander("Safety & constraints (must hold)"):

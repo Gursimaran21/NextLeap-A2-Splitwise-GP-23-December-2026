@@ -7,7 +7,7 @@ st.caption("Test with at least 3 users from the target segment on a real task.")
 st.subheader("Test plan (>= 3 users from target segment)")
 st.markdown("""
 - **Who:** at least 3 users from your chosen segment; include both fast settlers and slow settlers where possible.
-- **Task:** use Settle Clarity on a real shared expense from the last 3 months (anonymized).
+- **Task:** use Settle Smart on a real shared expense from the last 3 months (anonymized).
 - **Method:** moderated usability test (10-15 min) + short follow-up questions.
 - **Success criteria:** user understands balance, trusts/flags issues, and identifies a personal next action.
 - **Privacy:** no UPI IDs, bank details, payment screenshots, phone numbers, or group-member names.
@@ -16,7 +16,7 @@ st.markdown("""
 st.subheader("Task script")
 st.markdown("""
 1. "Think of a real shared expense from the last 3 months (trip/flat/office etc.)."
-2. "Enter the details into Settle Clarity (use role labels like Me/Friend A)."
+2. "Enter the details into Settle Smart (use role labels like Me/Friend A)."
 3. "Read the output and tell me what you think it says."
 4. "What would you do next? Would this help you settle within 7 days?"
 5. "What felt confusing, unhelpful, or risky?"

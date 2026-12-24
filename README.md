@@ -6,7 +6,7 @@
 This repo contains a single Streamlit multipage app that serves as:
 - **AI Discovery Engine** (testable)
 - **AI Evidence Log**
-- **AI-Native MVP** ("Settle Clarity")
+- **AI-Native MVP** ("Settle Smart")
 - **Report/Export helper** for the 10-slide deck
 
 ## Constraints (baked into the product)
@@ -71,7 +71,7 @@ If `GEMINI_API_KEY` is not set, the app runs in demo mode using sample/cached ou
 |---|---|
 | AI Discovery Engine link | `Discovery Engine` page |
 | AI Evidence Log link | `AI Evidence Log` page |
-| Deployed AI-Native MVP link | `MVP` page |
+| Deployed AI-Native MVP link | `Settle Smart` page |
 | 10-slide deck | Assembled from evidence across the pages above (final polish in Slides/Figma/Canva) |
 
 ## Safety / privacy

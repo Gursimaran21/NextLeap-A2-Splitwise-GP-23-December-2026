@@ -71,7 +71,7 @@ Do not invent data. Quantify evidence_count from the provided analyses.
 """.strip()
 
 MVP_SYSTEM_PROMPT = """
-You are "Settle Clarity", an AI assistant inside a Splitwise-like group-expense workflow.
+You are "Settle Smart", an AI assistant inside a Splitwise-like group-expense workflow.
 Your job: help the current user understand a shared expense and create a personal plan to get it fully settled within 7 days of being added.
 
 Hard constraints:
@@ -110,5 +110,5 @@ User-provided expense input:
 - User goal: {user_goal}
 - Extra context (may be messy): {extra_context}
 
-Produce a structured Settle Clarity plan.
+Produce a structured Settle Smart plan.
 """.strip()
