@@ -102,9 +102,18 @@
         <button class="btn ghost" onclick="applyManualStatus()">Apply status</button>
       </div>
       <div class="card">
-        <h3>Expense Detail (Reopen)</h3>
-        <p class="small">Load a saved case into Analysis/Summary tabs.</p>
-        <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
+        <h3>Expense Detail (Reopen) + Exports</h3>
+        <label>Select expense to load</label>
+        <select id="detailSelect"></select>
+        <div class="btns" style="margin-top:8px;">
+          <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
+        </div>
+        <div class="btns" style="margin-top:8px;">
+          <button class="btn ghost" onclick="downloadDashboardCSV()">Download dashboard CSV</button>
+          <button class="btn ghost" onclick="downloadDashboardJSON()">Download dashboard JSON</button>
+          <button class="btn ghost" onclick="clearDashboardData()">Clear dashboard data</button>
+        </div>
+        <p class="small" style="margin-top:8px;">Exports use local dashboard data only.</p>
       </div>
     </div>
   </div>
@@ -344,10 +353,28 @@ Participant 4: 1250</textarea>
     });
   }
 
-  function exportCases(){
+  function downloadDashboardJSON(){
     const blob = new Blob([JSON.stringify(state.expenses,null,2)], {type:'application/json'});
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_cases.json'; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_dashboard.json'; a.click();
   }
+  function downloadDashboardCSV(){
+    const rows = [['description','group_type','total_amount','outstanding_amount','status','readiness','days_left_to_day7','user_status','blocker']];
+    state.expenses.forEach(e=>{
+      rows.push([e.inp.description,e.inp.group_type,e.out.total_expense,e.out.outstanding_amount,e.out.expense_status,e.out.settlement_readiness,e.inp.days_left_to_day7,e.user_status||'',primaryBlocker(e)]);
+    });
+    const csv = rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_dashboard.csv'; a.click();
+  }
+  function clearDashboardData(){
+    if(!confirm('Clear all local dashboard cases?')) return;
+    state.expenses = [];
+    state.current = null;
+    renderAll();
+    const b = document.getElementById('analysisBanner'); if(b) b.textContent = 'No analysis yet. Click Run demo case or analyze an expense.';
+    const s = document.getElementById('summaryBanner'); if(s) s.textContent = 'No summary yet.';
+  }
+  function exportCases(){ downloadDashboardJSON(); }
 
   function applyManualStatus(){
     const idx = Number((document.getElementById('manageSelect')||{}).value);
@@ -361,7 +388,8 @@ Participant 4: 1250</textarea>
   }
 
   function openSelected(){
-    const idx = Number((document.getElementById('manageSelect')||{}).value);
+    const src = document.getElementById('detailSelect') || document.getElementById('manageSelect');
+    const idx = Number((src||{}).value);
     if(isNaN(idx) || !state.expenses[idx]) return;
     state.current = state.expenses[idx]; renderAll(); showTab('analysis');
   }
@@ -570,7 +598,9 @@ Participant 4: 1250</textarea>
     const due = exps.filter(e=>e.user_status!=='Settled' && e.inp.days_left_to_day7<=2 && e.inp.days_left_to_day7>=0);
     const dueQueue = document.getElementById('dueQueue'); if(dueQueue) dueQueue.innerHTML = `<strong>Due-soon queue:</strong> ${due.length? due.map(e=>`${e.inp.description} (D-${e.inp.days_left_to_day7})`).join(', ') : 'none'}`;
     const panel = document.getElementById('metricPanel'); if(panel) panel.innerHTML = `<li>Expenses analyzed: ${exps.length}</li><li>Resolved within 7 days: ${settled7}</li><li>Blocked (math): ${blockerCounts.Math}</li><li>Blocked (confirmation): ${blockerCounts.Confirm}</li><li>Blocked (record/missing): ${blockerCounts.Record}</li>`;
-    const sel = document.getElementById('manageSelect'); if(sel){ sel.innerHTML = exps.length ? exps.map((e,i)=>`<option value="${i}" ${state.current===e?'selected':''}>${i+1}. ${e.inp.description}</option>`).join('') : '<option value="">No cases</option>'; }
+    const options = exps.length ? exps.map((e,i)=>`<option value="${i}" ${state.current===e?'selected':''}>${i+1}. ${e.inp.description}</option>`).join('') : '<option value="">No cases</option>';
+    const sel = document.getElementById('manageSelect'); if(sel){ sel.innerHTML = options; }
+    const dsel = document.getElementById('detailSelect'); if(dsel){ dsel.innerHTML = options; }
     const view = filteredExpenses();
     const tb = document.getElementById('expenseTable');
     tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); return `<tr><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.total_expense)}</td><td>${money(e.out.outstanding_amount)}</td><td>${e.out.expense_status}</td><td>${e.out.settlement_readiness}</td><td>${e.inp.days_left_to_day7}</td><td>${e.user_status||'Not reviewed'}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="9" class="small">No expenses for this filter.</td></tr>';
