@@ -7,7 +7,7 @@ st.set_page_config(
 )
 
 pages = [
-    st.Page("home.py", title="Home", default=True),
+    st.Page("00_Splitwise.py", title="Splitwise", default=True),
     st.Page("pages/01_Splitwise_Competitors.py", title="Splitwise Competitors"),
     st.Page("pages/02_Discovery_Engine.py", title="Discovery Engine"),
     st.Page("pages/03_Metric_Decomposition.py", title="Metric Decomposition"),
