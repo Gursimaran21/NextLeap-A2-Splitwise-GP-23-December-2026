@@ -388,24 +388,24 @@ Participant 4: 1250</textarea>
     // dashboard
     const exps = state.expenses;
     document.getElementById('mTotal').textContent = exps.length;
-    const unsettled = exps.filter(e=>e.user_status!=='Settled' && e.output.expense_status!=='settled');
+    const unsettled = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled');
     const settledCount = exps.length - unsettled.length;
-    const outstanding = unsettled.reduce((a,e)=>a+Number(e.output.outstanding_amount||0),0);
+    const outstanding = unsettled.reduce((a,e)=>a+Number(e.out.outstanding_amount||0),0);
     document.getElementById('mOutstanding').textContent = money(outstanding);
     document.getElementById('mSettled').textContent = settledCount;
     document.getElementById('mUnresolved').textContent = unsettled.length;
-    const within7 = exps.filter(e=>e.input.days_since_added<=7);
-    const settled7 = within7.filter(e=>e.user_status==='Settled' || e.output.expense_status==='settled').length;
+    const within7 = exps.filter(e=>e.inp.days_since_added<=7);
+    const settled7 = within7.filter(e=>e.user_status==='Settled' || e.out.expense_status==='settled').length;
     document.getElementById('mPct7').textContent = (within7.length?Math.round(settled7/within7.length*100):0) + '%';
     document.getElementById('reconStatus').innerHTML = `<strong>Expense reconciliation status:</strong> ${exps.length? (unsettled.length?`${unsettled.length} of ${exps.length} expense(s) need review/reconciliation`:'All analyzed expenses reconciled') : 'No expenses analyzed yet'}`;
     const blockerCounts = {Math:0,Confirm:0,Record:0};
-    exps.forEach(e=>{ const t=(e.output.discrepancies.join(' ')+' '+e.output.missing_information.join(' ')).toLowerCase(); if(/mismatch|sum|difference/.test(t)) blockerCounts.Math++; if(/confirm/.test(t)) blockerCounts.Confirm++; if(/record|missing|unknown/.test(t)) blockerCounts.Record++; });
+    exps.forEach(e=>{ const t=(e.out.discrepancies.join(' ')+' '+e.out.missing_information.join(' ')).toLowerCase(); if(/mismatch|sum|difference/.test(t)) blockerCounts.Math++; if(/confirm/.test(t)) blockerCounts.Confirm++; if(/record|missing|unknown/.test(t)) blockerCounts.Record++; });
     const top = Object.entries(blockerCounts).sort((a,b)=>b[1]-a[1])[0];
     document.getElementById('mBlocker').textContent = top && top[1]>0 ? `${top[0]} (${top[1]})` : 'None';
     const focus = unsettled[0];
-    document.getElementById('mFocus').textContent = focus ? `${focus.input.description}: ${nextAction(focus).title}` : 'All clear';
+    document.getElementById('mFocus').textContent = focus ? `${focus.inp.description}: ${nextAction(focus).title}` : 'All clear';
     const tb = document.getElementById('expenseTable');
-    tb.innerHTML = exps.length ? exps.map((e,i)=>`<tr><td>${i+1}</td><td>${e.input.description}</td><td>${money(e.output.total_expense)}</td><td>${money(e.output.outstanding_amount)}</td><td>${e.output.expense_status}</td><td>${e.output.settlement_readiness}</td><td>${e.input.days_left_to_day7}</td><td>${e.user_status||'Not reviewed'}</td></tr>`).join('') : '<tr><td colspan="8" class="small">No expenses yet.</td></tr>';
+    tb.innerHTML = exps.length ? exps.map((e,i)=>`<tr><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.total_expense)}</td><td>${money(e.out.outstanding_amount)}</td><td>${e.out.expense_status}</td><td>${e.out.settlement_readiness}</td><td>${e.inp.days_left_to_day7}</td><td>${e.user_status||'Not reviewed'}</td></tr>`).join('') : '<tr><td colspan="8" class="small">No expenses yet.</td></tr>';
 
     // analysis/summary
     const cur = state.current;
@@ -478,7 +478,7 @@ Participant 4: 1250</textarea>
     const res = buildAnalysisFromForm();
     res.audit = [`${todayISO()} — Analyzed`];
     state.current = res;
-    const existing = state.expenses.findIndex(e=>e.input.description.toLowerCase()===res.inp.description.toLowerCase() && Number(e.input.total_amount)===Number(res.inp.total_amount));
+    const existing = state.expenses.findIndex(e=>e.inp.description.toLowerCase()===res.inp.description.toLowerCase() && Number(e.inp.total_amount)===Number(res.inp.total_amount));
     const rec = { ...res, user_status:'Not reviewed' };
     if(existing>=0) state.expenses[existing]=rec; else state.expenses.push(rec);
     state.current = rec;
@@ -516,13 +516,13 @@ Participant 4: 1250</textarea>
 
   function runSimulation(){
     const cur = state.current; if(!cur){ document.getElementById('simResult').textContent='Run analysis to simulate.'; return; }
-    const base = Number(cur.output.outstanding_amount||0);
+    const base = Number(cur.out.outstanding_amount||0);
     const confirm = document.getElementById('simConfirm').checked ? Number(document.getElementById('simAmount').value||0) : 0;
     const sim = Math.max(0, base-confirm);
     document.getElementById('simResult').innerHTML = `<strong>Current outstanding:</strong> ${money(base)} → <strong>Simulated outstanding:</strong> ${money(sim)}<div class="small">Calculation: ${money(base)} - ${money(confirm)} (confirmed external) = ${money(sim)}. Simulation only; no money moved or recorded.</div>`;
   }
   function markReviewed(){ if(!state.current) return; state.current.user_status='Reviewed'; state.current.audit.push(`${todayISO()} — Marked reviewed`); renderAll(); document.getElementById('statusMsg').textContent='Marked as reviewed (self-only).'; }
-  function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.output.expense_status='settled'; state.current.output.settlement_readiness='ready'; state.current.output.outstanding_amount=0; state.current.output.settled_amount=state.current.output.total_expense; state.current.audit.push(`${todayISO()} — Marked settled (self-confirmed)`); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). No one contacted; no money moved.'; }
+  function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.audit.push(`${todayISO()} — Marked settled (self-confirmed)`); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). No one contacted; no money moved.'; }
 
   // init
   document.getElementById('dateAdded').value = todayISO();
