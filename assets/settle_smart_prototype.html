@@ -70,12 +70,44 @@
         <div class="metric"><div class="l">Do this today (personal focus)</div><div class="v" id="mFocus" style="font-size:16px;">Run a demo case</div></div>
       </div>
     </div>
+    <div class="row r2">
+      <div class="card">
+        <h3>Filters / Queue / Focus</h3>
+        <label>Filter</label>
+        <select id="dashFilter" onchange="renderAll()"><option value="all">All</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
+        <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
+        <div id="focusCard" class="banner">Do this today: run a demo case.</div>
+      </div>
+      <div class="card">
+        <h3>Metric Dashboard Panel</h3>
+        <ul id="metricPanel" class="small"></ul>
+        <div style="margin-top:8px;">
+          <button class="btn ghost" onclick="exportCases()">Export all cases JSON</button>
+          <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
+        </div>
+      </div>
+    </div>
     <div class="card">
       <h3>Analyzed expenses</h3>
       <table>
-        <thead><tr><th>#</th><th>Description</th><th>Total</th><th>Outstanding</th><th>Status</th><th>Readiness</th><th>Days left</th><th>User status</th></tr></thead>
-        <tbody id="expenseTable"><tr><td colspan="8" class="small">No expenses yet. Use "Run demo case" or add one in Add Expense Information.</td></tr></tbody>
+        <thead><tr><th>#</th><th>Description</th><th>Total</th><th>Outstanding</th><th>Status</th><th>Readiness</th><th>Days left</th><th>User status</th><th>Action</th></tr></thead>
+        <tbody id="expenseTable"><tr><td colspan="9" class="small">No expenses yet. Use "Run demo case" or add one in Add Expense Information.</td></tr></tbody>
       </table>
+    </div>
+    <div class="row r2">
+      <div class="card">
+        <h3>Manual Status Controls (user-only)</h3>
+        <label>Select expense</label>
+        <select id="manageSelect"></select>
+        <label>Set status</label>
+        <select id="manageStatus"><option>Not reviewed</option><option>Reviewed</option><option>Recorded my share/payment</option><option>Confirmed external payment</option><option>Settled</option></select>
+        <button class="btn ghost" onclick="applyManualStatus()">Apply status</button>
+      </div>
+      <div class="card">
+        <h3>Expense Detail (Reopen)</h3>
+        <p class="small">Load a saved case into Analysis/Summary tabs.</p>
+        <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
+      </div>
     </div>
   </div>
 
@@ -85,22 +117,37 @@
       <h2>Add Expense Information</h2>
       <p class="small">Use role labels (Me, Participant 2). No real names, phone numbers, UPI IDs, bank details, or screenshots.</p>
       <div class="row r2">
-        <div>
-          <label>Messy note (optional, AI extraction demo)</label>
-          <textarea id="messyNote">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
-          <button class="btn ghost" onclick="extractNote()">Extract fields from note</button>
-          <span id="extractMsg" class="small"></span>
-        </div>
-        <div>
+        <div class="card">
+          <h3>Input Helpers</h3>
           <label>Split template</label>
           <select id="template" onchange="applyTemplate()">
             <option value="equal">Equal split</option>
             <option value="exclude">Exclude one person</option>
             <option value="full">I paid full / others owe</option>
+            <option value="custom">Custom shares</option>
+          </select>
+          <label>Group preset (local)</label>
+          <select id="groupPreset" onchange="applyGroupPreset()">
+            <option value="">Select preset</option>
+            <option value="Trip|4">Trip (4 people)</option>
+            <option value="Flatmates|3">Flatmates (3 people)</option>
+            <option value="Couple|2">Couple (2 people)</option>
           </select>
           <label>Amount normalizer (try: ₹1,200 / 1.2k / 1200 rs)</label>
           <input id="normInput" value="₹5,000" oninput="normalizeAmount()" />
           <div class="small">Normalized: <strong id="normOut">Rs. 5000</strong></div>
+          <label style="margin-top:10px;">Anonymization helper (sanitize PII)</label>
+          <textarea id="sanitizeInput" style="min-height:60px;" placeholder="Paste note to sanitize emails/phones/UPI IDs..."></textarea>
+          <button class="btn ghost" onclick="sanitizeNote()">Sanitize note</button>
+          <span id="sanitizeMsg" class="small"></span>
+        </div>
+        <div class="card">
+          <h3>Messy-input Parser (AI-native)</h3>
+          <label>Paste expense note</label>
+          <textarea id="messyNote">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
+          <button class="btn ghost" onclick="extractNote()">Extract fields from note</button>
+          <span id="extractMsg" class="small"></span>
+          <div class="small" style="margin-top:8px;">Before/after: extracted fields prefill the form for review.</div>
         </div>
       </div>
       <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
@@ -134,17 +181,25 @@ Participant 4: 1250</textarea>
       <label>Extra context / notes (optional)</label>
       <textarea id="extraContext">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
 
-      <div class="row r3" style="margin-top:12px;">
+      <div class="row r4" style="margin-top:12px;">
+        <div class="metric"><div class="l">Days since added</div><div class="v" id="vDaysSince">0</div></div>
         <div class="metric"><div class="l">Days left to day 7</div><div class="v" id="vDaysLeft">-</div></div>
+        <div class="metric"><div class="l">7-day status</div><div class="v" id="vDayStatus" style="font-size:20px;">On track</div></div>
         <div class="metric"><div class="l">Shares sum</div><div class="v" id="vShareSum">Rs. 0</div></div>
-        <div class="metric"><div class="l">Difference (total - sum)</div><div class="v" id="vDiff">Rs. 0</div></div>
       </div>
+      <div class="small" style="margin-top:6px;">Difference (total - sum): <strong id="vDiff">Rs. 0</strong></div>
       <div id="validatorBox" class="ok" style="margin-top:12px;">Validator: ready.</div>
+      <div id="piiBox" class="warn hidden" style="margin-top:8px;"></div>
+      <div id="dupBox" class="warn hidden" style="margin-top:8px;"></div>
       <div style="margin-top:12px;">
         <button class="btn" onclick="analyze()">Analyze expense with AI (demo)</button>
         <button class="btn ghost" onclick="applySuggestedFix()">Apply suggested split fix</button>
       </div>
       <div id="analyzeMsg" class="small"></div>
+      <div class="card" style="margin-top:12px;">
+        <h3>Context Engineering (what the AI receives)</h3>
+        <pre id="contextPreview">{}</pre>
+      </div>
     </div>
   </div>
 
@@ -179,6 +234,8 @@ Participant 4: 1250</textarea>
         <div class="card">
           <h3>Discrepancies / evidence</h3>
           <ul id="discrepancies"></ul>
+          <h3 style="margin-top:10px;">Blocker priority</h3>
+          <ul id="blockerPriority"></ul>
         </div>
         <div class="card">
           <h3>Missing info / clarifying questions</h3>
@@ -186,6 +243,10 @@ Participant 4: 1250</textarea>
           <h3 style="margin-top:10px;">Questions (asked, not guessed)</h3>
           <ul id="questions"></ul>
         </div>
+      </div>
+      <div class="card">
+        <h3>Participant status matrix</h3>
+        <table><thead><tr><th>Participant</th><th>Share</th><th>Status</th></tr></thead><tbody id="participantMatrix"></tbody></table>
       </div>
       <div class="card">
         <h3>Structured JSON output</h3>
@@ -257,6 +318,46 @@ Participant 4: 1250</textarea>
     });
   }
 
+  function filteredExpenses(){
+    const f = (document.getElementById('dashFilter')||{}).value || 'all';
+    return state.expenses.filter(e=>{
+      const unsettled = e.user_status!=='Settled' && e.out.expense_status!=='settled';
+      if(f==='all') return true;
+      if(f==='unresolved') return unsettled;
+      if(f==='needs_review') return e.out.settlement_readiness==='needs_review';
+      if(f==='due') return e.inp.days_left_to_day7<=2 && e.inp.days_left_to_day7>=0 && unsettled;
+      if(f==='overdue') return e.inp.days_left_to_day7 < 0 && unsettled;
+      if(f==='settled') return !unsettled;
+      return true;
+    });
+  }
+
+  function exportCases(){
+    const blob = new Blob([JSON.stringify(state.expenses,null,2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_cases.json'; a.click();
+  }
+
+  function applyManualStatus(){
+    const idx = Number((document.getElementById('manageSelect')||{}).value);
+    if(isNaN(idx) || !state.expenses[idx]) return;
+    const st = document.getElementById('manageStatus').value;
+    state.expenses[idx].user_status = st;
+    if(st==='Settled'){ state.expenses[idx].out.expense_status='settled'; state.expenses[idx].out.settlement_readiness='ready'; state.expenses[idx].out.outstanding_amount=0; state.expenses[idx].out.settled_amount=state.expenses[idx].out.total_expense; }
+    state.expenses[idx].audit.push(`${todayISO()} - Status set to ${st}`);
+    if(state.current===state.expenses[idx]) renderAll(); else renderAll();
+    document.getElementById('statusMsg').textContent='Status updated.';
+  }
+
+  function openSelected(){
+    const idx = Number((document.getElementById('manageSelect')||{}).value);
+    if(isNaN(idx) || !state.expenses[idx]) return;
+    state.current = state.expenses[idx]; renderAll(); showTab('analysis');
+  }
+
+  function openCase(idx){ state.current = state.expenses[idx]; renderAll(); showTab('analysis'); }
+
+
+
   function parseShares(text){
     return text.split('\n').map(l=>l.trim()).filter(Boolean).map(line=>{
       const m = line.match(/(-?\d+(?:\.\d+)?)/g);
@@ -281,15 +382,53 @@ Participant 4: 1250</textarea>
     return {rows,sum,issues,total,count};
   }
 
+  function piiWarnings(text){
+    const t = text || ''; const w=[];
+    if(/\b[\w.-]+@[\w.-]+\.\w+\b/.test(t)) w.push('Possible email detected.');
+    if(/\b(?:\+91[-\s]?)?[6-9]\d{9}\b/.test(t)) w.push('Possible phone number detected.');
+    if(/\b[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}\b/.test(t)) w.push('Possible UPI ID detected.');
+    if(/\b\d{9,18}\b/.test(t)) w.push('Possible long account-number-like sequence detected.');
+    return w;
+  }
+  function sanitizeText(text){
+    return (text||'').replace(/\b[\w.-]+@[\w.-]+\.\w+\b/g,'[redacted-email]').replace(/\b(?:\+91[-\s]?)?[6-9]\d{9}\b/g,'[redacted-phone]').replace(/\b[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}\b/g,'[redacted-upi]').replace(/\b\d{9,18}\b/g,'[redacted-number]');
+  }
+  function sanitizeNote(){
+    const raw = document.getElementById('sanitizeInput').value || '';
+    const cleaned = sanitizeText(raw);
+    document.getElementById('sanitizeInput').value = cleaned;
+    document.getElementById('messyNote').value = cleaned;
+    document.getElementById('sanitizeMsg').textContent = ' Sanitized and copied to messy note.';
+  }
+  function applyGroupPreset(){
+    const v = document.getElementById('groupPreset').value; if(!v) return;
+    const [g,nStr] = v.split('|'); const n = Number(nStr||4);
+    document.getElementById('groupType').value = g;
+    document.getElementById('participantCount').value = n;
+    applyTemplate();
+  }
+
   function updateValidator(){
     const v = validate();
     const di = daysInfo(document.getElementById('dateAdded').value || todayISO());
+    document.getElementById('vDaysSince').textContent = di.daysSince;
     document.getElementById('vDaysLeft').textContent = di.daysLeft;
+    document.getElementById('vDayStatus').textContent = di.status;
     document.getElementById('vShareSum').textContent = money(v.sum);
     document.getElementById('vDiff').textContent = money(Math.abs(v.total-v.sum));
     const box = document.getElementById('validatorBox');
-    if(v.issues.length===0){ box.className='ok'; box.textContent='Validator: shares add up and inputs look consistent.'; }
+    if(v.issues.length===0){ box.className='ok'; box.textContent='[Low] Shares add up to the total and participant count matches.'; }
     else { box.className = v.issues.some(i=>i.includes('sum to')||i.includes('missing a clear amount')||i.includes('No individual shares')) ? 'bad':'warn'; box.innerHTML='<strong>Validator / contradictions:</strong><ul>'+v.issues.map(i=>`<li>${i}</li>`).join('')+'</ul>'; }
+    const pii = piiWarnings([document.getElementById('description').value,document.getElementById('shares').value,document.getElementById('extraContext').value,document.getElementById('messyNote').value].join('\n'));
+    const piiBox = document.getElementById('piiBox');
+    if(pii.length){ piiBox.className='bad'; piiBox.classList.remove('hidden'); piiBox.innerHTML='<strong>PII guardrail:</strong> '+pii.join(' ')+' Remove sensitive data before analyzing.'; }
+    else { piiBox.className='warn hidden'; piiBox.innerHTML=''; }
+    const dup = state.expenses.find(e=>e.inp.description.toLowerCase()=== (document.getElementById('description').value||'').toLowerCase() && Number(e.inp.total_amount)===Number(document.getElementById('totalAmount').value||0));
+    const dupBox = document.getElementById('dupBox');
+    if(dup){ dupBox.className='warn'; dupBox.classList.remove('hidden'); dupBox.innerHTML='<strong>Duplicate warning:</strong> An analyzed expense with same description and total already exists.'; }
+    else { dupBox.className='warn hidden'; dupBox.innerHTML=''; }
+    const cp = document.getElementById('contextPreview');
+    if(cp) cp.textContent = JSON.stringify({group_type:document.getElementById('groupType').value,description:document.getElementById('description').value,total_amount:Number(document.getElementById('totalAmount').value||0),participant_count:Number(document.getElementById('participantCount').value||0),who_paid:document.getElementById('whoPaid').value,individual_shares:document.getElementById('shares').value,external_payment:document.getElementById('externalPayment').value,payment_status:document.getElementById('paymentStatus').value,date_added:document.getElementById('dateAdded').value,days_since_added:di.daysSince,days_left_to_day7:di.daysLeft,day_status:di.status,settlement_rules:['Every share must be paid/recorded','External payments count only when confirmed/recorded','Mismatches/ambiguity => needs_review','Target: within 7 days']}, null, 2);
     return v;
   }
 
@@ -404,8 +543,14 @@ Participant 4: 1250</textarea>
     document.getElementById('mBlocker').textContent = top && top[1]>0 ? `${top[0]} (${top[1]})` : 'None';
     const focus = unsettled[0];
     document.getElementById('mFocus').textContent = focus ? `${focus.inp.description}: ${nextAction(focus).title}` : 'All clear';
+    const focusCard = document.getElementById('focusCard'); if(focusCard) focusCard.innerHTML = `<strong>Do this today (personal focus):</strong> ${focus ? `${focus.inp.description} -> ${nextAction(focus).title}` : 'All clear / run a demo case'}`;
+    const due = exps.filter(e=>e.user_status!=='Settled' && e.inp.days_left_to_day7<=2 && e.inp.days_left_to_day7>=0);
+    const dueQueue = document.getElementById('dueQueue'); if(dueQueue) dueQueue.innerHTML = `<strong>Due-soon queue:</strong> ${due.length? due.map(e=>`${e.inp.description} (D-${e.inp.days_left_to_day7})`).join(', ') : 'none'}`;
+    const panel = document.getElementById('metricPanel'); if(panel) panel.innerHTML = `<li>Expenses analyzed: ${exps.length}</li><li>Resolved within 7 days: ${settled7}</li><li>Blocked (math): ${blockerCounts.Math}</li><li>Blocked (confirmation): ${blockerCounts.Confirm}</li><li>Blocked (record/missing): ${blockerCounts.Record}</li>`;
+    const sel = document.getElementById('manageSelect'); if(sel){ sel.innerHTML = exps.length ? exps.map((e,i)=>`<option value="${i}" ${state.current===e?'selected':''}>${i+1}. ${e.inp.description}</option>`).join('') : '<option value="">No cases</option>'; }
+    const view = filteredExpenses();
     const tb = document.getElementById('expenseTable');
-    tb.innerHTML = exps.length ? exps.map((e,i)=>`<tr><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.total_expense)}</td><td>${money(e.out.outstanding_amount)}</td><td>${e.out.expense_status}</td><td>${e.out.settlement_readiness}</td><td>${e.inp.days_left_to_day7}</td><td>${e.user_status||'Not reviewed'}</td></tr>`).join('') : '<tr><td colspan="8" class="small">No expenses yet.</td></tr>';
+    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); return `<tr><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.total_expense)}</td><td>${money(e.out.outstanding_amount)}</td><td>${e.out.expense_status}</td><td>${e.out.settlement_readiness}</td><td>${e.inp.days_left_to_day7}</td><td>${e.user_status||'Not reviewed'}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="9" class="small">No expenses for this filter.</td></tr>';
 
     // analysis/summary
     const cur = state.current;
@@ -431,8 +576,12 @@ Participant 4: 1250</textarea>
     document.getElementById('reasonCodes').innerHTML = reasons.map(r=>`<span>${r}</span>`).join('');
     document.getElementById('assumptions').innerHTML = (out.missing_information[0]==='None identified from provided input.' ? ['No major assumptions; based on provided input/rules.'] : ['Unconfirmed items are treated as unknown.','External payments count only when confirmed and recorded by you.']).map(a=>`<li>${a}</li>`).join('');
     document.getElementById('discrepancies').innerHTML = out.discrepancies.map(d=>`<li>${d}</li>`).join('');
+    const bp = out.discrepancies.filter(d=>!d.includes('No major discrepancy')).map((d,i)=>`<li>#${i+1} ${d}</li>`);
+    document.getElementById('blockerPriority').innerHTML = bp.length?bp.join(''):'<li>None</li>';
     document.getElementById('missing').innerHTML = out.missing_information.map(d=>`<li>${d}</li>`).join('');
     document.getElementById('questions').innerHTML = out.clarifying_questions.map(d=>`<li>${d}</li>`).join('');
+    const pm = parseShares(inp.individual_shares||'').map(r=>`<tr><td>${r.label}</td><td>${r.amount===null?'unclear':money(r.amount)}</td><td>${/paid|recorded/i.test(r.line)?'paid/recorded (mentioned)':(/unconfirmed/i.test(r.line)?'needs confirmation':'unknown')}</td></tr>`).join('');
+    document.getElementById('participantMatrix').innerHTML = pm || '<tr><td colspan="3" class="small">No participant rows.</td></tr>';
     document.getElementById('jsonOut').textContent = JSON.stringify(out, null, 2);
 
     // summary
