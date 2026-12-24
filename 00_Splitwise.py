@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title("Splitwise Graduation Project — AI Discovery + MVP")
+st.title("Splitwise")
 st.caption("NextLeap PMF | Product: Splitwise (India) | Metric: % shared expenses fully settled within 7 days of being added")
 
 st.markdown(
