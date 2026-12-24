@@ -146,11 +146,16 @@
         </div>
         <div class="card">
           <h3>Messy-input Parser (AI-native)</h3>
-          <label>Paste expense note</label>
+          <label>Paste expense note / voice-transcript text</label>
           <textarea id="messyNote">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
-          <button class="btn ghost" onclick="extractNote()">Extract fields from note</button>
+          <button class="btn ghost" onclick="extractNote()">Reconstruct case from note</button>
           <span id="extractMsg" class="small"></span>
           <div class="small" style="margin-top:8px;">Before/after: extracted fields prefill the form for review.</div>
+          <div id="extractPreview" class="banner" style="margin-top:10px;"><strong>Before/After preview:</strong> No extraction yet.</div>
+          <div class="row r2" style="margin-top:8px;">
+            <div class="note"><strong>AI assumptions (flagged)</strong><ul id="extractAssumptions"><li>None yet.</li></ul></div>
+            <div class="note"><strong>Clarifying questions (1-2)</strong><ul id="extractQuestions"><li>None yet.</li></ul></div>
+          </div>
         </div>
       </div>
 
@@ -233,6 +238,28 @@ Participant 4: 1250</textarea>
         <div class="metric"><div class="l">Days left</div><div class="v" id="aDaysLeft" style="font-size:18px;">-</div></div>
         <div class="metric"><div class="l">Risk</div><div class="v" id="aRisk" style="font-size:18px;">-</div></div>
       </div>
+
+      <div class="row r2" style="margin-bottom:12px;">
+        <div class="card">
+          <h3>One unresolved thing (focus mode)</h3>
+          <div id="focusMode" class="banner">No analysis yet.</div>
+          <div class="small" style="margin-top:8px;">AI picks the single highest-impact blocker and the one next action.</div>
+        </div>
+        <div class="card">
+          <h3>Blocker Graph (why it's stuck)</h3>
+          <div id="blockerGraph" class="banner">No analysis yet.</div>
+          <div class="small" style="margin-top:8px;">Dependency view: root blocker -> impact -> cannot settle yet.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <h3>Trust / Proof card (why this is safe to trust)</h3>
+        <div class="row r3">
+          <div class="note"><strong>Rule-checked (deterministic)</strong><ul id="trustRules"><li>-</li></ul></div>
+          <div class="note"><strong>AI-inferred (from your input)</strong><ul id="trustAI"><li>-</li></ul></div>
+          <div class="note"><strong>Unconfirmed assumptions / confidence reasons</strong><ul id="trustAssumptions"><li>-</li></ul></div>
+        </div>
+      </div>
       <div class="row r2">
         <div class="card">
           <h3>Analysis result</h3>
@@ -300,7 +327,14 @@ Participant 4: 1250</textarea>
           <label><input type="checkbox" id="simConfirm" onchange="runSimulation()" /> I confirmed external payment</label>
           <label>Amount to mark confirmed (Rs.)</label>
           <input id="simAmount" type="number" value="1250" oninput="runSimulation()" />
+          <label><input type="checkbox" id="simRecordedShare" onchange="runSimulation()" /> I recorded my own share</label>
+          <label>My share amount (Rs.)</label>
+          <input id="simMyShare" type="number" value="1250" oninput="runSimulation()" />
           <div id="simResult" class="banner" style="margin-top:10px;">Run analysis to simulate.</div>
+          <div class="row r2" style="margin-top:10px;">
+            <div class="note"><strong>Before</strong><div id="simBefore" class="small">-</div></div>
+            <div class="note"><strong>After (simulated)</strong><div id="simAfter" class="small">-</div></div>
+          </div>
         </div>
         <div class="card">
           <h3>Manual status update (user-only)</h3>
@@ -313,6 +347,15 @@ Participant 4: 1250</textarea>
           <div id="statusMsg" class="small" style="margin-top:8px;"></div>
           <h3 style="margin-top:12px;">Audit trail</h3>
           <ul id="audit"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Personal closure receipt (local)</h3>
+        <p class="small">Generated for your own record when an expense is settled/closed. No one is contacted.</p>
+        <div id="closureReceipt" class="banner">No settled case selected yet.</div>
+        <div style="margin-top:10px;">
+          <button class="btn ghost" onclick="copyClosureReceipt()">Copy closure receipt</button>
         </div>
       </div>
     </div>
@@ -507,14 +550,31 @@ Participant 4: 1250</textarea>
   }
 
   function extractNote(){
-    const note = document.getElementById('messyNote').value;
+    const note = document.getElementById('messyNote').value || '';
+    const before = note.trim() || '(empty note)';
     const amt = (note.match(/(\d{3,6})/)||[])[1];
     if(amt) document.getElementById('totalAmount').value = Number(amt);
+    const people = (note.match(/(\d+)\s*(people|persons|participants|friends)/i)||[])[1];
+    if(people) document.getElementById('participantCount').value = Number(people);
     document.getElementById('externalPayment').value = /cash|outside|upi|gpay/i.test(note) ? 'Yes' : 'No';
-    document.getElementById('paymentStatus').value = /not confirmed|partially|pending/i.test(note) ? 'Partially settled' : 'Not sure / needs review';
+    document.getElementById('paymentStatus').value = /not confirmed|partially|pending/i.test(note) ? 'Partially settled' : (/settled/i.test(note) ? 'Settled (all paid/recorded)' : 'Not sure / needs review');
     document.getElementById('extraContext').value = note;
     updateValidator();
-    document.getElementById('extractMsg').textContent = ' Extracted demo fields. Review before analysis.';
+    const assumptions = [];
+    if(!amt) assumptions.push('Amount not clearly found; kept existing total.');
+    if(!people) assumptions.push('Participant count not clearly found; kept existing count.');
+    if(/cash|outside|upi|gpay/i.test(note) && /not confirmed|unconfirmed/i.test(note)) assumptions.push('External payment mentioned but marked unconfirmed (not counted as settled).');
+    if(assumptions.length===0) assumptions.push('No major assumptions; please review extracted fields.');
+    const questions = [];
+    if(/not confirmed|unconfirmed|pending/i.test(note)) questions.push('Which participant paid externally and has it been confirmed/recorded?');
+    if(!/split|each|equal|share/i.test(note)) questions.push('Is the split equal for everyone, or should shares be customized?');
+    const qs = questions.slice(0,2);
+    if(qs.length===0) qs.push('Does this extracted summary match what actually happened?');
+    document.getElementById('extractAssumptions').innerHTML = assumptions.map(a=>`<li>${a}</li>`).join('');
+    document.getElementById('extractQuestions').innerHTML = qs.map(q=>`<li>${q}</li>`).join('');
+    const after = `Description: ${document.getElementById('description').value}; Total: Rs.${document.getElementById('totalAmount').value}; Participants: ${document.getElementById('participantCount').value}; External payment: ${document.getElementById('externalPayment').value}; Status: ${document.getElementById('paymentStatus').value}`;
+    document.getElementById('extractPreview').innerHTML = `<strong>Before:</strong> ${before}<br><strong>After (structured draft):</strong> ${after}`;
+    document.getElementById('extractMsg').textContent = ' Extracted demo fields. Review assumptions/questions before analysis.';
   }
 
   function buildAnalysisFromForm(){
@@ -566,6 +626,85 @@ Participant 4: 1250</textarea>
     return {inp,out,v,di};
   }
 
+
+  function hasBlockingIssues(cur){
+    if(!cur) return false;
+    const out=cur.out, inp=cur.inp;
+    const math = (out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
+    const confirm = (out.missing_information||[]).join(' ').toLowerCase().includes('confirm') || (inp.external_payment==='Yes' && (out.missing_information||[]).length);
+    const missing = (out.missing_information||[]).length>0;
+    return math || confirm || missing || Number(out.outstanding_amount)>0 || out.settlement_readiness!=='ready';
+  }
+  function topBlocker(cur){
+    if(!cur) return {type:'none', text:'No blocker detected.', action:'Mark as settled only if confirmed.'};
+    const out=cur.out, inp=cur.inp;
+    const math = (out.discrepancies||[]).find(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
+    if(math) return {type:'Math mismatch', text:math, action:'Apply/fix the split so shares match the total, then re-analyze.'};
+    const conf = (out.missing_information||[]).find(m=>/confirm/i.test(m)) || ((inp.external_payment==='Yes' && out.missing_information.length) ? out.missing_information[0] : null);
+    if(conf) return {type:'Missing confirmation', text:conf, action:'Confirm the external payment yourself and record it (no one is contacted).'};
+    const miss = (out.missing_information||[])[0];
+    if(miss) return {type:'Missing record/info', text:miss, action:'Record the missing info or your own share/payment, then re-check.'};
+    if(Number(out.outstanding_amount)>0) return {type:'Outstanding amount', text:`Outstanding amount is ${money(out.outstanding_amount)}.`, action:'Record/confirm remaining payments until outstanding is zero.'};
+    return {type:'none', text:'No blocker detected.', action:'Mark as settled only after you confirm every share is paid/recorded.'};
+  }
+  function renderExtras(cur){
+    const focus = document.getElementById('focusMode');
+    const graph = document.getElementById('blockerGraph');
+    const rules = document.getElementById('trustRules');
+    const ai = document.getElementById('trustAI');
+    const ass = document.getElementById('trustAssumptions');
+    const receipt = document.getElementById('closureReceipt');
+    if(!cur){
+      if(focus) focus.textContent='No analysis yet.';
+      if(graph) graph.textContent='No analysis yet.';
+      if(rules) rules.innerHTML='<li>-</li>';
+      if(ai) ai.innerHTML='<li>-</li>';
+      if(ass) ass.innerHTML='<li>-</li>';
+      if(receipt) receipt.textContent='No settled case selected yet.';
+      return;
+    }
+    const b = topBlocker(cur);
+    if(focus){
+      focus.className = b.type==='none' ? 'ok' : 'warn';
+      focus.innerHTML = `<strong>Top blocker:</strong> ${b.type}<br><strong>Why it matters:</strong> ${b.text}<br><strong>One next action:</strong> ${b.action}`;
+    }
+    if(graph){
+      const n1 = b.type==='none' ? 'No blocker' : b.type;
+      const n2 = b.type==='Math mismatch' ? 'Outstanding/settlement unclear' : (b.type==='Missing confirmation' ? 'Payment cannot be counted as settled' : (b.type==='Missing record/info' ? 'Settlement proof incomplete' : (b.type==='Outstanding amount' ? 'Balance remains' : 'Ready to close')));
+      const n3 = b.type==='none' ? 'Can mark settled (if confirmed)' : 'Cannot mark settled yet';
+      graph.innerHTML = `<span class="pill">${n1}</span> &rarr; <span class="pill">${n2}</span> &rarr; <span class="pill">${n3}</span><div class="small" style="margin-top:8px;">${b.text}</div>`;
+    }
+    if(rules){
+      const v = cur.v || validate();
+      rules.innerHTML = [`Shares sum ${money(v.sum)} vs total ${money(cur.out.total_expense)}`, `Outstanding = ${money(cur.out.total_expense)} - ${money(cur.out.settled_amount)} = ${money(cur.out.outstanding_amount)}`, `7-day window: ${cur.inp.days_left_to_day7} day(s) left`].map(x=>`<li>${x}</li>`).join('');
+    }
+    if(ai){
+      const items = [`Status/readiness: ${cur.out.expense_status} / ${cur.out.settlement_readiness}`, `Summary: ${(cur.out.summary||'').slice(0,140)}${(cur.out.summary||'').length>140?'...':''}`];
+      ai.innerHTML = items.map(x=>`<li>${x}</li>`).join('');
+    }
+    if(ass){
+      const conf = Math.round((cur.out.confidence_0_1||0)*100);
+      const reasons = [`Confidence: ${conf}%`, ...(cur.out.missing_information||[]).slice(0,2).map(m=>'Unconfirmed: '+m), ...((cur.out.discrepancies||[]).slice(0,1).map(d=>'Discrepancy: '+d))];
+      ass.innerHTML = reasons.map(x=>`<li>${x}</li>`).join('');
+    }
+    if(receipt){
+      const settled = (cur.user_status==='Settled' || cur.out.expense_status==='settled') && Number(cur.out.outstanding_amount)===0;
+      if(settled){
+        receipt.className='ok';
+        receipt.innerHTML = `<strong>Settlement closure summary (personal)</strong><br>Expense: ${cur.inp.description}<br>Total: ${money(cur.out.total_expense)} | Settled: ${money(cur.out.settled_amount)} | Outstanding: ${money(cur.out.outstanding_amount)}<br>Confirmed/recorded by: You (self-only)<br>Closed on: ${todayISO()}<br>Notes: ${cur.inp.extra_context || 'None'}<br><span class="small">Local record only. No one was contacted. No money moved.</span>`;
+      } else {
+        receipt.className='banner';
+        receipt.innerHTML = `<strong>Not closed yet.</strong> Resolve blockers and mark settled to generate a closure receipt.<br><span class="small">Top blocker: ${b.text}</span>`;
+      }
+    }
+  }
+  function copyClosureReceipt(){
+    const el = document.getElementById('closureReceipt');
+    const txt = el ? el.innerText : '';
+    if(!txt) return;
+    navigator.clipboard && navigator.clipboard.writeText(txt);
+    const sm = document.getElementById('statusMsg'); if(sm) sm.textContent='Closure receipt copied (local).';
+  }
   function renderAll(){
     // dashboard
     const exps = state.expenses;
@@ -654,6 +793,7 @@ Participant 4: 1250</textarea>
     document.getElementById('safeBadge').textContent = canSettle ? 'Safe to mark settled? Yes — no blocking clarifications detected.' : 'Safe to mark settled? No — resolve blockers/clarifications first.';
     document.getElementById('settleBtn').disabled = !canSettle;
     document.getElementById('audit').innerHTML = (cur.audit||[]).map(a=>`<li>${a}</li>`).join('') || '<li class="small">No actions yet.</li>';
+    renderExtras(cur);
     runSimulation();
   }
 
@@ -708,11 +848,18 @@ Participant 4: 1250</textarea>
   function resetAll(){ state.expenses=[]; state.current=null; renderAll(); document.getElementById('topMsg').textContent=' Demo data reset.'; document.getElementById('analysisBanner').innerHTML='No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.'; }
 
   function runSimulation(){
-    const cur = state.current; if(!cur){ document.getElementById('simResult').textContent='Run analysis to simulate.'; return; }
+    const cur = state.current; if(!cur){ const el=document.getElementById('simResult'); if(el) el.textContent='Run analysis to simulate.'; return; }
     const base = Number(cur.out.outstanding_amount||0);
     const confirm = document.getElementById('simConfirm').checked ? Number(document.getElementById('simAmount').value||0) : 0;
-    const sim = Math.max(0, base-confirm);
-    document.getElementById('simResult').innerHTML = `<strong>Current outstanding:</strong> ${money(base)} → <strong>Simulated outstanding:</strong> ${money(sim)}<div class="small">Calculation: ${money(base)} - ${money(confirm)} (confirmed external) = ${money(sim)}. Simulation only; no money moved or recorded.</div>`;
+    const myShare = (document.getElementById('simRecordedShare') && document.getElementById('simRecordedShare').checked) ? Number(document.getElementById('simMyShare').value||0) : 0;
+    const sim = Math.max(0, base-confirm-myShare);
+    const beforeReadiness = cur.out.settlement_readiness;
+    const beforeStatus = cur.out.expense_status;
+    const afterReadiness = (sim===0 && !hasBlockingIssues(cur)) ? 'ready' : (beforeReadiness==='ready' && sim===0 ? 'ready' : 'needs_review');
+    const afterStatus = sim===0 ? 'settled (simulated if confirmed/recorded)' : (sim < base ? 'partially_settled (simulated)' : beforeStatus);
+    document.getElementById('simResult').innerHTML = `<strong>Current outstanding:</strong> ${money(base)} -> <strong>Simulated outstanding:</strong> ${money(sim)}<div class="small">Calculation: ${money(base)} - ${money(confirm)} (confirmed external) - ${money(myShare)} (my share recorded) = ${money(sim)}. Simulation only; no money moved or recorded.</div>`;
+    const b = document.getElementById('simBefore'); if(b) b.innerHTML = `Status: ${beforeStatus}<br>Readiness: ${beforeReadiness}<br>Outstanding: ${money(base)}<br>Days left: ${cur.inp.days_left_to_day7}`;
+    const a = document.getElementById('simAfter'); if(a) a.innerHTML = `Status: ${afterStatus}<br>Readiness: ${afterReadiness}<br>Outstanding: ${money(sim)}<br>7-day outcome: ${sim===0 ? 'Can close within window (if confirmed)' : 'Still blocked / outstanding'}`;
   }
   function markReviewed(){ if(!state.current) return; state.current.user_status='Reviewed'; state.current.audit.push(`${todayISO()} — Marked reviewed`); renderAll(); document.getElementById('statusMsg').textContent='Marked as reviewed (self-only).'; }
   function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.audit.push(`${todayISO()} — Marked settled (self-confirmed)`); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). No one contacted; no money moved.'; }
