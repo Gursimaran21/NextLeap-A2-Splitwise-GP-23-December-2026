@@ -14,7 +14,7 @@ st.markdown(
 5. **Problem Definition** — define target segment, root cause, and problem statement.
 6. **MVP (Settle Clarity)** — AI-native workflow that helps a user move a real shared expense toward settlement.
 7. **User Testing** — document tests with 3+ target users.
-8. **Metrics** — success metrics, guardrails, and measurement plan.
+8. **Success Metrics** — success metrics, guardrails, and measurement plan.
 9. **Risks** — risks and mitigation plan.
 10. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
 11. **Report Export** — assemble a 10-slide-ready summary.
