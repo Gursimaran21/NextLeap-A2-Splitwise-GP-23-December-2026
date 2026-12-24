@@ -14,6 +14,13 @@ st.markdown(
         overflow-x: auto !important;
         overflow-y: hidden !important;
     }
+    [data-testid="stAppDeployButton"],
+    [data-testid="stMainMenu"],
+    [data-testid="stToolbarActions"],
+    [data-testid="stHeader"] div:has(> [data-testid="stAppDeployButton"]),
+    [data-testid="stHeader"] div:has(> [data-testid="stMainMenu"]) {
+        display: none !important;
+    }
     [data-testid="stTopNav"] {
         width: max-content !important;
         min-width: 1400px !important;
@@ -32,14 +39,9 @@ st.markdown(
     [data-testid="stTopNav"] [data-testid="stTopNavSection"] {
         display: none !important;
     }
-    @media (min-width: 1450px) {
+    @media (min-width: 1400px) {
         [data-testid="stHeader"] [data-testid="stToolbar"] > div {
             justify-content: center !important;
-        }
-        [data-testid="stHeader"] div:has(> [data-testid="stAppDeployButton"]) {
-            position: absolute !important;
-            right: 1rem !important;
-            height: 100% !important;
         }
     }
     </style>
