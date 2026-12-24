@@ -16,7 +16,7 @@ pages = [
     st.Page("pages/06_MVP.py", title="MVP"),
     st.Page("pages/07_User_Testing.py", title="User Testing"),
     st.Page("pages/08_Success_Metrics.py", title="Success Metrics"),
-    st.Page("pages/09_Risks.py", title="Risks"),
+    st.Page("pages/09_Risks_and_Mitigation.py", title="Risks & Mitigation"),
     st.Page("pages/10_AI_Evidence_Log.py", title="AI Evidence Log"),
     st.Page("pages/11_Report_Export.py", title="Report Export"),
 ]
