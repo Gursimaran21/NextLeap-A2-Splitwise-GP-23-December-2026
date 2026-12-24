@@ -44,6 +44,10 @@ st.markdown(
             justify-content: center !important;
         }
     }
+    /* Remove the empty 16px spacer created by the style-injection element */
+    [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child {
+        display: none !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,

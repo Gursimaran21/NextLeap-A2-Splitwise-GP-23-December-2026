@@ -3,6 +3,7 @@ showSidebarNavigation = false
 toolbarMode = "viewer"
 
 [theme]
+paddingTop = "0px"
 primaryColor = "#1C8A5A"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F6F8F7"
