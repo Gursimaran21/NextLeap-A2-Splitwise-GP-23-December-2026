@@ -1,3 +1,6 @@
+[client]
+showSidebarNavigation = false
+
 [theme]
 primaryColor = "#1C8A5A"
 backgroundColor = "#FFFFFF"

@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-st.title("5) MVP User Testing")
+st.title("6) MVP User Testing")
 st.caption("Test with at least 3 users from the target segment on a real task.")
 
 st.subheader("Test plan (>= 3 users from target segment)")

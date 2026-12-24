@@ -6,36 +6,19 @@ st.set_page_config(
     layout="wide",
 )
 
-st.title("Splitwise Graduation Project — AI Discovery + MVP")
-st.caption("NextLeap PMF | Product: Splitwise (India) | Metric: % shared expenses fully settled within 7 days of being added")
+pages = [
+    st.Page("home.py", title="Home", default=True),
+    st.Page("pages/1_Discovery_Engine.py", title="Discovery Engine"),
+    st.Page("pages/2_Metric_Decomposition.py", title="Metric Decomposition"),
+    st.Page("pages/3_Research.py", title="Research"),
+    st.Page("pages/4_Problem_Definition.py", title="Problem Definition"),
+    st.Page("pages/5_MVP.py", title="MVP"),
+    st.Page("pages/6_User_Testing.py", title="User Testing"),
+    st.Page("pages/7_Metrics.py", title="Metrics"),
+    st.Page("pages/8_Risks.py", title="Risks"),
+    st.Page("pages/9_AI_Evidence_Log.py", title="AI Evidence Log"),
+    st.Page("pages/10_Report_Export.py", title="Report Export"),
+]
 
-st.markdown(
-    """
-## What this app contains
-Use the pages in the left sidebar:
-
-1. **Discovery Engine** — analyze public feedback at scale, identify themes and opportunity areas.
-2. **Metric Decomposition** — break the business metric into product outcomes and behaviors.
-3. **Research & Problem** — capture primary research and define the problem.
-4. **MVP (Settle Clarity)** — AI-native workflow that helps a user move a real shared expense toward settlement.
-5. **User Testing** — document tests with 3+ target users.
-6. **Metrics & Risks** — success metrics, guardrails, and risk mitigation.
-7. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
-8. **Report Export** — assemble a 10-slide-ready summary.
-
-## Project constraints
-- No automated reminders/nudges to people who owe money.
-- No monetary incentives, rewards, or gamification.
-- No changes to payments/UPI.
-- MVP does **not** move money, hold payment credentials, or contact anyone on a user's behalf.
-- Uses only user-provided/publicly accessible information.
-
-## Safety / privacy
-Do not enter UPI IDs, bank details, payment screenshots, phone numbers, or names of people in respondents' groups.
-"""
-)
-
-with st.sidebar:
-    st.header("Setup")
-    st.write("Add `GEMINI_API_KEY` in `.streamlit/secrets.toml` for live AI runs.")
-    st.write("Without a key, the app uses demo/sample outputs where available.")
+pg = st.navigation(pages, position="top")
+pg.run()
