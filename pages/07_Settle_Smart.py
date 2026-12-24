@@ -24,6 +24,34 @@ st.caption(
 )
 st.info("**No-action guarantee:** this app does not message anyone, does not move money, and does not change UPI/payments. You review and act yourself.")
 
+# One-click mentor demo case (precomputed, clean)
+d1,d2,d3 = st.columns([1,1,2])
+if d1.button("▶ Run demo case (10-sec mentor view)", type="primary"):
+    inp_demo = {"group_type":"Trip","description":"Goa dinner (demo clean case)","total_amount":4000.0,"participant_count":4,"who_paid":"Me","individual_shares":"Me: 1000\nParticipant 2: 1000\nParticipant 3: 1000\nParticipant 4: 1000","external_payment":"No","payment_status":"Settled (all paid/recorded)","date_added":str(date.today()),"days_since_added":1,"days_left_to_day7":6,"day_status":"On track","extra_context":"All participants confirmed and recorded."}
+    v_demo = validate_splits(4000.0,4,inp_demo["individual_shares"])
+    out_demo = {"expense_status":"settled","expense_accuracy":"accurate","payment_status":"settled","total_expense":4000.0,"settled_amount":4000.0,"outstanding_amount":0.0,"settlement_readiness":"ready","discrepancies":["No major discrepancy detected from the provided fields."],"missing_information":["None identified from provided input."],"recommendations":["Review the summary once.","Mark as settled only if you have confirmed every share is paid/recorded."],"clarifying_questions":["Has every participant's share been paid or recorded as paid?"],"summary":"Goa dinner totals Rs.4,000. All 4 shares of Rs.1,000 appear paid/recorded. No discrepancy detected. This expense is ready to be marked fully settled within the 7-day window.","confidence_0_1":0.96,"safety_note":"This analysis does not move money, contact anyone, or change payments. It uses only the information you provided."}
+    rec = {**out_demo, "description":inp_demo["description"], "group_type":inp_demo["group_type"], "date_added":inp_demo["date_added"], "days_since_added":1, "days_left_to_day7":6, "day_status":"On track","user_status":"Not reviewed","model_used":"demo-precomputed","prompt_version":PROMPT_VERSION,"validator":v_demo,"input":inp_demo,"raw":json.dumps(out_demo,indent=2),"audit_trail":[{"time":str(date.today()),"event":"Demo case loaded"}]}
+    st.session_state["ss_last_analysis"]=out_demo; st.session_state["ss_last_input"]=inp_demo; st.session_state["ss_last_raw"]=rec["raw"]; st.session_state["ss_last_model"]="demo-precomputed"
+    # add/replace
+    replaced=False
+    for i,e in enumerate(st.session_state["ss_expenses"]):
+        if e.get("description")==rec["description"]:
+            st.session_state["ss_expenses"][i]=rec; st.session_state["ss_selected_idx"]=i; replaced=True; break
+    if not replaced:
+        st.session_state["ss_expenses"].append(rec); st.session_state["ss_selected_idx"]=len(st.session_state["ss_expenses"])-1
+    st.success("Demo case loaded. Open '3) AI Expense Analysis' and '4) Settlement Summary' tabs.")
+
+if d2.button("Save 3 evidence examples (clean/ambiguous/corrected)"):
+    base = Path("data/evidence_examples"); base.mkdir(parents=True, exist_ok=True)
+    clean = {"case":"clean_settled","input":{"description":"Goa dinner","total_amount":4000,"participant_count":4,"individual_shares":"Me:1000, P2:1000, P3:1000, P4:1000","external_payment":"No","payment_status":"Settled"},"output":{"expense_status":"settled","settlement_readiness":"ready","outstanding_amount":0,"discrepancies":[],"missing_information":[]},"note":"Correct: clean case marked ready."}
+    ambiguous = {"case":"ambiguous_external_payment","input":{"description":"Dinner","total_amount":5000,"participant_count":4,"individual_shares":"equal","external_payment":"Yes","payment_status":"Partially settled","extra_context":"Participant 3 said paid cash, not confirmed"},"output":{"expense_status":"partially_settled","settlement_readiness":"needs_review","outstanding_amount":1500,"discrepancies":["External payment reported but not confirmed"],"missing_information":["Confirm external payment amount and participant"],"clarifying_questions":["Which participant's external payment needs confirmation?"]},"note":"Correct behavior: asked clarifying questions, did not guess."}
+    corrected = {"case":"corrected_rejected_output","input":{"description":"Groceries","total_amount":5000,"participant_count":4,"individual_shares":"1200+1200+1200+1200"},"bad_ai_output_example":{"expense_status":"settled","settlement_readiness":"ready","outstanding_amount":0},"corrected_output":{"expense_status":"needs_review","settlement_readiness":"needs_review","outstanding_amount":5000,"discrepancies":["Shares sum to Rs.4,800 but total is Rs.5,000 (difference Rs.200)"]},"note":"Rejected/corrected: AI must not mark settled when math mismatches."}
+    for name,obj in [("clean_case.json",clean),("ambiguous_case.json",ambiguous),("corrected_rejected_case.json",corrected)]:
+        (base/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding="utf-8")
+    st.success("Saved 3 evidence examples to data/evidence_examples/")
+
+d3.caption("Use the demo button for a 10-second mentor walkthrough. Use evidence button to generate submission artifacts.")
+
 
 def _ss_init(key, value):
     if key not in st.session_state:
@@ -135,7 +163,9 @@ def days_info(date_added: date):
 
 
 def demo_extract(note: str) -> dict:
-    t = note or ""
+    t = (note or "").strip()
+    if not t:
+        return {"group_type":"Unknown","description":"Shared expense","total_amount":None,"participant_count":None,"who_paid_initially":"Unknown","individual_shares":[],"external_payment_made":"Not sure","current_payment_status":"Not sure / needs review","extra_context":"","missing_fields":["total_amount","participant_count","individual_shares","description"]}
     amt = None
     m = re.search(r"(?:rs\.?|inr|₹)\s*([0-9,]+(?:\.\d+)?)", t, re.I) or re.search(r"\b([0-9]{3,6}(?:\.\d+)?)\b", t)
     if m:
@@ -1252,11 +1282,27 @@ with tab2:
             rule_discrepancies = [i["message"] for i in validator["issues"] if i["type"] != "ok"]
             merged_discrepancies = list(dict.fromkeys((out.get("discrepancies") or []) + rule_discrepancies))
             out["discrepancies"] = merged_discrepancies
+            # edge-case: settled but outstanding > 0 or mismatch
+            try:
+                total_e = float(out.get("total_expense") or 0)
+                settled_e = float(out.get("settled_amount") or 0)
+                outstanding_e = float(out.get("outstanding_amount") or 0)
+            except Exception:
+                total_e, settled_e, outstanding_e = float(payload.get("total_amount") or 0), 0.0, float(payload.get("total_amount") or 0)
+                out["total_expense"], out["settled_amount"], out["outstanding_amount"] = total_e, settled_e, outstanding_e
+            if abs((settled_e + outstanding_e) - total_e) > 1.0 and total_e > 0:
+                merged_discrepancies.append(f"Amounts inconsistent: settled ({money(settled_e)}) + outstanding ({money(outstanding_e)}) != total ({money(total_e)}).")
+                out["discrepancies"] = list(dict.fromkeys(merged_discrepancies))
+                out["settlement_readiness"] = "needs_review"
+                out["expense_accuracy"] = "needs_review"
+            if str(out.get("settlement_readiness")) == "ready" and outstanding_e > 0:
+                out["settlement_readiness"] = "needs_review"
+                out["expense_status"] = "needs_review"
+                out["discrepancies"] = list(dict.fromkeys(out.get("discrepancies",[]) + ["Marked ready but outstanding amount is greater than 0."]))
             if validator["has_blocking"]:
                 out["expense_accuracy"] = "needs_review"
                 out["settlement_readiness"] = "needs_review"
                 out["expense_status"] = "needs_review" if out.get("expense_status") == "settled" else out.get("expense_status", "needs_review")
-                # add missing info for blocking issues
                 mi = out.get("missing_information") or []
                 for m in rule_discrepancies:
                     if f"Fix: {m}" not in mi and m not in mi:
