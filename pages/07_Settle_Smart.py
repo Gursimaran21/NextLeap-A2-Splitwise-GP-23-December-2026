@@ -40,9 +40,6 @@ _ss_init("ss_messy_note", "")
 _ss_init("ss_extracted", None)
 _ss_init("ss_feedback", [])
 
-# schema/version migration for old saved records
-st.session_state["ss_expenses"] = [migrate_expense(e) for e in st.session_state.get("ss_expenses", [])]
-
 
 def money(v):
     try:
@@ -482,6 +479,10 @@ def load_feedback_summary():
         if j.get("correct") == "Yes":
             correct_yes += 1
     return {"total": total, "useful_yes": useful_yes, "correct_yes": correct_yes}
+
+
+# schema/version migration for old saved records
+st.session_state["ss_expenses"] = [migrate_expense(e) for e in st.session_state.get("ss_expenses", [])]
 
 
 # -----------------------------
