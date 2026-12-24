@@ -6,6 +6,37 @@ st.set_page_config(
     layout="wide",
 )
 
+# Keep every top-nav page on a single horizontal line (no "More" dropdown).
+st.markdown(
+    """
+    <style>
+    [data-testid="stHeader"] {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+    [data-testid="stTopNav"] {
+        width: max-content !important;
+        min-width: max(1400px, 100%) !important;
+        flex-shrink: 0 !important;
+        padding-inline: 0.5rem !important;
+        padding-right: 3rem !important;
+    }
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"],
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"] span {
+        font-size: 0.8rem !important;
+        white-space: nowrap !important;
+    }
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"] {
+        padding-inline: 0.4rem !important;
+    }
+    [data-testid="stTopNav"] [data-testid="stTopNavSection"] {
+        display: none !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 pages = [
     st.Page("00_Splitwise.py", title="Splitwise", default=True),
     st.Page("pages/01_Splitwise_Competitors.py", title="Splitwise Competitors"),
