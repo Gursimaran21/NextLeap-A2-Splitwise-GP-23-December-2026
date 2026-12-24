@@ -311,6 +311,9 @@ Participant 4: 1250</textarea>
           <p class="small">No one is contacted. No money is moved.</p>
           <button class="btn ghost" onclick="markReviewed()">Mark as reviewed</button>
           <button class="btn" id="settleBtn" onclick="markSettled()">Mark as settled</button>
+          <button class="btn ghost" onclick="recordMySharePayment()">Record my share/payment</button>
+          <button class="btn ghost" onclick="downloadHTMLReport()">Download HTML report</button>
+          <button class="btn ghost" onclick="downloadCaseJSON()">Download case JSON</button>
           <div id="statusMsg" class="small" style="margin-top:8px;"></div>
           <h3 style="margin-top:12px;">Audit trail</h3>
           <ul id="audit"></ul>
@@ -725,6 +728,35 @@ Participant 4: 1250</textarea>
   }
   function markReviewed(){ if(!state.current) return; state.current.user_status='Reviewed'; state.current.audit.push(`${todayISO()} — Marked reviewed`); renderAll(); document.getElementById('statusMsg').textContent='Marked as reviewed (self-only).'; }
   function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.audit.push(`${todayISO()} — Marked settled (self-confirmed)`); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). No one contacted; no money moved.'; }
+
+  function recordMySharePayment(){
+    if(!state.current) return;
+    state.current.user_status='Recorded my share/payment';
+    state.current.audit.push(`${todayISO()} - Recorded my share/payment`);
+    if(state.current.out.expense_status==='not_settled'){ state.current.out.expense_status='partially_settled'; state.current.out.settlement_readiness='needs_review'; }
+    document.getElementById('statusMsg').textContent='Recorded my share/payment (local demo).';
+    renderAll();
+  }
+  function downloadCaseJSON(){
+    if(!state.current){ alert('No case selected.'); return; }
+    const blob = new Blob([JSON.stringify(state.current,null,2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_case.json'; a.click();
+  }
+  function downloadHTMLReport(){
+    if(!state.current){ alert('No case selected.'); return; }
+    const c = state.current, inp=c.inp, out=c.out;
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>SettleSmart Report</title>
+    <style>body{font-family:Arial,sans-serif;margin:24px;color:#24323d} h1{color:#1CC29F} .box{border:1px solid #d8e5e1;border-radius:10px;padding:12px;margin:10px 0}</style></head>
+    <body><h1>SettleSmart Case Report</h1>
+    <div class="box"><strong>Expense:</strong> ${inp.description}<br><strong>Group:</strong> ${inp.group_type}<br><strong>Date added:</strong> ${inp.date_added}<br><strong>User status:</strong> ${c.user_status||''}</div>
+    <div class="box"><strong>Status:</strong> ${out.expense_status}<br><strong>Readiness:</strong> ${out.settlement_readiness}<br><strong>Total:</strong> Rs. ${out.total_expense}<br><strong>Settled:</strong> Rs. ${out.settled_amount}<br><strong>Outstanding:</strong> Rs. ${out.outstanding_amount}</div>
+    <div class="box"><strong>Blockers</strong><ul>${(out.blocking_issues||[]).map(x=>`<li>${x}</li>`).join('')||'<li>None</li>'}</ul></div>
+    <div class="box"><strong>Next steps</strong><ol>${(out.next_steps_for_user||[]).map(x=>`<li>${x}</li>`).join('')||'<li>None</li>'}</ol></div>
+    <div class="box"><strong>Audit trail</strong><ul>${(c.audit||[]).map(x=>`<li>${x}</li>`).join('')||'<li>None</li>'}</ul></div>
+    <p><em>Local demo report. No money moved. No one contacted.</em></p></body></html>`;
+    const blob = new Blob([html], {type:'text/html;charset=utf-8;'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_case_report.html'; a.click();
+  }
 
   // init
   document.getElementById('dateAdded').value = todayISO();
