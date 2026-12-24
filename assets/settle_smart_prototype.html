@@ -54,24 +54,39 @@
   <div id="tab-dashboard">
     <div class="card">
       <h2>Home Dashboard</h2>
-      <div class="row r4">
-        <div class="metric"><div class="l">Total shared expenses</div><div class="v" id="mTotal">0</div></div>
+      <div id="dashHero" class="banner" style="margin-bottom:12px;">
+        <strong>One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
+      </div>
+      <div id="dashEmpty" class="note" style="margin-bottom:12px;">
+        <strong>Quick start (3 steps):</strong>
+        <ol style="margin:8px 0 0 18px;">
+          <li>Click <strong>Run demo case</strong> (or add an expense).</li>
+          <li>Review the <strong>top blocker</strong> and evidence.</li>
+          <li>Use <strong>What changed?</strong> simulation to see how to close it.</li>
+        </ol>
+      </div>
+      <div class="row r3">
         <div class="metric"><div class="l">Total outstanding balance</div><div class="v" id="mOutstanding">Rs. 0</div></div>
-        <div class="metric"><div class="l">Settled expenses</div><div class="v" id="mSettled">0</div></div>
-        <div class="metric"><div class="l">Unresolved expenses</div><div class="v" id="mUnresolved">0</div></div>
-      </div>
-      <div class="row r3" style="margin-top:12px;">
-        <div class="metric" style="background:#E8F8F2;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;">No expenses analyzed yet</div></div>
+        <div class="metric"><div class="l">Due within 7 days / unresolved</div><div class="v" id="mUnresolved">0</div></div>
         <div class="metric"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7">0%</div></div>
-        <div class="metric"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;">None</div></div>
       </div>
+      <details style="margin-top:12px;">
+        <summary class="small" style="cursor:pointer;font-weight:700;">More metrics</summary>
+        <div class="row r4" style="margin-top:10px;">
+          <div class="metric"><div class="l">Total shared expenses</div><div class="v" id="mTotal">0</div></div>
+          <div class="metric"><div class="l">Settled expenses</div><div class="v" id="mSettled">0</div></div>
+          <div class="metric" style="background:#E8F8F2;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;">No expenses analyzed yet</div></div>
+          <div class="metric"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;">None</div></div>
+        </div>
+      </details>
     </div>
     <div class="row r2">
       <div class="card">
-        <h3>Filters / Queue / Focus</h3>
+        <h3>Priority queue</h3>
         <label>Filter</label>
-        <select id="dashFilter" onchange="renderAll()"><option value="all">All</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
+        <select id="dashFilter" onchange="renderAll()"><option value="all">All (urgent first)</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
         <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
+        <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
       </div>
       <div class="card">
         <h3>Metric Dashboard Panel</h3>
@@ -83,10 +98,10 @@
       </div>
     </div>
     <div class="card">
-      <h3>Analyzed expenses</h3>
+      <h3>Analyzed expenses (actionable)</h3>
       <table>
-        <thead><tr><th>#</th><th>Description</th><th>Total</th><th>Outstanding</th><th>Status</th><th>Readiness</th><th>Days left</th><th>User status</th><th>Action</th></tr></thead>
-        <tbody id="expenseTable"><tr><td colspan="9" class="small">No expenses yet. Use "Run demo case" or add one in Add Expense Information.</td></tr></tbody>
+        <thead><tr><th>#</th><th>Description</th><th>Outstanding</th><th>Status</th><th>Blocker / next action</th><th>Due</th><th>Action</th></tr></thead>
+        <tbody id="expenseTable"><tr><td colspan="7" class="small">No expenses yet. Use "Run demo case" or add one in Add Expense Information.</td></tr></tbody>
       </table>
     </div>
     <div class="row r2">
@@ -119,78 +134,88 @@
     <div class="card">
       <h2>Add Expense Information</h2>
       <p class="small">Use role labels (Me, Participant 2). No real names, phone numbers, UPI IDs, bank details, or screenshots.</p>
-      <div class="row r2">
-        <div class="card">
-          <h3>Input Helpers</h3>
-          <label>Split template</label>
-          <select id="template" onchange="applyTemplate()">
-            <option value="equal">Equal split</option>
-            <option value="exclude">Exclude one person</option>
-            <option value="full">I paid full / others owe</option>
-            <option value="custom">Custom shares</option>
-          </select>
-          <label>Group preset (local)</label>
-          <select id="groupPreset" onchange="applyGroupPreset()">
-            <option value="">Select preset</option>
-            <option value="Trip|4">Trip (4 people)</option>
-            <option value="Flatmates|3">Flatmates (3 people)</option>
-            <option value="Couple|2">Couple (2 people)</option>
-          </select>
-          <label>Amount normalizer (try: ₹1,200 / 1.2k / 1200 rs)</label>
-          <input id="normInput" value="₹5,000" oninput="normalizeAmount()" />
-          <div class="small">Normalized: <strong id="normOut">Rs. 5000</strong></div>
-          <label style="margin-top:10px;">Anonymization helper (sanitize PII)</label>
-          <textarea id="sanitizeInput" style="min-height:60px;" placeholder="Paste note to sanitize emails/phones/UPI IDs..."></textarea>
-          <button class="btn ghost" onclick="sanitizeNote()">Sanitize note</button>
-          <span id="sanitizeMsg" class="small"></span>
+      <div class="chips" style="margin-bottom:10px;"><span><strong>Step 1</strong> Paste/reconstruct</span><span><strong>Step 2</strong> Basics & shares</span><span><strong>Step 3</strong> Review & analyze</span></div>
+
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3>Step 1 (Primary): Messy-input to case reconstruction (AI-native)</h3>
+        <p class="small">Paste a messy note or voice-transcript text. AI drafts a structured case, flags assumptions, and asks clarifying questions.</p>
+        <label>Paste expense note / voice-transcript text</label>
+        <textarea id="messyNote">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
+        <div class="btns">
+          <button class="btn" onclick="extractNote()">Reconstruct case from note</button>
+          <button class="btn ghost" onclick="sanitizeNote()">Sanitize PII in note</button>
         </div>
-        <div class="card">
-          <h3>Messy-input Parser (AI-native)</h3>
-          <label>Paste expense note / voice-transcript text</label>
-          <textarea id="messyNote">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
-          <button class="btn ghost" onclick="extractNote()">Reconstruct case from note</button>
-          <span id="extractMsg" class="small"></span>
-          <div class="small" style="margin-top:8px;">Before/after: extracted fields prefill the form for review.</div>
-          <div id="extractPreview" class="banner" style="margin-top:10px;"><strong>Before/After preview:</strong> No extraction yet.</div>
-          <div class="row r2" style="margin-top:8px;">
-            <div class="note"><strong>AI assumptions (flagged)</strong><ul id="extractAssumptions"><li>None yet.</li></ul></div>
-            <div class="note"><strong>Clarifying questions (1-2)</strong><ul id="extractQuestions"><li>None yet.</li></ul></div>
+        <span id="extractMsg" class="small"></span> <span id="sanitizeMsg" class="small"></span>
+        <div id="extractPreview" class="banner" style="margin-top:10px;"><strong>Before/After preview:</strong> No extraction yet.</div>
+        <div class="row r2" style="margin-top:8px;">
+          <div class="note"><strong>AI assumptions (flagged)</strong><ul id="extractAssumptions"><li>None yet.</li></ul></div>
+          <div class="note"><strong>Clarifying questions (1-2)</strong><ul id="extractQuestions"><li>None yet.</li></ul></div>
+        </div>
+        <details style="margin-top:10px;">
+          <summary class="small" style="cursor:pointer;font-weight:700;">Input helpers (templates / normalizer / sanitize)</summary>
+          <div class="row r2" style="margin-top:10px;">
+            <div>
+              <label>Split template</label>
+              <select id="template" onchange="applyTemplate()">
+                <option value="equal">Equal split</option>
+                <option value="exclude">Exclude one person</option>
+                <option value="full">I paid full / others owe</option>
+                <option value="custom">Custom shares</option>
+              </select>
+              <label>Group preset (local)</label>
+              <select id="groupPreset" onchange="applyGroupPreset()">
+                <option value="">Select preset</option>
+                <option value="Trip|4">Trip (4 people)</option>
+                <option value="Flatmates|3">Flatmates (3 people)</option>
+                <option value="Couple|2">Couple (2 people)</option>
+              </select>
+            </div>
+            <div>
+              <label>Amount normalizer (try: 1,200 / 1.2k / 1200 rs)</label>
+              <input id="normInput" value="5000" oninput="normalizeAmount()" />
+              <div class="small">Normalized: <strong id="normOut">Rs. 5000</strong></div>
+              <label style="margin-top:10px;">Anonymization helper (sanitize PII text)</label>
+              <textarea id="sanitizeInput" style="min-height:60px;" placeholder="Optional: paste text to sanitize emails/phones/UPI IDs..."></textarea>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
 
       <div class="row r2" style="margin-top:12px;">
         <div class="card">
-          <h3>Expense Form</h3>
+          <h3>Step 2: Basics (review/edit)</h3>
           <label>Group type</label>
           <select id="groupType"><option>Trip</option><option>Flatmates</option><option>Couple</option><option>Colleagues</option><option>Family</option><option>Other</option></select>
           <label>Expense description</label>
           <input id="description" value="Dinner at restaurant" />
-          <label>Total amount (INR)</label>
+          <label>Total amount (INR) <span class="small">(rules will verify)</span></label>
           <input id="totalAmount" type="number" value="5000" oninput="updateValidator()" />
+          <div id="inlineAmount" class="small"></div>
           <label>Number of participants</label>
           <input id="participantCount" type="number" value="4" oninput="updateValidator(); applyTemplate();" />
+          <div id="inlineCount" class="small"></div>
           <label>Date added</label>
           <input id="dateAdded" type="date" oninput="updateValidator()" />
           <label>Extra context / notes (optional)</label>
           <textarea id="extraContext">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
         </div>
         <div class="card">
-          <h3>Payment / Shares</h3>
+          <h3>Step 2: Payment & shares (review/edit)</h3>
           <label>Who paid initially</label>
           <select id="whoPaid"><option>Me</option><option>Participant 2</option><option>Participant 3</option><option>Participant 4</option></select>
-          <label>Individual shares (one per line)</label>
+          <label>Individual shares (one per line) <span class="small">(AI can draft, rules verify)</span></label>
           <textarea id="shares" oninput="updateValidator()">Me: 1250
 Participant 2: 1250
 Participant 3: 1250
 Participant 4: 1250</textarea>
+          <div id="inlineShares" class="small"></div>
           <label>External payment made? (cash/UPI outside app)</label>
           <select id="externalPayment" onchange="updateValidator()"><option>No</option><option selected>Yes</option><option>Not sure</option></select>
           <label>Current payment status</label>
           <select id="paymentStatus" onchange="updateValidator()"><option>Unsettled</option><option selected>Partially settled</option><option>Settled (all paid/recorded)</option><option>Not sure / needs review</option></select>
+          <div class="note" style="margin-top:10px;"><strong>Trust cue:</strong> AI drafts from your note; deterministic rules verify math; you confirm before marking settled.</div>
         </div>
       </div>
-
       <div class="row r2" style="margin-top:12px;">
         <div class="card">
           <h3>7-day Tracker + Validator</h3>
@@ -497,6 +522,10 @@ Participant 4: 1250</textarea>
     const box = document.getElementById('validatorBox');
     if(v.issues.length===0){ box.className='ok'; box.textContent='[Low] Shares add up to the total and participant count matches.'; }
     else { box.className = v.issues.some(i=>i.includes('sum to')||i.includes('missing a clear amount')||i.includes('No individual shares')) ? 'bad':'warn'; box.innerHTML='<strong>Validator / contradictions:</strong><ul>'+v.issues.map(i=>`<li>${i}</li>`).join('')+'</ul>'; }
+    // inline validation
+    const ia=document.getElementById('inlineAmount'); if(ia){ if(v.total<=0){ ia.className='small'; ia.style.color='#a33'; ia.textContent='Amount must be greater than 0.';} else { ia.className='small'; ia.style.color='#2f6b57'; ia.textContent='Looks good.'; } }
+    const ic=document.getElementById('inlineCount'); if(ic){ const n=Number(document.getElementById('participantCount').value||0); const lines=(document.getElementById('shares').value||'').split(/\n/).filter(x=>x.trim()).length; if(n!==lines){ ic.className='small'; ic.style.color='#a33'; ic.textContent=`Participant count (${n}) and share lines (${lines}) should match.`;} else { ic.className='small'; ic.style.color='#2f6b57'; ic.textContent='Count matches share lines.'; } }
+    const is=document.getElementById('inlineShares'); if(is){ const diff=Math.abs(v.total-v.sum); if(v.issues.length===0){ is.className='small'; is.style.color='#2f6b57'; is.textContent='Shares match total.';} else { is.className='small'; is.style.color='#a33'; is.textContent=`Shares need review (difference ${money(diff)}).`; } }
     const pii = piiWarnings([document.getElementById('description').value,document.getElementById('shares').value,document.getElementById('extraContext').value,document.getElementById('messyNote').value].join('\n'));
     const piiBox = document.getElementById('piiBox');
     if(pii.length){ piiBox.className='bad'; piiBox.classList.remove('hidden'); piiBox.innerHTML='<strong>PII guardrail:</strong> '+pii.join(' ')+' Remove sensitive data before analyzing.'; }
@@ -731,9 +760,24 @@ Participant 4: 1250</textarea>
     const options = exps.length ? exps.map((e,i)=>`<option value="${i}" ${state.current===e?'selected':''}>${i+1}. ${e.inp.description}</option>`).join('') : '<option value="">No cases</option>';
     const sel = document.getElementById('manageSelect'); if(sel){ sel.innerHTML = options; }
     const dsel = document.getElementById('detailSelect'); if(dsel){ dsel.innerHTML = options; }
-    const view = filteredExpenses();
+    // hero + empty state
+    const hero = document.getElementById('dashHero');
+    const empty = document.getElementById('dashEmpty');
+    const top = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled').sort((a,b)=>a.inp.days_left_to_day7-b.inp.days_left_to_day7)[0];
+    if(hero){
+      if(top){ const b=topBlocker(top); hero.className='warn'; hero.innerHTML = `<strong>One unresolved thing:</strong> ${top.inp.description} <span class="pill bad">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
+      else { hero.className='ok'; hero.innerHTML = '<strong>One unresolved thing:</strong> All clear. No unresolved expense needs attention right now.'; }
+    }
+    if(empty) empty.style.display = exps.length ? 'none' : 'block';
+
+    const view = filteredExpenses().sort((a,b)=>{
+      const au=a.user_status==='Settled'||a.out.expense_status==='settled';
+      const bu=b.user_status==='Settled'||b.out.expense_status==='settled';
+      if(au!==bu) return au?1:-1;
+      return (a.inp.days_left_to_day7||0)-(b.inp.days_left_to_day7||0);
+    });
     const tb = document.getElementById('expenseTable');
-    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); return `<tr><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.total_expense)}</td><td>${money(e.out.outstanding_amount)}</td><td>${e.out.expense_status}</td><td>${e.out.settlement_readiness}</td><td>${e.inp.days_left_to_day7}</td><td>${e.user_status||'Not reviewed'}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="9" class="small">No expenses for this filter.</td></tr>';
+    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); const b=topBlocker(e); const due=e.inp.days_left_to_day7<0?`<span class='pill bad'>Overdue ${Math.abs(e.inp.days_left_to_day7)}d</span>`:(e.inp.days_left_to_day7<=2?`<span class='pill warn'>D-${e.inp.days_left_to_day7}</span>`:(e.user_status==='Settled'||e.out.expense_status==='settled'?`<span class='pill good'>Settled</span>`:`<span class='pill good'>D-${e.inp.days_left_to_day7}</span>`)); return `<tr><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.outstanding_amount)}</td><td><span class="pill ${e.out.settlement_readiness==='ready'?'good':'warn'}">${e.out.expense_status}</span></td><td><strong>${b.type}</strong><div class="small">${b.action}</div></td><td>${due}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="7" class="small">No expenses for this filter. Try "Run demo case".</td></tr>';
 
     // analysis/summary
     const cur = state.current;
