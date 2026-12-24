@@ -35,6 +35,15 @@ st.markdown(
     }
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"] {
         padding-inline: 0.4rem !important;
+        background-color: #E8F8F2 !important;
+    }
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"],
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"]:hover,
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"]:focus,
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"][aria-current="page"],
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"] span,
+    [data-testid="stTopNav"] a[data-testid="stTopNavLink"] p {
+        color: #1CC29F !important;
     }
     [data-testid="stTopNav"] [data-testid="stTopNavSection"] {
         display: none !important;
