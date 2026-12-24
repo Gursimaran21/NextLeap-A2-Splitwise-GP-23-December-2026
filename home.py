@@ -10,7 +10,7 @@ st.markdown(
 1. **Splitwise Competitors** — competitive landscape in India (direct apps, payment-app features, informal substitutes).
 2. **Discovery Engine** — analyze public feedback at scale, identify themes and opportunity areas.
 3. **Metric Decomposition** — break the business metric into product outcomes and behaviors.
-4. **Research** — capture primary research and synthesis.
+4. **User Research** — capture primary research and synthesis.
 5. **Problem Definition** — define target segment, root cause, and problem statement.
 6. **MVP (Settle Clarity)** — AI-native workflow that helps a user move a real shared expense toward settlement.
 7. **User Testing** — document tests with 3+ target users.
