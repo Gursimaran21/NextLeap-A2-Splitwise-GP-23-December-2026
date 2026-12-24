@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-st.title("9) Risks & Mitigation")
+st.title("10) Risks & Mitigation")
 
 st.subheader("Risks & mitigation")
 risks = pd.DataFrame([

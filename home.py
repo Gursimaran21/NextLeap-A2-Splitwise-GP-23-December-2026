@@ -12,11 +12,12 @@ st.markdown(
 3. **Metric Decomposition** — break the business metric into product outcomes and behaviors.
 4. **User Research** — capture primary research and synthesis.
 5. **Problem Definition** — define target segment, root cause, and problem statement.
-6. **Settle Smart (MVP)** — AI-native workflow that helps a user move a real shared expense toward settlement.
-7. **User Testing** — document tests with 3+ target users.
-8. **Success Metrics** — success metrics, guardrails, and measurement plan.
-9. **Risks & Mitigation** — risks and mitigation plan.
-10. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
+6. **About Settle Smart** — product overview, input→output flow, AI rationale, and constraints.
+7. **Settle Smart (MVP)** — AI-native workflow that helps a user move a real shared expense toward settlement.
+8. **User Testing** — document tests with 3+ target users.
+9. **Success Metrics** — success metrics, guardrails, and measurement plan.
+10. **Risks & Mitigation** — risks and mitigation plan.
+11. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
 
 ## Project constraints
 - No automated reminders/nudges to people who owe money.
