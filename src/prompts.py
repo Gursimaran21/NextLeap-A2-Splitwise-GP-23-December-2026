@@ -105,6 +105,8 @@ Context (user-provided expense details):
 - Individual shares: {individual_shares}
 - Was an external payment made? {external_payment}
 - Current payment status (user-reported): {payment_status}
+- Date added: {date_added}
+- Days since added: {days_since_added}
 - Extra context / notes (may be messy): {extra_context}
 
 Settlement rules/context:
@@ -114,4 +116,26 @@ Settlement rules/context:
 - The user wants to settle/confirm within 7 days of the expense being added.
 
 Analyze this expense and return the structured JSON output.
+""".strip()
+
+
+EXTRACT_SYSTEM_PROMPT = """
+You extract shared-expense fields from a messy user note for a Splitwise-like app (India context).
+Return only valid JSON matching the requested schema.
+
+Rules:
+- Use only information present in the note. Do not invent names, amounts, dates, or payment confirmations.
+- Use role labels only (Me, Participant 2, Participant 3...) if people are mentioned; never output real names or phone numbers.
+- If a field is missing or ambiguous, set it to null/"Unknown"/"Not sure" and add it to missing_fields.
+- individual_shares should be short strings like "Me: 1250" or "Participant 2: amount unknown".
+- Do not include UPI IDs, bank details, or payment screenshots.
+""".strip()
+
+EXTRACT_USER_PROMPT = """
+Extract expense fields from this messy note.
+
+Messy note:
+{note}
+
+Return structured JSON.
 """.strip()

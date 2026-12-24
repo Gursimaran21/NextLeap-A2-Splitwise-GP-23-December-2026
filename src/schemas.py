@@ -65,6 +65,19 @@ class DiscoverySynthesis(StrictModel):
     recommended_focus: str = Field(description="Single highest-potential focus with rationale")
 
 
+class ExtractedExpense(StrictModel):
+    group_type: Literal["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other", "Unknown"] = "Unknown"
+    description: str = ""
+    total_amount: Optional[float] = Field(default=None, ge=0, description="Total amount in INR if stated")
+    participant_count: Optional[int] = Field(default=None, ge=1, le=100, description="Number of participants if stated")
+    who_paid_initially: str = "Unknown"
+    individual_shares: List[str] = Field(default_factory=list, description="Share lines like 'Me: 1250'")
+    external_payment_made: Literal["Yes", "No", "Not sure"] = "Not sure"
+    current_payment_status: Literal["Unsettled", "Partially settled", "Settled (all paid/recorded)", "Not sure / needs review"] = "Not sure / needs review"
+    extra_context: str = ""
+    missing_fields: List[str] = Field(default_factory=list, description="Fields that were missing/ambiguous in the note")
+
+
 class MVPOutput(StrictModel):
     expense_status: Literal["settled", "partially_settled", "unsettled", "needs_review"] = Field(
         description="Overall expense settlement status"
