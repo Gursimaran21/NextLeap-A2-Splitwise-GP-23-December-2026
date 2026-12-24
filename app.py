@@ -6,7 +6,7 @@ st.set_page_config(
     layout="wide",
 )
 
-# Keep every top-nav page on a single horizontal line (no "More" dropdown).
+# Keep every top-nav page on a single, centered horizontal line (no "More" dropdown).
 st.markdown(
     """
     <style>
@@ -16,10 +16,10 @@ st.markdown(
     }
     [data-testid="stTopNav"] {
         width: max-content !important;
-        min-width: max(1400px, 100%) !important;
+        min-width: 1400px !important;
         flex-shrink: 0 !important;
         padding-inline: 0.5rem !important;
-        padding-right: 3rem !important;
+        justify-content: center !important;
     }
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"],
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"] span {
@@ -31,6 +31,16 @@ st.markdown(
     }
     [data-testid="stTopNav"] [data-testid="stTopNavSection"] {
         display: none !important;
+    }
+    @media (min-width: 1450px) {
+        [data-testid="stHeader"] [data-testid="stToolbar"] > div {
+            justify-content: center !important;
+        }
+        [data-testid="stHeader"] div:has(> [data-testid="stAppDeployButton"]) {
+            position: absolute !important;
+            right: 1rem !important;
+            height: 100% !important;
+        }
     }
     </style>
     """,
