@@ -481,6 +481,104 @@ def load_feedback_summary():
     return {"total": total, "useful_yes": useful_yes, "correct_yes": correct_yes}
 
 
+def redact_pii(text: str):
+    t = str(text or "")
+    t = re.sub(r"\b[\w\.-]+@[\w\.-]+\.\w+\b", "[redacted-email]", t)
+    t = re.sub(r"\b(?:\+91[-\s]?)?[6-9]\d{9}\b", "[redacted-phone]", t)
+    t = re.sub(r"\b[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}\b", "[redacted-upi]", t)
+    t = re.sub(r"\b\d{9,18}\b", "[redacted-number]", t)
+    return t
+
+
+def normalize_amount_text(text: str):
+    t = str(text or "").strip().lower().replace(",", "")
+    t = t.replace("₹", "").replace("rs.", "").replace("rs", "").replace("inr", "").strip()
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*k$", t)
+    if m:
+        return float(m.group(1)) * 1000
+    m = re.match(r"^(\d+(?:\.\d+)?)$", t)
+    if m:
+        return float(m.group(1))
+    return None
+
+
+def input_completeness(payload: dict):
+    checks = {
+        "description": bool(str(payload.get("description","")).strip()),
+        "total_amount": float(payload.get("total_amount") or 0) > 0,
+        "participant_count": int(payload.get("participant_count") or 0) > 0,
+        "who_paid": bool(payload.get("who_paid")) and payload.get("who_paid") != "Unknown",
+        "individual_shares": bool(str(payload.get("individual_shares","")).strip()),
+        "payment_status": "Not sure" not in str(payload.get("payment_status","")),
+        "external_payment": payload.get("external_payment") in ("Yes","No"),
+    }
+    done = sum(1 for v in checks.values() if v)
+    pct = round(done / len(checks) * 100)
+    return pct, checks
+
+
+def reason_codes(payload: dict, validator: dict, out: dict):
+    codes = []
+    if validator.get("has_blocking"):
+        codes.append("SHARE_MISMATCH")
+    if payload.get("external_payment") == "Yes":
+        codes.append("EXTERNAL_UNCONFIRMED")
+    miss = [m for m in (out.get("missing_information") or []) if m and m != "None identified from provided input."]
+    if miss:
+        codes.append("MISSING_STATUS")
+    if float(out.get("outstanding_amount") or 0) > 0:
+        codes.append("OUTSTANDING_AMOUNT")
+    if not codes:
+        codes.append("READY_OR_CLEAR")
+    return codes
+
+
+def confidence_reason(payload: dict, validator: dict, out: dict):
+    reasons = []
+    conf = float(out.get("confidence_0_1") or 0)
+    if validator.get("has_blocking"):
+        reasons.append("-0.15 share/math mismatch")
+    if payload.get("external_payment") == "Yes":
+        reasons.append("-0.10 unconfirmed external payment")
+    miss = [m for m in (out.get("missing_information") or []) if m and m != "None identified from provided input."]
+    if miss:
+        reasons.append(f"-{min(0.2,0.05*len(miss)):.2f} missing info")
+    if "Not sure" in str(payload.get("payment_status","")):
+        reasons.append("-0.10 unclear payment status")
+    if not reasons:
+        reasons.append("No major uncertainty penalties detected.")
+    return reasons
+
+
+def assumptions_panel(payload: dict, out: dict):
+    assumptions = []
+    if "Not sure" in str(payload.get("external_payment","")):
+        assumptions.append("External payment treated as unknown (unconfirmed).")
+    if "Not sure" in str(payload.get("payment_status","")):
+        assumptions.append("Payment status treated as unknown (unconfirmed).")
+    if float(out.get("settled_amount") or 0) == 0 and float(out.get("outstanding_amount") or 0) == float(out.get("total_expense") or 0):
+        assumptions.append("No confirmed settlements assumed unless stated.")
+    if not assumptions:
+        assumptions.append("No major assumptions; result is based on provided fields/rules.")
+    return assumptions
+
+
+def prioritize_questions(questions):
+    def score(q):
+        t=q.lower(); s=0
+        if any(k in t for k in ["add up","total","share","mismatch"]): s+=4
+        if any(k in t for k in ["confirm","external","paid"]): s+=3
+        if any(k in t for k in ["who","which participant","status"]): s+=2
+        return -s
+    return sorted(list(dict.fromkeys(questions or [])), key=score)
+
+
+def case_snapshot(payload: dict, out: dict, model_used: str):
+    import hashlib
+    snap = {"prompt_version": PROMPT_VERSION, "model": model_used, "schema": "MVPOutput.v2", "prompt_hash": hashlib.sha256(MVP_SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:12]}
+    return snap
+
+
 # schema/version migration for old saved records
 st.session_state["ss_expenses"] = [migrate_expense(e) for e in st.session_state.get("ss_expenses", [])]
 
@@ -584,6 +682,62 @@ with tab1:
         mm3.metric("Blocked (total)", sum(blocked_reason.values()))
         st.write("**Blocked by reason:**")
         st.dataframe(pd.DataFrame([{"Reason": k, "Count": v} for k, v in blocked_reason.items()]), use_container_width=True, hide_index=True)
+        # #1 blocker summary
+        top_reason = max(blocked_reason, key=blocked_reason.get) if blocked_reason else "None"
+        st.error(f"**#1 blocker:** {top_reason} ({blocked_reason.get(top_reason,0)} expense(s))") if blocked_reason.get(top_reason,0)>0 else st.success("No blocking reason across expenses.")
+
+    # Due-soon queue + personal today focus + consistency checks
+    exps_all = st.session_state.get("ss_expenses", [])
+    due_soon = [e for e in exps_all if isinstance(e.get("days_left_to_day7"), int) and 0 <= e.get("days_left_to_day7") <= 2 and e.get("user_status") != "Settled"]
+    if due_soon:
+        st.warning("**Due-soon queue (<=2 days left, not settled):** " + ", ".join([f"{e.get('description')} ({e.get('days_left_to_day7')}d left)" for e in due_soon[:5]]))
+    # personal today focus
+    if exps_all:
+        focus = None
+        for e in exps_all:
+            if e.get("user_status") == "Settled":
+                continue
+            focus = e; break
+        if focus:
+            vtmp = validate_splits(float(focus.get("total_expense",0) or 0), int((focus.get("input") or {}).get("participant_count",0) or 0), (focus.get("input") or {}).get("individual_shares",""))
+            nba, why = next_best_action(focus.get("input") or {}, vtmp, focus)
+            st.info(f"**Do this today (personal focus):** {focus.get('description')} -> {nba}. {why}")
+    # consistency checks across expenses
+    with st.expander("Consistency checks across expenses"):
+        notes = []
+        by_desc = {}
+        for e in exps_all:
+            k = str(e.get("description","")).strip().lower()
+            by_desc.setdefault(k, []).append(e)
+        for k,v in by_desc.items():
+            statuses = {str(x.get("payment_status")) for x in v}
+            if len(v)>1 and len(statuses)>1:
+                notes.append(f"'{v[0].get('description')}' appears multiple times with different payment statuses: {', '.join(statuses)}")
+        if not notes:
+            st.write("No cross-expense inconsistencies detected (basic check).")
+        else:
+            for n in notes: st.warning(n)
+
+    # Local case history + export/reset controls
+    with st.expander("Local case history / export / reset"):
+        st.write(f"Cases in session: {len(exps_all)}")
+        if exps_all:
+            hist = pd.DataFrame([{"#":i+1,"description":e.get("description"),"status":e.get("user_status"),"readiness":e.get("settlement_readiness"),"date_added":e.get("date_added"),"model":e.get("model_used"),"prompt_version":e.get("prompt_version")} for i,e in enumerate(exps_all)])
+            st.dataframe(hist, use_container_width=True, hide_index=True)
+        cA,cB,cC = st.columns(3)
+        cA.download_button("Export all cases JSON", data=json.dumps(exps_all, ensure_ascii=False, indent=2), file_name="settlesmart_all_cases.json", mime="application/json")
+        cB.download_button("Export all cases CSV", data=pd.DataFrame([{k:v for k,v in e.items() if k not in ('input','validator','audit_trail','raw')} for e in exps_all]).to_csv(index=False), file_name="settlesmart_all_cases.csv", mime="text/csv")
+        if cC.button("Reset demo/local data (session)"):
+            st.session_state["ss_expenses"]=[]; st.session_state["ss_last_analysis"]=None; st.session_state["ss_last_input"]=None; st.session_state["ss_last_raw"]=None; st.session_state["ss_selected_idx"]=None
+            st.success("Cleared session data."); st.rerun()
+        st.caption("For full clear: also remove local files data/settlesmart_workspace.json and data/mvp_feedback_log.jsonl if you created them.")
+
+    with st.expander("How to demo in 2 minutes (mentor)"):
+        st.markdown("""1. Click **Load ambiguous external-payment sample**.
+2. Open **AI Expense Analysis** to show structured JSON, confidence reasons, and clarifying questions.
+3. Open **Settlement Summary** to show readiness score, next best action, day-by-day plan, and simulation.
+4. Click **Load math-mismatch sample** to show deterministic rule proof + suggested fix.
+5. Show **Metric dashboard panel** and **Evaluation summary**.""")
 
     # Sample scenarios (mentor demo)
     with st.expander("Sample scenarios (one-click demo)"):
@@ -800,6 +954,48 @@ with tab2:
     st.subheader("Add Expense Information")
     st.caption("Enter details. Use role labels (Me, Participant 2) - no real names, phone numbers, UPI IDs, or bank details.")
 
+    # --- Input helpers ---
+    with st.expander("Input helpers (templates, builder, normalizer, sanitize)"):
+        h1,h2 = st.columns(2)
+        with h1:
+            st.markdown("**Split templates**")
+            tpl = st.selectbox("Template", ["Equal", "Exclude one person", "Custom shares", "I paid full / others owe"], key="tpl_kind")
+            tpl_total = st.number_input("Template total (Rs.)", min_value=0.0, value=5000.0, step=100.0, key="tpl_total")
+            tpl_n = st.number_input("Template participants", min_value=1, max_value=50, value=4, step=1, key="tpl_n")
+            if st.button("Apply template to form"):
+                if tpl == "Equal":
+                    shares = suggested_split_fix(tpl_total, int(tpl_n))
+                elif tpl == "Exclude one person":
+                    n = max(2,int(tpl_n)); per = round(float(tpl_total)/(n-1),2)
+                    shares = "\n".join([f"Me: {per:g}"] + [f"Participant {i}: {per:g}" for i in range(2,n)] + [f"Participant {n}: 0 (excluded)"])
+                elif tpl == "I paid full / others owe":
+                    n=max(2,int(tpl_n)); per=round(float(tpl_total)/n,2)
+                    shares = "\n".join([f"Me: {per:g} (paid)"] + [f"Participant {i}: {per:g} (owes)" for i in range(2,n+1)])
+                else:
+                    shares = "\n".join([f"Me: "] + [f"Participant {i}: " for i in range(2,int(tpl_n)+1)])
+                ex2 = dict(st.session_state.get("ss_extracted") or {})
+                ex2.update({"total_amount": float(tpl_total), "participant_count": int(tpl_n), "individual_shares": shares.splitlines(), "description": ex2.get("description") or "Shared expense"})
+                st.session_state["ss_extracted"]=ex2; st.success("Template applied."); st.rerun()
+        with h2:
+            st.markdown("**Amount normalizer**")
+            raw_amt = st.text_input("Enter amount (e.g. ₹1,200 / 1.2k / 1200 rs)", key="norm_amt")
+            norm = normalize_amount_text(raw_amt)
+            if raw_amt:
+                st.write(f"Normalized: **{money(norm) if norm is not None else 'Could not parse'}**")
+            st.markdown("**Anonymization helper**")
+            note_to_sanitize = st.text_area("Paste note to sanitize PII", key="sanitize_note", height=80)
+            if st.button("Sanitize note"):
+                st.session_state["ss_messy_note"] = redact_pii(note_to_sanitize)
+                st.success("Sanitized note placed into messy-input box below.")
+            st.markdown("**Group preset (local)**")
+            preset = st.selectbox("Preset", ["Trip (4 people)", "Flatmates (3 people)", "Couple (2 people)"], key="group_preset")
+            if st.button("Apply group preset"):
+                n = 4 if "4" in preset else 3 if "3" in preset else 2
+                g = "Trip" if "Trip" in preset else "Flatmates" if "Flatmates" in preset else "Couple"
+                ex2 = dict(st.session_state.get("ss_extracted") or {})
+                ex2.update({"group_type": g, "participant_count": n, "individual_shares": suggested_split_fix(float(ex2.get('total_amount') or 0), n).splitlines() if ex2.get('total_amount') else [f"Me: "] + [f"Participant {i}: " for i in range(2,n+1)]})
+                st.session_state["ss_extracted"]=ex2; st.success("Preset applied."); st.rerun()
+
     # --- Messy-input parser (AI-native) ---
     with st.expander("Messy-input parser (AI extraction + review)", expanded=False):
         st.markdown("Paste a messy expense note. AI will extract fields for your review (you can edit before analysis).")
@@ -964,13 +1160,20 @@ with tab2:
         for c in contradictions:
             st.write(f"- {c}")
 
-    # Auto-suggested fix (user confirms)
+    # Auto-suggested fix (user confirms) + apply
     if validator["has_blocking"]:
         st.markdown("### Auto-suggested fix (user confirms)")
         st.caption("Deterministic suggestion. Review before using.")
         suggested = suggested_split_fix(float(total_amount), int(participant_count))
         st.code(suggested, language="text")
-        st.info("To apply: copy this suggested split into 'Individual shares' above, then re-run analysis. (The app does not auto-change your data.)")
+        a1,a2 = st.columns(2)
+        if a1.button("Apply suggested split to form"):
+            ex2 = dict(st.session_state.get("ss_extracted") or {})
+            ex2.update({"description": description, "total_amount": float(total_amount), "participant_count": int(participant_count), "group_type": group_type, "who_paid_initially": who_paid, "external_payment_made": external_payment, "current_payment_status": payment_status, "individual_shares": suggested.splitlines(), "extra_context": extra_context})
+            st.session_state["ss_extracted"] = ex2
+            st.success("Applied suggested split. Form prefilled - review and click Analyze.")
+            st.rerun()
+        a2.caption("One-click apply (you can still edit before analysis).")
 
     # Run analysis
     if submitted:
@@ -1137,15 +1340,29 @@ with tab3:
     fc = field_confidences(payload_for_score, v_now)
     st.dataframe(pd.DataFrame([{"Field": k, "Confidence": round(v,2)} for k,v in fc.items()]), use_container_width=True, hide_index=True)
 
-    # Result table as requested
+    # Result table as requested (with Rule vs AI badges)
     analysis_rows = [
-        {"Analysis": "Expense accuracy", "Result": out.get("expense_accuracy", "-")},
-        {"Analysis": "Payment status", "Result": out.get("payment_status", "-")},
-        {"Analysis": "Missing information", "Result": "; ".join(out.get("missing_information", [])) or "None"},
-        {"Analysis": "Outstanding amount", "Result": money(out.get("outstanding_amount", 0))},
-        {"Analysis": "Settlement readiness", "Result": out.get("settlement_readiness", "-")},
+        {"Analysis": "Expense accuracy", "Result": out.get("expense_accuracy", "-"), "Source": "Rule-verified + AI"},
+        {"Analysis": "Payment status", "Result": out.get("payment_status", "-"), "Source": "AI-inferred"},
+        {"Analysis": "Missing information", "Result": "; ".join(out.get("missing_information", [])) or "None", "Source": "Rule + AI"},
+        {"Analysis": "Outstanding amount", "Result": money(out.get("outstanding_amount", 0)), "Source": "Rule-verified"},
+        {"Analysis": "Settlement readiness", "Result": out.get("settlement_readiness", "-"), "Source": "Rule-verified"},
     ]
     st.table(pd.DataFrame(analysis_rows))
+    st.caption("Deterministic-first math: totals/outstanding/readiness are rule-checked; AI explains and extracts context.")
+
+    # Confidence reason + assumptions + reason codes
+    rc1, rc2 = st.columns(2)
+    with rc1:
+        st.markdown("**Why this confidence?**")
+        for r in confidence_reason(payload_for_score, v_now, out):
+            st.write(f"- {r}")
+        st.markdown("**Reason codes**")
+        st.code(", ".join(reason_codes(payload_for_score, v_now, out)))
+    with rc2:
+        st.markdown("**What AI assumed (unconfirmed unless stated)**")
+        for a in assumptions_panel(payload_for_score, out):
+            st.write(f"- {a}")
 
     # Evidence / why panel
     st.markdown("### Evidence / why this result")
@@ -1248,6 +1465,16 @@ with tab3:
     else:
         st.write("No major missing evidence flagged.")
 
+    st.markdown("### Plain-language summary")
+    style = st.radio("Explanation style", ["Simple","Detailed"], horizontal=True, key="exp_style")
+    lang = st.selectbox("Summary language", ["English","Hindi (simple)"], key="sum_lang")
+    summary = out.get("summary", "")
+    if style == "Simple":
+        summary = f"Status: {out.get('expense_status')}. Outstanding: {money(out.get('outstanding_amount',0))}. Next: {next_best_action(payload_for_score, v_now, out)[0]}."
+    if lang == "Hindi (simple)":
+        summary = f"स्थिति: {out.get('expense_status')}. कुल: {money(out.get('total_expense',0))}. बकाया: {money(out.get('outstanding_amount',0))}. अगला कदम: {next_best_action(payload_for_score, v_now, out)[0]}."
+    st.write(summary)
+
     st.markdown("### Structured JSON output (predictable)")
     st.json(out)
 
@@ -1282,6 +1509,22 @@ with tab3:
     with st.expander("Evaluation summary (from feedback log)"):
         summ = load_feedback_summary()
         st.write(f"Total feedback: {summ['total']} | Useful=Yes: {summ['useful_yes']} | Correct=Yes: {summ['correct_yes']}")
+
+    # Failure-case gallery + mini test harness
+    with st.expander("Failure-case gallery / mini test harness"):
+        st.markdown("**Ambiguous cases where AI/rules should ask for clarification (not guess):**")
+        cases = [
+            {"name":"Missing participant amount","inp":{"description":"Dinner","total_amount":5000,"participant_count":4,"individual_shares":"Me: 1250\nParticipant 2: 1250\nParticipant 3: \nParticipant 4: 1250","external_payment":"No","payment_status":"Not sure / needs review","extra_context":""}},
+            {"name":"External payment unconfirmed","inp":{"description":"Trip cab","total_amount":2400,"participant_count":4,"individual_shares":"Me:600\nParticipant 2:600\nParticipant 3:600\nParticipant 4:600","external_payment":"Yes","payment_status":"Partially settled","extra_context":"Someone paid cash"}},
+            {"name":"Math mismatch","inp":{"description":"Groceries","total_amount":5000,"participant_count":4,"individual_shares":"Me:1200\nParticipant 2:1200\nParticipant 3:1200\nParticipant 4:1200","external_payment":"No","payment_status":"Unsettled","extra_context":""}},
+        ]
+        rows=[]
+        for c in cases:
+            v=validate_splits(float(c['inp']['total_amount']),int(c['inp']['participant_count']),c['inp']['individual_shares'])
+            o=demo_output(c['inp'], v)
+            rows.append({"Case":c['name'],"Expected":"needs_review/clarify","Readiness":o.get('settlement_readiness'),"Asks clarification": len(o.get('clarifying_questions',[]))>0, "Has discrepancies": len(o.get('discrepancies',[]))>0})
+        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.caption("Mini harness uses deterministic demo/rule outputs for stable grading; live Gemini outputs can be compared via Model comparison mode.")
 
     # Prompt/version visibility + raw
     meta1, meta2, meta3 = st.columns(3)
@@ -1425,6 +1668,78 @@ with tab4:
             else:
                 st.info("No saved expense selected.")
 
+    # Close-the-loop recap + closure checklist
+    st.markdown("### Close-the-loop confirmation summary")
+    st.write(f"**Total:** {money(out.get('total_expense',0))} | **Settled:** {money(out.get('settled_amount',0))} | **Outstanding:** {money(out.get('outstanding_amount',0))}")
+    st.write("**Remaining blockers:** " + (", ".join([m for m in out.get('missing_information',[]) if m and m!='None identified from provided input.'][:3]) or "None"))
+    with st.expander("Settlement closure checklist (final confirmation)"):
+        st.write(f"- Shares match: {'Yes' if not (validate_splits(float((inp or {}).get('total_amount',out.get('total_expense',0)) or 0), int((inp or {}).get('participant_count',0) or 0), (inp or {}).get('individual_shares','')).get('has_blocking')) else 'No'}")
+        st.write(f"- No pending confirmations: {'Yes' if not any('confirm' in str(x).lower() for x in (out.get('missing_information') or [])) else 'No'}")
+        st.write(f"- All recorded/settled: {'Yes' if float(out.get('outstanding_amount',0) or 0)==0 else 'No'}")
+        st.write(f"- Within 7 days: {'Yes' if (isinstance(ds,int) and ds<=7) else 'Check'}")
+        st.caption("Self-only confirmation. No one is contacted and no money is moved.")
+
+    # Partial-payment ledger (user-only) + my share vs others
+    st.markdown("### Partial-payment ledger (self-confirmed)")
+    idx_led = st.session_state.get("ss_selected_idx")
+    if idx_led is not None and idx_led < len(st.session_state.get("ss_expenses",[])):
+        led = st.session_state["ss_expenses"][idx_led].setdefault("payment_ledger", [])
+        l1,l2,l3 = st.columns(3)
+        amt_l = l1.number_input("Confirmed amount (Rs.)", min_value=0.0, value=0.0, step=100.0, key="led_amt")
+        note_l = l2.text_input("Note (self)", key="led_note")
+        if l3.button("Add confirmed payment"):
+            if amt_l>0:
+                led.append({"date": str(date.today()), "amount": float(amt_l), "note": redact_pii(note_l)})
+                total_e = float(st.session_state["ss_expenses"][idx_led].get("total_expense",0) or 0)
+                settled_e = sum(float(x.get("amount",0)) for x in led)
+                st.session_state["ss_expenses"][idx_led]["settled_amount"]=min(settled_e,total_e)
+                st.session_state["ss_expenses"][idx_led]["outstanding_amount"]=max(0.0, total_e-min(settled_e,total_e))
+                append_audit(st.session_state["ss_expenses"][idx_led], f"Added self-confirmed payment {amt_l}")
+                st.success("Added."); st.rerun()
+        if led:
+            st.dataframe(pd.DataFrame(led), use_container_width=True, hide_index=True)
+        st.caption("Self-confirmed ledger only. External payments count only when you confirm them.")
+        # My share vs others
+        my_share = 0.0
+        for r in parse_shares((inp or {}).get("individual_shares","")):
+            if str(r.get("label","")).strip().lower() == "me" and r.get("amount") is not None:
+                my_share = float(r["amount"])
+        others = max(0.0, float(out.get("total_expense",0) or 0) - my_share)
+        st.markdown("### My share vs others (role-label view)")
+        st.write(f"- My share: **{money(my_share)}** | Others (total): **{money(others)}** | Overall outstanding: **{money(out.get('outstanding_amount',0))}**")
+        # Case notes + undo
+        st.markdown("### Private case note")
+        note_key = f"case_note_{idx_led}"
+        st.session_state["ss_expenses"][idx_led].setdefault("case_note","")
+        cn = st.text_area("My note (private, local)", value=st.session_state["ss_expenses"][idx_led].get("case_note",""), key=note_key)
+        if st.button("Save case note"):
+            st.session_state["ss_expenses"][idx_led]["case_note"]=redact_pii(cn)
+            append_audit(st.session_state["ss_expenses"][idx_led], "Saved case note")
+            st.success("Saved note.")
+        if st.button("Undo last status change"):
+            tr = st.session_state["ss_expenses"][idx_led].get("audit_trail", [])
+            if tr:
+                tr.pop()
+                st.session_state["ss_expenses"][idx_led]["user_status"] = "Not reviewed"
+                st.success("Undid last status/audit entry (basic)."); st.rerun()
+    else:
+        st.info("Select/save an expense to use ledger/notes.")
+
+    # Export report (HTML/print-friendly)
+    st.markdown("### Export SettleSmart report")
+    report = f"""<html><head><meta charset='utf-8'><title>SettleSmart Report</title>
+    <style>body{{font-family:Arial,sans-serif;margin:24px;color:#1f2937}} .card{{border:1px solid #ddd;padding:12px;border-radius:8px;margin:8px 0}} .muted{{color:#555}}</style></head><body>
+    <h1>SettleSmart Report</h1>
+    <div class='card'><b>Expense:</b> {(inp or {}).get('description','')}<br><b>Total:</b> {money(out.get('total_expense',0))}<br><b>Settled:</b> {money(out.get('settled_amount',0))}<br><b>Outstanding:</b> {money(out.get('outstanding_amount',0))}<br><b>Readiness:</b> {out.get('settlement_readiness')}</div>
+    <div class='card'><b>Summary</b><br>{out.get('summary','')}</div>
+    <div class='card'><b>Discrepancies</b><ul>{''.join(f'<li>{d}</li>' for d in out.get('discrepancies',[]))}</ul></div>
+    <div class='card'><b>Missing information</b><ul>{''.join(f'<li>{m}</li>' for m in out.get('missing_information',[]))}</ul></div>
+    <div class='card'><b>Next actions (user-only)</b><ul>{''.join(f'<li>{r}</li>' for r in out.get('recommendations',[]))}</ul></div>
+    <div class='card muted'><b>Prompt:</b> {PROMPT_VERSION} | <b>Model:</b> {st.session_state.get('ss_last_model','demo/unknown')} | <b>Safety:</b> no money moved, no one contacted.</div>
+    <pre>{json.dumps(out, ensure_ascii=False, indent=2)}</pre></body></html>"""
+    st.download_button("Download report (HTML/print-friendly)", data=report, file_name="settlesmart_report.html", mime="text/html")
+    st.download_button("Download case JSON (with prompt/model snapshot)", data=json.dumps({"snapshot": case_snapshot(inp or {}, out, st.session_state.get('ss_last_model','demo/unknown')), "input": inp, "output": out}, ensure_ascii=False, indent=2), file_name="settlesmart_case.json", mime="application/json")
+
     # Expense timeline / audit trail
     st.markdown("### Expense timeline / audit trail")
     idx = st.session_state.get("ss_selected_idx")
@@ -1455,6 +1770,7 @@ with tab4:
         simulated = max(0.0, simulated - my_share_amount)
         notes.append(f"My share recorded: -{money(my_share_amount)}")
     st.write(f"**Current outstanding:** {money(base_outstanding)}  ->  **Simulated outstanding:** {money(simulated)}")
+    st.caption(f"Calculation: {money(base_outstanding)} - {money(confirm_amount if confirm_external else 0)} (confirmed external) - {money(my_share_amount if mark_my_share else 0)} (my share recorded) = {money(simulated)}. Simulation only; no money moved or recorded automatically.")
     if notes:
         for n in notes:
             st.write(f"- {n}")
