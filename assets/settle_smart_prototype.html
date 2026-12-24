@@ -111,7 +111,6 @@
         <div class="btns" style="margin-top:8px;">
           <button class="btn ghost" onclick="downloadDashboardCSV()">Download dashboard CSV</button>
           <button class="btn ghost" onclick="downloadDashboardJSON()">Download dashboard JSON</button>
-          <button class="btn ghost" onclick="clearDashboardData()">Clear dashboard data</button>
         </div>
         <p class="small" style="margin-top:8px;">Exports use local dashboard data only.</p>
       </div>
@@ -368,14 +367,6 @@ Participant 4: 1250</textarea>
     const csv = rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_dashboard.csv'; a.click();
-  }
-  function clearDashboardData(){
-    if(!confirm('Clear all local dashboard cases?')) return;
-    state.expenses = [];
-    state.current = null;
-    renderAll();
-    const b = document.getElementById('analysisBanner'); if(b) b.textContent = 'No analysis yet. Click Run demo case or analyze an expense.';
-    const s = document.getElementById('summaryBanner'); if(s) s.textContent = 'No summary yet.';
   }
   function exportCases(){ downloadDashboardJSON(); }
 
