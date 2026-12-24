@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settle Smart - Visual Wireframe</title>
+  <style>
+    :root { --bg:#f6f8f7; --card:#fff; --line:#cfd8d3; --text:#1f2937; --muted:#5f6b66; --accent:#1cc29f; --soft:#e8f8f2; --warn:#fff7e6; --danger:#fdecec; }
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.35}
+    .page{max-width:1400px;margin:24px auto;padding:0 20px 40px}
+    h1{margin:0 0 6px;font-size:32px} h2{margin:0 0 10px;font-size:20px} h3{margin:0 0 8px;font-size:15px}
+    p{margin:0 0 10px;color:var(--muted)} .small{font-size:12px;color:var(--muted)}
+    .top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+    .banner{background:var(--soft);border:1px solid #bfe8db;border-radius:10px;padding:10px 12px;margin:10px 0}
+    .row{display:grid;gap:12px}.row-4{grid-template-columns:repeat(4,1fr)}.row-3{grid-template-columns:repeat(3,1fr)}.row-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:72px}
+    .metric{background:#fbfdfc;border:1px solid var(--line);border-radius:10px;padding:12px}
+    .metric .label{font-size:12px;color:var(--muted)} .metric .value{font-size:24px;font-weight:700;margin-top:4px}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+    .tab{padding:10px 14px;border-radius:10px;border:1px solid #b7e7d8;background:#fff;color:#128a71;font-weight:700}
+    .tab.active{background:var(--soft);box-shadow:inset 0 -3px 0 var(--accent)}
+    .section{margin-bottom:18px}
+    .screen{background:var(--card);border:2px solid #9acfbf;border-radius:16px;padding:18px;margin-bottom:22px}
+    .screen-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:var(--soft);color:#127a63;font-size:12px;font-weight:700;border:1px solid #bfe8db}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:12px;margin-right:6px;margin-bottom:6px}
+    .btn.ghost{background:#fff;color:#128a71;border:1px solid #b7e7d8}
+    .field{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fcfefd;margin-bottom:8px}
+    .field .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+    .field .value{font-size:14px}
+    table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+    th{background:#f3f7f5}
+    .list li{margin-bottom:6px}
+    .warn{background:var(--warn);border:1px solid #f2dea8;border-radius:10px;padding:10px 12px}
+    .danger{background:var(--danger);border:1px solid #efcaca;border-radius:10px;padding:10px 12px}
+    .ok{background:var(--soft);border:1px solid #bfe8db;border-radius:10px;padding:10px 12px}
+    .footer-note{margin-top:24px;padding:14px;border:1px dashed #9acfbf;border-radius:12px;background:#fbfffd}
+    @media (max-width:900px){.row-4,.row-3,.row-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <h1>Settle Smart (SettleSmart AI) — Visual Wireframe</h1>
+      <p>AI-native MVP for Splitwise (India). Goal: help a user understand settlement status and get a shared expense fully settled within 7 days. No money movement, no nudges, no contacting anyone.</p>
+      <div class="banner"><strong>No-action guarantee:</strong> does not message anyone, move money, or change UPI/payments. Uses only user-provided input.</div>
+      <div>
+        <span class="btn">Run demo case (10-sec mentor view)</span>
+        <span class="btn ghost">Save 3 evidence examples</span>
+      </div>
+      <div class="small" style="margin-top:8px;">Global: prompt/version visibility, safety constraints, demo mode, local session/workspace.</div>
+    </div>
+
+    <div class="screen">
+      <div class="screen-title">
+        <h2>Page 1 — Home Dashboard</h2>
+        <span class="pill">Reconciliation workspace</span>
+      </div>
+      <div class="row row-4 section">
+        <div class="metric"><div class="label">Total shared expenses</div><div class="value">3</div></div>
+        <div class="metric"><div class="label">Total outstanding balance</div><div class="value">Rs. 1,500</div></div>
+        <div class="metric"><div class="label">Settled expenses</div><div class="value">1</div></div>
+        <div class="metric"><div class="label">Unresolved expenses</div><div class="value">2</div></div>
+      </div>
+      <div class="row row-3 section">
+        <div class="ok"><strong>Expense reconciliation status:</strong> 2 of 3 expense(s) need review/reconciliation</div>
+        <div class="metric"><div class="label">% settled within 7 days (local proxy)</div><div class="value">33%</div></div>
+        <div class="warn"><strong>#1 blocker:</strong> Missing confirmation (1 expense)</div>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>Filters / Queue / Focus</h3>
+          <div class="field"><div class="label">Filter</div><div class="value">All / Unresolved / Needs review / Due within 7 days / Overdue / Settled</div></div>
+          <div class="danger"><strong>Due-soon queue:</strong> Dinner (2 days left)</div>
+          <div class="banner"><strong>Do this today (personal focus):</strong> Confirm external payment for Dinner.</div>
+        </div>
+        <div class="card">
+          <h3>Metric Dashboard Panel</h3>
+          <ul class="list">
+            <li>Expenses analyzed: 3</li>
+            <li>Resolved within 7 days: 1</li>
+            <li>Blocked by reason: Math mismatch / Missing confirmation / Missing record</li>
+            <li>Consistency checks across expenses</li>
+            <li>Local case history / export CSV-JSON / reset demo data</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card section">
+        <h3>Analyzed Expenses Table</h3>
+        <table>
+          <tr><th>#</th><th>Description</th><th>Total</th><th>Outstanding</th><th>Status</th><th>Readiness</th><th>Date added</th><th>Days left</th><th>7-day status</th><th>User status</th></tr>
+          <tr><td>1</td><td>Dinner</td><td>Rs. 5,000</td><td>Rs. 1,500</td><td>partially_settled</td><td>needs_review</td><td>2026-12-23</td><td>6</td><td>On track</td><td>Not reviewed</td></tr>
+          <tr><td>2</td><td>Groceries</td><td>Rs. 5,000</td><td>Rs. 5,000</td><td>needs_review</td><td>needs_review</td><td>2026-12-19</td><td>2</td><td>Due soon</td><td>Reviewed</td></tr>
+        </table>
+      </div>
+      <div class="row row-2">
+        <div class="card">
+          <h3>Manual Status Controls (user-only)</h3>
+          <div class="field"><div class="label">Per expense</div><div class="value">Not reviewed / Reviewed / Recorded my share/payment / Confirmed external payment / Settled</div></div>
+          <span class="btn ghost">Mark all unresolved as Reviewed</span>
+          <span class="btn ghost">Mark all ready as Settled</span>
+        </div>
+        <div class="card">
+          <h3>Expense Detail (Reopen) + Exports</h3>
+          <div class="field"><div class="label">Select expense to load</div><div class="value">2. Groceries (sample math mismatch)</div></div>
+          <span class="btn ghost">Download dashboard CSV</span>
+          <span class="btn ghost">Download dashboard JSON</span>
+          <span class="btn ghost">Clear dashboard data</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="screen-title">
+        <h2>Page 2 — Add Expense Information</h2>
+        <span class="pill">Input + AI extraction + rules</span>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>Input Helpers</h3>
+          <ul class="list">
+            <li>Split templates: Equal / Exclude one person / Custom / I paid full</li>
+            <li>Amount normalizer (₹1,200, 1.2k, rs)</li>
+            <li>Anonymization helper (sanitize PII)</li>
+            <li>Group presets (Trip/Flatmates/Couple)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Messy-input Parser (AI-native)</h3>
+          <div class="field"><div class="label">Paste expense note</div><div class="value">"Paid 5000 for dinner, 4 people, P3 paid 1250 cash but not confirmed..."</div></div>
+          <span class="btn ghost">Extract fields from note</span>
+          <div class="small">Before/after view + missing fields + raw extraction JSON.</div>
+        </div>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>Expense Form</h3>
+          <div class="field"><div class="label">Group type</div><div class="value">Trip / Flatmates / Couple / ...</div></div>
+          <div class="field"><div class="label">Expense description</div><div class="value">Dinner at restaurant</div></div>
+          <div class="field"><div class="label">Total amount (INR)</div><div class="value">5000</div></div>
+          <div class="field"><div class="label">Number of participants</div><div class="value">4</div></div>
+          <div class="field"><div class="label">Date added</div><div class="value">2026-12-24</div></div>
+        </div>
+        <div class="card">
+          <h3>Payment / Shares</h3>
+          <div class="field"><div class="label">Who paid initially</div><div class="value">Me / Participant 2 / ... (role labels only)</div></div>
+          <div class="field"><div class="label">Individual shares</div><div class="value">Me: Rs.1250<br>Participant 2: Rs.1250<br>Participant 3: Rs.1250<br>Participant 4: Rs.1250</div></div>
+          <div class="field"><div class="label">External payment made?</div><div class="value">Yes / No / Not sure</div></div>
+          <div class="field"><div class="label">Current payment status</div><div class="value">Partially settled</div></div>
+        </div>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>7-day Tracker + Validator</h3>
+          <div class="row row-4" style="margin-bottom:10px;">
+            <div class="metric"><div class="label">Days since added</div><div class="value">1</div></div>
+            <div class="metric"><div class="label">Days left to day 7</div><div class="value">6</div></div>
+            <div class="metric"><div class="label">7-day status</div><div class="value">On track</div></div>
+            <div class="metric"><div class="label">Shares sum</div><div class="value">Rs. 5,000</div></div>
+          </div>
+          <div class="ok">[Low] Shares add up to the total and participant count matches.</div>
+          <div class="danger" style="margin-top:8px;">PII guardrail / contradiction detector / duplicate warning shown when needed.</div>
+        </div>
+        <div class="card">
+          <h3>Auto-suggested Fix + Analyze</h3>
+          <div class="field"><div class="label">Suggested split (deterministic)</div><div class="value">Me: 1250<br>Participant 2: 1250<br>Participant 3: 1250<br>Participant 4: 1250</div></div>
+          <span class="btn ghost">Apply suggested split to form</span>
+          <span class="btn">Analyze expense with AI</span>
+          <div class="small" style="margin-top:8px;">Clarification-first: ambiguous cases become needs_review, not guessed.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Context Engineering (what the AI receives)</h3>
+        <div class="small">Structured JSON preview: expense fields + shares + payment status + date/days-left + settlement rules.</div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="screen-title">
+        <h2>Page 3 — AI Expense Analysis</h2>
+        <span class="pill">Explainability + structured output</span>
+      </div>
+      <div class="card section">
+        <h3>Selected Expense Banner</h3>
+        <div class="row row-4">
+          <div class="metric"><div class="label">Case ID</div><div class="value">#2</div></div>
+          <div class="metric"><div class="label">Status</div><div class="value">🟡 Needs review</div></div>
+          <div class="metric"><div class="label">Days left</div><div class="value">D-6</div></div>
+          <div class="metric"><div class="label">Risk</div><div class="value">Medium</div></div>
+        </div>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>Analysis Result Table</h3>
+          <table>
+            <tr><th>Analysis</th><th>Result</th><th>Source</th></tr>
+            <tr><td>Expense accuracy</td><td>Needs review</td><td>Rule + AI</td></tr>
+            <tr><td>Payment status</td><td>Partially settled</td><td>AI-inferred</td></tr>
+            <tr><td>Missing information</td><td>External payment confirmation</td><td>Rule + AI</td></tr>
+            <tr><td>Outstanding amount</td><td>Rs. 1,500</td><td>Rule-verified</td></tr>
+            <tr><td>Settlement readiness</td><td>Needs review</td><td>Rule-verified</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Confidence / Assumptions / Reason Codes</h3>
+          <div class="field"><div class="label">Confidence</div><div class="value">0.74 (bar)</div></div>
+          <div class="field"><div class="label">Why this confidence?</div><div class="value">-0.10 unconfirmed external payment, -0.10 unclear status</div></div>
+          <div class="field"><div class="label">Reason codes</div><div class="value">EXTERNAL_UNCONFIRMED, MISSING_STATUS, OUTSTANDING_AMOUNT</div></div>
+        </div>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>Evidence / Why / Blockers</h3>
+          <ul class="list">
+            <li>[Rule/Low] Shares add up to total.</li>
+            <li>[AI/High] External payment reported but not confirmed.</li>
+            <li>Blocker priority #1: Confirm external payment — blocks settlement confidence.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Participant Status Matrix</h3>
+          <table>
+            <tr><th>Participant</th><th>Share</th><th>Status</th></tr>
+            <tr><td>Me</td><td>Rs. 1,250</td><td>paid/recorded (mentioned)</td></tr>
+            <tr><td>Participant 3</td><td>Rs. 1,250</td><td>needs confirmation</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card section">
+        <h3>Structured JSON Output + Comparison / Harness</h3>
+        <div class="field"><div class="label">JSON</div><div class="value">{ expense_status, total_expense, settled_amount, outstanding_amount, discrepancies, missing_information, settlement_readiness, recommendations... }</div></div>
+        <div class="small">Includes before/after story, model comparison (rules vs current), failure-case gallery/mini test harness, evaluation summary.</div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="screen-title">
+        <h2>Page 4 — Settlement Summary</h2>
+        <span class="pill">Decision + next actions</span>
+      </div>
+      <div class="row row-3 section">
+        <div class="metric"><div class="label">Total expenses</div><div class="value">Rs. 5,000</div></div>
+        <div class="metric"><div class="label">Amount already settled</div><div class="value">Rs. 3,500</div></div>
+        <div class="metric"><div class="label">Outstanding amount</div><div class="value">Rs. 1,500</div></div>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>7-day Plan / Tracker</h3>
+          <div class="warn"><strong>Status:</strong> On track (D-6) | Blocker age: 1 day</div>
+          <ul class="list">
+            <li>Day 1: Confirm total and shares.</li>
+            <li>Day 2: Confirm external payment and record yourself if verified.</li>
+            <li>Day 4: Record your own share/payment if confirmed.</li>
+            <li>Day 7: Mark settled only if every share is paid/recorded.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Close-the-loop / Checklist</h3>
+          <ul class="list">
+            <li>✅ Shares match total</li>
+            <li>❌ No pending confirmations</li>
+            <li>❌ All recorded/settled</li>
+            <li>✅ Within 7 days</li>
+          </ul>
+          <div class="small">Safe to mark settled? No — resolve blockers first.</div>
+        </div>
+      </div>
+      <div class="row row-2 section">
+        <div class="card">
+          <h3>Actions / Simulation / Ledger</h3>
+          <ul class="list">
+            <li>Next best action: Confirm external payment.</li>
+            <li>What changed? simulation: 1500 -> 250 after confirming Rs. 1,250.</li>
+            <li>Partial-payment ledger (self-confirmed) + My share vs others.</li>
+            <li>Private case note + undo last status change.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Manual Status + Export</h3>
+          <span class="btn ghost">Mark as reviewed</span>
+          <span class="btn ghost">Record my share/payment</span>
+          <span class="btn">Mark as settled (disabled if blocked)</span>
+          <div style="margin-top:10px;">
+            <span class="btn ghost">Download HTML report</span>
+            <span class="btn ghost">Download case JSON</span>
+          </div>
+          <div class="small" style="margin-top:8px;">Constraint reminder: self-only, no one contacted, no money moved.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Audit Trail / Evidence Footer</h3>
+        <table>
+          <tr><th>Time</th><th>Event</th></tr>
+          <tr><td>2026-12-24</td><td>Analyzed</td></tr>
+          <tr><td>2026-12-24</td><td>Marked reviewed</td></tr>
+        </table>
+        <div class="small" style="margin-top:8px;">Evidence source: user input + deterministic rules + AI analysis | prompt version + model shown.</div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <strong>Wireframe scope:</strong> Dashboard → Add Expense → AI Analysis → Settlement Summary. Includes AI-native evidence (system prompt, context engineering, structured JSON, ambiguity handling) and safety constraints (no nudges, no payments, no contacting anyone).
+    </div>
+  </div>
+</body>
+</html>
