@@ -34,6 +34,12 @@
     pre{white-space:pre-wrap;background:#fbfdfc;border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px;overflow:visible}
     .chips span{display:inline-block;margin:4px 6px 0 0;padding:5px 8px;border-radius:999px;background:#E8F8F2;border:1px solid #1CC29F;font-size:12px;color:#1CC29F}
     #dashFilter, #dashFilter option { color:#1CC29F !important; font-weight:400; }
+    .custom-select{position:relative;width:100%}
+    .custom-select-btn{width:100%;padding:10px 12px;border:1px solid #1CC29F;border-radius:8px;background:#fff;color:#1CC29F;font:inherit;font-size:14px;text-align:left;cursor:pointer;box-sizing:border-box}
+    .custom-select-menu{display:none;position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #1CC29F;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.08);overflow:auto;max-height:260px}
+    .custom-select-menu.open{display:block}
+    .custom-select-option{padding:10px 12px;color:#1CC29F;cursor:pointer;background:#fff;font-size:14px}
+    .custom-select-option:hover,.custom-select-option.selected{background:#E8F8F2;color:#1CC29F}
     input[type="date"]{accent-color:#1CC29F;}
     input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer; filter: invert(56%) sepia(52%) saturate(468%) hue-rotate(116deg) brightness(93%) contrast(92%);}
     @media (max-width:900px){.r4,.r3,.r2,.r6{grid-template-columns:1fr}}
@@ -89,7 +95,18 @@
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Priority queue</h3>
         <label>Filter</label>
-        <select id="dashFilter" onchange="renderAll()" style="border-color:#1CC29F;color:#1CC29F;"><option value="all" style="color:#1CC29F;">All (urgent first)</option><option value="unresolved" style="color:#1CC29F;">Unresolved</option><option value="needs_review" style="color:#1CC29F;">Needs review</option><option value="due" style="color:#1CC29F;">Due within 7 days</option><option value="overdue" style="color:#1CC29F;">Overdue (&gt;7 days)</option><option value="settled" style="color:#1CC29F;">Settled</option></select>
+        <div class="custom-select" id="dashFilterWrap">
+          <input type="hidden" id="dashFilter" value="all">
+          <button type="button" class="custom-select-btn" id="dashFilterBtn" onclick="toggleDashFilter()">All (urgent first) <span style="float:right;">▾</span></button>
+          <div class="custom-select-menu" id="dashFilterMenu">
+            <div class="custom-select-option selected" data-value="all" onclick="pickDashFilter('all','All (urgent first)')">All (urgent first)</div>
+            <div class="custom-select-option" data-value="unresolved" onclick="pickDashFilter('unresolved','Unresolved')">Unresolved</div>
+            <div class="custom-select-option" data-value="needs_review" onclick="pickDashFilter('needs_review','Needs review')">Needs review</div>
+            <div class="custom-select-option" data-value="due" onclick="pickDashFilter('due','Due within 7 days')">Due within 7 days</div>
+            <div class="custom-select-option" data-value="overdue" onclick="pickDashFilter('overdue','Overdue (>7 days)')">Overdue (&gt;7 days)</div>
+            <div class="custom-select-option" data-value="settled" onclick="pickDashFilter('settled','Settled')">Settled</div>
+          </div>
+        </div>
         <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
         <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
       </div>
@@ -113,15 +130,33 @@
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Manual Status Controls (user-only)</h3>
         <label>Select expense</label>
-        <select id="manageSelect" style="border-color:#1CC29F;color:#1CC29F;"></select>
+        <div class="custom-select" id="manageSelectWrap">
+          <input type="hidden" id="manageSelect" value="">
+          <button type="button" class="custom-select-btn" id="manageSelectBtn" onclick="toggleManageSelectMenu()">No cases <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+          <div class="custom-select-menu" id="manageSelectMenu"></div>
+        </div>
         <label>Set status</label>
-        <select id="manageStatus" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Not reviewed</option><option style="color:#1CC29F;">Reviewed</option><option style="color:#1CC29F;">Recorded my share/payment</option><option style="color:#1CC29F;">Confirmed external payment</option><option style="color:#1CC29F;">Settled</option></select>
+        <div class="custom-select" id="manageStatusWrap">
+          <input type="hidden" id="manageStatus" value="Not reviewed">
+          <button type="button" class="custom-select-btn" id="manageStatusBtn" onclick="toggleManageStatusMenu()">Not reviewed <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+          <div class="custom-select-menu" id="manageStatusMenu">
+            <div class="custom-select-option selected" data-value="Not reviewed" onclick="pickManageStatus('Not reviewed')">Not reviewed</div>
+            <div class="custom-select-option" data-value="Reviewed" onclick="pickManageStatus('Reviewed')">Reviewed</div>
+            <div class="custom-select-option" data-value="Recorded my share/payment" onclick="pickManageStatus('Recorded my share/payment')">Recorded my share/payment</div>
+            <div class="custom-select-option" data-value="Confirmed external payment" onclick="pickManageStatus('Confirmed external payment')">Confirmed external payment</div>
+            <div class="custom-select-option" data-value="Settled" onclick="pickManageStatus('Settled')">Settled</div>
+          </div>
+        </div>
         <div style="margin-top:10px;"><button class="btn ghost" onclick="applyManualStatus()">Apply status</button></div>
       </div>
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Expense Detail (Reopen) + Exports</h3>
         <label>Select expense to load</label>
-        <select id="detailSelect" style="border-color:#1CC29F;color:#1CC29F;"></select>
+        <div class="custom-select" id="detailSelectWrap">
+          <input type="hidden" id="detailSelect" value="">
+          <button type="button" class="custom-select-btn" id="detailSelectBtn" onclick="toggleDetailSelectMenu()">No cases <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+          <div class="custom-select-menu" id="detailSelectMenu"></div>
+        </div>
         <div class="btns" style="margin-top:8px;">
           <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
         </div>
@@ -419,13 +454,39 @@ Participant 4: 1250</textarea>
   }
   function pickDashFilter(value,label){
     const sel=document.getElementById('dashFilter'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
-    const btn=document.getElementById('dashFilterBtn'); if(btn) btn.textContent=label;
+    const btn=document.getElementById('dashFilterBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
     document.querySelectorAll('#dashFilterMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===value));
     const m=document.getElementById('dashFilterMenu'); if(m) m.classList.remove('open');
+    if(typeof renderAll==='function') renderAll();
+  }
+  function toggleManageSelectMenu(){ const m=document.getElementById('manageSelectMenu'); if(!m) return; m.classList.toggle('open'); }
+  function pickManageSelect(value,label){
+    const sel=document.getElementById('manageSelect'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
+    const btn=document.getElementById('manageSelectBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#manageSelectMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
+    const m=document.getElementById('manageSelectMenu'); if(m) m.classList.remove('open');
+  }
+  function toggleDetailSelectMenu(){ const m=document.getElementById('detailSelectMenu'); if(!m) return; m.classList.toggle('open'); }
+  function pickDetailSelect(value,label){
+    const sel=document.getElementById('detailSelect'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
+    const btn=document.getElementById('detailSelectBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#detailSelectMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
+    const m=document.getElementById('detailSelectMenu'); if(m) m.classList.remove('open');
+  }
+  function toggleManageStatusMenu(){
+    const m=document.getElementById('manageStatusMenu'); if(!m) return; m.classList.toggle('open');
+  }
+  function pickManageStatus(value){
+    const sel=document.getElementById('manageStatus'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
+    const btn=document.getElementById('manageStatusBtn'); if(btn) btn.innerHTML = value + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#manageStatusMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===value));
+    const m=document.getElementById('manageStatusMenu'); if(m) m.classList.remove('open');
   }
   document.addEventListener('click', function(e){
-    const wrap=document.getElementById('dashFilterWrap'); const m=document.getElementById('dashFilterMenu');
-    if(wrap && m && !wrap.contains(e.target)) m.classList.remove('open');
+    [['dashFilterWrap','dashFilterMenu'],['manageStatusWrap','manageStatusMenu'],['manageSelectWrap','manageSelectMenu'],['detailSelectWrap','detailSelectMenu']].forEach(([wid,mid])=>{
+      const wrap=document.getElementById(wid); const m=document.getElementById(mid);
+      if(wrap && m && !wrap.contains(e.target)) m.classList.remove('open');
+    });
   });
   function showTab(name){
     ['dashboard','add','analysis','summary'].forEach(t=>{
@@ -787,9 +848,21 @@ Participant 4: 1250</textarea>
     const due = exps.filter(e=>e.user_status!=='Settled' && e.inp.days_left_to_day7<=2 && e.inp.days_left_to_day7>=0);
     const dueQueue = document.getElementById('dueQueue'); if(dueQueue) dueQueue.innerHTML = `<strong>Due-soon queue:</strong> ${due.length? due.map(e=>`${e.inp.description} (D-${e.inp.days_left_to_day7})`).join(', ') : 'none'}`;
     const panel = document.getElementById('metricPanel'); if(panel) panel.innerHTML = `<li>Expenses analyzed: ${exps.length}</li><li>Resolved within 7 days: ${settled7}</li><li>Blocked (math): ${blockerCounts.Math}</li><li>Blocked (confirmation): ${blockerCounts.Confirm}</li><li>Blocked (record/missing): ${blockerCounts.Record}</li>`;
-    const options = exps.length ? exps.map((e,i)=>`<option value="${i}" ${state.current===e?'selected':''}>${i+1}. ${e.inp.description}</option>`).join('') : '<option value="">No cases</option>';
-    const sel = document.getElementById('manageSelect'); if(sel){ sel.innerHTML = options; }
-    const dsel = document.getElementById('detailSelect'); if(dsel){ dsel.innerHTML = options; }
+    const caseOptions = exps.length ? exps.map((e,i)=>({value:String(i), label:`${i+1}. ${e.inp.description}`, selected: state.current===e})) : [{value:'', label:'No cases', selected:true}];
+    const selectedCase = caseOptions.find(o=>o.selected) || caseOptions[0];
+    const sel = document.getElementById('manageSelect');
+    const selMenu = document.getElementById('manageSelectMenu');
+    const selBtn = document.getElementById('manageSelectBtn');
+    if(sel){ sel.value = selectedCase.value; }
+    if(selMenu){ selMenu.innerHTML = caseOptions.map(o=>`<div class="custom-select-option ${o.selected?'selected':''}" data-value="${o.value}" onclick="pickManageSelect('${o.value}', '${o.label.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${o.label}</div>`).join(''); }
+    if(selBtn){ selBtn.innerHTML = selectedCase.label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>'; }
+
+    const dsel = document.getElementById('detailSelect');
+    const dselMenu = document.getElementById('detailSelectMenu');
+    const dselBtn = document.getElementById('detailSelectBtn');
+    if(dsel){ dsel.value = selectedCase.value; }
+    if(dselMenu){ dselMenu.innerHTML = caseOptions.map(o=>`<div class="custom-select-option ${o.selected?'selected':''}" data-value="${o.value}" onclick="pickDetailSelect('${o.value}', '${o.label.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${o.label}</div>`).join(''); }
+    if(dselBtn){ dselBtn.innerHTML = selectedCase.label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>'; }
     // hero + empty state
     const hero = document.getElementById('dashHero');
     const empty = document.getElementById('dashEmpty');
