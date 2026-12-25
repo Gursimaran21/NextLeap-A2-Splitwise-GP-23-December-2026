@@ -1,4 +1,5 @@
-﻿import json
+﻿import base64
+import json
 import re
 from datetime import date
 from pathlib import Path
@@ -18,7 +19,20 @@ from src.schemas import ExtractedExpense, MVPOutput
 
 PROMPT_VERSION = "settlesmart-v2-2026-12-24"
 
-st.title("SettleSmart AI")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "Settle Smart Expense Harmony.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="Settle Smart icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">Settle Smart</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown("<h1 style='color:#1CC29F; margin-bottom:0;'>Settle Smart</h1>", unsafe_allow_html=True)
 st.caption(
     "An AI-native MVP that helps a user understand shared-expense settlement status and what needs review. "
     "No money movement, no reminders, no contacting anyone."
