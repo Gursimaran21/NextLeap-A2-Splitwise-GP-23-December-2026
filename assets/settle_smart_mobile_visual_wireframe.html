@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settle Smart — Mobile Visual Wireframe</title>
+  <style>
+    :root {
+      --bg: #F5FAF8;
+      --surface: #FFFFFF;
+      --ink: #092642;
+      --muted: #556878;
+      --line: #CFE4DC;
+      --teal: #12B89A;
+      --mint: #B8F2E2;
+      --mint-soft: #E7F9F3;
+      --warn-bg: #FFF7E6;
+      --warn-line: #F0D69A;
+      --danger-bg: #FDECEC;
+      --danger-line: #EBC3C3;
+      --phone-w: 390px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #EBF3F0;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .wrap {
+      max-width: 1760px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+    .header h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+    .header p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      gap: 28px;
+      align-items: start;
+      justify-items: center;
+    }
+    .device-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: var(--phone-w);
+    }
+    .device-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .device-label span { color: var(--muted); font-weight: 500; }
+    .phone {
+      width: var(--phone-w);
+      background: var(--bg);
+      border: 10px solid #092642;
+      border-radius: 42px;
+      box-shadow: 0 18px 40px rgba(9, 38, 66, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 820px;
+    }
+    .status-bar {
+      background: var(--surface);
+      padding: 10px 20px 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px solid #E5F0EC;
+    }
+    .notch {
+      width: 110px;
+      height: 18px;
+      background: #092642;
+      border-radius: 0 0 12px 12px;
+      margin: -6px auto 0;
+    }
+    .app-bar {
+      background: var(--surface);
+      padding: 10px 16px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .app-bar .title { font-size: 16px; font-weight: 800; }
+    .app-bar .sub { font-size: 11px; color: var(--muted); }
+    .pill {
+      background: var(--mint);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .content {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .banner {
+      background: var(--mint-soft);
+      border: 1px solid #B7E7D8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .kpi .l { font-size: 11px; color: var(--muted); }
+    .kpi .v { font-size: 19px; font-weight: 800; margin-top: 2px; }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--mint);
+      border-color: var(--teal);
+    }
+    .expense-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #FCFDFC;
+      margin-bottom: 8px;
+    }
+    .expense-item:last-child { margin-bottom: 0; }
+    .expense-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .expense-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 10px;
+    }
+    .badge.warn { background: var(--warn-bg); border: none; padding: 2px 7px; }
+    .field {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #FAFDFC;
+      margin-bottom: 8px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .field .v { font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .btn.ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn.full { display: block; width: 100%; margin-right: 0; }
+    .btn.disabled {
+      background: #DCE6E2;
+      color: #6B7E77;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 6px 4px;
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .bar {
+      height: 8px;
+      background: #E2EFEA;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar > div {
+      width: 74%;
+      height: 100%;
+      background: var(--teal);
+    }
+    ul.clean {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+    }
+    ul.clean li { margin-bottom: 5px; }
+    .tab-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tab-bar .active { color: var(--ink); }
+    .tab-bar .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin: 3px auto 0;
+    }
+    @media (max-width: 440px) {
+      :root { --phone-w: 100vw; }
+      .wrap { padding: 0; }
+      .phone { border-width: 0; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>Settle Smart — Mobile Wireframe (390×844)</h1>
+        <p>Responsive 4-screen mobile layout for Splitwise (India) 7-day reconciliation. Self-only, no nudges, no money movement.</p>
+      </div>
+      <div class="tag">Palette: #F5FAF8 · #092642 · #12B89A</div>
+    </div>
+
+    <div class="screens-grid">
+      <!-- SCREEN 1 -->
+      <div class="device-col">
+        <div class="device-label">Screen 1 <span>Home Dashboard</span></div>
+        <div class="phone">
+          <div class="status-bar"><span>9:41</span><div class="notch"></div><span>5G &#8226; 100%</span></div>
+          <div class="app-bar">
+            <div>
+              <div class="title">Settle Smart</div>
+              <div class="sub">Reconciliation workspace</div>
+            </div>
+            <span class="pill">Demo mode</span>
+          </div>
+          <div class="content">
+            <div class="banner"><strong>No-action guarantee:</strong> No messages sent, no UPI/payments moved.</div>
+            <div class="kpi-grid">
+              <div class="kpi"><div class="l">Outstanding</div><div class="v">Rs. 0</div></div>
+              <div class="kpi"><div class="l">Unresolved (7d)</div><div class="v">0</div></div>
+              <div class="kpi"><div class="l">Settled in 7 days</div><div class="v">0%</div></div>
+              <div class="kpi"><div class="l">#1 blocker</div><div class="v" style="font-size:14px;">None</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">One unresolved thing</div>
+              <div class="warn"><strong>Dinner at restaurant</strong> <span class="badge warn">Missing confirmation</span><br><span style="font-size:11px;color:var(--muted);">Next action: Confirm the external payment yourself and record it.</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Priority queue</div>
+              <div class="field"><div class="l">Filter</div><div class="v">All (urgent first) &#9662;</div></div>
+              <div class="warn" style="margin-top:8px;">Due-soon queue: none</div>
+              <div class="chips" style="margin-top:8px;">
+                <span class="chip active">All</span><span class="chip">Unresolved</span><span class="chip">Needs review</span><span class="chip">Due</span><span class="chip">Settled</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Analyzed expenses (actionable)</div>
+              <div class="expense-item">
+                <div class="expense-top"><span>Dinner at restaurant</span><span>Rs. 5,000</span></div>
+                <div class="expense-meta"><span class="badge warn">needs_review</span><span>Missing confirmation</span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:6px;">Next: Confirm external payment and record it.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Manual status / exports</div>
+              <div class="field"><div class="l">Select expense</div><div class="v">#1 Dinner at restaurant &#9662;</div></div>
+              <div class="field"><div class="l">Set status</div><div class="v">Not reviewed &#9662;</div></div>
+              <div style="margin-top:8px;"><span class="btn ghost">Apply status</span><span class="btn ghost">Open selected</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2 -->
+      <div class="device-col">
+        <div class="device-label">Screen 2 <span>Add Expense Information</span></div>
+        <div class="phone">
+          <div class="status-bar"><span>9:41</span><div class="notch"></div><span>5G &#8226; 100%</span></div>
+          <div class="app-bar">
+            <div>
+              <div class="title">Add Expense</div>
+              <div class="sub">Messy input to structured case</div>
+            </div>
+            <span class="pill">Step 1-2</span>
+          </div>
+          <div class="content">
+            <div class="card">
+              <div class="card-title">Step 1: Messy-input reconstruction</div>
+              <div class="field"><div class="l">Messy note</div><div class="v">"Paid 5000 for dinner... P3 paid 1250 cash outside app, not confirmed"</div></div>
+              <div style="margin-top:8px;"><span class="btn">Extract into fields</span><span class="btn ghost">Sanitize</span></div>
+              <div class="banner" style="margin-top:8px;"><strong>Before/After preview:</strong> AI drafts fields + assumptions. Rules verify math.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Step 2: Basics (review/edit)</div>
+              <div class="field"><div class="l">Group type</div><div class="v">Trip &#9662;</div></div>
+              <div class="field"><div class="l">Expense description</div><div class="v">Dinner at restaurant</div></div>
+              <div class="field"><div class="l">Total amount (INR)</div><div class="v">5000</div></div>
+              <div class="field"><div class="l">Participants / Date</div><div class="v">4 people &#8226; 2026-12-25</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Step 2: Payment & shares</div>
+              <div class="field"><div class="l">Who paid initially</div><div class="v">Me &#9662;</div></div>
+              <div class="field"><div class="l">Individual shares</div><div class="v">Me: 1250<br>P2: 1250<br>P3: 1250<br>P4: 1250</div></div>
+              <div class="field"><div class="l">External payment made?</div><div class="v">Yes &#9662;</div></div>
+              <div class="field"><div class="l">Current payment status</div><div class="v">Partially settled &#9662;</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">7-day tracker + validator</div>
+              <div class="kpi-grid">
+                <div class="kpi"><div class="l">Days left to day 7</div><div class="v">7</div></div>
+                <div class="kpi"><div class="l">Shares sum</div><div class="v" style="font-size:16px;">Rs. 5,000</div></div>
+              </div>
+              <div class="warn" style="margin-top:8px;">Validator: External payment reported but not confirmed/recorded.</div>
+              <div style="margin-top:8px;"><span class="btn">Analyze expense</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3 -->
+      <div class="device-col">
+        <div class="device-label">Screen 3 <span>AI Expense Analysis</span></div>
+        <div class="phone">
+          <div class="status-bar"><span>9:41</span><div class="notch"></div><span>5G &#8226; 100%</span></div>
+          <div class="app-bar">
+            <div>
+              <div class="title">AI Expense Analysis</div>
+              <div class="sub">Explainable, rule-verified</div>
+            </div>
+            <span class="pill">Needs review</span>
+          </div>
+          <div class="content">
+            <div class="danger"><strong>Can this be marked settled now?</strong> No - Confirmation of external payment (amount and who it was for).</div>
+
+            <div class="card">
+              <div class="card-title">One unresolved thing (focus mode)</div>
+              <div class="banner"><strong>Top blocker:</strong> Missing confirmation<br><strong>Why it matters:</strong> Confirmation of external payment (amount and who it was for).<br><strong>One next action:</strong> Confirm the external payment yourself and record it (no one is contacted).</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Blocker graph</div>
+              <div class="chips"><span class="chip">Missing confirmation</span><span class="chip">Cannot count as settled</span><span class="chip">Cannot mark settled yet</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Confidence / reason codes</div>
+              <div style="font-size:12px;margin-bottom:8px;">Confidence: <strong>0.61</strong> (rule-verified math + AI-assisted explanation)</div>
+              <div class="chips"><span class="chip">SHARE_MISMATCH</span><span class="chip">EXTERNAL_UNCONFIRMED</span><span class="chip">MISSING_STATUS</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">What AI assumed / discrepancies</div>
+              <div class="field"><div class="l">Assumptions</div><div class="v" style="font-weight:500;">Unconfirmed items treated as unknown. External payments count only when confirmed and recorded by you.</div></div>
+              <div class="field"><div class="l">Discrepancies / evidence</div><div class="v" style="font-weight:500;">External payment reported but not confirmed/recorded.<br>Contradiction: marked settled while external payment is unconfirmed.</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Participant status matrix</div>
+              <table style="width:100%;border-collapse:collapse;font-size:11px;">
+                <tr><th style="text-align:left;border-bottom:1px solid var(--line);padding:4px;">Participant</th><th style="text-align:left;border-bottom:1px solid var(--line);padding:4px;">Share</th><th style="text-align:left;border-bottom:1px solid var(--line);padding:4px;">Status</th></tr>
+                <tr><td style="padding:4px;">Me</td><td style="padding:4px;">Rs. 1,250</td><td style="padding:4px;">unknown</td></tr>
+                <tr><td style="padding:4px;">Participant 2</td><td style="padding:4px;">Rs. 1,250</td><td style="padding:4px;">unknown</td></tr>
+                <tr><td style="padding:4px;">Participant 3</td><td style="padding:4px;">Rs. 1,250</td><td style="padding:4px;">unknown</td></tr>
+                <tr><td style="padding:4px;">Participant 4</td><td style="padding:4px;">Rs. 1,250</td><td style="padding:4px;">unknown</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4 -->
+      <div class="device-col">
+        <div class="device-label">Screen 4 <span>Settlement Summary</span></div>
+        <div class="phone">
+          <div class="status-bar"><span>9:41</span><div class="notch"></div><span>5G &#8226; 100%</span></div>
+          <div class="app-bar">
+            <div>
+              <div class="title">Settlement Summary</div>
+              <div class="sub">Safe next step, no actions taken</div>
+            </div>
+            <span class="pill">Local only</span>
+          </div>
+          <div class="content">
+            <div class="card">
+              <div class="card-title">Next best action</div>
+              <div class="banner"><strong>Confirm the external payment yourself and record it</strong> (no one is contacted).</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">7-day personal plan</div>
+              <div class="field"><div class="l">Day 1</div><div class="v" style="font-weight:500;">Confirm total and participant shares add up (Rs. 5,000).</div></div>
+              <div class="field"><div class="l">Day 2</div><div class="v" style="font-weight:500;">Confirm reported external payment and record it yourself if verified.</div></div>
+              <div class="field"><div class="l">Day 3</div><div class="v" style="font-weight:500;">Record your own share/payment if confirmed.</div></div>
+              <div class="field"><div class="l">Day 7</div><div class="v" style="font-weight:500;">Mark settled only if every share is paid or recorded.</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Readiness checklist</div>
+              <div class="field"><div class="v" style="font-weight:500;">Shares match total</div></div>
+              <div class="field"><div class="v" style="font-weight:500;">&#10060; No pending confirmations</div></div>
+              <div class="field"><div class="v" style="font-weight:500;">&#10060; All recorded/settled</div></div>
+              <div class="field"><div class="v" style="font-weight:500;">&#9989; Within 7 days</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">What changed? simulation</div>
+              <div class="field"><div class="l">Amount to mark confirmed (Rs.)</div><div class="v">1250</div></div>
+              <div class="field"><div class="l">My share amount (Rs.)</div><div class="v">1250</div></div>
+              <div class="banner" style="margin-top:8px;">Simulation result: outstanding updates after user-confirmed entries.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Audit trail / closure</div>
+              <div class="field"><div class="v" style="font-weight:500;">2026-12-25 - Analyzed</div></div>
+              <div style="margin-top:8px;"><span class="btn ghost">Download receipt/report</span><span class="btn ghost">Mark as settled</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;color:var(--muted);font-size:13px;">
+      <strong>Scope notes:</strong> No automatic actions, no messages sent, no money moved, no UPI/payment changes, no reminders/nudges, no incentives. User-provided input only.
+    </div>
+  </div>
+</body>
+</html>
