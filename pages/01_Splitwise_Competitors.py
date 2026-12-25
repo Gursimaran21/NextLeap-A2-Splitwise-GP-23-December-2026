@@ -9,6 +9,18 @@ st.info(
     "Market claims are directional (based on 2026 public comparisons, many published by competing apps) — verify on Play Store/App Store before citing in the final deck."
 )
 
+
+st.subheader("Splitwise (from splitwise.com)")
+st.caption("Source: https://www.splitwise.com/ (public homepage)")
+st.markdown("""
+**Content included (from the Splitwise homepage):**
+
+- **Positioning:** “Less stress when sharing expenses” (housemates, trips, groups, friends, family, partners)
+- **Core value prop:** track shared expenses/balances, see who owes who, settle up; free for iPhone, Android, and web
+- **Key capabilities:** Track balances, Organize expenses, Add expenses easily, Pay friends back (record cash/online payment)
+- **Core features:** groups/friends, equal/unequal/%/shares splits, total balances, simplify debts, recurring expenses, offline mode, cloud sync, spending totals, categories, 7+ languages, 100+ currencies, payment integrations
+- **Pro features:** receipt scanning, itemization, charts/graphs, currency conversion, expense search, default splits, ad-free, early access
+""")
 st.subheader("1) Direct group-expense / bill-splitting apps")
 competitors = pd.DataFrame([
     {"competitor": "Tricount", "category": "Global / trips", "positioning": "Free, no ads, unlimited expenses; share-by-link groups; multi-currency", "threat_to_Splitwise": "Removes 'everyone must install an app' barrier; strong for one-off trips"},

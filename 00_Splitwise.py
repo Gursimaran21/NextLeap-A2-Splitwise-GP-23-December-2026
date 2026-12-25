@@ -1,34 +1,436 @@
+import base64
+from pathlib import Path
+
 import streamlit as st
 
-st.title("Splitwise")
-st.caption("NextLeap PMF | Product: Splitwise (India) | Metric: % shared expenses fully settled within 7 days of being added")
+_icon = Path(__file__).resolve().parent / "assets" / "splitwise-image-3.jpg"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f'''
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/jpeg;base64,{_b64}" alt="Splitwise icon" style="width:56px;height:56px;object-fit:contain;border-radius:8px;" />
+  <h1 style="color:#1CC29F;margin:0;">Splitwise</h1>
+</div>
+''',
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;">Splitwise</h1>', unsafe_allow_html=True)
+st.caption("Splitwise helps people track shared expenses and balances with housemates, trips, groups, friends, and family - making it easier to see who owes who and settle up.")
+
+st.markdown('<h2 style="color:#1CC29F;margin-bottom:4px;">About Splitwise</h2>', unsafe_allow_html=True)
+st.markdown(
+    '<div style="color:#2F5E57;font-size:15px;line-height:1.7;margin-bottom:14px;">Splitwise is a shared-expense app that helps people split bills, track balances, and settle up with less stress across trips, homes, and everyday groups.</div>',
+    unsafe_allow_html=True,
+)
+about_points = [
+    ("What it is", "Splitwise is a Providence, RI-based company that makes it easy to split bills with friends and family.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("What it organizes", "Shared expenses and IOUs in one place so everyone can see who they owe.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h9" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Everyday use cases", "Sharing a ski vacation, splitting rent with roommates, or paying someone back for lunch.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 10l5-5 5 5" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="M9 10v7h6v-7" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Access anywhere", "Data is stored in the cloud and accessible on iPhone, Android, or computer.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 17h8a4 4 0 0 0 0-8 5 5 0 0 0-9.7 1.5A3.5 3.5 0 0 0 8 17Z" stroke="#1CC29F" stroke-width="1.8"/></svg>'''),
+    ("Fairness focus", "Beyond helping people honor debts, Splitwise provides mediation advice about fairness issues through “fairness calculators” (crowdsourced data turned into a neutral fairness opinion).", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M7 7h10" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="m6 7-2 4h4L6 7Zm12 0-2 4h4l-2-4Z" stroke="#127A63" stroke-width="1.6" stroke-linejoin="round"/></svg>'''),
+]
+def _about_card(title, desc, icon, min_h):
+    return f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:{min_h}px;margin-bottom:12px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">{icon}</div>
+  <div style="font-weight:700;color:#127A63;font-size:15px;margin-bottom:6px;">{title}</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>'''
+cols = st.columns(3)
+for col, (title, desc, icon) in zip(cols, about_points[:3]):
+    with col:
+        st.markdown(_about_card(title, desc, icon, 170), unsafe_allow_html=True)
+cols2 = st.columns(2)
+for col, (title, desc, icon) in zip(cols2, about_points[3:]):
+    with col:
+        st.markdown(_about_card(title, desc, icon, 150), unsafe_allow_html=True)
 
 st.markdown(
-    """
-## What this app contains
-
-1. **Splitwise Competitors** — competitive landscape in India (direct apps, payment-app features, informal substitutes).
-2. **Discovery Engine** — analyze public feedback at scale, identify themes and opportunity areas.
-3. **Metric Decomposition** — break the business metric into product outcomes and behaviors.
-4. **User Research** — capture primary research and synthesis.
-5. **Problem Definition** — define target segment, root cause, and problem statement.
-6. **About Settle Smart** — product overview, input→output flow, AI rationale, and constraints.
-7. **Settle Smart (MVP)** — AI-native workflow that helps a user move a real shared expense toward settlement.
-8. **User Testing** — document tests with 3+ target users.
-9. **Success Metrics** — success metrics, guardrails, and measurement plan.
-10. **Risks & Mitigation** — risks and mitigation plan.
-11. **AI Evidence Log** — sources, golden set, agreement, failures, rejected/corrected AI outputs.
-
-## Project constraints
-- No automated reminders/nudges to people who owe money.
-- No monetary incentives, rewards, or gamification.
-- No changes to payments/UPI.
-- MVP does **not** move money, hold payment credentials, or contact anyone on a user's behalf.
-- Uses only user-provided/publicly accessible information.
-
-## Safety / privacy
-Do not enter UPI IDs, bank details, payment screenshots, phone numbers, or names of people in respondents' groups.
-"""
+    '''
+<div style="background:linear-gradient(135deg,#1CC29F 0%,#17A887 100%);color:#fff;border-radius:16px;padding:18px 20px;margin:0 0 14px 0;">
+  <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;opacity:0.95;margin-bottom:6px;">POSITIONING</div>
+  <div style="font-size:24px;font-weight:800;line-height:1.3;">Less stress when sharing expenses</div>
+  <div style="margin-top:8px;font-size:14px;opacity:0.95;">For housemates, trips, groups, friends, family, and partners.</div>
+</div>
+''',
+    unsafe_allow_html=True,
 )
 
-st.info("Use the top navigation to open each section.")
+c1, c2 = st.columns(2)
+with c1:
+    st.markdown(
+        '''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:180px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 14.8 8.2 20 9l-4 4 1 6-5-2.8L7 19l1-6-4-4 5.2-.8L12 3Z" stroke="#1CC29F" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  </div>
+  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">Core value prop</div>
+  <div style="color:#2F5E57;font-size:14px;line-height:1.7;">
+    Track shared expenses/balances, see who owes who, and settle up.
+    <br><br><strong>Platforms:</strong> Free for iPhone, Android, and web.
+  </div>
+</div>
+''',
+        unsafe_allow_html=True,
+    )
+with c2:
+    st.markdown(
+        '''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:180px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12h11" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="m12 8 4 4-4 4" stroke="#127A63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 7v10" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </div>
+  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">How it helps</div>
+  <div style="color:#2F5E57;font-size:14px;line-height:1.7;">
+    Add expenses quickly before you forget who paid, keep balances updated, and settle up by recording cash or online payments.
+  </div>
+</div>
+''',
+        unsafe_allow_html=True,
+    )
+
+st.markdown('<div style="height:10px;"></div>', unsafe_allow_html=True)
+k1, k2, k3, k4 = st.columns(4)
+icons = {
+    "Track balances": '''<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7.5h10a2.5 2.5 0 0 1 0 5H7" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 10 6 12.5 8.5 15" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16.5H10a2.5 2.5 0 0 1 0-5h7" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/><path d="M15.5 9 18 11.5 15.5 14" stroke="#127A63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>''',
+    "Organize expenses": '''<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h10M7 12h10M7 17h6" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.5" cy="7" r="1" fill="#127A63"/><circle cx="4.5" cy="12" r="1" fill="#127A63"/><circle cx="4.5" cy="17" r="1" fill="#127A63"/></svg>''',
+    "Add expenses easily": '''<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/></svg>''',
+    "Pay friends back": '''<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3V7Z" stroke="#1CC29F" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 10h1.5A1.5 1.5 0 0 1 21 11.5v1A1.5 1.5 0 0 1 19.5 14H18" stroke="#127A63" stroke-width="1.8"/><circle cx="10" cy="12" r="2" stroke="#127A63" stroke-width="1.8"/></svg>''',
+}
+for col, title, desc in [
+    (k1, "Track balances", "Keep track of shared expenses, balances, and who owes who."),
+    (k2, "Organize expenses", "Split expenses with any group (trips, housemates, friends, family)."),
+    (k3, "Add expenses easily", "Quickly add expenses on the go before you forget who paid."),
+    (k4, "Pay friends back", "Settle up with a friend and record any cash or online payment."),
+]:
+    with col:
+        st.markdown(f'''
+<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:150px;margin-bottom:12px;">
+  <div style="width:38px;height:38px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">{icons[title]}</div>
+  <div style="font-weight:700;color:#127A63;margin-bottom:6px;font-size:14px;">{title}</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>''', unsafe_allow_html=True)
+
+f1, f2 = st.columns(2)
+with f1:
+    st.markdown(
+        '''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:230px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 6h14M5 12h14M5 18h14" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="M9 6v12" stroke="#127A63" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">Core features</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.8;">
+    Groups/friends, equal/unequal/%/shares splits, total balances, simplify debts, recurring expenses, offline mode, cloud sync, spending totals, categories, 7+ languages, 100+ currencies, payment integrations.
+  </div>
+</div>
+''',
+        unsafe_allow_html=True,
+    )
+with f2:
+    st.markdown(
+        '''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:230px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 18.3 8 12.7 4 8.8 9.5 8 12 3Z" stroke="#1CC29F" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  </div>
+  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">Splitwise Pro (premium)</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.8;">
+    Receipt scanning, itemization, charts/graphs, currency conversion, expense search, default splits, ad-free experience, and early access to new features.
+  </div>
+</div>
+''',
+        unsafe_allow_html=True,
+    )
+
+st.markdown('<div style="height:10px;"></div>', unsafe_allow_html=True)
+d1, d2, d3 = st.columns(3)
+details = [
+    (d1, "Common use cases", "Trips, housemates/shared rent & bills, couples/partners, friends, and family groups.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="#1CC29F" stroke-width="1.8"/><circle cx="9" cy="7" r="3" stroke="#127A63" stroke-width="1.8"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    (d2, "Group flexibility", "Supports both one-off and ongoing groups (e.g., trips, recurring household expenses).", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h6v6H4V7Zm10 0h6v6h-6V7ZM9 17h6v3H9v-3Z" stroke="#1CC29F" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 10h4M12 13v4" stroke="#127A63" stroke-width="1.6" stroke-linecap="round"/></svg>'''),
+    (d3, "Why users value it", "Reduces awkwardness around money, useful for group trips/roommates/loans, and helps manage balances clearly.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z" stroke="#1CC29F" stroke-width="1.8" stroke-linejoin="round"/></svg>'''),
+]
+for col, title, desc, icon in details:
+    with col:
+        st.markdown(f'''
+<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:150px;margin-bottom:12px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#FFFFFF;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">{icon}</div>
+  <div style="font-weight:700;color:#127A63;margin-bottom:6px;font-size:14px;">{title}</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>''', unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise Values</h2>', unsafe_allow_html=True)
+values = [
+    ("Casual, even silly", "vs. formal & hierarchical", "A fun environment supports creativity, individual expression, and humility.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><path d="M8.5 14s1.3 2 3.5 2 3.5-2 3.5-2" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="10" r="1" fill="#127A63"/><circle cx="15" cy="10" r="1" fill="#127A63"/></svg>'''),
+    ("Open and inclusive", "vs. exclusive or elite", "Everyone on our team has a voice in the choices we make. We welcome coworkers outside of our pre-existing social and professional networks.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="#1CC29F" stroke-width="1.8"/><circle cx="9" cy="7" r="3" stroke="#127A63" stroke-width="1.8"/><path d="M20 8v6M17 11h6" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Mission first", "vs. transactional, short-term", "Helping reduce awkward conversations and strengthen relationships is our priority.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#127A63" stroke-width="1.8"/><circle cx="12" cy="12" r="1" fill="#127A63"/></svg>'''),
+    ("Practice kindness", "vs. blunt, rude", "A psychologically safe environment helps us do our best work.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z" stroke="#1CC29F" stroke-width="1.8" stroke-linejoin="round"/></svg>'''),
+    ("Address root causes", "vs. assign blame", "Mistakes happen. We focus on building resilient systems to prevent them.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M4.2 7.2l2.1 2.1M17.7 14.7l2.1 2.1M3 12h3M18 12h3M4.2 16.8l2.1-2.1M17.7 9.3l2.1-2.1" stroke="#1CC29F" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="#127A63" stroke-width="1.8"/></svg>'''),
+    ("Science, not sales", "vs. persuasion or pitching", "A factual, neutral point-of-view is the best way to start a conversation.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v5l-4 7a3 3 0 0 0 2.6 4.5h6.8A3 3 0 0 0 18 15l-4-7V3" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="M8 14h8" stroke="#127A63" stroke-width="1.6"/></svg>'''),
+    ("Stay iterative", "vs. get it right the first time", "We learn best by seeing our product in action.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4v5h.6M20 20v-5h-.6" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/><path d="M20 9a8 8 0 0 0-13.7-4.7L4 9m0 6a8 8 0 0 0 13.7 4.7L20 15" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Show, don't tell", "vs. follow orders", "The real values are the ones we show, not aspirational ones.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-5 10-5 10 5 10 5-3.5 5-10 5S2 12 2 12Z" stroke="#1CC29F" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" stroke="#127A63" stroke-width="1.8"/></svg>'''),
+]
+for i in range(0, len(values), 2):
+    cols = st.columns(2)
+    for col, (title, vs, desc, icon) in zip(cols, values[i:i+2]):
+        with col:
+            st.markdown(
+                f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:160px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;">{icon}</div>
+      <div style="font-weight:700;color:#127A63;font-size:15px;line-height:1.4;">{title}</div>
+    </div>
+    <div style="background:#FFF1F0;color:#8A1F1F;border:1px solid #F2D7D5;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap;">{vs}</div>
+  </div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>
+''',
+                unsafe_allow_html=True,
+            )
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise Business</h2>', unsafe_allow_html=True)
+biz = [
+    ("What it is", "Splitwise is a Providence, RI-based company that makes it easy to split bills with friends and family. It organizes shared expenses and IOUs in one place so everyone can see who they owe."),
+    ("Core problem it solves", "Reduces stress and awkwardness around shared money in relationships (trips, roommates, partners, friends, family)."),
+    ("Product", "Shared-expense tracking app/web product for adding expenses, tracking balances, splitting costs (equal/unequal/%/shares), simplifying debts, and recording settlements (cash/online payment)."),
+    ("Target users / use cases", "Housemates, trips/groups, couples, friends, and family; one-off and recurring shared expenses (rent, travel, meals, etc.)."),
+    ("Platforms & access", "iPhone, Android, and web; cloud-synced access across devices."),
+    ("Business model (freemium)", "Free core product + Splitwise Pro paid subscription for advanced features."),
+    ("Monetization / Pro value", "Unlimited expenses, transaction import (US), currency conversion, charts/graphs, receipt scanning, itemization, expense search, default split settings, early access to new features, and ad-free experience."),
+    ("Differentiation / trust angle", "Focus on fairness and relationship-friendly money management (including fairness calculators mentioned on the About page)."),
+    ("Mission", "Remove the stress and awkwardness that money places on our most important relationships."),
+]
+icons = {
+    "What it is":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='8' stroke='#1CC29F' stroke-width='1.8'/><path d='M12 7v5l3 2' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Core problem it solves":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z' stroke='#1CC29F' stroke-width='1.8'/></svg>",
+    "Product":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='16' rx='2' stroke='#1CC29F' stroke-width='1.8'/><path d='M7 8h10M7 12h6' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Target users / use cases":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' stroke='#1CC29F' stroke-width='1.8'/><circle cx='9' cy='7' r='3' stroke='#127A63' stroke-width='1.8'/></svg>",
+    "Platforms & access":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='12' rx='2' stroke='#1CC29F' stroke-width='1.8'/><path d='M8 20h8' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Business model (freemium)":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Monetization / Pro value":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='m12 3 2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 18.3 8 12.7 4 8.8 9.5 8 12 3Z' stroke='#1CC29F' stroke-width='1.7' stroke-linejoin='round'/></svg>",
+    "Differentiation / trust angle":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 3 19 6v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3Z' stroke='#1CC29F' stroke-width='1.8'/><path d='m9 12 2 2 4-5' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Mission":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='8' stroke='#1CC29F' stroke-width='1.8'/><circle cx='12' cy='12' r='3' stroke='#127A63' stroke-width='1.8'/><circle cx='12' cy='12' r='1' fill='#127A63'/></svg>",
+}
+for i in range(0, len(biz), 3):
+    cols = st.columns(3)
+    for col, (title, desc) in zip(cols, biz[i:i+3]):
+        with col:
+            st.markdown(f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;margin-bottom:12px;">
+  <div style="width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">{icons[title]}</div>
+  <div style="font-weight:700;color:#127A63;font-size:14px;margin-bottom:6px;">{title}</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>''', unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise Services</h2>', unsafe_allow_html=True)
+services = [
+    ("Shared expense tracking", "Add and track shared expenses for trips, housemates, friends, family, and groups."),
+    ("Balance tracking", "Shows who owes who and total balances across people and groups."),
+    ("Expense splitting", "Split bills equally/unequally, by percentage or shares."),
+    ("Group organization", "Create groups for ongoing or one-off expenses; simplify debts; support recurring expenses."),
+    ("Settle up / payment recording", "Record cash or online payments when settling with friends (payment integrations supported)."),
+    ("Convenience features", "Quick expense entry, offline mode, cloud sync, spending totals/categories, 7+ languages, and 100+ currencies."),
+    ("Splitwise Pro (paid services/features)", "Receipt scanning, itemization, currency conversion, charts/graphs, expense search, default split settings, transaction import (US), early access to features, ad-free experience."),
+]
+svc_icons = {
+    "Shared expense tracking":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M4 7h16M4 12h16M4 17h10' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Balance tracking":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M4 7.5h10a2.5 2.5 0 0 1 0 5H7' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/><path d='M20 16.5H10a2.5 2.5 0 0 1 0-5h7' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Expense splitting":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><circle cx='8' cy='8' r='3' stroke='#1CC29F' stroke-width='1.8'/><circle cx='16' cy='16' r='3' stroke='#127A63' stroke-width='1.8'/><path d='M7 17 17 7' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    "Group organization":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' stroke='#1CC29F' stroke-width='1.8'/><circle cx='9' cy='7' r='3' stroke='#127A63' stroke-width='1.8'/></svg>",
+    "Settle up / payment recording":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M3 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3V7Z' stroke='#1CC29F' stroke-width='1.8'/><circle cx='10' cy='12' r='2' stroke='#127A63' stroke-width='1.8'/></svg>",
+    "Convenience features":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M13 2 4 14h7l-1 8 10-12h-7l0 0Z' stroke='#1CC29F' stroke-width='1.8' stroke-linejoin='round'/></svg>",
+    "Splitwise Pro (paid services/features)":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='m12 3 2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 18.3 8 12.7 4 8.8 9.5 8 12 3Z' stroke='#1CC29F' stroke-width='1.7' stroke-linejoin='round'/></svg>",
+}
+for i in range(0, len(services), 2):
+    cols = st.columns(2)
+    for col, (title, desc) in zip(cols, services[i:i+2]):
+        with col:
+            st.markdown(f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:130px;margin-bottom:12px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <div style="width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;">{svc_icons[title]}</div>
+    <div style="font-weight:700;color:#127A63;font-size:15px;">{title}</div>
+  </div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>''', unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">How Splitwise Works?</h2>', unsafe_allow_html=True)
+steps = [
+    ("Create a group or add friends", "Set up a group for a trip, housemates, couple, or any shared expense (or add friends directly).", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="#1CC29F" stroke-width="1.8"/><circle cx="9" cy="7" r="3" stroke="#127A63" stroke-width="1.8"/><path d="M19 8v6M16 11h6" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Add expenses as they happen", "Enter who paid, the amount, and what it was for. You can add expenses quickly on the go.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Choose how to split the bill", "Split equally, unequally, by percentage, or by shares (depending on the situation).", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="7" r="2.5" stroke="#1CC29F" stroke-width="1.8"/><circle cx="17" cy="17" r="2.5" stroke="#127A63" stroke-width="1.8"/><path d="M6 18 18 6" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Splitwise tracks balances automatically", "It calculates totals and shows who owes who, so everyone can see the running balance.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7 16V9m5 7V5m5 11v-7" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Settle up", "When someone pays back, record a cash or online payment in Splitwise to mark balances as settled.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3V7Z" stroke="#1CC29F" stroke-width="1.8"/><circle cx="10" cy="12" r="2" stroke="#127A63" stroke-width="1.8"/></svg>'''),
+    ("Keep things organized over time", "Use groups, recurring expenses, categories, and multi-currency support (useful for trips) to keep shared finances clear.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3M4 9h16M6 7h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+]
+cols = st.columns(3)
+for col, (title, desc, icon) in zip(cols, steps[:3]):
+    with col:
+        st.markdown(f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;margin-bottom:12px;">
+  <div style="width:38px;height:38px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">{icon}</div>
+  <div style="font-weight:700;color:#127A63;font-size:15px;margin-bottom:6px;">{title}</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>''', unsafe_allow_html=True)
+cols2 = st.columns(3)
+for col, (title, desc, icon) in zip(cols2, steps[3:]):
+    with col:
+        st.markdown(f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;margin-bottom:12px;">
+  <div style="width:38px;height:38px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">{icon}</div>
+  <div style="font-weight:700;color:#127A63;font-size:15px;margin-bottom:6px;">{title}</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>''', unsafe_allow_html=True)
+st.markdown(
+    '''
+<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;margin-top:2px;color:#127A63;font-size:14px;line-height:1.7;">
+  <strong>In short:</strong> Add expense → split it → Splitwise calculates balances → settle up and record payment.
+</div>
+''',
+    unsafe_allow_html=True,
+)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise Translate / Language Support</h2>', unsafe_allow_html=True)
+l1, l2, l3 = st.columns(3)
+with l1:
+    st.markdown('''
+<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;margin-bottom:12px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#FFFFFF;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><path d="M2 12h20M12 2c2.5 2.8 4 6.2 4 10s-1.5 7.2-4 10c-2.5-2.8-4-6.2-4-10s1.5-7.2 4-10Z" stroke="#127A63" stroke-width="1.5"/></svg>
+  </div>
+  <div style="font-weight:700;color:#127A63;font-size:15px;margin-bottom:6px;">Language availability</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Splitwise supports <strong>7+ languages</strong> (per the public homepage).</div>
+</div>''', unsafe_allow_html=True)
+with l2:
+    st.markdown('''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;margin-bottom:12px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="#1CC29F" stroke-width="1.8"/><circle cx="9" cy="7" r="3" stroke="#127A63" stroke-width="1.8"/><path d="M20 8v6M17 11h6" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </div>
+  <div style="font-weight:700;color:#127A63;font-size:15px;margin-bottom:6px;">Why it matters</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Makes it easier for users in different regions to track shared expenses and settle up in a familiar language, especially in mixed groups.</div>
+</div>''', unsafe_allow_html=True)
+with l3:
+    st.markdown('''
+<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:14px;padding:16px;min-height:170px;margin-bottom:12px;">
+  <div style="width:36px;height:36px;border-radius:10px;background:#FFF7D6;border:1px solid #F1E7B8;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 2" stroke="#A07A00" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="#C9A227" stroke-width="1.8"/></svg>
+  </div>
+  <div style="font-weight:700;color:#6A5A1F;font-size:15px;margin-bottom:6px;">Verification note</div>
+  <div style="color:#6A5A1F;font-size:13px;line-height:1.7;">The homepage does not list exact language names. Verify the full list from App Store / Google Play or in-app settings before publishing.</div>
+</div>''', unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">More Splitwise Angles to Explore</h2>', unsafe_allow_html=True)
+ideas = [
+    ("Splitwise in India (context)", "Common use cases (flatmates, trips, office lunches), UPI/cash settlement behavior, and where friction happens before “settled”.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1CC29F" stroke-width="1.6"/><path d="M12 3v18" stroke="#127A63" stroke-width="1.2"/></svg>'''),
+    ("Key features explained", "Short cards for Simplify debts, Recurring expenses, Multi-currency, Groups, Offline mode (what each means in plain language).", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 6h14M5 12h14M5 18h9" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
+    ("Splitwise Pro plans/pricing (public)", "Free vs Pro comparison (only verified public details) and who Pro is for.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 18.3 8 12.7 4 8.8 9.5 8 12 3Z" stroke="#1CC29F" stroke-width="1.7"/></svg>'''),
+    ("Fairness Calculators", "What they are (from Splitwise About page) and how they support fairness in shared expenses.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M7 7h10" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="m6 7-2 4h4L6 7Zm12 0-2 4h4l-2-4Z" stroke="#127A63" stroke-width="1.6"/></svg>'''),
+    ("Trust, privacy & security (public-safe)", "Account/security basics, cloud sync, and a note to avoid sensitive personal/payment data in project artifacts.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3Z" stroke="#1CC29F" stroke-width="1.8"/></svg>'''),
+    ("Limitations / gaps related to your metric", "Where users still get stuck before settling within 7 days (unclear splits, unrecorded outside payments, missing confirmations, awkward follow-ups) to motivate Settle Smart.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/><path d="M10.3 4.5l-7 12A2 2 0 0 0 5 19.5h14a2 2 0 0 0 1.7-3l-7-12a2 2 0 0 0-3.4 0Z" stroke="#1CC29F" stroke-width="1.8"/></svg>'''),
+    ("Splitwise vs Settle Smart", "“Splitwise tracks/splits; Settle Smart helps the user resolve ambiguity and plan settlement” (clear boundary).", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'''),
+    ("FAQ (from Splitwise Help Center)", "A few common questions (balances, groups, settle up, Pro) with source links.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><path d="M9.5 9a2.8 2.8 0 0 1 5 1.7c0 1.8-2 2.2-2 4" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r=".8" fill="#127A63"/></svg>'''),
+    ("Social proof / credibility", "Short press/testimonial highlights already shown on Splitwise homepage (with source).", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 9V5a3 3 0 0 0-3-3l-1 7-3 4v8h9a2 2 0 0 0 2-1.7l1-7a2 2 0 0 0-2-2.3H14Z" stroke="#1CC29F" stroke-width="1.7"/></svg>'''),
+    ("Glossary", "Quick terms: IOU, settle up, simplify debts, recurring expense, split by shares/%.", '''<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4Z" stroke="#1CC29F" stroke-width="1.8"/><path d="M8 8h7M8 12h6" stroke="#127A63" stroke-width="1.6" stroke-linecap="round"/></svg>'''),
+]
+for i in range(0, len(ideas), 2):
+    cols = st.columns(2)
+    for col, (title, desc, icon) in zip(cols, ideas[i:i+2]):
+        with col:
+            st.markdown(f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:120px;margin-bottom:12px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <div style="width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #CFEFE5;display:flex;align-items:center;justify-content:center;">{icon}</div>
+    <div style="font-weight:700;color:#127A63;font-size:14px;">{title}</div>
+  </div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>''', unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise vs Settle Smart</h2>', unsafe_allow_html=True)
+rows = [
+    ("Primary role", "Track shared expenses, split bills, show balances, and help record settlements.", "Help a user understand one shared expense and plan how to fully settle it within 7 days."),
+    ("Core job", "Ledger/splitting system (who owes who).", "Pre-settlement clarity workflow (is this actually ready to settle?)."),
+    ("Input", "Expense details entered into Splitwise (amount, payer, participants, splits, payments).", "User-provided expense context + optional messy notes (role labels only)."),
+    ("AI role", "Not the core workflow in this project context.", "AI-native: parses messy context, checks math/consistency, flags ambiguity, suggests user-only next steps."),
+    ("Handles messy cases", "Tracks what is entered; ambiguity can remain if records are unclear.", "Explicitly flags math mismatches, missing confirmations, disputes, and unrecorded outside payments."),
+    ("Output", "Balances, expense history, split details, settlement records.", "Plain-language summary, trust checks, ambiguity flags, 7-day checklist, user-only actions, manual-copy drafts."),
+    ("Money movement", "Can support recording payments / payment integrations (product capability).", "Does not move money, hold payment credentials, or change UPI/payment flows."),
+    ("Contacting others", "User manages sharing/communication in normal product use.", "Does not contact anyone and does not send reminders/nudges automatically."),
+    ("User control", "User records/edits expenses and settlements.", "User verifies facts and decides actions; drafts are manual-copy only."),
+    ("Best for", "Ongoing shared-expense tracking across groups.", "Resolving confusion/blockers before marking an expense as fully settled."),
+]
+hdr1, hdr2 = st.columns(2)
+with hdr1:
+    st.markdown('<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;font-weight:800;color:#127A63;text-align:center;margin-bottom:8px;">Splitwise</div>', unsafe_allow_html=True)
+with hdr2:
+    st.markdown('<div style="background:#E8F8F2;border:1px solid #BFE8DB;border-radius:12px;padding:12px 14px;font-weight:800;color:#127A63;text-align:center;margin-bottom:8px;">Settle Smart</div>', unsafe_allow_html=True)
+for area, sw, ss in rows:
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown(f'''<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;min-height:96px;margin-bottom:10px;"><div style="font-size:11px;font-weight:700;color:#6B8F89;margin-bottom:4px;text-transform:uppercase;">{area}</div><div style="color:#2F5E57;font-size:13px;line-height:1.7;">{sw}</div></div>''', unsafe_allow_html=True)
+    with c2:
+        st.markdown(f'''<div style="background:#F7FFFC;border:1px solid #BFE8DB;border-radius:12px;padding:12px 14px;min-height:96px;margin-bottom:10px;"><div style="font-size:11px;font-weight:700;color:#1FAE8F;margin-bottom:4px;text-transform:uppercase;">{area}</div><div style="color:#2F5E57;font-size:13px;line-height:1.7;">{ss}</div></div>''', unsafe_allow_html=True)
+st.markdown(
+    '''
+<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;margin-top:4px;color:#127A63;font-size:14px;line-height:1.7;">
+  <strong>Boundary (simple):</strong> Splitwise is the system of record for shared expenses; Settle Smart is a user-side AI assistant for settlement clarity and next-step planning.
+</div>
+''',
+    unsafe_allow_html=True,
+)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Settle Smart - Features &amp; Categories</h2>', unsafe_allow_html=True)
+cats = [
+    ("Core Product Features", "Core", "#E8F8F2", "#127A63", [
+        "Expense context intake (amount, payer, participants/shares, status, goal).",
+        "Messy-notes input (role labels only: Me / Friend A / Friend B).",
+        "Settlement status view: ready to settle / needs review / blocked.",
+        "7-day settlement focus (within 7 days of being added).",
+    ], "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='16' rx='2' stroke='#1CC29F' stroke-width='1.8'/><path d='M7 8h10M7 12h6' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>"),
+    ("AI & Analysis Features", "AI", "#F7FAFF", "#3A6EA5", [
+        "Messy-input parsing into structured expense details.",
+        "Math/consistency checks (shares vs total, participant count).",
+        "Ambiguity detection (missing confirmation, dispute, unrecorded outside payment).",
+        "No-guessing behavior (labels assumptions, asks for verification).",
+    ], "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 3v3M12 18v3M4.2 7.2l2.1 2.1M17.7 14.7l2.1 2.1M3 12h3M18 12h3' stroke='#1CC29F' stroke-width='1.6' stroke-linecap='round'/><circle cx='12' cy='12' r='3' stroke='#127A63' stroke-width='1.8'/></svg>"),
+    ("Trust, Clarity & Decision Support", "Trust", "#FFFDF3", "#6A5A1F", [
+        "Plain-language summary (settled vs unclear).",
+        "Balance/split view based on provided split.",
+        "Trust checks before marking settled.",
+        "Missing-info questions for what still needs confirmation.",
+    ], "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 3 19 6v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3Z' stroke='#1CC29F' stroke-width='1.8'/><path d='m9 12 2 2 4-5' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>"),
+    ("Action & Planning Features", "Action", "#F3FBF8", "#127A63", [
+        "User-only next actions (verify, correct split, update record, etc.).",
+        "7-day personal checklist to move from unclear to ready to settle.",
+        "Manual-copy drafts for clarification/record updates (no auto-send).",
+    ], "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M9 11l2 2 4-5' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/><path d='M20 12a8 8 0 1 1-2.3-5.7' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>"),
+    ("Control & Status Tracking", "Control", "#FFFFFF", "#127A63", [
+        "User-controlled statuses: needs review / clarified / record updated / settled.",
+        "Audit-friendly case view for analysis and outcome review.",
+    ], "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M4 7h10M4 12h10M4 17h6' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/><circle cx='18' cy='17' r='3' stroke='#127A63' stroke-width='1.6'/></svg>"),
+    ("Safety & Guardrails (Hard Constraints)", "Guardrails", "#FFF8F7", "#8A1F1F", [
+        "No money movement and no payment credentials.",
+        "No contacting anyone on the user’s behalf.",
+        "No automated reminders/nudges to people who owe money.",
+        "No incentives/rewards/gamification; no UPI/payment flow changes.",
+        "Privacy boundary: no UPI IDs, bank details, screenshots, phone numbers, or real names.",
+    ], "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 3 19 6v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3Z' stroke='#C94A4A' stroke-width='1.8'/><path d='M9 9l6 6M15 9l-6 6' stroke='#8A1F1F' stroke-width='1.6' stroke-linecap='round'/></svg>"),
+]
+for i in range(0, len(cats), 3):
+    cols = st.columns(3)
+    for col, (title, badge, bg, accent, items, icon) in zip(cols, cats[i:i+3]):
+        with col:
+            lis = "".join([f"<li style='margin-bottom:6px;'>{it}</li>" for it in items])
+            st.markdown(f'''
+<div style="background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;min-height:300px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+    <div style="width:36px;height:36px;border-radius:10px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;">{icon}</div>
+    <div style="background:#FFFFFF;color:{accent};border:1px solid #D7EFE7;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;">{badge}</div>
+  </div>
+  <div style="font-weight:800;color:{accent};font-size:15px;line-height:1.35;margin-bottom:10px;">{title}</div>
+  <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.7;">{lis}</ul>
+</div>''', unsafe_allow_html=True)
