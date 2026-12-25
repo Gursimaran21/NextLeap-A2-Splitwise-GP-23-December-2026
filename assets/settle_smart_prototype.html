@@ -13,9 +13,12 @@
     .banner{background:var(--soft);border:1px solid #bfe8db;border-radius:10px;padding:10px 12px;margin:10px 0}
     .row{display:grid;gap:12px}.r4{grid-template-columns:repeat(4,1fr)}.r3{grid-template-columns:repeat(3,1fr)}.r2{grid-template-columns:repeat(2,1fr)}.r6{grid-template-columns:repeat(6,1fr)}
     .metric{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfc}.metric .l{font-size:12px;color:var(--muted)}.metric .v{font-size:24px;font-weight:700;margin-top:4px}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
-    .tab{border:1px solid #bfe8db;background:#fff;color:#128a71;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
-    .tab.active{background:var(--soft);box-shadow:inset 0 -3px 0 var(--accent)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:8px;background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px}
+    .tab{flex:1 1 220px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:#4F7A70;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;transition:all .15s ease;text-align:center}
+    .tab:hover{background:#E8F8F2;color:#128a71;border-color:#D7EFE7}
+    .tab.active{background:#1CC29F;color:#fff;border-color:#1CC29F;box-shadow:0 2px 8px rgba(28,194,159,.18)}
+    .tab .step{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:8px;font-size:11px;border-radius:999px;background:#DFF3EC;color:#128a71;font-weight:700}
+    .tab.active .step{background:rgba(255,255,255,.22);color:#fff}
     .btn{border:0;background:var(--accent);color:#fff;padding:9px 12px;border-radius:8px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
     .btn.ghost{background:#fff;color:#128a71;border:1px solid #bfe8db}.btn:disabled{opacity:.5;cursor:not-allowed}
     label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
@@ -55,10 +58,10 @@
   </div>
 
   <div class="tabs">
-    <button class="tab active" id="tabbtn-dashboard" onclick="showTab('dashboard')">1) Home Dashboard</button>
-    <button class="tab" id="tabbtn-add" onclick="showTab('add')">2) Add Expense Information</button>
-    <button class="tab" id="tabbtn-analysis" onclick="showTab('analysis')">3) AI Expense Analysis</button>
-    <button class="tab" id="tabbtn-summary" onclick="showTab('summary')">4) Settlement Summary</button>
+    <button class="tab active" id="tabbtn-dashboard" onclick="showTab('dashboard')"><span class="step">1</span>Home Dashboard</button>
+    <button class="tab" id="tabbtn-add" onclick="showTab('add')"><span class="step">2</span>Add Expense Information</button>
+    <button class="tab" id="tabbtn-analysis" onclick="showTab('analysis')"><span class="step">3</span>AI Expense Analysis</button>
+    <button class="tab" id="tabbtn-summary" onclick="showTab('summary')"><span class="step">4</span>Settlement Summary</button>
   </div>
 
   <!-- DASHBOARD -->
@@ -108,7 +111,7 @@
           </div>
         </div>
         <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
-        <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
+        <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn" style="background:var(--warn);border-color:#f2dea8;color:#7A4B00;">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
       </div>
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Metric Dashboard Panel</h3>
