@@ -109,15 +109,15 @@
       <div class="card">
         <h3 style="color:#1CC29F;">Manual Status Controls (user-only)</h3>
         <label>Select expense</label>
-        <select id="manageSelect"></select>
+        <select id="manageSelect" style="border-color:#1CC29F;"></select>
         <label>Set status</label>
-        <select id="manageStatus"><option>Not reviewed</option><option>Reviewed</option><option>Recorded my share/payment</option><option>Confirmed external payment</option><option>Settled</option></select>
-        <button class="btn ghost" onclick="applyManualStatus()">Apply status</button>
+        <select id="manageStatus" style="border-color:#1CC29F;"><option>Not reviewed</option><option>Reviewed</option><option>Recorded my share/payment</option><option>Confirmed external payment</option><option>Settled</option></select>
+        <div style="margin-top:10px;"><button class="btn ghost" onclick="applyManualStatus()">Apply status</button></div>
       </div>
       <div class="card">
         <h3 style="color:#1CC29F;">Expense Detail (Reopen) + Exports</h3>
         <label>Select expense to load</label>
-        <select id="detailSelect"></select>
+        <select id="detailSelect" style="border-color:#1CC29F;"></select>
         <div class="btns" style="margin-top:8px;">
           <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
         </div>
