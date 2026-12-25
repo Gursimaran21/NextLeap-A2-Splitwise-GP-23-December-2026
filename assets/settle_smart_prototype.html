@@ -1026,7 +1026,7 @@ Participant 4: 1250</textarea>
   <div id="tab-summary" class="hidden">
     <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h2 style="color:#1CC29F;">Settlement Summary</h2>
-      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No - analyze an expense first.</div>
+      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong style="color:#1CC29F;">Can this be marked settled now?</strong> No - analyze an expense first.</div>
       <div class="row r3">
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total expenses</div><div class="v" id="sTotal" style="color:#1CC29F;">Rs. 0</div></div>
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Amount already settled</div><div class="v" id="sSettled" style="color:#1CC29F;">Rs. 0</div></div>
@@ -1271,8 +1271,8 @@ Participant 4: 1250</textarea>
     document.getElementById('vShareSum').textContent = money(v.sum);
     document.getElementById('vDiff').textContent = money(Math.abs(v.total-v.sum));
     const box = document.getElementById('validatorBox');
-    if(v.issues.length===0){ box.className='ok'; box.textContent='[Low] Shares add up to the total and participant count matches.'; }
-    else { box.className = v.issues.some(i=>i.includes('sum to')||i.includes('missing a clear amount')||i.includes('No individual shares')) ? 'bad':'warn'; box.innerHTML='<strong>Validator / contradictions:</strong><ul>'+v.issues.map(i=>`<li>${i}</li>`).join('')+'</ul>'; }
+    if(v.issues.length===0){ box.className='ok'; box.style.color='#1CC29F'; box.textContent='[Low] Shares add up to the total and participant count matches.'; }
+    else { box.style.color=''; box.className = v.issues.some(i=>i.includes('sum to')||i.includes('missing a clear amount')||i.includes('No individual shares')) ? 'bad':'warn'; box.innerHTML='<strong>Validator / contradictions:</strong><ul>'+v.issues.map(i=>`<li>${i}</li>`).join('')+'</ul>'; }
     // inline validation
     const ia=document.getElementById('inlineAmount'); if(ia){ if(v.total<=0){ ia.className='small'; ia.style.color='#a33'; ia.textContent='Amount must be greater than 0.';} else { ia.className='small'; ia.style.color='#2f6b57'; ia.textContent='Looks good.'; } }
     const ic=document.getElementById('inlineCount'); if(ic){ const n=Number(document.getElementById('participantCount').value||0); const lines=(document.getElementById('shares').value||'').split(/\n/).filter(x=>x.trim()).length; if(n!==lines){ ic.className='small'; ic.style.color='#a33'; ic.textContent=`Participant count (${n}) and share lines (${lines}) should match.`;} else { ic.className='small'; ic.style.color='#2f6b57'; ic.textContent='Count matches share lines.'; } }
@@ -1614,7 +1614,7 @@ Participant 4: 1250</textarea>
     const canSettle = out.settlement_readiness==='ready' && Number(out.outstanding_amount)===0;
     document.getElementById('safeBadge').className = canSettle ? 'ok':'bad';
     document.getElementById('safeBadge').innerHTML = canSettle ? '<span style="color:#1CC29F;">Safe to mark settled? Yes - no blocking clarifications detected.</span>' : '<span style="color:#8A1F1F;">Safe to mark settled? No - resolve blockers/clarifications first.</span>';
-    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong style="color:#8A1F1F;">Can this be marked settled now?</strong> <span style="color:#1CC29F;">Yes - no blocking clarifications detected.</span>' : `<strong style="color:#8A1F1F;">Can this be marked settled now?</strong> <span style="color:#8A1F1F;">No - ${_b.text}</span>`; }
+    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong style="color:#1CC29F;">Can this be marked settled now?</strong> <span style="color:#1CC29F;">Yes - no blocking clarifications detected.</span>' : `<strong style="color:#1CC29F;">Can this be marked settled now?</strong> <span style="color:#8A1F1F;">No - ${_b.text}</span>`; }
     document.getElementById('settleBtn').disabled = !canSettle;
     document.getElementById('audit').innerHTML = (cur.audit||[]).map(a=>`<li>${a}</li>`).join('') || '<li class="small">No actions yet.</li>';
     renderExtras(cur);
