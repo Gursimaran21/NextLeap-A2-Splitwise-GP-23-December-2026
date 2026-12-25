@@ -794,7 +794,7 @@ Participant 4: 1250</textarea>
     const empty = document.getElementById('dashEmpty');
     const topUnresolved = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled').sort((a,b)=>a.inp.days_left_to_day7-b.inp.days_left_to_day7)[0];
     if(hero){
-      if(topUnresolved){ const b=topBlocker(topUnresolved); hero.className='warn'; hero.innerHTML = `<strong>One unresolved thing:</strong> ${topUnresolved.inp.description} <span class="pill bad" style="font-size:10px;">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
+      if(topUnresolved){ const b=topBlocker(topUnresolved); hero.className='warn'; hero.innerHTML = `<strong>One unresolved thing:</strong> ${topUnresolved.inp.description} <span class="pill bad" style="font-size:10px;white-space:nowrap;width:auto;min-width:120px;padding:4px 10px;">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
       else { hero.className='ok'; hero.innerHTML = '<span style="color:#1CC29F;"><strong>One unresolved thing:</strong> All clear. No unresolved expense needs attention right now.</span>'; }
     }
     if(empty) empty.style.display = exps.length ? 'none' : 'block';
@@ -806,7 +806,7 @@ Participant 4: 1250</textarea>
       return (a.inp.days_left_to_day7||0)-(b.inp.days_left_to_day7||0);
     });
     const tb = document.getElementById('expenseTable');
-    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); const b=topBlocker(e); const due=e.inp.days_left_to_day7<0?`<span class='pill bad'>Overdue ${Math.abs(e.inp.days_left_to_day7)}d</span>`:(e.inp.days_left_to_day7<=2?`<span class='pill warn'>D-${e.inp.days_left_to_day7}</span>`:(e.user_status==='Settled'||e.out.expense_status==='settled'?`<span class='pill good'>Settled</span>`:`<span class='pill good'>D-${e.inp.days_left_to_day7}</span>`)); return `<tr><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.outstanding_amount)}</td><td><span class="pill ${e.out.settlement_readiness==='ready'?'good':'warn'}">${e.out.expense_status}</span></td><td><strong>${b.type}</strong><div class="small">${b.action}</div></td><td>${due}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="7" class="small">No expenses for this filter. Try "Run demo case".</td></tr>';
+    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); const b=topBlocker(e); const due=e.inp.days_left_to_day7<0?`<span class='pill bad'>Overdue ${Math.abs(e.inp.days_left_to_day7)}d</span>`:(e.inp.days_left_to_day7<=2?`<span class='pill warn'>D-${e.inp.days_left_to_day7}</span>`:(e.user_status==='Settled'||e.out.expense_status==='settled'?`<span class='pill good'>Settled</span>`:`<span class='pill good'>D-${e.inp.days_left_to_day7}</span>`)); return `<tr style="color:#1CC29F;"><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.outstanding_amount)}</td><td><span class="pill ${e.out.settlement_readiness==='ready'?'good':'warn'}">${e.out.expense_status}</span></td><td><strong>${b.type}</strong><div class="small" style="color:#1CC29F;">${b.action}</div></td><td>${due}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="7" class="small" style="color:#1CC29F;">No expenses for this filter. Try "Run demo case".</td></tr>';
 
     // analysis/summary
     const cur = state.current;
