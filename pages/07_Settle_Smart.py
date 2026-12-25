@@ -49,6 +49,6 @@ st.markdown(
 # Exact interactive prototype (standalone HTML)
 _proto_path = Path(__file__).resolve().parents[1] / "assets" / "settle_smart_prototype.html"
 if _proto_path.exists():
-    components.html(_proto_path.read_text(encoding="utf-8"), height=5200, scrolling=False)
+    components.html(_proto_path.read_text(encoding="utf-8"), height=7000, scrolling=False)
 else:
     st.warning("Prototype file not found: assets/settle_smart_prototype.html")
