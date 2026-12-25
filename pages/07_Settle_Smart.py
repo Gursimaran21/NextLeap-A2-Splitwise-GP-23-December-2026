@@ -34,10 +34,17 @@ if _icon.exists():
 else:
     st.markdown("<h1 style='color:#1CC29F; margin-bottom:0;'>Settle Smart</h1>", unsafe_allow_html=True)
 st.caption(
-    "An AI-native MVP that helps a user understand shared-expense settlement status and what needs review. "
+    "Helps a user understand shared-expense settlement status and what needs review. "
     "No money movement, no reminders, no contacting anyone."
 )
-st.info("**No-action guarantee:** this app does not message anyone, does not move money, and does not change UPI/payments. You review and act yourself.")
+st.markdown(
+    """
+<div style="background:#E8F8F2;border:1px solid #BFE8DB;border-radius:10px;padding:10px 14px;color:#1CC29F;">
+  <strong>No-action guarantee:</strong> this app does not message anyone, does not move money, and does not change UPI/payments. You review and act yourself.
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 # Exact interactive prototype (standalone HTML)
 _proto_path = Path(__file__).resolve().parents[1] / "assets" / "settle_smart_prototype.html"
