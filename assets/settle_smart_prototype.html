@@ -255,14 +255,21 @@ Participant 4: 1250</textarea>
     <div class="card">
       <h2>AI Expense Analysis</h2>
       <div id="analysisBanner" class="banner">No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.</div>
-      <div class="row r6" style="margin-bottom:12px;">
+      <div class="row r4" style="margin-bottom:12px;">
+        <div class="metric" style="background:#E8F8F2;"><div class="l">Status</div><div class="v" id="dStatus" style="font-size:18px;">-</div></div>
+        <div class="metric"><div class="l">Top blocker</div><div class="v" id="dBlocker" style="font-size:16px;">-</div></div>
+        <div class="metric"><div class="l">Next best action</div><div class="v" id="dNext" style="font-size:15px;">-</div></div>
+        <div class="metric"><div class="l">Confidence</div><div class="v" id="dConf" style="font-size:18px;">-</div></div>
+      </div>
+      <details style="margin-bottom:12px;"><summary class="small" style="cursor:pointer;font-weight:700;">More case details</summary>
+      <div class="row r6" style="margin-top:10px;">
         <div class="metric"><div class="l">Case</div><div class="v" id="aCase" style="font-size:18px;">-</div></div>
         <div class="metric"><div class="l">Status</div><div class="v" id="aStatus" style="font-size:16px;">-</div></div>
         <div class="metric"><div class="l">Readiness</div><div class="v" id="aReadiness" style="font-size:16px;">-</div></div>
         <div class="metric"><div class="l">Outstanding</div><div class="v" id="aOutstanding" style="font-size:18px;">-</div></div>
         <div class="metric"><div class="l">Days left</div><div class="v" id="aDaysLeft" style="font-size:18px;">-</div></div>
         <div class="metric"><div class="l">Risk</div><div class="v" id="aRisk" style="font-size:18px;">-</div></div>
-      </div>
+      </div></details>
 
       <div class="row r2" style="margin-bottom:12px;">
         <div class="card">
@@ -317,10 +324,9 @@ Participant 4: 1250</textarea>
         <h3>Participant status matrix</h3>
         <table><thead><tr><th>Participant</th><th>Share</th><th>Status</th></tr></thead><tbody id="participantMatrix"></tbody></table>
       </div>
-      <div class="card">
-        <h3>Structured JSON output</h3>
-        <pre id="jsonOut">{}</pre>
-      </div>
+      <details class="card"><summary style="cursor:pointer;font-weight:700;">Structured JSON output (technical)</summary>
+        <pre id="jsonOut" style="margin-top:10px;">{}</pre>
+      </details>
     </div>
   </div>
 
@@ -328,6 +334,7 @@ Participant 4: 1250</textarea>
   <div id="tab-summary" class="hidden">
     <div class="card">
       <h2>Settlement Summary</h2>
+      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;"><strong>Can this be marked settled now?</strong> No — analyze an expense first.</div>
       <div class="row r3">
         <div class="metric"><div class="l">Total expenses</div><div class="v" id="sTotal">Rs. 0</div></div>
         <div class="metric"><div class="l">Amount already settled</div><div class="v" id="sSettled">Rs. 0</div></div>
@@ -342,6 +349,8 @@ Participant 4: 1250</textarea>
         </div>
         <div class="card">
           <h3>Readiness checklist</h3>
+          <div class="progress" style="margin-bottom:8px;"><div class="bar" id="checkProgress" style="width:0%"></div></div>
+          <div class="small" id="checkProgressText" style="margin-bottom:8px;">0% complete</div>
           <ul id="checklist"></ul>
           <div id="safeBadge" class="bad" style="margin-top:10px;">Safe to mark settled? No.</div>
         </div>
@@ -763,9 +772,9 @@ Participant 4: 1250</textarea>
     // hero + empty state
     const hero = document.getElementById('dashHero');
     const empty = document.getElementById('dashEmpty');
-    const top = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled').sort((a,b)=>a.inp.days_left_to_day7-b.inp.days_left_to_day7)[0];
+    const topUnresolved = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled').sort((a,b)=>a.inp.days_left_to_day7-b.inp.days_left_to_day7)[0];
     if(hero){
-      if(top){ const b=topBlocker(top); hero.className='warn'; hero.innerHTML = `<strong>One unresolved thing:</strong> ${top.inp.description} <span class="pill bad">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
+      if(topUnresolved){ const b=topBlocker(topUnresolved); hero.className='warn'; hero.innerHTML = `<strong>One unresolved thing:</strong> ${topUnresolved.inp.description} <span class="pill bad">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
       else { hero.className='ok'; hero.innerHTML = '<strong>One unresolved thing:</strong> All clear. No unresolved expense needs attention right now.'; }
     }
     if(empty) empty.style.display = exps.length ? 'none' : 'block';
@@ -790,6 +799,11 @@ Participant 4: 1250</textarea>
     document.getElementById('aOutstanding').textContent = money(out.outstanding_amount);
     document.getElementById('aDaysLeft').textContent = di.daysLeft;
     document.getElementById('aRisk').textContent = risk(out,inp);
+    const bTop = topBlocker(cur); const nextA = nextAction(cur);
+    const dStatus = document.getElementById('dStatus'); if(dStatus) dStatus.textContent = out.expense_status;
+    const dBlocker = document.getElementById('dBlocker'); if(dBlocker) dBlocker.textContent = bTop.type;
+    const dNext = document.getElementById('dNext'); if(dNext) dNext.textContent = nextA.title;
+    const dConf = document.getElementById('dConf'); if(dConf) dConf.textContent = Math.round((out.confidence_0_1||0)*100)+'%';
     document.getElementById('analysisTable').innerHTML = [
       ['Expense accuracy', out.expense_accuracy],['Payment status', out.payment_status],['Missing information', out.missing_information.join('; ')],['Outstanding amount', money(out.outstanding_amount)],['Settlement readiness', out.settlement_readiness]
     ].map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('');
@@ -831,10 +845,20 @@ Participant 4: 1250</textarea>
       ['All recorded/settled', Number(out.outstanding_amount)===0],
       ['Within 7 days', di.daysLeft>=0]
     ];
-    document.getElementById('checklist').innerHTML = checks.map(([k,v])=>`<li>${v?'✅':'❌'} ${k}</li>`).join('');
+    const checks2 = [
+      ['Shares match total', Math.abs((cur.v?.sum||0)-out.total_expense)<=1],
+      ['No pending confirmations', !out.missing_information.join(' ').toLowerCase().includes('confirm')],
+      ['All recorded/settled', Number(out.outstanding_amount)===0],
+      ['Within 7 days', di.daysLeft>=0]
+    ];
+    const done = checks2.filter(c=>c[1]).length; const pct = Math.round((done/checks2.length)*100);
+    document.getElementById('checklist').innerHTML = checks2.map(([k,v])=>`<li>${v?'✅':'❌'} ${k}</li>`).join('');
+    const cp=document.getElementById('checkProgress'); if(cp) cp.style.width=pct+'%';
+    const cpt=document.getElementById('checkProgressText'); if(cpt) cpt.textContent=pct+'% complete';
     const canSettle = out.settlement_readiness==='ready' && Number(out.outstanding_amount)===0;
     document.getElementById('safeBadge').className = canSettle ? 'ok':'bad';
     document.getElementById('safeBadge').textContent = canSettle ? 'Safe to mark settled? Yes — no blocking clarifications detected.' : 'Safe to mark settled? No — resolve blockers/clarifications first.';
+    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong>Can this be marked settled now?</strong> Yes — no blocking clarifications detected.' : `<strong>Can this be marked settled now?</strong> No — ${_b.text}`; }
     document.getElementById('settleBtn').disabled = !canSettle;
     document.getElementById('audit').innerHTML = (cur.audit||[]).map(a=>`<li>${a}</li>`).join('') || '<li class="small">No actions yet.</li>';
     renderExtras(cur);
