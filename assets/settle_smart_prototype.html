@@ -51,439 +51,7 @@
 <body>
 <div class="wrap">
   <div class="card" style="border:none;box-shadow:none;padding-left:0;padding-right:0;padding-top:24px;padding-bottom:24px;min-height:96px;">
-      <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
-    <button class="btn ghost" onclick="loadMismatch()">Load math-mismatch sample</button>
-    <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
-    <span id="topMsg" class="small"></span>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" id="tabbtn-dashboard" onclick="showTab('dashboard')"><span class="step">1</span>Home Dashboard</button>
-    <button class="tab" id="tabbtn-add" onclick="showTab('add')"><span class="step">2</span>Add Expense Information</button>
-    <button class="tab" id="tabbtn-analysis" onclick="showTab('analysis')"><span class="step">3</span>AI Expense Analysis</button>
-    <button class="tab" id="tabbtn-summary" onclick="showTab('summary')"><span class="step">4</span>Settlement Summary</button>
-  </div>
-
-<!-- DASHBOARD -->
-  <div id="tab-dashboard">
-    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-      <h2 style="color:#1CC29F;">Home Dashboard</h2>
-      <div id="dashHero" class="banner" style="margin-bottom:12px;">
-        <strong>One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
-      </div>
-      <div id="dashEmpty" class="note" style="margin-bottom:12px;color:#1CC29F;">
-        <strong style="color:#1CC29F;">Quick start (3 steps):</strong>
-        <ol style="margin:8px 0 0 18px;color:#1CC29F;">
-          <li>Click <strong>Run demo case</strong> (or add an expense).</li>
-          <li>Review the <strong>top blocker</strong> and evidence.</li>
-          <li>Use <strong>What changed?</strong> simulation to see how to close it.</li>
-        </ol>
-      </div>
-      <div class="row r3">
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total outstanding balance</div><div class="v" id="mOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Due within 7 days / unresolved</div><div class="v" id="mUnresolved" style="color:#1CC29F;">0</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7" style="color:#1CC29F;">0%</div></div>
-      </div>
-      <details style="margin-top:12px;">
-        <summary class="small" style="cursor:pointer;font-weight:700;">More metrics</summary>
-        <div class="row r4" style="margin-top:10px;">
-          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total shared expenses</div><div class="v" id="mTotal" style="color:#1CC29F;">0</div></div>
-          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Settled expenses</div><div class="v" id="mSettled" style="color:#1CC29F;">0</div></div>
-          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;color:#1CC29F;">No expenses analyzed yet</div></div>
-          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;color:#1CC29F;">None</div></div>
-        </div>
-      </details>
-    </div>
-    <div class="row r2">
-      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Priority queue</h3>
-        <label>Filter</label>
-        <div class="custom-select" id="dashFilterWrap">
-          <input type="hidden" id="dashFilter" value="all">
-          <button type="button" class="custom-select-btn" id="dashFilterBtn" onclick="toggleDashFilter()">All (urgent first) <span style="float:right;">▾</span></button>
-          <div class="custom-select-menu" id="dashFilterMenu">
-            <div class="custom-select-option selected" data-value="all" onclick="pickDashFilter('all','All (urgent first)')">All (urgent first)</div>
-            <div class="custom-select-option" data-value="unresolved" onclick="pickDashFilter('unresolved','Unresolved')">Unresolved</div>
-            <div class="custom-select-option" data-value="needs_review" onclick="pickDashFilter('needs_review','Needs review')">Needs review</div>
-            <div class="custom-select-option" data-value="due" onclick="pickDashFilter('due','Due within 7 days')">Due within 7 days</div>
-            <div class="custom-select-option" data-value="overdue" onclick="pickDashFilter('overdue','Overdue (>7 days)')">Overdue (&gt;7 days)</div>
-            <div class="custom-select-option" data-value="settled" onclick="pickDashFilter('settled','Settled')">Settled</div>
-          </div>
-        </div>
-        <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
-        <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn" style="background:var(--warn);border-color:#f2dea8;color:#7A4B00;">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
-      </div>
-      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Metric Dashboard Panel</h3>
-        <ul id="metricPanel" class="small"></ul>
-        <div style="margin-top:8px;">
-          <button class="btn ghost" onclick="exportCases()">Export all cases JSON</button>
-          <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
-        </div>
-      </div>
-    </div>
-    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-      <h3 style="color:#1CC29F;">Analyzed expenses (actionable)</h3>
-      <table>
-        <thead><tr style="color:#1CC29F;"><th style="color:#1CC29F;background:#E8F8F2;">#</th><th style="color:#1CC29F;background:#E8F8F2;">Description</th><th style="color:#1CC29F;background:#E8F8F2;">Outstanding</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th><th style="color:#1CC29F;background:#E8F8F2;">Blocker / next action</th><th style="color:#1CC29F;background:#E8F8F2;">Due</th><th style="color:#1CC29F;background:#E8F8F2;">Action</th></tr></thead>
-        <tbody id="expenseTable"><tr><td colspan="7" class="small">No expenses yet. Use "Run demo case" or add one in Add Expense Information.</td></tr></tbody>
-      </table>
-    </div>
-    <div class="row r2">
-      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Manual Status Controls (user-only)</h3>
-        <label>Select expense</label>
-        <div class="custom-select" id="manageSelectWrap">
-          <input type="hidden" id="manageSelect" value="">
-          <button type="button" class="custom-select-btn" id="manageSelectBtn" onclick="toggleManageSelectMenu()">No cases <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-          <div class="custom-select-menu" id="manageSelectMenu"></div>
-        </div>
-        <label>Set status</label>
-        <div class="custom-select" id="manageStatusWrap">
-          <input type="hidden" id="manageStatus" value="Not reviewed">
-          <button type="button" class="custom-select-btn" id="manageStatusBtn" onclick="toggleManageStatusMenu()">Not reviewed <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-          <div class="custom-select-menu" id="manageStatusMenu">
-            <div class="custom-select-option selected" data-value="Not reviewed" onclick="pickManageStatus('Not reviewed')">Not reviewed</div>
-            <div class="custom-select-option" data-value="Reviewed" onclick="pickManageStatus('Reviewed')">Reviewed</div>
-            <div class="custom-select-option" data-value="Recorded my share/payment" onclick="pickManageStatus('Recorded my share/payment')">Recorded my share/payment</div>
-            <div class="custom-select-option" data-value="Confirmed external payment" onclick="pickManageStatus('Confirmed external payment')">Confirmed external payment</div>
-            <div class="custom-select-option" data-value="Settled" onclick="pickManageStatus('Settled')">Settled</div>
-          </div>
-        </div>
-        <div style="margin-top:10px;"><button class="btn ghost" onclick="applyManualStatus()">Apply status</button></div>
-      </div>
-      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Expense Detail (Reopen) + Exports</h3>
-        <label>Select expense to load</label>
-        <div class="custom-select" id="detailSelectWrap">
-          <input type="hidden" id="detailSelect" value="">
-          <button type="button" class="custom-select-btn" id="detailSelectBtn" onclick="toggleDetailSelectMenu()">No cases <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-          <div class="custom-select-menu" id="detailSelectMenu"></div>
-        </div>
-        <div class="btns" style="margin-top:8px;">
-          <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
-        </div>
-        <div class="btns" style="margin-top:8px;">
-          <button class="btn ghost" onclick="downloadDashboardCSV()">Download dashboard CSV</button>
-          <button class="btn ghost" onclick="downloadDashboardJSON()">Download dashboard JSON</button>
-        </div>
-        <p class="small" style="margin-top:8px;">Exports use local dashboard data only.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADD -->
-  <div id="tab-add" class="hidden">
-    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-      <h2 style="color:#1CC29F;">Add Expense Information</h2>
-      <p class="small">Use role labels (Me, Participant 2). No real names, phone numbers, UPI IDs, bank details, or screenshots.</p>
-      <div class="chips" style="margin-bottom:10px;"><span style="color:#1CC29F;background:#E8F8F2;border:1px solid #BFE8DB;"><strong>Step 1</strong> Paste/reconstruct</span><span style="color:#1CC29F;background:#E8F8F2;border:1px solid #BFE8DB;"><strong>Step 2</strong> Basics & shares</span><span style="color:#1CC29F;background:#E8F8F2;border:1px solid #BFE8DB;"><strong>Step 3</strong> Review & analyze</span></div>
-
-      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Step 1 (Primary): Messy-input to case reconstruction (AI-native)</h3>
-        <p class="small">Paste a messy note or voice-transcript text. AI drafts a structured case, flags assumptions, and asks clarifying questions.</p>
-        <label>Paste expense note / voice-transcript text</label>
-        <textarea id="messyNote" style="border-color:#1CC29F;color:#1CC29F;">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
-        <div class="btns">
-          <button class="btn" onclick="extractNote()">Reconstruct case from note</button>
-          <button class="btn ghost" onclick="sanitizeNote()">Sanitize PII in note</button>
-        </div>
-        <span id="extractMsg" class="small"></span> <span id="sanitizeMsg" class="small"></span>
-        <div id="extractPreview" class="banner" style="margin-top:10px;color:#1CC29F;"><strong style="color:#1CC29F;">Before/After preview:</strong> No extraction yet.</div>
-        <div class="row r2" style="margin-top:8px;">
-          <div class="note" style="color:#1CC29F;"><strong>AI assumptions (flagged)</strong><ul id="extractAssumptions"><li>None yet.</li></ul></div>
-          <div class="note" style="color:#1CC29F;"><strong>Clarifying questions (1-2)</strong><ul id="extractQuestions"><li>None yet.</li></ul></div>
-        </div>
-        <details style="margin-top:10px;">
-          <summary class="small" style="cursor:pointer;font-weight:700;">Input helpers (templates / normalizer / sanitize)</summary>
-          <div class="row r2" style="margin-top:10px;">
-            <div>
-              <label>Split template</label>
-              <div class="custom-select" id="templateWrap">
-                <input type="hidden" id="template" value="equal">
-                <button type="button" class="custom-select-btn" id="templateBtn" onclick="toggleMenuById('templateMenu')">Equal split <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-                <div class="custom-select-menu" id="templateMenu">
-                  <div class="custom-select-option selected" data-value="equal" onclick="pickCustom('template','templateBtn','templateMenu','equal','Equal split',applyTemplate)">Equal split</div>
-                  <div class="custom-select-option" data-value="exclude" onclick="pickCustom('template','templateBtn','templateMenu','exclude','Exclude one person',applyTemplate)">Exclude one person</div>
-                  <div class="custom-select-option" data-value="full" onclick="pickCustom('template','templateBtn','templateMenu','full','I paid full / others owe',applyTemplate)">I paid full / others owe</div>
-                  <div class="custom-select-option" data-value="custom" onclick="pickCustom('template','templateBtn','templateMenu','custom','Custom shares',applyTemplate)">Custom shares</div>
-                </div>
-              </div>
-              <label>Group preset (local)</label>
-              <div class="custom-select" id="groupPresetWrap">
-                <input type="hidden" id="groupPreset" value="">
-                <button type="button" class="custom-select-btn" id="groupPresetBtn" onclick="toggleMenuById('groupPresetMenu')">Select preset <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-                <div class="custom-select-menu" id="groupPresetMenu">
-                  <div class="custom-select-option selected" data-value="" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','','Select preset',applyGroupPreset)">Select preset</div>
-                  <div class="custom-select-option" data-value="Trip|4" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Trip|4','Trip (4 people)',applyGroupPreset)">Trip (4 people)</div>
-                  <div class="custom-select-option" data-value="Flatmates|3" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Flatmates|3','Flatmates (3 people)',applyGroupPreset)">Flatmates (3 people)</div>
-                  <div class="custom-select-option" data-value="Couple|2" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Couple|2','Couple (2 people)',applyGroupPreset)">Couple (2 people)</div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <label>Amount normalizer (try: 1,200 / 1.2k / 1200 rs)</label>
-              <input id="normInput" value="5000" oninput="normalizeAmount()" style="border-color:#1CC29F;color:#1CC29F;" />
-              <div class="small">Normalized: <strong id="normOut">Rs. 5000</strong></div>
-              <label style="margin-top:10px;">Anonymization helper (sanitize PII text)</label>
-              <textarea id="sanitizeInput" style="min-height:60px;border-color:#1CC29F;" placeholder="Optional: paste text to sanitize emails/phones/UPI IDs..."></textarea>
-            </div>
-          </div>
-        </details>
-      </div>
-
-      <div class="row r2" style="margin-top:12px;">
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Step 2: Basics (review/edit)</h3>
-          <label>Group type</label>
-          <div class="custom-select" id="groupTypeWrap">
-            <input type="hidden" id="groupType" value="Trip">
-            <button type="button" class="custom-select-btn" id="groupTypeBtn" onclick="toggleMenuById('groupTypeMenu')">Trip <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-            <div class="custom-select-menu" id="groupTypeMenu">
-              <div class="custom-select-option selected" data-value="Trip" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Trip','Trip')">Trip</div>
-              <div class="custom-select-option" data-value="Flatmates" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Flatmates','Flatmates')">Flatmates</div>
-              <div class="custom-select-option" data-value="Couple" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Couple','Couple')">Couple</div>
-              <div class="custom-select-option" data-value="Colleagues" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Colleagues','Colleagues')">Colleagues</div>
-              <div class="custom-select-option" data-value="Family" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Family','Family')">Family</div>
-              <div class="custom-select-option" data-value="Other" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Other','Other')">Other</div>
-            </div>
-          </div>
-          <label>Expense description</label>
-          <input id="description" value="Dinner at restaurant" style="border-color:#1CC29F;color:#1CC29F;" />
-          <label>Total amount (INR) <span class="small">(rules will verify)</span></label>
-          <input id="totalAmount" type="number" value="5000" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;" />
-          <div id="inlineAmount" class="small"></div>
-          <label>Number of participants</label>
-          <input id="participantCount" type="number" value="4" oninput="updateValidator(); applyTemplate();" style="border-color:#1CC29F;color:#1CC29F;" />
-          <div id="inlineCount" class="small"></div>
-          <label>Date added</label>
-          <input id="dateAdded" type="date" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;" />
-          <label>Extra context / notes (optional)</label>
-          <textarea id="extraContext" style="border-color:#1CC29F;color:#1CC29F;">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
-        </div>
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Step 2: Payment & shares (review/edit)</h3>
-          <label>Who paid initially</label>
-          <div class="custom-select" id="whoPaidWrap">
-            <input type="hidden" id="whoPaid" value="Me">
-            <button type="button" class="custom-select-btn" id="whoPaidBtn" onclick="toggleMenuById('whoPaidMenu')">Me <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-            <div class="custom-select-menu" id="whoPaidMenu">
-              <div class="custom-select-option selected" data-value="Me" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Me','Me')">Me</div>
-              <div class="custom-select-option" data-value="Participant 2" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 2','Participant 2')">Participant 2</div>
-              <div class="custom-select-option" data-value="Participant 3" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 3','Participant 3')">Participant 3</div>
-              <div class="custom-select-option" data-value="Participant 4" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 4','Participant 4')">Participant 4</div>
-            </div>
-          </div>
-          <label>Individual shares (one per line) <span class="small">(AI can draft, rules verify)</span></label>
-          <textarea id="shares" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;">Me: 1250
-Participant 2: 1250
-Participant 3: 1250
-Participant 4: 1250</textarea>
-          <div id="inlineShares" class="small"></div>
-          <label>External payment made? (cash/UPI outside app)</label>
-          <div class="custom-select" id="externalPaymentWrap">
-            <input type="hidden" id="externalPayment" value="Yes">
-            <button type="button" class="custom-select-btn" id="externalPaymentBtn" onclick="toggleMenuById('externalPaymentMenu')">Yes <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-            <div class="custom-select-menu" id="externalPaymentMenu">
-              <div class="custom-select-option" data-value="No" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','No','No',updateValidator)">No</div>
-              <div class="custom-select-option selected" data-value="Yes" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','Yes','Yes',updateValidator)">Yes</div>
-              <div class="custom-select-option" data-value="Not sure" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','Not sure','Not sure',updateValidator)">Not sure</div>
-            </div>
-          </div>
-          <label>Current payment status</label>
-          <div class="custom-select" id="paymentStatusWrap">
-            <input type="hidden" id="paymentStatus" value="Partially settled">
-            <button type="button" class="custom-select-btn" id="paymentStatusBtn" onclick="toggleMenuById('paymentStatusMenu')">Partially settled <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-            <div class="custom-select-menu" id="paymentStatusMenu">
-              <div class="custom-select-option" data-value="Unsettled" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Unsettled','Unsettled',updateValidator)">Unsettled</div>
-              <div class="custom-select-option selected" data-value="Partially settled" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Partially settled','Partially settled',updateValidator)">Partially settled</div>
-              <div class="custom-select-option" data-value="Settled (all paid/recorded)" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Settled (all paid/recorded)','Settled (all paid/recorded)',updateValidator)">Settled (all paid/recorded)</div>
-              <div class="custom-select-option" data-value="Not sure / needs review" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Not sure / needs review','Not sure / needs review',updateValidator)">Not sure / needs review</div>
-            </div>
-          </div>
-          <div class="note" style="margin-top:10px;color:#1CC29F;"><strong>Trust cue:</strong> AI drafts from your note; deterministic rules verify math; you confirm before marking settled.</div>
-        </div>
-      </div>
-      <div class="row r2" style="margin-top:12px;">
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">7-day Tracker + Validator</h3>
-          <div class="row r2">
-            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Days since added</div><div class="v" id="vDaysSince" style="color:#1CC29F;">0</div></div>
-            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Days left to day 7</div><div class="v" id="vDaysLeft" style="color:#1CC29F;">-</div></div>
-            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">7-day status</div><div class="v" id="vDayStatus" style="font-size:20px;color:#1CC29F;">On track</div></div>
-            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Shares sum</div><div class="v" id="vShareSum" style="color:#1CC29F;">Rs. 0</div></div>
-          </div>
-          <div class="small" style="margin-top:6px;">Difference (total - sum): <strong id="vDiff">Rs. 0</strong></div>
-          <div id="validatorBox" class="ok" style="margin-top:12px;">Validator / contradictions: ready.</div>
-          <div id="piiBox" class="warn hidden" style="margin-top:8px;"></div>
-          <div id="dupBox" class="warn hidden" style="margin-top:8px;"></div>
-          <div style="margin-top:14px;">
-            <h3 style="color:#1CC29F;">Context Engineering (what the AI receives)</h3>
-            <pre id="contextPreview" style="border-color:#1CC29F;color:#1CC29F;">{}</pre>
-          </div>
-        </div>
-
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Auto-suggested Fix + Analyze</h3>
-          <label>Suggested split (deterministic)</label>
-          <pre id="suggestedSplit" style="border-color:#1CC29F;color:#1CC29F;"></pre>
-          <div class="small">Deterministic equal-split suggestion based on total and participant count. Review before applying.</div>
-          <div style="margin-top:12px;">
-            <button class="btn" onclick="analyze()">Analyze expense with AI (demo)</button>
-            <button class="btn ghost" onclick="applySuggestedFix()">Apply suggested split fix</button>
-          </div>
-          <div id="analyzeMsg" class="small"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ANALYSIS -->
-  <div id="tab-analysis" class="hidden">
-    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-      <h2 style="color:#1CC29F;">AI Expense Analysis</h2>
-      <div id="analysisBanner" class="banner" style="color:#1CC29F;">No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.</div>
-      <div class="row r4" style="margin-bottom:12px;">
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Status</div><div class="v" id="dStatus" style="font-size:18px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Top blocker</div><div class="v" id="dBlocker" style="font-size:16px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Next best action</div><div class="v" id="dNext" style="font-size:15px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Confidence</div><div class="v" id="dConf" style="font-size:18px;color:#1CC29F;">-</div></div>
-      </div>
-      <details style="margin-bottom:12px;"><summary class="small" style="cursor:pointer;font-weight:700;">More case details</summary>
-      <div class="row r6" style="margin-top:10px;">
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Case</div><div class="v" id="aCase" style="font-size:18px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Status</div><div class="v" id="aStatus" style="font-size:16px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Readiness</div><div class="v" id="aReadiness" style="font-size:16px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Outstanding</div><div class="v" id="aOutstanding" style="font-size:18px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Days left</div><div class="v" id="aDaysLeft" style="font-size:18px;color:#1CC29F;">-</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Risk</div><div class="v" id="aRisk" style="font-size:18px;color:#1CC29F;">-</div></div>
-      </div></details>
-
-      <div class="row r2" style="margin-bottom:12px;">
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">One unresolved thing (focus mode)</h3>
-          <div id="focusMode" class="banner" style="color:#1CC29F;">No analysis yet.</div>
-          <div class="small" style="margin-top:8px;color:#1CC29F;">AI picks the single highest-impact blocker and the one next action.</div>
-        </div>
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Blocker Graph (why it's stuck)</h3>
-          <div id="blockerGraph" class="banner" style="color:#1CC29F;">No analysis yet.</div>
-          <div class="small" style="margin-top:8px;color:#1CC29F;">Dependency view: root blocker -> impact -> cannot settle yet.</div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:12px;border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Trust / Proof card (why this is safe to trust)</h3>
-        <div class="row r3">
-          <div class="note" style="color:#1CC29F;"><strong>Rule-checked (deterministic)</strong><ul id="trustRules"><li>-</li></ul></div>
-          <div class="note" style="color:#1CC29F;"><strong>AI-inferred (from your input)</strong><ul id="trustAI"><li>-</li></ul></div>
-          <div class="note" style="color:#1CC29F;"><strong>Unconfirmed assumptions / confidence reasons</strong><ul id="trustAssumptions"><li>-</li></ul></div>
-        </div>
-      </div>
-      <div class="row r2">
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Analysis result</h3>
-          <table><tbody id="analysisTable"></tbody></table>
-        </div>
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Confidence / assumptions / reason codes</h3>
-          <div class="progress"><div class="bar" id="confBar"></div></div>
-          <p class="small" id="confText" style="margin-top:8px;"></p>
-          <div id="reasonCodes" class="chips"></div>
-          <h3 style="margin-top:12px;color:#1CC29F;">What AI assumed</h3>
-          <ul id="assumptions" style="color:#1CC29F;"></ul>
-        </div>
-      </div>
-      <div class="row r2">
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Discrepancies / evidence</h3>
-          <ul id="discrepancies" style="color:#1CC29F;"></ul>
-          <h3 style="margin-top:10px;color:#1CC29F;">Blocker priority</h3>
-          <ul id="blockerPriority" style="color:#1CC29F;"></ul>
-        </div>
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Missing info / clarifying questions</h3>
-          <ul id="missing" style="color:#1CC29F;"></ul>
-          <h3 style="margin-top:10px;color:#1CC29F;">Questions (asked, not guessed)</h3>
-          <ul id="questions" style="color:#1CC29F;"></ul>
-        </div>
-      </div>
-      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Participant status matrix</h3>
-        <table><thead><tr><th style="color:#1CC29F;background:#E8F8F2;">Participant</th><th style="color:#1CC29F;background:#E8F8F2;">Share</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th></tr></thead><tbody id="participantMatrix" style="color:#1CC29F;"></tbody></table>
-      </div>
-      <details class="card" style="border-color:#1CC29F;"><summary style="cursor:pointer;font-weight:700;color:#1CC29F;">Structured JSON output (technical)</summary>
-        <pre id="jsonOut" style="margin-top:10px;color:#1CC29F;border:1px solid #1CC29F;border-radius:10px;padding:10px;">{}</pre>
-      </details>
-    </div>
-  </div>
-
-  <!-- SUMMARY -->
-  <div id="tab-summary" class="hidden">
-    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-      <h2 style="color:#1CC29F;">Settlement Summary</h2>
-      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No - analyze an expense first.</div>
-      <div class="row r3">
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total expenses</div><div class="v" id="sTotal" style="color:#1CC29F;">Rs. 0</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Amount already settled</div><div class="v" id="sSettled" style="color:#1CC29F;">Rs. 0</div></div>
-        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Outstanding amount</div><div class="v" id="sOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
-      </div>
-      <div class="row r2" style="margin-top:12px;">
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Next best action</h3>
-          <div id="nextAction" class="warn">No analysis yet.</div>
-          <h3 style="margin-top:12px;color:#1CC29F;">7-day personal plan</h3>
-          <ul id="plan" style="color:#1CC29F;"></ul>
-        </div>
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Readiness checklist</h3>
-          <div class="progress" style="margin-bottom:8px;"><div class="bar" id="checkProgress" style="width:0%"></div></div>
-          <div class="small" id="checkProgressText" style="margin-bottom:8px;">0% complete</div>
-          <ul id="checklist" style="color:#1CC29F;"></ul>
-          <div id="safeBadge" class="bad" style="margin-top:10px;color:#8A1F1F;">Safe to mark settled? No.</div>
-        </div>
-      </div>
-      <div class="row r2">
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">"What changed?" simulation (user-only)</h3>
-          <label><input type="checkbox" id="simConfirm" onchange="runSimulation()" /> I confirmed external payment</label>
-          <label>Amount to mark confirmed (Rs.)</label>
-          <input id="simAmount" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;color:#1CC29F;" />
-          <label><input type="checkbox" id="simRecordedShare" onchange="runSimulation()" /> I recorded my own share</label>
-          <label>My share amount (Rs.)</label>
-          <input id="simMyShare" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;color:#1CC29F;" />
-          <div id="simResult" class="banner" style="margin-top:10px;color:#1CC29F;">Run analysis to simulate.</div>
-          <div class="row r2" style="margin-top:10px;">
-            <div class="note" style="color:#1CC29F;"><strong>Before</strong><div id="simBefore" class="small" style="color:#1CC29F;">-</div></div>
-            <div class="note" style="color:#1CC29F;"><strong>After (simulated)</strong><div id="simAfter" class="small" style="color:#1CC29F;">-</div></div>
-          </div>
-        </div>
-        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-          <h3 style="color:#1CC29F;">Manual status update (user-only)</h3>
-          <p class="small">No one is contacted. No money is moved.</p>
-          <button class="btn ghost" onclick="markReviewed()">Mark as reviewed</button>
-          <button class="btn" id="settleBtn" onclick="markSettled()">Mark as settled</button>
-          <button class="btn ghost" onclick="recordMySharePayment()">Record my share/payment</button>
-          <button class="btn ghost" onclick="downloadHTMLReport()">Download HTML report</button>
-          <button class="btn ghost" onclick="downloadCaseJSON()">Download case JSON</button>
-          <div id="statusMsg" class="small" style="margin-top:8px;"></div>
-          <h3 style="margin-top:12px;color:#1CC29F;">Audit trail</h3>
-          <ul id="audit" style="color:#1CC29F;"></ul>
-        </div>
-      </div>
-
-      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-        <h3 style="color:#1CC29F;">Personal closure receipt (local)</h3>
-        <p class="small">Generated for your own record when an expense is settled/closed. No one is contacted.</p>
-        <div id="closureReceipt" class="banner" style="color:#1CC29F;">No settled case selected yet.</div>
-        <div style="margin-top:10px;">
-          <button class="btn ghost" onclick="copyClosureReceipt()">Copy closure receipt</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;padding:20px 20px 24px;">
+<div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;padding:20px 20px 24px;">
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px;">
       <div>
         <div style="display:inline-block;background:#E8F8F2;border:1px solid #BFE8DB;color:#127a63;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px;">Guided demo</div>
@@ -1082,6 +650,439 @@ Participant 4: 1250</textarea>
       <div class="note" style="margin:0;background:#FFF7E6;border:1px solid #F2DEA8;color:#7A4B00;font-size:12px;text-align:center;display:flex;align-items:center;justify-content:center;"><span><strong>Safety:</strong> No automatic actions. No messages sent. No money moved. No reminders/nudges. No incentives. No UPI/payment changes.</span></div>
     </div>
   </div>
+
+        <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
+    <button class="btn ghost" onclick="loadMismatch()">Load math-mismatch sample</button>
+    <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
+    <span id="topMsg" class="small"></span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabbtn-dashboard" onclick="showTab('dashboard')"><span class="step">1</span>Home Dashboard</button>
+    <button class="tab" id="tabbtn-add" onclick="showTab('add')"><span class="step">2</span>Add Expense Information</button>
+    <button class="tab" id="tabbtn-analysis" onclick="showTab('analysis')"><span class="step">3</span>AI Expense Analysis</button>
+    <button class="tab" id="tabbtn-summary" onclick="showTab('summary')"><span class="step">4</span>Settlement Summary</button>
+  </div>
+
+<!-- DASHBOARD -->
+  <div id="tab-dashboard">
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+      <h2 style="color:#1CC29F;">Home Dashboard</h2>
+      <div id="dashHero" class="banner" style="margin-bottom:12px;">
+        <strong>One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
+      </div>
+      <div id="dashEmpty" class="note" style="margin-bottom:12px;color:#1CC29F;">
+        <strong style="color:#1CC29F;">Quick start (3 steps):</strong>
+        <ol style="margin:8px 0 0 18px;color:#1CC29F;">
+          <li>Click <strong>Run demo case</strong> (or add an expense).</li>
+          <li>Review the <strong>top blocker</strong> and evidence.</li>
+          <li>Use <strong>What changed?</strong> simulation to see how to close it.</li>
+        </ol>
+      </div>
+      <div class="row r3">
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total outstanding balance</div><div class="v" id="mOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Due within 7 days / unresolved</div><div class="v" id="mUnresolved" style="color:#1CC29F;">0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7" style="color:#1CC29F;">0%</div></div>
+      </div>
+      <details style="margin-top:12px;">
+        <summary class="small" style="cursor:pointer;font-weight:700;">More metrics</summary>
+        <div class="row r4" style="margin-top:10px;">
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total shared expenses</div><div class="v" id="mTotal" style="color:#1CC29F;">0</div></div>
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Settled expenses</div><div class="v" id="mSettled" style="color:#1CC29F;">0</div></div>
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;color:#1CC29F;">No expenses analyzed yet</div></div>
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;color:#1CC29F;">None</div></div>
+        </div>
+      </details>
+    </div>
+    <div class="row r2">
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Priority queue</h3>
+        <label>Filter</label>
+        <div class="custom-select" id="dashFilterWrap">
+          <input type="hidden" id="dashFilter" value="all">
+          <button type="button" class="custom-select-btn" id="dashFilterBtn" onclick="toggleDashFilter()">All (urgent first) <span style="float:right;">▾</span></button>
+          <div class="custom-select-menu" id="dashFilterMenu">
+            <div class="custom-select-option selected" data-value="all" onclick="pickDashFilter('all','All (urgent first)')">All (urgent first)</div>
+            <div class="custom-select-option" data-value="unresolved" onclick="pickDashFilter('unresolved','Unresolved')">Unresolved</div>
+            <div class="custom-select-option" data-value="needs_review" onclick="pickDashFilter('needs_review','Needs review')">Needs review</div>
+            <div class="custom-select-option" data-value="due" onclick="pickDashFilter('due','Due within 7 days')">Due within 7 days</div>
+            <div class="custom-select-option" data-value="overdue" onclick="pickDashFilter('overdue','Overdue (>7 days)')">Overdue (&gt;7 days)</div>
+            <div class="custom-select-option" data-value="settled" onclick="pickDashFilter('settled','Settled')">Settled</div>
+          </div>
+        </div>
+        <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
+        <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn" style="background:var(--warn);border-color:#f2dea8;color:#7A4B00;">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
+      </div>
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Metric Dashboard Panel</h3>
+        <ul id="metricPanel" class="small"></ul>
+        <div style="margin-top:8px;">
+          <button class="btn ghost" onclick="exportCases()">Export all cases JSON</button>
+          <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+      <h3 style="color:#1CC29F;">Analyzed expenses (actionable)</h3>
+      <table>
+        <thead><tr style="color:#1CC29F;"><th style="color:#1CC29F;background:#E8F8F2;">#</th><th style="color:#1CC29F;background:#E8F8F2;">Description</th><th style="color:#1CC29F;background:#E8F8F2;">Outstanding</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th><th style="color:#1CC29F;background:#E8F8F2;">Blocker / next action</th><th style="color:#1CC29F;background:#E8F8F2;">Due</th><th style="color:#1CC29F;background:#E8F8F2;">Action</th></tr></thead>
+        <tbody id="expenseTable"><tr><td colspan="7" class="small">No expenses yet. Use "Run demo case" or add one in Add Expense Information.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="row r2">
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Manual Status Controls (user-only)</h3>
+        <label>Select expense</label>
+        <div class="custom-select" id="manageSelectWrap">
+          <input type="hidden" id="manageSelect" value="">
+          <button type="button" class="custom-select-btn" id="manageSelectBtn" onclick="toggleManageSelectMenu()">No cases <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+          <div class="custom-select-menu" id="manageSelectMenu"></div>
+        </div>
+        <label>Set status</label>
+        <div class="custom-select" id="manageStatusWrap">
+          <input type="hidden" id="manageStatus" value="Not reviewed">
+          <button type="button" class="custom-select-btn" id="manageStatusBtn" onclick="toggleManageStatusMenu()">Not reviewed <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+          <div class="custom-select-menu" id="manageStatusMenu">
+            <div class="custom-select-option selected" data-value="Not reviewed" onclick="pickManageStatus('Not reviewed')">Not reviewed</div>
+            <div class="custom-select-option" data-value="Reviewed" onclick="pickManageStatus('Reviewed')">Reviewed</div>
+            <div class="custom-select-option" data-value="Recorded my share/payment" onclick="pickManageStatus('Recorded my share/payment')">Recorded my share/payment</div>
+            <div class="custom-select-option" data-value="Confirmed external payment" onclick="pickManageStatus('Confirmed external payment')">Confirmed external payment</div>
+            <div class="custom-select-option" data-value="Settled" onclick="pickManageStatus('Settled')">Settled</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn ghost" onclick="applyManualStatus()">Apply status</button></div>
+      </div>
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Expense Detail (Reopen) + Exports</h3>
+        <label>Select expense to load</label>
+        <div class="custom-select" id="detailSelectWrap">
+          <input type="hidden" id="detailSelect" value="">
+          <button type="button" class="custom-select-btn" id="detailSelectBtn" onclick="toggleDetailSelectMenu()">No cases <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+          <div class="custom-select-menu" id="detailSelectMenu"></div>
+        </div>
+        <div class="btns" style="margin-top:8px;">
+          <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
+        </div>
+        <div class="btns" style="margin-top:8px;">
+          <button class="btn ghost" onclick="downloadDashboardCSV()">Download dashboard CSV</button>
+          <button class="btn ghost" onclick="downloadDashboardJSON()">Download dashboard JSON</button>
+        </div>
+        <p class="small" style="margin-top:8px;">Exports use local dashboard data only.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD -->
+  <div id="tab-add" class="hidden">
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+      <h2 style="color:#1CC29F;">Add Expense Information</h2>
+      <p class="small">Use role labels (Me, Participant 2). No real names, phone numbers, UPI IDs, bank details, or screenshots.</p>
+      <div class="chips" style="margin-bottom:10px;"><span style="color:#1CC29F;background:#E8F8F2;border:1px solid #BFE8DB;"><strong>Step 1</strong> Paste/reconstruct</span><span style="color:#1CC29F;background:#E8F8F2;border:1px solid #BFE8DB;"><strong>Step 2</strong> Basics & shares</span><span style="color:#1CC29F;background:#E8F8F2;border:1px solid #BFE8DB;"><strong>Step 3</strong> Review & analyze</span></div>
+
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Step 1 (Primary): Messy-input to case reconstruction (AI-native)</h3>
+        <p class="small">Paste a messy note or voice-transcript text. AI drafts a structured case, flags assumptions, and asks clarifying questions.</p>
+        <label>Paste expense note / voice-transcript text</label>
+        <textarea id="messyNote" style="border-color:#1CC29F;color:#1CC29F;">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
+        <div class="btns">
+          <button class="btn" onclick="extractNote()">Reconstruct case from note</button>
+          <button class="btn ghost" onclick="sanitizeNote()">Sanitize PII in note</button>
+        </div>
+        <span id="extractMsg" class="small"></span> <span id="sanitizeMsg" class="small"></span>
+        <div id="extractPreview" class="banner" style="margin-top:10px;color:#1CC29F;"><strong style="color:#1CC29F;">Before/After preview:</strong> No extraction yet.</div>
+        <div class="row r2" style="margin-top:8px;">
+          <div class="note" style="color:#1CC29F;"><strong>AI assumptions (flagged)</strong><ul id="extractAssumptions"><li>None yet.</li></ul></div>
+          <div class="note" style="color:#1CC29F;"><strong>Clarifying questions (1-2)</strong><ul id="extractQuestions"><li>None yet.</li></ul></div>
+        </div>
+        <details style="margin-top:10px;">
+          <summary class="small" style="cursor:pointer;font-weight:700;">Input helpers (templates / normalizer / sanitize)</summary>
+          <div class="row r2" style="margin-top:10px;">
+            <div>
+              <label>Split template</label>
+              <div class="custom-select" id="templateWrap">
+                <input type="hidden" id="template" value="equal">
+                <button type="button" class="custom-select-btn" id="templateBtn" onclick="toggleMenuById('templateMenu')">Equal split <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+                <div class="custom-select-menu" id="templateMenu">
+                  <div class="custom-select-option selected" data-value="equal" onclick="pickCustom('template','templateBtn','templateMenu','equal','Equal split',applyTemplate)">Equal split</div>
+                  <div class="custom-select-option" data-value="exclude" onclick="pickCustom('template','templateBtn','templateMenu','exclude','Exclude one person',applyTemplate)">Exclude one person</div>
+                  <div class="custom-select-option" data-value="full" onclick="pickCustom('template','templateBtn','templateMenu','full','I paid full / others owe',applyTemplate)">I paid full / others owe</div>
+                  <div class="custom-select-option" data-value="custom" onclick="pickCustom('template','templateBtn','templateMenu','custom','Custom shares',applyTemplate)">Custom shares</div>
+                </div>
+              </div>
+              <label>Group preset (local)</label>
+              <div class="custom-select" id="groupPresetWrap">
+                <input type="hidden" id="groupPreset" value="">
+                <button type="button" class="custom-select-btn" id="groupPresetBtn" onclick="toggleMenuById('groupPresetMenu')">Select preset <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+                <div class="custom-select-menu" id="groupPresetMenu">
+                  <div class="custom-select-option selected" data-value="" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','','Select preset',applyGroupPreset)">Select preset</div>
+                  <div class="custom-select-option" data-value="Trip|4" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Trip|4','Trip (4 people)',applyGroupPreset)">Trip (4 people)</div>
+                  <div class="custom-select-option" data-value="Flatmates|3" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Flatmates|3','Flatmates (3 people)',applyGroupPreset)">Flatmates (3 people)</div>
+                  <div class="custom-select-option" data-value="Couple|2" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Couple|2','Couple (2 people)',applyGroupPreset)">Couple (2 people)</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label>Amount normalizer (try: 1,200 / 1.2k / 1200 rs)</label>
+              <input id="normInput" value="5000" oninput="normalizeAmount()" style="border-color:#1CC29F;color:#1CC29F;" />
+              <div class="small">Normalized: <strong id="normOut">Rs. 5000</strong></div>
+              <label style="margin-top:10px;">Anonymization helper (sanitize PII text)</label>
+              <textarea id="sanitizeInput" style="min-height:60px;border-color:#1CC29F;" placeholder="Optional: paste text to sanitize emails/phones/UPI IDs..."></textarea>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="row r2" style="margin-top:12px;">
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Step 2: Basics (review/edit)</h3>
+          <label>Group type</label>
+          <div class="custom-select" id="groupTypeWrap">
+            <input type="hidden" id="groupType" value="Trip">
+            <button type="button" class="custom-select-btn" id="groupTypeBtn" onclick="toggleMenuById('groupTypeMenu')">Trip <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="groupTypeMenu">
+              <div class="custom-select-option selected" data-value="Trip" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Trip','Trip')">Trip</div>
+              <div class="custom-select-option" data-value="Flatmates" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Flatmates','Flatmates')">Flatmates</div>
+              <div class="custom-select-option" data-value="Couple" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Couple','Couple')">Couple</div>
+              <div class="custom-select-option" data-value="Colleagues" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Colleagues','Colleagues')">Colleagues</div>
+              <div class="custom-select-option" data-value="Family" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Family','Family')">Family</div>
+              <div class="custom-select-option" data-value="Other" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Other','Other')">Other</div>
+            </div>
+          </div>
+          <label>Expense description</label>
+          <input id="description" value="Dinner at restaurant" style="border-color:#1CC29F;color:#1CC29F;" />
+          <label>Total amount (INR) <span class="small">(rules will verify)</span></label>
+          <input id="totalAmount" type="number" value="5000" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;" />
+          <div id="inlineAmount" class="small"></div>
+          <label>Number of participants</label>
+          <input id="participantCount" type="number" value="4" oninput="updateValidator(); applyTemplate();" style="border-color:#1CC29F;color:#1CC29F;" />
+          <div id="inlineCount" class="small"></div>
+          <label>Date added</label>
+          <input id="dateAdded" type="date" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;" />
+          <label>Extra context / notes (optional)</label>
+          <textarea id="extraContext" style="border-color:#1CC29F;color:#1CC29F;">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
+        </div>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Step 2: Payment & shares (review/edit)</h3>
+          <label>Who paid initially</label>
+          <div class="custom-select" id="whoPaidWrap">
+            <input type="hidden" id="whoPaid" value="Me">
+            <button type="button" class="custom-select-btn" id="whoPaidBtn" onclick="toggleMenuById('whoPaidMenu')">Me <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="whoPaidMenu">
+              <div class="custom-select-option selected" data-value="Me" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Me','Me')">Me</div>
+              <div class="custom-select-option" data-value="Participant 2" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 2','Participant 2')">Participant 2</div>
+              <div class="custom-select-option" data-value="Participant 3" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 3','Participant 3')">Participant 3</div>
+              <div class="custom-select-option" data-value="Participant 4" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 4','Participant 4')">Participant 4</div>
+            </div>
+          </div>
+          <label>Individual shares (one per line) <span class="small">(AI can draft, rules verify)</span></label>
+          <textarea id="shares" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;">Me: 1250
+Participant 2: 1250
+Participant 3: 1250
+Participant 4: 1250</textarea>
+          <div id="inlineShares" class="small"></div>
+          <label>External payment made? (cash/UPI outside app)</label>
+          <div class="custom-select" id="externalPaymentWrap">
+            <input type="hidden" id="externalPayment" value="Yes">
+            <button type="button" class="custom-select-btn" id="externalPaymentBtn" onclick="toggleMenuById('externalPaymentMenu')">Yes <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="externalPaymentMenu">
+              <div class="custom-select-option" data-value="No" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','No','No',updateValidator)">No</div>
+              <div class="custom-select-option selected" data-value="Yes" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','Yes','Yes',updateValidator)">Yes</div>
+              <div class="custom-select-option" data-value="Not sure" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','Not sure','Not sure',updateValidator)">Not sure</div>
+            </div>
+          </div>
+          <label>Current payment status</label>
+          <div class="custom-select" id="paymentStatusWrap">
+            <input type="hidden" id="paymentStatus" value="Partially settled">
+            <button type="button" class="custom-select-btn" id="paymentStatusBtn" onclick="toggleMenuById('paymentStatusMenu')">Partially settled <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="paymentStatusMenu">
+              <div class="custom-select-option" data-value="Unsettled" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Unsettled','Unsettled',updateValidator)">Unsettled</div>
+              <div class="custom-select-option selected" data-value="Partially settled" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Partially settled','Partially settled',updateValidator)">Partially settled</div>
+              <div class="custom-select-option" data-value="Settled (all paid/recorded)" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Settled (all paid/recorded)','Settled (all paid/recorded)',updateValidator)">Settled (all paid/recorded)</div>
+              <div class="custom-select-option" data-value="Not sure / needs review" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Not sure / needs review','Not sure / needs review',updateValidator)">Not sure / needs review</div>
+            </div>
+          </div>
+          <div class="note" style="margin-top:10px;color:#1CC29F;"><strong>Trust cue:</strong> AI drafts from your note; deterministic rules verify math; you confirm before marking settled.</div>
+        </div>
+      </div>
+      <div class="row r2" style="margin-top:12px;">
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">7-day Tracker + Validator</h3>
+          <div class="row r2">
+            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Days since added</div><div class="v" id="vDaysSince" style="color:#1CC29F;">0</div></div>
+            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Days left to day 7</div><div class="v" id="vDaysLeft" style="color:#1CC29F;">-</div></div>
+            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">7-day status</div><div class="v" id="vDayStatus" style="font-size:20px;color:#1CC29F;">On track</div></div>
+            <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Shares sum</div><div class="v" id="vShareSum" style="color:#1CC29F;">Rs. 0</div></div>
+          </div>
+          <div class="small" style="margin-top:6px;">Difference (total - sum): <strong id="vDiff">Rs. 0</strong></div>
+          <div id="validatorBox" class="ok" style="margin-top:12px;">Validator / contradictions: ready.</div>
+          <div id="piiBox" class="warn hidden" style="margin-top:8px;"></div>
+          <div id="dupBox" class="warn hidden" style="margin-top:8px;"></div>
+          <div style="margin-top:14px;">
+            <h3 style="color:#1CC29F;">Context Engineering (what the AI receives)</h3>
+            <pre id="contextPreview" style="border-color:#1CC29F;color:#1CC29F;">{}</pre>
+          </div>
+        </div>
+
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Auto-suggested Fix + Analyze</h3>
+          <label>Suggested split (deterministic)</label>
+          <pre id="suggestedSplit" style="border-color:#1CC29F;color:#1CC29F;"></pre>
+          <div class="small">Deterministic equal-split suggestion based on total and participant count. Review before applying.</div>
+          <div style="margin-top:12px;">
+            <button class="btn" onclick="analyze()">Analyze expense with AI (demo)</button>
+            <button class="btn ghost" onclick="applySuggestedFix()">Apply suggested split fix</button>
+          </div>
+          <div id="analyzeMsg" class="small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYSIS -->
+  <div id="tab-analysis" class="hidden">
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+      <h2 style="color:#1CC29F;">AI Expense Analysis</h2>
+      <div id="analysisBanner" class="banner" style="color:#1CC29F;">No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.</div>
+      <div class="row r4" style="margin-bottom:12px;">
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Status</div><div class="v" id="dStatus" style="font-size:18px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Top blocker</div><div class="v" id="dBlocker" style="font-size:16px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Next best action</div><div class="v" id="dNext" style="font-size:15px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Confidence</div><div class="v" id="dConf" style="font-size:18px;color:#1CC29F;">-</div></div>
+      </div>
+      <details style="margin-bottom:12px;"><summary class="small" style="cursor:pointer;font-weight:700;">More case details</summary>
+      <div class="row r6" style="margin-top:10px;">
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Case</div><div class="v" id="aCase" style="font-size:18px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Status</div><div class="v" id="aStatus" style="font-size:16px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Readiness</div><div class="v" id="aReadiness" style="font-size:16px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Outstanding</div><div class="v" id="aOutstanding" style="font-size:18px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Days left</div><div class="v" id="aDaysLeft" style="font-size:18px;color:#1CC29F;">-</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Risk</div><div class="v" id="aRisk" style="font-size:18px;color:#1CC29F;">-</div></div>
+      </div></details>
+
+      <div class="row r2" style="margin-bottom:12px;">
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">One unresolved thing (focus mode)</h3>
+          <div id="focusMode" class="banner" style="color:#1CC29F;">No analysis yet.</div>
+          <div class="small" style="margin-top:8px;color:#1CC29F;">AI picks the single highest-impact blocker and the one next action.</div>
+        </div>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Blocker Graph (why it's stuck)</h3>
+          <div id="blockerGraph" class="banner" style="color:#1CC29F;">No analysis yet.</div>
+          <div class="small" style="margin-top:8px;color:#1CC29F;">Dependency view: root blocker -> impact -> cannot settle yet.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Trust / Proof card (why this is safe to trust)</h3>
+        <div class="row r3">
+          <div class="note" style="color:#1CC29F;"><strong>Rule-checked (deterministic)</strong><ul id="trustRules"><li>-</li></ul></div>
+          <div class="note" style="color:#1CC29F;"><strong>AI-inferred (from your input)</strong><ul id="trustAI"><li>-</li></ul></div>
+          <div class="note" style="color:#1CC29F;"><strong>Unconfirmed assumptions / confidence reasons</strong><ul id="trustAssumptions"><li>-</li></ul></div>
+        </div>
+      </div>
+      <div class="row r2">
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Analysis result</h3>
+          <table><tbody id="analysisTable"></tbody></table>
+        </div>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Confidence / assumptions / reason codes</h3>
+          <div class="progress"><div class="bar" id="confBar"></div></div>
+          <p class="small" id="confText" style="margin-top:8px;"></p>
+          <div id="reasonCodes" class="chips"></div>
+          <h3 style="margin-top:12px;color:#1CC29F;">What AI assumed</h3>
+          <ul id="assumptions" style="color:#1CC29F;"></ul>
+        </div>
+      </div>
+      <div class="row r2">
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Discrepancies / evidence</h3>
+          <ul id="discrepancies" style="color:#1CC29F;"></ul>
+          <h3 style="margin-top:10px;color:#1CC29F;">Blocker priority</h3>
+          <ul id="blockerPriority" style="color:#1CC29F;"></ul>
+        </div>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Missing info / clarifying questions</h3>
+          <ul id="missing" style="color:#1CC29F;"></ul>
+          <h3 style="margin-top:10px;color:#1CC29F;">Questions (asked, not guessed)</h3>
+          <ul id="questions" style="color:#1CC29F;"></ul>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Participant status matrix</h3>
+        <table><thead><tr><th style="color:#1CC29F;background:#E8F8F2;">Participant</th><th style="color:#1CC29F;background:#E8F8F2;">Share</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th></tr></thead><tbody id="participantMatrix" style="color:#1CC29F;"></tbody></table>
+      </div>
+      <details class="card" style="border-color:#1CC29F;"><summary style="cursor:pointer;font-weight:700;color:#1CC29F;">Structured JSON output (technical)</summary>
+        <pre id="jsonOut" style="margin-top:10px;color:#1CC29F;border:1px solid #1CC29F;border-radius:10px;padding:10px;">{}</pre>
+      </details>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div id="tab-summary" class="hidden">
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+      <h2 style="color:#1CC29F;">Settlement Summary</h2>
+      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No - analyze an expense first.</div>
+      <div class="row r3">
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total expenses</div><div class="v" id="sTotal" style="color:#1CC29F;">Rs. 0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Amount already settled</div><div class="v" id="sSettled" style="color:#1CC29F;">Rs. 0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Outstanding amount</div><div class="v" id="sOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
+      </div>
+      <div class="row r2" style="margin-top:12px;">
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Next best action</h3>
+          <div id="nextAction" class="warn">No analysis yet.</div>
+          <h3 style="margin-top:12px;color:#1CC29F;">7-day personal plan</h3>
+          <ul id="plan" style="color:#1CC29F;"></ul>
+        </div>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Readiness checklist</h3>
+          <div class="progress" style="margin-bottom:8px;"><div class="bar" id="checkProgress" style="width:0%"></div></div>
+          <div class="small" id="checkProgressText" style="margin-bottom:8px;">0% complete</div>
+          <ul id="checklist" style="color:#1CC29F;"></ul>
+          <div id="safeBadge" class="bad" style="margin-top:10px;color:#8A1F1F;">Safe to mark settled? No.</div>
+        </div>
+      </div>
+      <div class="row r2">
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">"What changed?" simulation (user-only)</h3>
+          <label><input type="checkbox" id="simConfirm" onchange="runSimulation()" /> I confirmed external payment</label>
+          <label>Amount to mark confirmed (Rs.)</label>
+          <input id="simAmount" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;color:#1CC29F;" />
+          <label><input type="checkbox" id="simRecordedShare" onchange="runSimulation()" /> I recorded my own share</label>
+          <label>My share amount (Rs.)</label>
+          <input id="simMyShare" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;color:#1CC29F;" />
+          <div id="simResult" class="banner" style="margin-top:10px;color:#1CC29F;">Run analysis to simulate.</div>
+          <div class="row r2" style="margin-top:10px;">
+            <div class="note" style="color:#1CC29F;"><strong>Before</strong><div id="simBefore" class="small" style="color:#1CC29F;">-</div></div>
+            <div class="note" style="color:#1CC29F;"><strong>After (simulated)</strong><div id="simAfter" class="small" style="color:#1CC29F;">-</div></div>
+          </div>
+        </div>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Manual status update (user-only)</h3>
+          <p class="small">No one is contacted. No money is moved.</p>
+          <button class="btn ghost" onclick="markReviewed()">Mark as reviewed</button>
+          <button class="btn" id="settleBtn" onclick="markSettled()">Mark as settled</button>
+          <button class="btn ghost" onclick="recordMySharePayment()">Record my share/payment</button>
+          <button class="btn ghost" onclick="downloadHTMLReport()">Download HTML report</button>
+          <button class="btn ghost" onclick="downloadCaseJSON()">Download case JSON</button>
+          <div id="statusMsg" class="small" style="margin-top:8px;"></div>
+          <h3 style="margin-top:12px;color:#1CC29F;">Audit trail</h3>
+          <ul id="audit" style="color:#1CC29F;"></ul>
+        </div>
+      </div>
+
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Personal closure receipt (local)</h3>
+        <p class="small">Generated for your own record when an expense is settled/closed. No one is contacted.</p>
+        <div id="closureReceipt" class="banner" style="color:#1CC29F;">No settled case selected yet.</div>
+        <div style="margin-top:10px;">
+          <button class="btn ghost" onclick="copyClosureReceipt()">Copy closure receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
