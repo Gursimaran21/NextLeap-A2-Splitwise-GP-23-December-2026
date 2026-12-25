@@ -196,19 +196,27 @@
           <div class="row r2" style="margin-top:10px;">
             <div>
               <label>Split template</label>
-              <select id="template" onchange="applyTemplate()" style="border-color:#1CC29F;color:#1CC29F;">
-                <option value="equal">Equal split</option>
-                <option value="exclude">Exclude one person</option>
-                <option value="full">I paid full / others owe</option>
-                <option value="custom">Custom shares</option>
-              </select>
+              <div class="custom-select" id="templateWrap">
+                <input type="hidden" id="template" value="equal">
+                <button type="button" class="custom-select-btn" id="templateBtn" onclick="toggleMenuById('templateMenu')">Equal split <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+                <div class="custom-select-menu" id="templateMenu">
+                  <div class="custom-select-option selected" data-value="equal" onclick="pickCustom('template','templateBtn','templateMenu','equal','Equal split',applyTemplate)">Equal split</div>
+                  <div class="custom-select-option" data-value="exclude" onclick="pickCustom('template','templateBtn','templateMenu','exclude','Exclude one person',applyTemplate)">Exclude one person</div>
+                  <div class="custom-select-option" data-value="full" onclick="pickCustom('template','templateBtn','templateMenu','full','I paid full / others owe',applyTemplate)">I paid full / others owe</div>
+                  <div class="custom-select-option" data-value="custom" onclick="pickCustom('template','templateBtn','templateMenu','custom','Custom shares',applyTemplate)">Custom shares</div>
+                </div>
+              </div>
               <label>Group preset (local)</label>
-              <select id="groupPreset" onchange="applyGroupPreset()" style="border-color:#1CC29F;color:#1CC29F;">
-                <option value="">Select preset</option>
-                <option value="Trip|4">Trip (4 people)</option>
-                <option value="Flatmates|3">Flatmates (3 people)</option>
-                <option value="Couple|2">Couple (2 people)</option>
-              </select>
+              <div class="custom-select" id="groupPresetWrap">
+                <input type="hidden" id="groupPreset" value="">
+                <button type="button" class="custom-select-btn" id="groupPresetBtn" onclick="toggleMenuById('groupPresetMenu')">Select preset <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+                <div class="custom-select-menu" id="groupPresetMenu">
+                  <div class="custom-select-option selected" data-value="" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','','Select preset',applyGroupPreset)">Select preset</div>
+                  <div class="custom-select-option" data-value="Trip|4" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Trip|4','Trip (4 people)',applyGroupPreset)">Trip (4 people)</div>
+                  <div class="custom-select-option" data-value="Flatmates|3" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Flatmates|3','Flatmates (3 people)',applyGroupPreset)">Flatmates (3 people)</div>
+                  <div class="custom-select-option" data-value="Couple|2" onclick="pickCustom('groupPreset','groupPresetBtn','groupPresetMenu','Couple|2','Couple (2 people)',applyGroupPreset)">Couple (2 people)</div>
+                </div>
+              </div>
             </div>
             <div>
               <label>Amount normalizer (try: 1,200 / 1.2k / 1200 rs)</label>
@@ -225,7 +233,18 @@
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Step 2: Basics (review/edit)</h3>
           <label>Group type</label>
-          <select id="groupType" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Trip</option><option style="color:#1CC29F;">Flatmates</option><option style="color:#1CC29F;">Couple</option><option style="color:#1CC29F;">Colleagues</option><option style="color:#1CC29F;">Family</option><option style="color:#1CC29F;">Other</option></select>
+          <div class="custom-select" id="groupTypeWrap">
+            <input type="hidden" id="groupType" value="Trip">
+            <button type="button" class="custom-select-btn" id="groupTypeBtn" onclick="toggleMenuById('groupTypeMenu')">Trip <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="groupTypeMenu">
+              <div class="custom-select-option selected" data-value="Trip" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Trip','Trip')">Trip</div>
+              <div class="custom-select-option" data-value="Flatmates" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Flatmates','Flatmates')">Flatmates</div>
+              <div class="custom-select-option" data-value="Couple" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Couple','Couple')">Couple</div>
+              <div class="custom-select-option" data-value="Colleagues" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Colleagues','Colleagues')">Colleagues</div>
+              <div class="custom-select-option" data-value="Family" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Family','Family')">Family</div>
+              <div class="custom-select-option" data-value="Other" onclick="pickCustom('groupType','groupTypeBtn','groupTypeMenu','Other','Other')">Other</div>
+            </div>
+          </div>
           <label>Expense description</label>
           <input id="description" value="Dinner at restaurant" style="border-color:#1CC29F;color:#1CC29F;" />
           <label>Total amount (INR) <span class="small">(rules will verify)</span></label>
@@ -242,7 +261,16 @@
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Step 2: Payment & shares (review/edit)</h3>
           <label>Who paid initially</label>
-          <select id="whoPaid" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Me</option><option style="color:#1CC29F;">Participant 2</option><option style="color:#1CC29F;">Participant 3</option><option style="color:#1CC29F;">Participant 4</option></select>
+          <div class="custom-select" id="whoPaidWrap">
+            <input type="hidden" id="whoPaid" value="Me">
+            <button type="button" class="custom-select-btn" id="whoPaidBtn" onclick="toggleMenuById('whoPaidMenu')">Me <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="whoPaidMenu">
+              <div class="custom-select-option selected" data-value="Me" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Me','Me')">Me</div>
+              <div class="custom-select-option" data-value="Participant 2" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 2','Participant 2')">Participant 2</div>
+              <div class="custom-select-option" data-value="Participant 3" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 3','Participant 3')">Participant 3</div>
+              <div class="custom-select-option" data-value="Participant 4" onclick="pickCustom('whoPaid','whoPaidBtn','whoPaidMenu','Participant 4','Participant 4')">Participant 4</div>
+            </div>
+          </div>
           <label>Individual shares (one per line) <span class="small">(AI can draft, rules verify)</span></label>
           <textarea id="shares" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;">Me: 1250
 Participant 2: 1250
@@ -250,9 +278,26 @@ Participant 3: 1250
 Participant 4: 1250</textarea>
           <div id="inlineShares" class="small"></div>
           <label>External payment made? (cash/UPI outside app)</label>
-          <select id="externalPayment" onchange="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">No</option><option selected style="color:#1CC29F;">Yes</option><option style="color:#1CC29F;">Not sure</option></select>
+          <div class="custom-select" id="externalPaymentWrap">
+            <input type="hidden" id="externalPayment" value="Yes">
+            <button type="button" class="custom-select-btn" id="externalPaymentBtn" onclick="toggleMenuById('externalPaymentMenu')">Yes <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="externalPaymentMenu">
+              <div class="custom-select-option" data-value="No" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','No','No',updateValidator)">No</div>
+              <div class="custom-select-option selected" data-value="Yes" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','Yes','Yes',updateValidator)">Yes</div>
+              <div class="custom-select-option" data-value="Not sure" onclick="pickCustom('externalPayment','externalPaymentBtn','externalPaymentMenu','Not sure','Not sure',updateValidator)">Not sure</div>
+            </div>
+          </div>
           <label>Current payment status</label>
-          <select id="paymentStatus" onchange="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Unsettled</option><option selected style="color:#1CC29F;">Partially settled</option><option style="color:#1CC29F;">Settled (all paid/recorded)</option><option style="color:#1CC29F;">Not sure / needs review</option></select>
+          <div class="custom-select" id="paymentStatusWrap">
+            <input type="hidden" id="paymentStatus" value="Partially settled">
+            <button type="button" class="custom-select-btn" id="paymentStatusBtn" onclick="toggleMenuById('paymentStatusMenu')">Partially settled <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="paymentStatusMenu">
+              <div class="custom-select-option" data-value="Unsettled" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Unsettled','Unsettled',updateValidator)">Unsettled</div>
+              <div class="custom-select-option selected" data-value="Partially settled" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Partially settled','Partially settled',updateValidator)">Partially settled</div>
+              <div class="custom-select-option" data-value="Settled (all paid/recorded)" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Settled (all paid/recorded)','Settled (all paid/recorded)',updateValidator)">Settled (all paid/recorded)</div>
+              <div class="custom-select-option" data-value="Not sure / needs review" onclick="pickCustom('paymentStatus','paymentStatusBtn','paymentStatusMenu','Not sure / needs review','Not sure / needs review',updateValidator)">Not sure / needs review</div>
+            </div>
+          </div>
           <div class="note" style="margin-top:10px;color:#1CC29F;"><strong>Trust cue:</strong> AI drafts from your note; deterministic rules verify math; you confirm before marking settled.</div>
         </div>
       </div>
@@ -449,8 +494,23 @@ Participant 4: 1250</textarea>
   function daysInfo(dateStr){ const ds=daysBetween(dateStr); const left=7-ds; let status='On track'; if(ds>7) status='Over 7 days'; else if(left<=2) status='Due soon'; return {daysSince:ds, daysLeft:left, status}; }
 
 
+  function toggleMenuById(menuId){ const m=document.getElementById(menuId); if(!m) return; const wasOpen=m.classList.contains('open'); document.querySelectorAll('.custom-select-menu.open').forEach(x=>x.classList.remove('open')); if(!wasOpen) m.classList.add('open'); }
+  function setCustomSelect(selId, value, label){
+    const sel=document.getElementById(selId); if(sel) sel.value=value;
+    const text = (label ?? value);
+    const btn=document.getElementById(selId+'Btn');
+    const menu=document.getElementById(selId+'Menu');
+    if(btn) btn.innerHTML = text + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    if(menu) menu.querySelectorAll('.custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
+  }
+  function pickCustom(selId, btnId, menuId, value, label, after){
+    setCustomSelect(selId, value, label);
+    const m=document.getElementById(menuId); if(m) m.classList.remove('open');
+    if(typeof after==='function') after();
+    else if(typeof after==='string' && typeof window[after]==='function') window[after]();
+  }
   function toggleDashFilter(){
-    const m=document.getElementById('dashFilterMenu'); if(!m) return; m.classList.toggle('open');
+    toggleMenuById('dashFilterMenu');
   }
   function pickDashFilter(value,label){
     const sel=document.getElementById('dashFilter'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
@@ -459,23 +519,21 @@ Participant 4: 1250</textarea>
     const m=document.getElementById('dashFilterMenu'); if(m) m.classList.remove('open');
     if(typeof renderAll==='function') renderAll();
   }
-  function toggleManageSelectMenu(){ const m=document.getElementById('manageSelectMenu'); if(!m) return; m.classList.toggle('open'); }
+  function toggleManageSelectMenu(){ toggleMenuById('manageSelectMenu'); }
   function pickManageSelect(value,label){
     const sel=document.getElementById('manageSelect'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
     const btn=document.getElementById('manageSelectBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
     document.querySelectorAll('#manageSelectMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
     const m=document.getElementById('manageSelectMenu'); if(m) m.classList.remove('open');
   }
-  function toggleDetailSelectMenu(){ const m=document.getElementById('detailSelectMenu'); if(!m) return; m.classList.toggle('open'); }
+  function toggleDetailSelectMenu(){ toggleMenuById('detailSelectMenu'); }
   function pickDetailSelect(value,label){
     const sel=document.getElementById('detailSelect'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
     const btn=document.getElementById('detailSelectBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
     document.querySelectorAll('#detailSelectMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
     const m=document.getElementById('detailSelectMenu'); if(m) m.classList.remove('open');
   }
-  function toggleManageStatusMenu(){
-    const m=document.getElementById('manageStatusMenu'); if(!m) return; m.classList.toggle('open');
-  }
+  function toggleManageStatusMenu(){ toggleMenuById('manageStatusMenu'); }
   function pickManageStatus(value){
     const sel=document.getElementById('manageStatus'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
     const btn=document.getElementById('manageStatusBtn'); if(btn) btn.innerHTML = value + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
@@ -483,9 +541,9 @@ Participant 4: 1250</textarea>
     const m=document.getElementById('manageStatusMenu'); if(m) m.classList.remove('open');
   }
   document.addEventListener('click', function(e){
-    [['dashFilterWrap','dashFilterMenu'],['manageStatusWrap','manageStatusMenu'],['manageSelectWrap','manageSelectMenu'],['detailSelectWrap','detailSelectMenu']].forEach(([wid,mid])=>{
-      const wrap=document.getElementById(wid); const m=document.getElementById(mid);
-      if(wrap && m && !wrap.contains(e.target)) m.classList.remove('open');
+    document.querySelectorAll('.custom-select').forEach(wrap=>{
+      const m = wrap.querySelector('.custom-select-menu');
+      if(m && !wrap.contains(e.target)) m.classList.remove('open');
     });
   });
   function showTab(name){
@@ -595,7 +653,7 @@ Participant 4: 1250</textarea>
   function applyGroupPreset(){
     const v = document.getElementById('groupPreset').value; if(!v) return;
     const [g,nStr] = v.split('|'); const n = Number(nStr||4);
-    document.getElementById('groupType').value = g;
+    setCustomSelect('groupType', g);
     document.getElementById('participantCount').value = n;
     applyTemplate();
   }
@@ -674,8 +732,8 @@ Participant 4: 1250</textarea>
     if(amt) document.getElementById('totalAmount').value = Number(amt);
     const people = (note.match(/(\d+)\s*(people|persons|participants|friends)/i)||[])[1];
     if(people) document.getElementById('participantCount').value = Number(people);
-    document.getElementById('externalPayment').value = /cash|outside|upi|gpay/i.test(note) ? 'Yes' : 'No';
-    document.getElementById('paymentStatus').value = /not confirmed|partially|pending/i.test(note) ? 'Partially settled' : (/settled/i.test(note) ? 'Settled (all paid/recorded)' : 'Not sure / needs review');
+    setCustomSelect('externalPayment', /cash|outside|upi|gpay/i.test(note) ? 'Yes' : 'No');
+    setCustomSelect('paymentStatus', /not confirmed|partially|pending/i.test(note) ? 'Partially settled' : (/settled/i.test(note) ? 'Settled (all paid/recorded)' : 'Not sure / needs review'));
     document.getElementById('extraContext').value = note;
     updateValidator();
     const assumptions = [];
@@ -987,8 +1045,8 @@ Participant 4: 1250</textarea>
     document.getElementById('totalAmount').value=4000;
     document.getElementById('participantCount').value=4;
     document.getElementById('shares').value='Me: 1000\nParticipant 2: 1000\nParticipant 3: 1000\nParticipant 4: 1000';
-    document.getElementById('externalPayment').value='No';
-    document.getElementById('paymentStatus').value='Settled (all paid/recorded)';
+    setCustomSelect('externalPayment','No');
+    setCustomSelect('paymentStatus','Settled (all paid/recorded)');
     document.getElementById('extraContext').value='All participants confirmed and recorded.';
     document.getElementById('dateAdded').value=todayISO();
     updateValidator();
@@ -1000,8 +1058,8 @@ Participant 4: 1250</textarea>
     document.getElementById('totalAmount').value=5000;
     document.getElementById('participantCount').value=4;
     document.getElementById('shares').value='Me: 1200\nParticipant 2: 1200\nParticipant 3: 1200\nParticipant 4: 1200';
-    document.getElementById('externalPayment').value='No';
-    document.getElementById('paymentStatus').value='Not sure / needs review';
+    setCustomSelect('externalPayment','No');
+    setCustomSelect('paymentStatus','Not sure / needs review');
     document.getElementById('extraContext').value='Shares may be off.';
     document.getElementById('dateAdded').value=todayISO();
     updateValidator(); analyze(); showTab('analysis');
