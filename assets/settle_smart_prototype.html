@@ -345,7 +345,7 @@ Participant 4: 1250</textarea>
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Next best action</h3>
           <div id="nextAction" class="warn">No analysis yet.</div>
-          <h3 style="margin-top:12px;">7-day personal plan</h3>
+          <h3 style="margin-top:12px;color:#1CC29F;">7-day personal plan</h3>
           <ul id="plan"></ul>
         </div>
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
@@ -361,14 +361,14 @@ Participant 4: 1250</textarea>
           <h3 style="color:#1CC29F;">"What changed?" simulation (user-only)</h3>
           <label><input type="checkbox" id="simConfirm" onchange="runSimulation()" /> I confirmed external payment</label>
           <label>Amount to mark confirmed (Rs.)</label>
-          <input id="simAmount" type="number" value="1250" oninput="runSimulation()" />
+          <input id="simAmount" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;" />
           <label><input type="checkbox" id="simRecordedShare" onchange="runSimulation()" /> I recorded my own share</label>
           <label>My share amount (Rs.)</label>
-          <input id="simMyShare" type="number" value="1250" oninput="runSimulation()" />
-          <div id="simResult" class="banner" style="margin-top:10px;">Run analysis to simulate.</div>
+          <input id="simMyShare" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;" />
+          <div id="simResult" class="banner" style="margin-top:10px;color:#1CC29F;">Run analysis to simulate.</div>
           <div class="row r2" style="margin-top:10px;">
-            <div class="note"><strong>Before</strong><div id="simBefore" class="small">-</div></div>
-            <div class="note"><strong>After (simulated)</strong><div id="simAfter" class="small">-</div></div>
+            <div class="note" style="color:#1CC29F;"><strong>Before</strong><div id="simBefore" class="small" style="color:#1CC29F;">-</div></div>
+            <div class="note" style="color:#1CC29F;"><strong>After (simulated)</strong><div id="simAfter" class="small" style="color:#1CC29F;">-</div></div>
           </div>
         </div>
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
@@ -380,7 +380,7 @@ Participant 4: 1250</textarea>
           <button class="btn ghost" onclick="downloadHTMLReport()">Download HTML report</button>
           <button class="btn ghost" onclick="downloadCaseJSON()">Download case JSON</button>
           <div id="statusMsg" class="small" style="margin-top:8px;"></div>
-          <h3 style="margin-top:12px;">Audit trail</h3>
+          <h3 style="margin-top:12px;color:#1CC29F;">Audit trail</h3>
           <ul id="audit"></ul>
         </div>
       </div>
@@ -388,7 +388,7 @@ Participant 4: 1250</textarea>
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Personal closure receipt (local)</h3>
         <p class="small">Generated for your own record when an expense is settled/closed. No one is contacted.</p>
-        <div id="closureReceipt" class="banner">No settled case selected yet.</div>
+        <div id="closureReceipt" class="banner" style="color:#1CC29F;">No settled case selected yet.</div>
         <div style="margin-top:10px;">
           <button class="btn ghost" onclick="copyClosureReceipt()">Copy closure receipt</button>
         </div>
