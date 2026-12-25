@@ -1022,7 +1022,7 @@ Participant 4: 1250</textarea>
   <div id="tab-summary" class="hidden">
     <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h2 style="color:#1CC29F;">Settlement Summary</h2>
-      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No - analyze an expense first.</div>
+      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong style="color:#1CC29F;">Can this be marked settled now?</strong> No - analyze an expense first.</div>
       <div class="row r3">
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total expenses</div><div class="v" id="sTotal" style="color:#1CC29F;">Rs. 0</div></div>
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Amount already settled</div><div class="v" id="sSettled" style="color:#1CC29F;">Rs. 0</div></div>
@@ -1583,7 +1583,7 @@ Participant 4: 1250</textarea>
     document.getElementById('sOutstanding').textContent = money(out.outstanding_amount);
     const na = nextAction(cur);
     document.getElementById('nextAction').className = out.settlement_readiness==='ready' ? 'ok' : 'warn';
-    document.getElementById('nextAction').innerHTML = `<strong>${na.title}</strong><div class="small">${na.why}</div>`;
+    document.getElementById('nextAction').innerHTML = `<strong style="${na.title==='Mark as settled (if confirmed)' ? 'color:#1CC29F;' : ''}">${na.title}</strong><div class="small">${na.why}</div>`;
     const plan = [
       `Day 1: Confirm total and participant shares add up (${money(out.total_expense)}).`,
       inp.external_payment==='Yes' ? 'Day 2: Confirm the reported external payment and record it yourself if verified.' : 'Day 2: Review participant payment statuses.',
@@ -1609,8 +1609,8 @@ Participant 4: 1250</textarea>
     const cpt=document.getElementById('checkProgressText'); if(cpt) cpt.textContent=pct+'% complete';
     const canSettle = out.settlement_readiness==='ready' && Number(out.outstanding_amount)===0;
     document.getElementById('safeBadge').className = canSettle ? 'ok':'bad';
-    document.getElementById('safeBadge').textContent = canSettle ? 'Safe to mark settled? Yes - no blocking clarifications detected.' : 'Safe to mark settled? No - resolve blockers/clarifications first.';
-    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong>Can this be marked settled now?</strong> Yes - no blocking clarifications detected.' : `<strong>Can this be marked settled now?</strong> No - ${_b.text}`; }
+    document.getElementById('safeBadge').innerHTML = canSettle ? '<span style="color:#1CC29F;">Safe to mark settled? Yes - no blocking clarifications detected.</span>' : '<span style="color:#1CC29F;">Safe to mark settled?</span> <span style="color:#8A1F1F;">No - resolve blockers/clarifications first.</span>';
+    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong style="color:#1CC29F;">Can this be marked settled now?</strong> <span style="color:#1CC29F;">Yes - no blocking clarifications detected.</span>' : `<strong style="color:#1CC29F;">Can this be marked settled now?</strong> <span style="color:#8A1F1F;">No - ${_b.text}</span>`; }
     document.getElementById('settleBtn').disabled = !canSettle;
     document.getElementById('audit').innerHTML = (cur.audit||[]).map(a=>`<li>${a}</li>`).join('') || '<li class="small">No actions yet.</li>';
     renderExtras(cur);
