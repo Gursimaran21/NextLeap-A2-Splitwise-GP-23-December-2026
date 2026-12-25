@@ -53,7 +53,7 @@
 
   <!-- DASHBOARD -->
   <div id="tab-dashboard">
-    <div class="card">
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h2 style="color:#1CC29F;">Home Dashboard</h2>
       <div id="dashHero" class="banner" style="margin-bottom:12px;">
         <strong style="color:#1CC29F;">One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
@@ -67,29 +67,29 @@
         </ol>
       </div>
       <div class="row r3">
-        <div class="metric" style="background:#E8F8F2;"><div class="l">Total outstanding balance</div><div class="v" id="mOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
-        <div class="metric" style="background:#E8F8F2;"><div class="l">Due within 7 days / unresolved</div><div class="v" id="mUnresolved" style="color:#1CC29F;">0</div></div>
-        <div class="metric" style="background:#E8F8F2;"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7" style="color:#1CC29F;">0%</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total outstanding balance</div><div class="v" id="mOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Due within 7 days / unresolved</div><div class="v" id="mUnresolved" style="color:#1CC29F;">0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7" style="color:#1CC29F;">0%</div></div>
       </div>
       <details style="margin-top:12px;">
         <summary class="small" style="cursor:pointer;font-weight:700;">More metrics</summary>
         <div class="row r4" style="margin-top:10px;">
-          <div class="metric" style="background:#E8F8F2;"><div class="l">Total shared expenses</div><div class="v" id="mTotal" style="color:#1CC29F;">0</div></div>
-          <div class="metric" style="background:#E8F8F2;"><div class="l">Settled expenses</div><div class="v" id="mSettled" style="color:#1CC29F;">0</div></div>
-          <div class="metric" style="background:#E8F8F2;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;color:#1CC29F;">No expenses analyzed yet</div></div>
-          <div class="metric" style="background:#E8F8F2;"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;color:#1CC29F;">None</div></div>
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total shared expenses</div><div class="v" id="mTotal" style="color:#1CC29F;">0</div></div>
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Settled expenses</div><div class="v" id="mSettled" style="color:#1CC29F;">0</div></div>
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;color:#1CC29F;">No expenses analyzed yet</div></div>
+          <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;color:#1CC29F;">None</div></div>
         </div>
       </details>
     </div>
     <div class="row r2">
-      <div class="card">
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Priority queue</h3>
         <label>Filter</label>
-        <select id="dashFilter" onchange="renderAll()"><option value="all">All (urgent first)</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
+        <select id="dashFilter" onchange="renderAll()" style="border-color:#1CC29F;"><option value="all">All (urgent first)</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
         <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
         <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
       </div>
-      <div class="card">
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Metric Dashboard Panel</h3>
         <ul id="metricPanel" class="small"></ul>
         <div style="margin-top:8px;">
@@ -98,7 +98,7 @@
         </div>
       </div>
     </div>
-    <div class="card">
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h3 style="color:#1CC29F;">Analyzed expenses (actionable)</h3>
       <table>
         <thead><tr style="color:#1CC29F;"><th style="color:#1CC29F;background:#E8F8F2;">#</th><th style="color:#1CC29F;background:#E8F8F2;">Description</th><th style="color:#1CC29F;background:#E8F8F2;">Outstanding</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th><th style="color:#1CC29F;background:#E8F8F2;">Blocker / next action</th><th style="color:#1CC29F;background:#E8F8F2;">Due</th><th style="color:#1CC29F;background:#E8F8F2;">Action</th></tr></thead>
@@ -106,7 +106,7 @@
       </table>
     </div>
     <div class="row r2">
-      <div class="card">
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Manual Status Controls (user-only)</h3>
         <label>Select expense</label>
         <select id="manageSelect" style="border-color:#1CC29F;"></select>
@@ -114,7 +114,7 @@
         <select id="manageStatus" style="border-color:#1CC29F;"><option>Not reviewed</option><option>Reviewed</option><option>Recorded my share/payment</option><option>Confirmed external payment</option><option>Settled</option></select>
         <div style="margin-top:10px;"><button class="btn ghost" onclick="applyManualStatus()">Apply status</button></div>
       </div>
-      <div class="card">
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Expense Detail (Reopen) + Exports</h3>
         <label>Select expense to load</label>
         <select id="detailSelect" style="border-color:#1CC29F;"></select>
