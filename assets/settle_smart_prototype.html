@@ -66,30 +66,30 @@
         </ol>
       </div>
       <div class="row r3">
-        <div class="metric"><div class="l">Total outstanding balance</div><div class="v" id="mOutstanding">Rs. 0</div></div>
-        <div class="metric"><div class="l">Due within 7 days / unresolved</div><div class="v" id="mUnresolved">0</div></div>
-        <div class="metric"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7">0%</div></div>
+        <div class="metric"><div class="l">Total outstanding balance</div><div class="v" id="mOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
+        <div class="metric"><div class="l">Due within 7 days / unresolved</div><div class="v" id="mUnresolved" style="color:#1CC29F;">0</div></div>
+        <div class="metric"><div class="l">% settled within 7 days (local proxy)</div><div class="v" id="mPct7" style="color:#1CC29F;">0%</div></div>
       </div>
       <details style="margin-top:12px;">
         <summary class="small" style="cursor:pointer;font-weight:700;">More metrics</summary>
         <div class="row r4" style="margin-top:10px;">
-          <div class="metric"><div class="l">Total shared expenses</div><div class="v" id="mTotal">0</div></div>
-          <div class="metric"><div class="l">Settled expenses</div><div class="v" id="mSettled">0</div></div>
-          <div class="metric" style="background:#E8F8F2;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;">No expenses analyzed yet</div></div>
-          <div class="metric"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;">None</div></div>
+          <div class="metric"><div class="l">Total shared expenses</div><div class="v" id="mTotal" style="color:#1CC29F;">0</div></div>
+          <div class="metric"><div class="l">Settled expenses</div><div class="v" id="mSettled" style="color:#1CC29F;">0</div></div>
+          <div class="metric" style="background:#E8F8F2;"><div class="l">Expense reconciliation status</div><div class="v" id="reconStatus" style="font-size:18px;color:#1CC29F;">No expenses analyzed yet</div></div>
+          <div class="metric"><div class="l">#1 blocker</div><div class="v" id="mBlocker" style="font-size:18px;color:#1CC29F;">None</div></div>
         </div>
       </details>
     </div>
     <div class="row r2">
       <div class="card">
-        <h3>Priority queue</h3>
+        <h3 style="color:#1CC29F;">Priority queue</h3>
         <label>Filter</label>
         <select id="dashFilter" onchange="renderAll()"><option value="all">All (urgent first)</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
         <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
         <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
       </div>
       <div class="card">
-        <h3>Metric Dashboard Panel</h3>
+        <h3 style="color:#1CC29F;">Metric Dashboard Panel</h3>
         <ul id="metricPanel" class="small"></ul>
         <div style="margin-top:8px;">
           <button class="btn ghost" onclick="exportCases()">Export all cases JSON</button>
