@@ -333,32 +333,32 @@ Participant 4: 1250</textarea>
 
   <!-- SUMMARY -->
   <div id="tab-summary" class="hidden">
-    <div class="card">
-      <h2>Settlement Summary</h2>
-      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;"><strong>Can this be marked settled now?</strong> No — analyze an expense first.</div>
+    <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+      <h2 style="color:#1CC29F;">Settlement Summary</h2>
+      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No — analyze an expense first.</div>
       <div class="row r3">
-        <div class="metric"><div class="l">Total expenses</div><div class="v" id="sTotal">Rs. 0</div></div>
-        <div class="metric"><div class="l">Amount already settled</div><div class="v" id="sSettled">Rs. 0</div></div>
-        <div class="metric"><div class="l">Outstanding amount</div><div class="v" id="sOutstanding">Rs. 0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total expenses</div><div class="v" id="sTotal" style="color:#1CC29F;">Rs. 0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Amount already settled</div><div class="v" id="sSettled" style="color:#1CC29F;">Rs. 0</div></div>
+        <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Outstanding amount</div><div class="v" id="sOutstanding" style="color:#1CC29F;">Rs. 0</div></div>
       </div>
       <div class="row r2" style="margin-top:12px;">
-        <div class="card">
-          <h3>Next best action</h3>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Next best action</h3>
           <div id="nextAction" class="warn">No analysis yet.</div>
           <h3 style="margin-top:12px;">7-day personal plan</h3>
           <ul id="plan"></ul>
         </div>
-        <div class="card">
-          <h3>Readiness checklist</h3>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Readiness checklist</h3>
           <div class="progress" style="margin-bottom:8px;"><div class="bar" id="checkProgress" style="width:0%"></div></div>
           <div class="small" id="checkProgressText" style="margin-bottom:8px;">0% complete</div>
           <ul id="checklist"></ul>
-          <div id="safeBadge" class="bad" style="margin-top:10px;">Safe to mark settled? No.</div>
+          <div id="safeBadge" class="bad" style="margin-top:10px;color:#8A1F1F;">Safe to mark settled? No.</div>
         </div>
       </div>
       <div class="row r2">
-        <div class="card">
-          <h3>"What changed?" simulation (user-only)</h3>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">"What changed?" simulation (user-only)</h3>
           <label><input type="checkbox" id="simConfirm" onchange="runSimulation()" /> I confirmed external payment</label>
           <label>Amount to mark confirmed (Rs.)</label>
           <input id="simAmount" type="number" value="1250" oninput="runSimulation()" />
@@ -371,8 +371,8 @@ Participant 4: 1250</textarea>
             <div class="note"><strong>After (simulated)</strong><div id="simAfter" class="small">-</div></div>
           </div>
         </div>
-        <div class="card">
-          <h3>Manual status update (user-only)</h3>
+        <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+          <h3 style="color:#1CC29F;">Manual status update (user-only)</h3>
           <p class="small">No one is contacted. No money is moved.</p>
           <button class="btn ghost" onclick="markReviewed()">Mark as reviewed</button>
           <button class="btn" id="settleBtn" onclick="markSettled()">Mark as settled</button>
@@ -385,8 +385,8 @@ Participant 4: 1250</textarea>
         </div>
       </div>
 
-      <div class="card">
-        <h3>Personal closure receipt (local)</h3>
+      <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+        <h3 style="color:#1CC29F;">Personal closure receipt (local)</h3>
         <p class="small">Generated for your own record when an expense is settled/closed. No one is contacted.</p>
         <div id="closureReceipt" class="banner">No settled case selected yet.</div>
         <div style="margin-top:10px;">
