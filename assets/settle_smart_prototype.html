@@ -26,6 +26,7 @@
     .ok{background:var(--good);border:1px solid #bfe8db;padding:10px;border-radius:10px}
     .warn{background:var(--warn);border:1px solid #f2dea8;padding:10px;border-radius:10px;color:#7A4B00}
     .bad{background:var(--bad);border:1px solid #efcaca;padding:10px;border-radius:10px}
+    .pill.good,.pill.warn{background:#E8F8F2;border-color:#1CC29F;color:#127a63}
     .pill.bad{background:var(--bad);border-color:#efcaca;color:#8A1F1F}
     .small{font-size:12px;color:var(--muted)} .hidden{display:none}
     .progress{height:14px;background:#edf2ef;border-radius:999px;overflow:hidden;border:1px solid var(--line)} .bar{height:100%;background:var(--accent);width:0%}
@@ -329,7 +330,7 @@ Participant 4: 1250</textarea>
         <table><thead><tr><th style="color:#1CC29F;background:#E8F8F2;">Participant</th><th style="color:#1CC29F;background:#E8F8F2;">Share</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th></tr></thead><tbody id="participantMatrix" style="color:#1CC29F;"></tbody></table>
       </div>
       <details class="card" style="border-color:#1CC29F;"><summary style="cursor:pointer;font-weight:700;color:#1CC29F;">Structured JSON output (technical)</summary>
-        <pre id="jsonOut" style="margin-top:10px;color:#1CC29F;">{}</pre>
+        <pre id="jsonOut" style="margin-top:10px;color:#1CC29F;border:1px solid #1CC29F;border-radius:10px;padding:10px;">{}</pre>
       </details>
     </div>
   </div>
