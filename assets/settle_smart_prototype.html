@@ -307,29 +307,29 @@ Participant 4: 1250</textarea>
           <p class="small" id="confText" style="margin-top:8px;"></p>
           <div id="reasonCodes" class="chips"></div>
           <h3 style="margin-top:12px;color:#1CC29F;">What AI assumed</h3>
-          <ul id="assumptions"></ul>
+          <ul id="assumptions" style="color:#1CC29F;"></ul>
         </div>
       </div>
       <div class="row r2">
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Discrepancies / evidence</h3>
-          <ul id="discrepancies"></ul>
+          <ul id="discrepancies" style="color:#1CC29F;"></ul>
           <h3 style="margin-top:10px;color:#1CC29F;">Blocker priority</h3>
-          <ul id="blockerPriority"></ul>
+          <ul id="blockerPriority" style="color:#1CC29F;"></ul>
         </div>
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Missing info / clarifying questions</h3>
-          <ul id="missing"></ul>
+          <ul id="missing" style="color:#1CC29F;"></ul>
           <h3 style="margin-top:10px;color:#1CC29F;">Questions (asked, not guessed)</h3>
-          <ul id="questions"></ul>
+          <ul id="questions" style="color:#1CC29F;"></ul>
         </div>
       </div>
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Participant status matrix</h3>
-        <table><thead><tr><th style="color:#1CC29F;background:#E8F8F2;">Participant</th><th style="color:#1CC29F;background:#E8F8F2;">Share</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th></tr></thead><tbody id="participantMatrix"></tbody></table>
+        <table><thead><tr><th style="color:#1CC29F;background:#E8F8F2;">Participant</th><th style="color:#1CC29F;background:#E8F8F2;">Share</th><th style="color:#1CC29F;background:#E8F8F2;">Status</th></tr></thead><tbody id="participantMatrix" style="color:#1CC29F;"></tbody></table>
       </div>
       <details class="card" style="border-color:#1CC29F;"><summary style="cursor:pointer;font-weight:700;color:#1CC29F;">Structured JSON output (technical)</summary>
-        <pre id="jsonOut" style="margin-top:10px;">{}</pre>
+        <pre id="jsonOut" style="margin-top:10px;color:#1CC29F;">{}</pre>
       </details>
     </div>
   </div>
@@ -722,7 +722,7 @@ Participant 4: 1250</textarea>
     const b = topBlocker(cur);
     if(focus){
       focus.className = b.type==='none' ? 'ok' : 'warn';
-      focus.innerHTML = `<strong>Top blocker:</strong> ${b.type}<br><strong>Why it matters:</strong> ${b.text}<br><strong>One next action:</strong> ${b.action}`;
+      focus.innerHTML = `<div style="color:#7A4B00;"><strong>Top blocker:</strong> ${b.type}<br><strong>Why it matters:</strong> ${b.text}<br><strong>One next action:</strong> ${b.action}</div>`;
     }
     if(graph){
       const n1 = b.type==='none' ? 'No blocker' : b.type;
@@ -824,7 +824,7 @@ Participant 4: 1250</textarea>
     const dConf = document.getElementById('dConf'); if(dConf) dConf.textContent = Math.round((out.confidence_0_1||0)*100)+'%';
     document.getElementById('analysisTable').innerHTML = [
       ['Expense accuracy', out.expense_accuracy],['Payment status', out.payment_status],['Missing information', out.missing_information.join('; ')],['Outstanding amount', money(out.outstanding_amount)],['Settlement readiness', out.settlement_readiness]
-    ].map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+    ].map(([k,v])=>`<tr style="color:#1CC29F;"><th style="color:#1CC29F;background:#E8F8F2;">${k}</th><td style="color:#1CC29F;">${v}</td></tr>`).join('');
     document.getElementById('confBar').style.width = (out.confidence_0_1*100)+'%';
     document.getElementById('confText').textContent = `Confidence: ${out.confidence_0_1.toFixed(2)}. Rule-verified math + AI-assisted explanation.`;
     const reasons = [];
