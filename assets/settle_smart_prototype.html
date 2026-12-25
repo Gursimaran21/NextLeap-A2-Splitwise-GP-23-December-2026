@@ -660,6 +660,7 @@
         </div>
   </div>
 
+  <h2 style="margin:18px 0 8px;color:#1CC29F;font-size:22px;">Resolve expenses in 4 steps</h2>
   <div class="tabs">
     <button class="tab active" id="tabbtn-dashboard" onclick="showTab('dashboard')"><span class="step">1</span>Home Dashboard</button>
     <button class="tab" id="tabbtn-add" onclick="showTab('add')"><span class="step">2</span>Add Expense Information</button>
@@ -1025,7 +1026,7 @@ Participant 4: 1250</textarea>
   <div id="tab-summary" class="hidden">
     <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h2 style="color:#1CC29F;">Settlement Summary</h2>
-      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong style="color:#1CC29F;">Can this be marked settled now?</strong> No - analyze an expense first.</div>
+      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No - analyze an expense first.</div>
       <div class="row r3">
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total expenses</div><div class="v" id="sTotal" style="color:#1CC29F;">Rs. 0</div></div>
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Amount already settled</div><div class="v" id="sSettled" style="color:#1CC29F;">Rs. 0</div></div>
@@ -1613,7 +1614,7 @@ Participant 4: 1250</textarea>
     const canSettle = out.settlement_readiness==='ready' && Number(out.outstanding_amount)===0;
     document.getElementById('safeBadge').className = canSettle ? 'ok':'bad';
     document.getElementById('safeBadge').innerHTML = canSettle ? '<span style="color:#1CC29F;">Safe to mark settled? Yes - no blocking clarifications detected.</span>' : '<span style="color:#1CC29F;">Safe to mark settled?</span> <span style="color:#8A1F1F;">No - resolve blockers/clarifications first.</span>';
-    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong style="color:#1CC29F;">Can this be marked settled now?</strong> <span style="color:#1CC29F;">Yes - no blocking clarifications detected.</span>' : `<strong style="color:#1CC29F;">Can this be marked settled now?</strong> <span style="color:#8A1F1F;">No - ${_b.text}</span>`; }
+    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong style="color:#8A1F1F;">Can this be marked settled now?</strong> <span style="color:#1CC29F;">Yes - no blocking clarifications detected.</span>' : `<strong style="color:#8A1F1F;">Can this be marked settled now?</strong> <span style="color:#8A1F1F;">No - ${_b.text}</span>`; }
     document.getElementById('settleBtn').disabled = !canSettle;
     document.getElementById('audit').innerHTML = (cur.audit||[]).map(a=>`<li>${a}</li>`).join('') || '<li class="small">No actions yet.</li>';
     renderExtras(cur);
