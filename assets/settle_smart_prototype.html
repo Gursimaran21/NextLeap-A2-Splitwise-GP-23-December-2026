@@ -1645,19 +1645,22 @@ Participant 4: 1250</textarea>
   }
 
   function loadDemo(){
-    document.getElementById('description').value='Goa dinner (demo clean case)';
+    resetAll();
+    document.getElementById('description').value='Goa dinner (demo case)';
     document.getElementById('totalAmount').value=4000;
     document.getElementById('participantCount').value=4;
     document.getElementById('shares').value='Me: 1000\nParticipant 2: 1000\nParticipant 3: 1000\nParticipant 4: 1000';
     setCustomSelect('externalPayment','No');
-    setCustomSelect('paymentStatus','Settled (all paid/recorded)');
-    document.getElementById('extraContext').value='All participants confirmed and recorded.';
+    setCustomSelect('paymentStatus','Not sure / needs review');
+    document.getElementById('extraContext').value='Waiting for one participant to confirm.';
     document.getElementById('dateAdded').value=todayISO();
     updateValidator();
     analyze();
-    document.getElementById('topMsg').textContent = ' Demo case loaded. Open Analysis/Summary tabs.';
+    showTab('dashboard');
+    document.getElementById('topMsg').textContent = ' Demo case loaded. Review the dashboard, then open Analysis/Summary tabs.';
   }
   function loadMismatch(){
+    resetAll();
     document.getElementById('description').value='Groceries (math mismatch sample)';
     document.getElementById('totalAmount').value=5000;
     document.getElementById('participantCount').value=4;
