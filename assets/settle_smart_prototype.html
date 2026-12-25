@@ -55,11 +55,11 @@
     <div class="card">
       <h2 style="color:#1CC29F;">Home Dashboard</h2>
       <div id="dashHero" class="banner" style="margin-bottom:12px;">
-        <strong>One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
+        <strong style="color:#1CC29F;">One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
       </div>
-      <div id="dashEmpty" class="note" style="margin-bottom:12px;">
-        <strong>Quick start (3 steps):</strong>
-        <ol style="margin:8px 0 0 18px;">
+      <div id="dashEmpty" class="note" style="margin-bottom:12px;color:#1CC29F;">
+        <strong style="color:#1CC29F;">Quick start (3 steps):</strong>
+        <ol style="margin:8px 0 0 18px;color:#1CC29F;">
           <li>Click <strong>Run demo case</strong> (or add an expense).</li>
           <li>Review the <strong>top blocker</strong> and evidence.</li>
           <li>Use <strong>What changed?</strong> simulation to see how to close it.</li>
@@ -774,8 +774,8 @@ Participant 4: 1250</textarea>
     const empty = document.getElementById('dashEmpty');
     const topUnresolved = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled').sort((a,b)=>a.inp.days_left_to_day7-b.inp.days_left_to_day7)[0];
     if(hero){
-      if(topUnresolved){ const b=topBlocker(topUnresolved); hero.className='warn'; hero.innerHTML = `<strong>One unresolved thing:</strong> ${topUnresolved.inp.description} <span class="pill bad">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
-      else { hero.className='ok'; hero.innerHTML = '<strong>One unresolved thing:</strong> All clear. No unresolved expense needs attention right now.'; }
+      if(topUnresolved){ const b=topBlocker(topUnresolved); hero.className='warn'; hero.innerHTML = `<strong style="color:#1CC29F;">One unresolved thing:</strong> ${topUnresolved.inp.description} <span class="pill bad">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
+      else { hero.className='ok'; hero.innerHTML = '<strong style="color:#1CC29F;">One unresolved thing:</strong> <span style="color:#1CC29F;">All clear. No unresolved expense needs attention right now.</span>'; }
     }
     if(empty) empty.style.display = exps.length ? 'none' : 'block';
 
