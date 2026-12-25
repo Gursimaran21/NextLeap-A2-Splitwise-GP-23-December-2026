@@ -29,22 +29,53 @@ It does **not** replace Splitwise's ledger or payment flow. It works on the mess
 
 st.subheader("Business metric this MVP targets")
 st.info("**Increase % of shared expenses fully settled within 7 days of being added.**")
-st.markdown("Settle Smart acts on the pre-settlement steps: understand the balance → verify the split → resolve ambiguity → take a clear user-side action.")
+st.markdown("Settle Smart acts on the pre-settlement steps: understand the balance -> verify the split -> resolve ambiguity -> take a clear user-side action.")
 
-st.subheader("How it works (input → output)")
+st.subheader("Who this is for")
+st.markdown("""
+- **Splitwise users in India** managing shared expenses across trips, flats, food orders, events, or office groups.
+- **Users stuck before settlement** because the split, payment record, or context is unclear.
+- **People who want clarity** and a personal next-step plan without awkward group nudges or payment automation.
+""")
+
+st.subheader("How it works (input -> output)")
 st.markdown("""
 | Step | What happens |
 |---|---|
-| **1. User input** | One expense: group type, description, total, who paid, participants/shares, paid/recorded status, days since added, goal, and optional messy notes (role labels only — Me / Friend A). |
+| **1. User input** | One expense: group type, description, total, who paid, participants/shares, paid/recorded status, days since added, goal, and optional messy notes (role labels only - Me / Friend A). |
 | **2. AI parsing & checks** | Gemini reads the messy context, checks arithmetic and consistency, flags ambiguity, and identifies what is unconfirmed. |
 | **3. Structured plan** | Plain-language summary, balance table, ambiguity flags, trust checks, missing-info questions, labeled safe assumptions, user-only next actions, a 7-day personal checklist, and copy-ready message drafts. |
 | **4. User decides** | The user verifies the facts, updates records, and chooses manually whether to copy any draft message. Nothing is sent automatically. |
+""")
+
+st.subheader("What the MVP gives you")
+st.markdown("""
+- **Plain-language summary:** what the expense is, what is settled, and what is still unclear.
+- **Balance & split view:** who owes what based on the user-provided split.
+- **Ambiguity flags:** math mismatches, missing confirmations, disputed items, or unrecorded outside payments.
+- **Trust checks:** what the user should verify before treating the expense as settled.
+- **User-only next actions:** concrete steps the user can take (check receipt, update record, confirm split, etc.).
+- **7-day personal checklist:** a practical plan to move the expense toward full settlement within 7 days.
+- **Manual-copy drafts:** optional clarification/record-update message drafts the user can copy and send themselves.
+""")
+
+st.subheader("Example scenarios")
+st.markdown("""
+- **Trip expense:** a cab included someone who didn't travel; Settle Smart flags the split and suggests a user-side correction.
+- **Outside UPI payment:** someone paid but it wasn't recorded in Splitwise; Settle Smart flags the trust gap and suggests recording verification.
+- **Math mismatch:** shares don't add up to the total; Settle Smart blocks "settled now" and shows the difference.
+- **Messy note:** user pastes informal notes; Settle Smart extracts structured details and highlights missing info.
 """)
 
 st.subheader("Why AI? (non-AI baseline)")
 st.markdown("""
 - **Non-AI baseline:** a static split calculator / FAQ can divide a total, but cannot parse unstructured notes, detect that one person was excluded from a cab, notice an unrecorded outside-UPI payment, or generate a contextual checklist and clarification drafts.
 - **AI version:** handles messy real-world input, surfaces trust gaps explicitly, refuses to guess missing facts, and produces a structured, schema-validated personal plan (`MVPOutput` in `src/schemas.py`).
+""")
+
+st.subheader("How it supports the 7-day settlement metric")
+st.markdown("""
+Settle Smart targets the **pre-settlement friction** that delays closure: confusion about the amount, uncertainty about who paid, missing records, and unresolved disputes. By making the next step explicit, it helps users move expenses from **"unclear"** to **"ready to settle"** faster - supporting the goal of increasing the % of shared expenses fully settled within 7 days of being added.
 """)
 
 st.subheader("Product constraints (hard rules)")
