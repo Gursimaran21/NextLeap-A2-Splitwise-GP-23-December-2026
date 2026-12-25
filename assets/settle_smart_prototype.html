@@ -32,6 +32,7 @@
     ul{margin:6px 0 0 18px} li{margin-bottom:6px}
     pre{white-space:pre-wrap;background:#fbfdfc;border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px;overflow:visible}
     .chips span{display:inline-block;margin:4px 6px 0 0;padding:5px 8px;border-radius:999px;background:#f3f8f6;border:1px solid var(--line);font-size:12px}
+    #dashFilter, #dashFilter option { color:#1CC29F !important; font-weight:400; }
     @media (max-width:900px){.r4,.r3,.r2,.r6{grid-template-columns:1fr}}
   </style>
 </head>
@@ -85,7 +86,7 @@
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Priority queue</h3>
         <label>Filter</label>
-        <select id="dashFilter" onchange="renderAll()" style="border-color:#1CC29F;"><option value="all">All (urgent first)</option><option value="unresolved">Unresolved</option><option value="needs_review">Needs review</option><option value="due">Due within 7 days</option><option value="overdue">Overdue (&gt;7 days)</option><option value="settled">Settled</option></select>
+        <select id="dashFilter" onchange="renderAll()" style="border-color:#1CC29F;color:#1CC29F;"><option value="all" style="color:#1CC29F;">All (urgent first)</option><option value="unresolved" style="color:#1CC29F;">Unresolved</option><option value="needs_review" style="color:#1CC29F;">Needs review</option><option value="due" style="color:#1CC29F;">Due within 7 days</option><option value="overdue" style="color:#1CC29F;">Overdue (&gt;7 days)</option><option value="settled" style="color:#1CC29F;">Settled</option></select>
         <div id="dueQueue" class="warn" style="margin-top:10px;">Due-soon queue: none</div>
         <div class="small" style="margin-top:8px;">Color cues: <span class="pill good">Settled</span> <span class="pill warn">Due soon</span> <span class="pill bad">Overdue/blocked</span></div>
       </div>
@@ -109,15 +110,15 @@
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Manual Status Controls (user-only)</h3>
         <label>Select expense</label>
-        <select id="manageSelect" style="border-color:#1CC29F;"></select>
+        <select id="manageSelect" style="border-color:#1CC29F;color:#1CC29F;"></select>
         <label>Set status</label>
-        <select id="manageStatus" style="border-color:#1CC29F;"><option>Not reviewed</option><option>Reviewed</option><option>Recorded my share/payment</option><option>Confirmed external payment</option><option>Settled</option></select>
+        <select id="manageStatus" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Not reviewed</option><option style="color:#1CC29F;">Reviewed</option><option style="color:#1CC29F;">Recorded my share/payment</option><option style="color:#1CC29F;">Confirmed external payment</option><option style="color:#1CC29F;">Settled</option></select>
         <div style="margin-top:10px;"><button class="btn ghost" onclick="applyManualStatus()">Apply status</button></div>
       </div>
       <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
         <h3 style="color:#1CC29F;">Expense Detail (Reopen) + Exports</h3>
         <label>Select expense to load</label>
-        <select id="detailSelect" style="border-color:#1CC29F;"></select>
+        <select id="detailSelect" style="border-color:#1CC29F;color:#1CC29F;"></select>
         <div class="btns" style="margin-top:8px;">
           <button class="btn ghost" onclick="openSelected()">Open selected in Analysis</button>
         </div>
@@ -409,6 +410,20 @@ Participant 4: 1250</textarea>
   function daysBetween(dateStr){ const d=new Date(dateStr+'T00:00:00'); const t=new Date(); t.setHours(0,0,0,0); return Math.round((t-d)/(1000*60*60*24)); }
   function daysInfo(dateStr){ const ds=daysBetween(dateStr); const left=7-ds; let status='On track'; if(ds>7) status='Over 7 days'; else if(left<=2) status='Due soon'; return {daysSince:ds, daysLeft:left, status}; }
 
+
+  function toggleDashFilter(){
+    const m=document.getElementById('dashFilterMenu'); if(!m) return; m.classList.toggle('open');
+  }
+  function pickDashFilter(value,label){
+    const sel=document.getElementById('dashFilter'); if(sel){ sel.value=value; sel.dispatchEvent(new Event('change')); }
+    const btn=document.getElementById('dashFilterBtn'); if(btn) btn.textContent=label;
+    document.querySelectorAll('#dashFilterMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===value));
+    const m=document.getElementById('dashFilterMenu'); if(m) m.classList.remove('open');
+  }
+  document.addEventListener('click', function(e){
+    const wrap=document.getElementById('dashFilterWrap'); const m=document.getElementById('dashFilterMenu');
+    if(wrap && m && !wrap.contains(e.target)) m.classList.remove('open');
+  });
   function showTab(name){
     ['dashboard','add','analysis','summary'].forEach(t=>{
       document.getElementById('tab-'+t).classList.toggle('hidden', t!==name);
