@@ -64,7 +64,7 @@
     <button class="tab" id="tabbtn-summary" onclick="showTab('summary')"><span class="step">4</span>Settlement Summary</button>
   </div>
 
-  <!-- DASHBOARD -->
+<!-- DASHBOARD -->
   <div id="tab-dashboard">
     <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h2 style="color:#1CC29F;">Home Dashboard</h2>
@@ -483,6 +483,49 @@ Participant 4: 1250</textarea>
     </div>
   </div>
 
+  <details class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+    <summary style="cursor:pointer;font-weight:700;color:#1CC29F;font-size:16px;">Demo walkthrough (detailed)</summary>
+    <div class="small" style="margin-top:10px;color:#1F2937;line-height:1.55;">
+      <p style="margin:0 0 10px;"><strong>What this demo shows:</strong> Settle Smart takes a messy shared-expense note, reconstructs it into a structured case, checks it with deterministic rules, explains what is blocking settlement, and recommends the safest next step. It is a <strong>no-action copilot</strong> — it does not message anyone, move money, change UPI/payments, send reminders, or offer incentives.</p>
+
+      <p style="margin:0 0 6px;"><strong>Demo scenario (preloaded):</strong> “Dinner at restaurant” (Trip, Rs. 5,000, 4 participants, equal shares of Rs. 1,250). Participant 3 is reported to have paid cash outside the app, but the payment is <strong>not confirmed/recorded</strong>. This creates a real blocker.</p>
+
+      <ol style="margin:0 0 10px 18px;padding:0;">
+        <li style="margin-bottom:10px;"><strong>Tab 1 — Home Dashboard (see what needs attention).</strong>
+          <br/>What to do: Click <em>Run demo case</em> (or open the dashboard after analysis).
+          <br/>What to notice: KPI cards (outstanding balance, due within 7 days/unresolved, % settled within 7 days local proxy), priority queue filter, analyzed expenses table, and “One unresolved thing”.
+          <br/>Expected result: The demo expense appears with status <em>needs_review</em> and a blocker like <em>Missing confirmation</em>.</li>
+
+        <li style="margin-bottom:10px;"><strong>Tab 2 — Add Expense Information (messy input → structured case).</strong>
+          <br/>What to do: Go to <em>Add Expense Information</em>. Click <em>Load messy input</em> / <em>Run demo case</em>. Review the messy note, then click <em>Extract into fields</em>.
+          <br/>What to notice: Before/after preview, extracted fields, assumptions, split template/group preset, amount normalizer, and sanitization helper.
+          <br/>Expected result: The note is converted into editable structured fields (group type, description, total amount, participants, shares, who paid, external payment, status, notes) so you can verify before analysis.</li>
+
+        <li style="margin-bottom:10px;"><strong>Tab 2 — Validate with rules (before trusting AI).</strong>
+          <br/>What to do: Review the 7-day tracker and validator.
+          <br/>What to notice: Days since added / days left to day 7, shares sum vs total, difference, contradiction warnings (e.g., external payment reported but not confirmed/recorded; marked settled while unconfirmed).
+          <br/>Expected result: The app flags issues deterministically (math + consistency checks) and shows what must be fixed/confirmed.</li>
+
+        <li style="margin-bottom:10px;"><strong>Tab 3 — AI Expense Analysis (explain why it’s blocked).</strong>
+          <br/>What to do: Click <em>Analyze expense</em>, then open <em>AI Expense Analysis</em>.
+          <br/>What to notice: “Can this be marked settled now?” banner, focus mode (Top blocker / Why it matters / One next action), blocker graph, trust/proof card, confidence score, reason codes (e.g., <code>EXTERNAL_UNCONFIRMED</code>), assumptions, discrepancies/evidence, missing info, clarifying questions, participant status matrix, and structured JSON output.
+          <br/>Expected result: The expense is marked <strong>not safe to settle yet</strong> because external payment is unconfirmed. The system asks for confirmation instead of guessing.</li>
+
+        <li style="margin-bottom:10px;"><strong>Tab 4 — Settlement Summary (safe next step + personal plan).</strong>
+          <br/>What to do: Open <em>Settlement Summary</em>.
+          <br/>What to notice: Next best action, 7-day personal plan, readiness checklist, “What changed?” simulation, manual status update, audit trail, and local closure receipt.
+          <br/>Expected result: You get a clear action: confirm the external payment yourself and record it. You can simulate what changes after confirmation, but only you can mark status/settled.</li>
+
+        <li style="margin-bottom:0;"><strong>Optional: Try edge cases.</strong>
+          <br/>What to do: Use <em>Paste mismatch case</em> / change shares or status / mark external payment as “No” or “Not sure”.
+          <br/>What to notice: Validator and analysis outputs change based on rules and evidence.
+          <br/>Expected result: Mismatches, missing confirmations, and contradictory statuses are surfaced as blockers with actionable clarifying questions.</li>
+      </ol>
+
+      <p style="margin:0 0 6px;"><strong>What to verify during demo:</strong> math is rule-checked, AI does not guess missing facts, blockers are explainable, and no action is taken on behalf of the user.</p>
+      <p style="margin:0;"><strong>Safety:</strong> Demo uses local sample data only. No automatic actions. No messages sent. No money moved. No reminders/nudges. No incentives. No UPI/payment changes.</p>
+    </div>
+  </details>
 </div>
 
 <script>
