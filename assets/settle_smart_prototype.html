@@ -22,7 +22,7 @@
     input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
     textarea{min-height:84px;resize:vertical}
     table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top} th{background:#f3f7f5}
-    .pill{display:inline-flex;align-items:center;justify-content:center;width:120px;height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #bfe8db;background:var(--soft);color:#127a63;box-sizing:border-box}
+    .pill{display:inline-flex;align-items:center;justify-content:center;width:120px;height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #1CC29F;background:var(--soft);color:#127a63;box-sizing:border-box}
     .ok{background:var(--good);border:1px solid #bfe8db;padding:10px;border-radius:10px}
     .warn{background:var(--warn);border:1px solid #f2dea8;padding:10px;border-radius:10px;color:#7A4B00}
     .bad{background:var(--bad);border:1px solid #efcaca;padding:10px;border-radius:10px}
@@ -31,7 +31,7 @@
     .progress{height:14px;background:#edf2ef;border-radius:999px;overflow:hidden;border:1px solid var(--line)} .bar{height:100%;background:var(--accent);width:0%}
     ul{margin:6px 0 0 18px} li{margin-bottom:6px}
     pre{white-space:pre-wrap;background:#fbfdfc;border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px;overflow:visible}
-    .chips span{display:inline-block;margin:4px 6px 0 0;padding:5px 8px;border-radius:999px;background:#f3f8f6;border:1px solid var(--line);font-size:12px}
+    .chips span{display:inline-block;margin:4px 6px 0 0;padding:5px 8px;border-radius:999px;background:#E8F8F2;border:1px solid #1CC29F;font-size:12px;color:#1CC29F}
     #dashFilter, #dashFilter option { color:#1CC29F !important; font-weight:400; }
     input[type="date"]{accent-color:#1CC29F;}
     input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer; filter: invert(56%) sepia(52%) saturate(468%) hue-rotate(116deg) brightness(93%) contrast(92%);}
@@ -59,7 +59,7 @@
     <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h2 style="color:#1CC29F;">Home Dashboard</h2>
       <div id="dashHero" class="banner" style="margin-bottom:12px;">
-        <strong style="color:#1CC29F;">One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
+        <strong>One unresolved thing (focus):</strong> Run a demo case to see the top blocker and the next best action.
       </div>
       <div id="dashEmpty" class="note" style="margin-bottom:12px;color:#1CC29F;">
         <strong style="color:#1CC29F;">Quick start (3 steps):</strong>
@@ -338,7 +338,7 @@ Participant 4: 1250</textarea>
   <div id="tab-summary" class="hidden">
     <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
       <h2 style="color:#1CC29F;">Settlement Summary</h2>
-      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No — analyze an expense first.</div>
+      <div id="outcomeHeader" class="bad" style="margin-bottom:12px;color:#8A1F1F;"><strong>Can this be marked settled now?</strong> No - analyze an expense first.</div>
       <div class="row r3">
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Total expenses</div><div class="v" id="sTotal" style="color:#1CC29F;">Rs. 0</div></div>
         <div class="metric" style="background:#E8F8F2;border-color:#1CC29F;"><div class="l">Amount already settled</div><div class="v" id="sSettled" style="color:#1CC29F;">Rs. 0</div></div>
@@ -349,13 +349,13 @@ Participant 4: 1250</textarea>
           <h3 style="color:#1CC29F;">Next best action</h3>
           <div id="nextAction" class="warn">No analysis yet.</div>
           <h3 style="margin-top:12px;color:#1CC29F;">7-day personal plan</h3>
-          <ul id="plan"></ul>
+          <ul id="plan" style="color:#1CC29F;"></ul>
         </div>
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Readiness checklist</h3>
           <div class="progress" style="margin-bottom:8px;"><div class="bar" id="checkProgress" style="width:0%"></div></div>
           <div class="small" id="checkProgressText" style="margin-bottom:8px;">0% complete</div>
-          <ul id="checklist"></ul>
+          <ul id="checklist" style="color:#1CC29F;"></ul>
           <div id="safeBadge" class="bad" style="margin-top:10px;color:#8A1F1F;">Safe to mark settled? No.</div>
         </div>
       </div>
@@ -364,10 +364,10 @@ Participant 4: 1250</textarea>
           <h3 style="color:#1CC29F;">"What changed?" simulation (user-only)</h3>
           <label><input type="checkbox" id="simConfirm" onchange="runSimulation()" /> I confirmed external payment</label>
           <label>Amount to mark confirmed (Rs.)</label>
-          <input id="simAmount" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;" />
+          <input id="simAmount" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;color:#1CC29F;" />
           <label><input type="checkbox" id="simRecordedShare" onchange="runSimulation()" /> I recorded my own share</label>
           <label>My share amount (Rs.)</label>
-          <input id="simMyShare" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;" />
+          <input id="simMyShare" type="number" value="1250" oninput="runSimulation()" style="border-color:#1CC29F;color:#1CC29F;" />
           <div id="simResult" class="banner" style="margin-top:10px;color:#1CC29F;">Run analysis to simulate.</div>
           <div class="row r2" style="margin-top:10px;">
             <div class="note" style="color:#1CC29F;"><strong>Before</strong><div id="simBefore" class="small" style="color:#1CC29F;">-</div></div>
@@ -384,7 +384,7 @@ Participant 4: 1250</textarea>
           <button class="btn ghost" onclick="downloadCaseJSON()">Download case JSON</button>
           <div id="statusMsg" class="small" style="margin-top:8px;"></div>
           <h3 style="margin-top:12px;color:#1CC29F;">Audit trail</h3>
-          <ul id="audit"></ul>
+          <ul id="audit" style="color:#1CC29F;"></ul>
         </div>
       </div>
 
@@ -722,13 +722,15 @@ Participant 4: 1250</textarea>
     const b = topBlocker(cur);
     if(focus){
       focus.className = b.type==='none' ? 'ok' : 'warn';
-      focus.innerHTML = `<div style="color:#7A4B00;"><strong>Top blocker:</strong> ${b.type}<br><strong>Why it matters:</strong> ${b.text}<br><strong>One next action:</strong> ${b.action}</div>`;
+      focus.style.background = '#E8F8F2';
+      focus.style.borderColor = '#BFE8DB';
+      focus.innerHTML = `<div style="color:#1CC29F;"><strong>Top blocker:</strong> ${b.type}<br><strong>Why it matters:</strong> ${b.text}<br><strong>One next action:</strong> ${b.action}</div>`;
     }
     if(graph){
       const n1 = b.type==='none' ? 'No blocker' : b.type;
       const n2 = b.type==='Math mismatch' ? 'Outstanding/settlement unclear' : (b.type==='Missing confirmation' ? 'Payment cannot be counted as settled' : (b.type==='Missing record/info' ? 'Settlement proof incomplete' : (b.type==='Outstanding amount' ? 'Balance remains' : 'Ready to close')));
       const n3 = b.type==='none' ? 'Can mark settled (if confirmed)' : 'Cannot mark settled yet';
-      graph.innerHTML = `<span class="pill">${n1}</span> &rarr; <span class="pill">${n2}</span> &rarr; <span class="pill">${n3}</span><div class="small" style="margin-top:8px;">${b.text}</div>`;
+      graph.innerHTML = `<span class="pill" style="font-size:10px;width:auto;min-width:120px;padding:4px 10px;">${n1}</span> &rarr; <span class="pill" style="font-size:10px;width:auto;min-width:120px;padding:4px 10px;">${n2}</span> &rarr; <span class="pill" style="font-size:10px;width:auto;min-width:120px;padding:4px 10px;">${n3}</span><div class="small" style="margin-top:8px;">${b.text}</div>`;
     }
     if(rules){
       const v = cur.v || validate();
@@ -792,8 +794,8 @@ Participant 4: 1250</textarea>
     const empty = document.getElementById('dashEmpty');
     const topUnresolved = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled').sort((a,b)=>a.inp.days_left_to_day7-b.inp.days_left_to_day7)[0];
     if(hero){
-      if(topUnresolved){ const b=topBlocker(topUnresolved); hero.className='warn'; hero.innerHTML = `<strong style="color:#1CC29F;">One unresolved thing:</strong> ${topUnresolved.inp.description} <span class="pill bad">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
-      else { hero.className='ok'; hero.innerHTML = '<strong style="color:#1CC29F;">One unresolved thing:</strong> <span style="color:#1CC29F;">All clear. No unresolved expense needs attention right now.</span>'; }
+      if(topUnresolved){ const b=topBlocker(topUnresolved); hero.className='warn'; hero.innerHTML = `<strong>One unresolved thing:</strong> ${topUnresolved.inp.description} <span class="pill bad" style="font-size:10px;">${b.type}</span><br><strong>Next action:</strong> ${b.action}`; }
+      else { hero.className='ok'; hero.innerHTML = '<span style="color:#1CC29F;"><strong>One unresolved thing:</strong> All clear. No unresolved expense needs attention right now.</span>'; }
     }
     if(empty) empty.style.display = exps.length ? 'none' : 'block';
 
@@ -875,8 +877,8 @@ Participant 4: 1250</textarea>
     const cpt=document.getElementById('checkProgressText'); if(cpt) cpt.textContent=pct+'% complete';
     const canSettle = out.settlement_readiness==='ready' && Number(out.outstanding_amount)===0;
     document.getElementById('safeBadge').className = canSettle ? 'ok':'bad';
-    document.getElementById('safeBadge').textContent = canSettle ? 'Safe to mark settled? Yes — no blocking clarifications detected.' : 'Safe to mark settled? No — resolve blockers/clarifications first.';
-    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong>Can this be marked settled now?</strong> Yes — no blocking clarifications detected.' : `<strong>Can this be marked settled now?</strong> No — ${_b.text}`; }
+    document.getElementById('safeBadge').textContent = canSettle ? 'Safe to mark settled? Yes - no blocking clarifications detected.' : 'Safe to mark settled? No - resolve blockers/clarifications first.';
+    const oh=document.getElementById('outcomeHeader'); if(oh){ const _b=topBlocker(cur); oh.className = canSettle ? 'ok':'bad'; oh.innerHTML = canSettle ? '<strong>Can this be marked settled now?</strong> Yes - no blocking clarifications detected.' : `<strong>Can this be marked settled now?</strong> No - ${_b.text}`; }
     document.getElementById('settleBtn').disabled = !canSettle;
     document.getElementById('audit').innerHTML = (cur.audit||[]).map(a=>`<li>${a}</li>`).join('') || '<li class="small">No actions yet.</li>';
     renderExtras(cur);
@@ -895,7 +897,7 @@ Participant 4: 1250</textarea>
 
   function analyze(){
     const res = buildAnalysisFromForm();
-    res.audit = [`${todayISO()} — Analyzed`];
+    res.audit = [`${todayISO()} - Analyzed`];
     state.current = res;
     const existing = state.expenses.findIndex(e=>e.inp.description.toLowerCase()===res.inp.description.toLowerCase() && Number(e.inp.total_amount)===Number(res.inp.total_amount));
     const rec = { ...res, user_status:'Not reviewed' };
