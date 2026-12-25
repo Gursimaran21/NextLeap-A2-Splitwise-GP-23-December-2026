@@ -483,49 +483,83 @@ Participant 4: 1250</textarea>
     </div>
   </div>
 
-  <details class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
-    <summary style="cursor:pointer;font-weight:700;color:#1CC29F;font-size:16px;">Demo walkthrough (detailed)</summary>
-    <div class="small" style="margin-top:10px;color:#1F2937;line-height:1.55;">
-      <p style="margin:0 0 10px;"><strong>What this demo shows:</strong> Settle Smart takes a messy shared-expense note, reconstructs it into a structured case, checks it with deterministic rules, explains what is blocking settlement, and recommends the safest next step. It is a <strong>no-action copilot</strong> — it does not message anyone, move money, change UPI/payments, send reminders, or offer incentives.</p>
-
-      <p style="margin:0 0 6px;"><strong>Demo scenario (preloaded):</strong> “Dinner at restaurant” (Trip, Rs. 5,000, 4 participants, equal shares of Rs. 1,250). Participant 3 is reported to have paid cash outside the app, but the payment is <strong>not confirmed/recorded</strong>. This creates a real blocker.</p>
-
-      <ol style="margin:0 0 10px 18px;padding:0;">
-        <li style="margin-bottom:10px;"><strong>Tab 1 — Home Dashboard (see what needs attention).</strong>
-          <br/>What to do: Click <em>Run demo case</em> (or open the dashboard after analysis).
-          <br/>What to notice: KPI cards (outstanding balance, due within 7 days/unresolved, % settled within 7 days local proxy), priority queue filter, analyzed expenses table, and “One unresolved thing”.
-          <br/>Expected result: The demo expense appears with status <em>needs_review</em> and a blocker like <em>Missing confirmation</em>.</li>
-
-        <li style="margin-bottom:10px;"><strong>Tab 2 — Add Expense Information (messy input → structured case).</strong>
-          <br/>What to do: Go to <em>Add Expense Information</em>. Click <em>Load messy input</em> / <em>Run demo case</em>. Review the messy note, then click <em>Extract into fields</em>.
-          <br/>What to notice: Before/after preview, extracted fields, assumptions, split template/group preset, amount normalizer, and sanitization helper.
-          <br/>Expected result: The note is converted into editable structured fields (group type, description, total amount, participants, shares, who paid, external payment, status, notes) so you can verify before analysis.</li>
-
-        <li style="margin-bottom:10px;"><strong>Tab 2 — Validate with rules (before trusting AI).</strong>
-          <br/>What to do: Review the 7-day tracker and validator.
-          <br/>What to notice: Days since added / days left to day 7, shares sum vs total, difference, contradiction warnings (e.g., external payment reported but not confirmed/recorded; marked settled while unconfirmed).
-          <br/>Expected result: The app flags issues deterministically (math + consistency checks) and shows what must be fixed/confirmed.</li>
-
-        <li style="margin-bottom:10px;"><strong>Tab 3 — AI Expense Analysis (explain why it’s blocked).</strong>
-          <br/>What to do: Click <em>Analyze expense</em>, then open <em>AI Expense Analysis</em>.
-          <br/>What to notice: “Can this be marked settled now?” banner, focus mode (Top blocker / Why it matters / One next action), blocker graph, trust/proof card, confidence score, reason codes (e.g., <code>EXTERNAL_UNCONFIRMED</code>), assumptions, discrepancies/evidence, missing info, clarifying questions, participant status matrix, and structured JSON output.
-          <br/>Expected result: The expense is marked <strong>not safe to settle yet</strong> because external payment is unconfirmed. The system asks for confirmation instead of guessing.</li>
-
-        <li style="margin-bottom:10px;"><strong>Tab 4 — Settlement Summary (safe next step + personal plan).</strong>
-          <br/>What to do: Open <em>Settlement Summary</em>.
-          <br/>What to notice: Next best action, 7-day personal plan, readiness checklist, “What changed?” simulation, manual status update, audit trail, and local closure receipt.
-          <br/>Expected result: You get a clear action: confirm the external payment yourself and record it. You can simulate what changes after confirmation, but only you can mark status/settled.</li>
-
-        <li style="margin-bottom:0;"><strong>Optional: Try edge cases.</strong>
-          <br/>What to do: Use <em>Paste mismatch case</em> / change shares or status / mark external payment as “No” or “Not sure”.
-          <br/>What to notice: Validator and analysis outputs change based on rules and evidence.
-          <br/>Expected result: Mismatches, missing confirmations, and contradictory statuses are surfaced as blockers with actionable clarifying questions.</li>
-      </ol>
-
-      <p style="margin:0 0 6px;"><strong>What to verify during demo:</strong> math is rule-checked, AI does not guess missing facts, blockers are explainable, and no action is taken on behalf of the user.</p>
-      <p style="margin:0;"><strong>Safety:</strong> Demo uses local sample data only. No automatic actions. No messages sent. No money moved. No reminders/nudges. No incentives. No UPI/payment changes.</p>
+  <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <div style="display:inline-block;background:#E8F8F2;border:1px solid #BFE8DB;color:#127a63;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px;">Guided demo</div>
+        <h3 style="margin:0;color:#1CC29F;font-size:20px;">Settle Smart Demo</h3>
+        <p class="small" style="margin:6px 0 0;max-width:900px;">See how Settle Smart turns a messy shared-expense note into a safe, explainable next step - with no messages, no money movement, and no UPI/payment changes.</p>
+      </div>
+      <div style="background:#FFF7E6;border:1px solid #F2DEA8;color:#7A4B00;padding:8px 12px;border-radius:10px;font-size:12px;max-width:320px;"><strong>Safety:</strong> Local demo data only. No automatic actions.</div>
     </div>
-  </details>
+
+    <div style="background:#E8F8F2;border:1px solid #BFE8DB;border-radius:12px;padding:12px;margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:#127a63;margin-bottom:4px;">Preloaded demo scenario</div>
+      <div style="font-size:13px;color:#2F5E57;"><strong>Dinner at restaurant</strong> (Trip, Rs. 5,000, 4 participants, equal shares Rs. 1,250). Participant 3 reportedly paid cash outside the app, but the payment is <strong>not confirmed/recorded</strong> - creating a blocker.</div>
+    </div>
+
+    <div class="row r2">
+      <div style="border:1px solid #D7EFE7;border-radius:12px;padding:12px;background:#fff;">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto;">1</div>
+          <div>
+            <div style="font-weight:700;color:#1CC29F;margin-bottom:4px;">Home Dashboard</div>
+            <div class="small" style="color:#2F5E57;"><strong>Do:</strong> Click <em>Run demo case</em> and review the dashboard.<br><strong>Notice:</strong> KPIs, priority queue, unresolved item, and blocker.<br><strong>Expect:</strong> Expense appears as <em>needs_review</em> with <em>Missing confirmation</em>.</div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid #D7EFE7;border-radius:12px;padding:12px;background:#fff;">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto;">2</div>
+          <div>
+            <div style="font-weight:700;color:#1CC29F;margin-bottom:4px;">Add Expense Information</div>
+            <div class="small" style="color:#2F5E57;"><strong>Do:</strong> Load messy input and click <em>Extract into fields</em>.<br><strong>Notice:</strong> Before/after preview, assumptions, structured fields.<br><strong>Expect:</strong> Messy note becomes an editable case.</div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid #D7EFE7;border-radius:12px;padding:12px;background:#fff;">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto;">3</div>
+          <div>
+            <div style="font-weight:700;color:#1CC29F;margin-bottom:4px;">Validate with rules</div>
+            <div class="small" style="color:#2F5E57;"><strong>Do:</strong> Check 7-day tracker, shares sum, and validator.<br><strong>Notice:</strong> Difference, contradictions, missing confirmation warnings.<br><strong>Expect:</strong> Rule checks flag issues before settlement.</div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid #D7EFE7;border-radius:12px;padding:12px;background:#fff;">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto;">4</div>
+          <div>
+            <div style="font-weight:700;color:#1CC29F;margin-bottom:4px;">AI Expense Analysis</div>
+            <div class="small" style="color:#2F5E57;"><strong>Do:</strong> Click <em>Analyze expense</em> and open Tab 3.<br><strong>Notice:</strong> Focus mode, blocker graph, confidence/reason codes, matrix, JSON.<br><strong>Expect:</strong> “Not safe to mark settled” with a clear reason.</div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid #D7EFE7;border-radius:12px;padding:12px;background:#fff;">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto;">5</div>
+          <div>
+            <div style="font-weight:700;color:#1CC29F;margin-bottom:4px;">Settlement Summary</div>
+            <div class="small" style="color:#2F5E57;"><strong>Do:</strong> Open Tab 4 and review plan/simulation.<br><strong>Notice:</strong> Next best action, 7-day plan, readiness checklist, simulation, audit trail.<br><strong>Expect:</strong> Safe next step: confirm and record payment yourself.</div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid #D7EFE7;border-radius:12px;padding:12px;background:#fff;">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto;">6</div>
+          <div>
+            <div style="font-weight:700;color:#1CC29F;margin-bottom:4px;">Try edge cases (optional)</div>
+            <div class="small" style="color:#2F5E57;"><strong>Do:</strong> Paste mismatch case or change shares/status.<br><strong>Notice:</strong> Validator and analysis update.<br><strong>Expect:</strong> Mismatches/contradictions become actionable blockers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row r2" style="margin-top:14px;">
+      <div class="note" style="margin:0;color:#2F5E57;"><strong>What to verify:</strong> math is rule-checked, AI does not guess missing facts, blockers are explainable, and no action is taken on behalf of the user.</div>
+      <div class="note" style="margin:0;background:#FFF7E6;border:1px solid #F2DEA8;color:#7A4B00;font-size:12px;text-align:center;display:flex;align-items:center;justify-content:center;"><span><strong>Safety:</strong> No automatic actions. No messages sent. No money moved. No reminders/nudges. No incentives. No UPI/payment changes.</span></div>
+    </div>
+  </div>
 </div>
 
 <script>
