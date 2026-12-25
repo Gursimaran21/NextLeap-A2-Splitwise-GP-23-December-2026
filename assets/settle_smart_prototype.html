@@ -142,7 +142,7 @@
         <h3 style="color:#1CC29F;">Step 1 (Primary): Messy-input to case reconstruction (AI-native)</h3>
         <p class="small">Paste a messy note or voice-transcript text. AI drafts a structured case, flags assumptions, and asks clarifying questions.</p>
         <label>Paste expense note / voice-transcript text</label>
-        <textarea id="messyNote" style="border-color:#1CC29F;">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
+        <textarea id="messyNote" style="border-color:#1CC29F;color:#1CC29F;">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
         <div class="btns">
           <button class="btn" onclick="extractNote()">Reconstruct case from note</button>
           <button class="btn ghost" onclick="sanitizeNote()">Sanitize PII in note</button>
@@ -158,14 +158,14 @@
           <div class="row r2" style="margin-top:10px;">
             <div>
               <label>Split template</label>
-              <select id="template" onchange="applyTemplate()" style="border-color:#1CC29F;">
+              <select id="template" onchange="applyTemplate()" style="border-color:#1CC29F;color:#1CC29F;">
                 <option value="equal">Equal split</option>
                 <option value="exclude">Exclude one person</option>
                 <option value="full">I paid full / others owe</option>
                 <option value="custom">Custom shares</option>
               </select>
               <label>Group preset (local)</label>
-              <select id="groupPreset" onchange="applyGroupPreset()" style="border-color:#1CC29F;">
+              <select id="groupPreset" onchange="applyGroupPreset()" style="border-color:#1CC29F;color:#1CC29F;">
                 <option value="">Select preset</option>
                 <option value="Trip|4">Trip (4 people)</option>
                 <option value="Flatmates|3">Flatmates (3 people)</option>
@@ -174,7 +174,7 @@
             </div>
             <div>
               <label>Amount normalizer (try: 1,200 / 1.2k / 1200 rs)</label>
-              <input id="normInput" value="5000" oninput="normalizeAmount()" style="border-color:#1CC29F;" />
+              <input id="normInput" value="5000" oninput="normalizeAmount()" style="border-color:#1CC29F;color:#1CC29F;" />
               <div class="small">Normalized: <strong id="normOut">Rs. 5000</strong></div>
               <label style="margin-top:10px;">Anonymization helper (sanitize PII text)</label>
               <textarea id="sanitizeInput" style="min-height:60px;border-color:#1CC29F;" placeholder="Optional: paste text to sanitize emails/phones/UPI IDs..."></textarea>
@@ -187,34 +187,34 @@
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Step 2: Basics (review/edit)</h3>
           <label>Group type</label>
-          <select id="groupType" style="border-color:#1CC29F;"><option>Trip</option><option>Flatmates</option><option>Couple</option><option>Colleagues</option><option>Family</option><option>Other</option></select>
+          <select id="groupType" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Trip</option><option style="color:#1CC29F;">Flatmates</option><option style="color:#1CC29F;">Couple</option><option style="color:#1CC29F;">Colleagues</option><option style="color:#1CC29F;">Family</option><option style="color:#1CC29F;">Other</option></select>
           <label>Expense description</label>
-          <input id="description" value="Dinner at restaurant" style="border-color:#1CC29F;" />
+          <input id="description" value="Dinner at restaurant" style="border-color:#1CC29F;color:#1CC29F;" />
           <label>Total amount (INR) <span class="small">(rules will verify)</span></label>
-          <input id="totalAmount" type="number" value="5000" oninput="updateValidator()" style="border-color:#1CC29F;" />
+          <input id="totalAmount" type="number" value="5000" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;" />
           <div id="inlineAmount" class="small"></div>
           <label>Number of participants</label>
-          <input id="participantCount" type="number" value="4" oninput="updateValidator(); applyTemplate();" style="border-color:#1CC29F;" />
+          <input id="participantCount" type="number" value="4" oninput="updateValidator(); applyTemplate();" style="border-color:#1CC29F;color:#1CC29F;" />
           <div id="inlineCount" class="small"></div>
           <label>Date added</label>
-          <input id="dateAdded" type="date" oninput="updateValidator()" style="border-color:#1CC29F;" />
+          <input id="dateAdded" type="date" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;" />
           <label>Extra context / notes (optional)</label>
-          <textarea id="extraContext" style="border-color:#1CC29F;">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
+          <textarea id="extraContext" style="border-color:#1CC29F;color:#1CC29F;">Participant 3 said they paid Rs.1250 by cash outside the app, but I have not confirmed it.</textarea>
         </div>
         <div class="card" style="border:2px solid #BFE8DB;background:#FBFFFD;">
           <h3 style="color:#1CC29F;">Step 2: Payment & shares (review/edit)</h3>
           <label>Who paid initially</label>
-          <select id="whoPaid" style="border-color:#1CC29F;"><option>Me</option><option>Participant 2</option><option>Participant 3</option><option>Participant 4</option></select>
+          <select id="whoPaid" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Me</option><option style="color:#1CC29F;">Participant 2</option><option style="color:#1CC29F;">Participant 3</option><option style="color:#1CC29F;">Participant 4</option></select>
           <label>Individual shares (one per line) <span class="small">(AI can draft, rules verify)</span></label>
-          <textarea id="shares" oninput="updateValidator()" style="border-color:#1CC29F;">Me: 1250
+          <textarea id="shares" oninput="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;">Me: 1250
 Participant 2: 1250
 Participant 3: 1250
 Participant 4: 1250</textarea>
           <div id="inlineShares" class="small"></div>
           <label>External payment made? (cash/UPI outside app)</label>
-          <select id="externalPayment" onchange="updateValidator()" style="border-color:#1CC29F;"><option>No</option><option selected>Yes</option><option>Not sure</option></select>
+          <select id="externalPayment" onchange="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">No</option><option selected style="color:#1CC29F;">Yes</option><option style="color:#1CC29F;">Not sure</option></select>
           <label>Current payment status</label>
-          <select id="paymentStatus" onchange="updateValidator()" style="border-color:#1CC29F;"><option>Unsettled</option><option selected>Partially settled</option><option>Settled (all paid/recorded)</option><option>Not sure / needs review</option></select>
+          <select id="paymentStatus" onchange="updateValidator()" style="border-color:#1CC29F;color:#1CC29F;"><option style="color:#1CC29F;">Unsettled</option><option selected style="color:#1CC29F;">Partially settled</option><option style="color:#1CC29F;">Settled (all paid/recorded)</option><option style="color:#1CC29F;">Not sure / needs review</option></select>
           <div class="note" style="margin-top:10px;color:#1CC29F;"><strong>Trust cue:</strong> AI drafts from your note; deterministic rules verify math; you confirm before marking settled.</div>
         </div>
       </div>
