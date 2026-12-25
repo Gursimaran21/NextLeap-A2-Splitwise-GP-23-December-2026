@@ -1,7 +1,23 @@
+import base64
+from pathlib import Path
+
 import streamlit as st
 
-st.title("6) About Settle Smart")
-st.caption("Product overview for the AI-native MVP — before you open the interactive Settle Smart page")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "About Settle Smart_ Trust, Community, Togetherness.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="About Settle Smart icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">About Settle Smart</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;">About Settle Smart</h1>', unsafe_allow_html=True)
+st.caption("Product overview for the AI-native MVP - before you open the interactive Settle Smart page")
 
 st.markdown("""
 ## What is Settle Smart?
