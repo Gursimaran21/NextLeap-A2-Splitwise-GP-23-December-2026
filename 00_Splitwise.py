@@ -24,6 +24,19 @@ st.markdown(
     '<div style="color:#2F5E57;font-size:15px;line-height:1.7;margin-bottom:14px;">Splitwise is a shared-expense app that helps people split bills, track balances, and settle up with less stress across trips, homes, and everyday groups.</div>',
     unsafe_allow_html=True,
 )
+_android_dir = Path(__file__).resolve().parent / "assets" / "android_2026" / "Android"
+_android_imgs = [
+    ("Groups tab", _android_dir / "Android_Groups tab.png"),
+    ("Group details", _android_dir / "Android_Group details.png"),
+    ("Add expense", _android_dir / "Android_Add expense.png"),
+    ("Record payment", _android_dir / "Android_Record payment.png"),
+    ("Friends tab", _android_dir / "Android_Friends tab.png"),
+]
+_img_cols = st.columns(5)
+for col, (label, img_path) in zip(_img_cols, _android_imgs):
+    with col:
+        if img_path.exists():
+            st.image(str(img_path), caption=label, use_container_width=True)
 about_points = [
     ("What it is", "Splitwise is a Providence, RI-based company that makes it easy to split bills with friends and family.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="#127A63" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
     ("What it organizes", "Shared expenses and IOUs in one place so everyone can see who they owe.", '''<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h9" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/></svg>'''),
