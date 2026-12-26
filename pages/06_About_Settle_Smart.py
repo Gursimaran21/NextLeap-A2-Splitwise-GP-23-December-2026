@@ -280,6 +280,127 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+st.markdown('<h3 style="color:#127A63;margin-top:18px;margin-bottom:8px;">How a Typical Settle Smart Flow Works</h3>', unsafe_allow_html=True)
+st.markdown(
+    '''
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <div style="min-width:30px;height:30px;border-radius:9px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">1</div>
+      <div style="font-weight:800;color:#127A63;font-size:14px;">See the blocker</div>
+    </div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+      <strong>User sees:</strong> the unresolved expense, pending amount, days since added, and the top blocker.<br>
+      <strong>Typical blockers:</strong> split confusion, amount mismatch, missing confirmation, or paid-outside-but-not-recorded.<br>
+      <strong>Why it matters:</strong> the user starts with one clear problem instead of scanning the whole group.
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <div style="min-width:30px;height:30px;border-radius:9px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">2</div>
+      <div style="font-weight:800;color:#127A63;font-size:14px;">Add expense details</div>
+    </div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+      <strong>User enters:</strong> group type, description, total, who paid, participants/shares, paid/recorded status, days since added, and goal.<br>
+      <strong>Optional context:</strong> messy notes in plain language (role labels only: Me / Friend A / Friend B).<br>
+      <strong>Boundary:</strong> no UPI IDs, bank details, screenshots, phone numbers, or real names.
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <div style="min-width:30px;height:30px;border-radius:9px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">3</div>
+      <div style="font-weight:800;color:#127A63;font-size:14px;">Review AI analysis</div>
+    </div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+      <strong>AI does:</strong> structures the case, checks the math, flags missing/unclear details, and suggests a user-only next action.<br>
+      <strong>User sees:</strong> plain-language summary, confidence, assumptions, and what needs verification.<br>
+      <strong>User control:</strong> AI does not guess missing facts; the user reviews before acting.
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <div style="min-width:30px;height:30px;border-radius:9px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">4</div>
+      <div style="font-weight:800;color:#127A63;font-size:14px;">Get a settlement summary</div>
+    </div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+      <strong>User gets:</strong> a clear summary, 7-day checklist, and optional draft message to copy manually.<br>
+      <strong>User decides:</strong> edit the record, mark clarified, mark as settled, or do nothing.<br>
+      <strong>Boundary:</strong> no auto-send, no nudges, no payment action, no contacting others.
+    </div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:10px;">
+  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">What the user puts in</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">One expense case + optional messy context. Only what the user chooses to share.</div>
+  </div>
+  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">What Settle Smart returns</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Structured case, blocker, next action, 7-day plan, and a copy-ready draft (if useful).</div>
+  </div>
+  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">What stays with the user</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Final judgment, record edits, whether to message anyone, and whether to mark settled.</div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:10px;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Example (30-second flow)</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
+      <strong>Input:</strong> “Dinner Rs 1,200, I paid, split with Friend A/B, maybe paid outside.”<br>
+      <strong>AI finds:</strong> record says pending but note suggests outside payment — confirmation gap.<br>
+      <strong>Next step:</strong> check whether it was recorded in Splitwise; then mark settled/clarified.
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Second example (mismatch case)</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
+      <strong>Input:</strong> “Trip cab Rs 900, split 3 ways, but total entered as Rs 600.”<br>
+      <strong>AI finds:</strong> amount mismatch and unclear per-person share.<br>
+      <strong>Next step:</strong> correct the amount/split, then confirm the pending balance before settling.
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Common outcomes</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
+      • Clarify the split before asking anyone.<br>
+      • Fix a wrong amount/payer/participant record.<br>
+      • Confirm an outside payment was actually recorded.<br>
+      • Mark the case as ready to settle or already settled.
+    </div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:10px;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Before vs after Settle Smart</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
+      <strong>Before:</strong> “I think this was settled, but I’m not sure.”<br>
+      <strong>After:</strong> “I know what’s pending, what’s unclear, and the next safe step to close it.”
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Day 0 → Day 7 mini timeline</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
+      <strong>Day 0–1:</strong> add/spot the case.<br>
+      <strong>Day 2–3:</strong> clarify split/mismatch.<br>
+      <strong>Day 4–6:</strong> confirm record/payment status.<br>
+      <strong>Day 7:</strong> close with confidence (settled or clearly resolved).
+    </div>
+  </div>
+  <div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#A03A3A;font-size:13px;margin-bottom:6px;">Not for this (in this flow)</div>
+    <div style="color:#6A4A4A;font-size:12.5px;line-height:1.75;">
+      No sending reminders, no contacting people, no collecting money, no UPI/payment actions, and no auto-marking as settled without user confirmation.
+    </div>
+  </div>
+</div>
+<div style="background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:12px;padding:12px 14px;color:#4F6F69;font-size:12.5px;line-height:1.7;margin-bottom:10px;">
+  <span style="font-weight:700;color:#127A63;">Typical outcome:</span> the user moves from “I’m not sure this is settled” to a clear, confidence-backed next step — without auto-contact, nudges, or payment actions.
+</div>
+''',
+    unsafe_allow_html=True,
+)
+
 st.markdown('<h3 style="color:#127A63;margin-top:18px;margin-bottom:8px;">How Settle Smart works end-to-end</h3>', unsafe_allow_html=True)
 st.markdown(
     '''
