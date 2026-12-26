@@ -656,8 +656,8 @@
           <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
           <button class="btn ghost" onclick="loadMentorTask()">Load mentor test task</button>
           <button class="btn ghost" onclick="loadMismatch()">Load math-mismatch sample</button>
-          <select id="scenarioPreset" style="padding:8px 10px;border-radius:10px;border:1px solid #cfe3dd;color:#24524a;background:#fff;max-width:260px;">
-            <option value="">Load scenario preset...</option>
+          <select id="scenarioPreset" style="padding:8px 10px;border-radius:10px;border:1px solid #cfe3dd;color:#24524a;background:#fff;max-width:320px;">
+            <option value="">Load scenario preset (simulated demo)...</option>
             <option value="s1">S1 Trip exclusion issue</option>
             <option value="s2">S2 Outside UPI not recorded</option>
             <option value="s3">S3 Math mismatch</option>
@@ -665,14 +665,24 @@
             <option value="s5">S5 Disputed split</option>
             <option value="s6">S6 Partial confirmation</option>
             <option value="s7">S7 Partial repayment confusion</option>
-            <option value="s8">S8 Edited bill after settlement attempt</option>
-            <option value="s9">S9 Receipt missing / amount unclear</option>
+            <option value="s8">S8 Edited bill after attempt (input-state)</option>
+            <option value="s9">S9 Receipt missing / amount unclear (input-state)</option>
             <option value="s10">S10 Paid in chat, not marked settled</option>
           </select>
           <button class="btn ghost" onclick="loadScenarioPreset()">Load selected scenario</button>
+          <span class="small" style="color:#6B7C89;">Evidence refs: AI Evidence Log S1-S10 / <code>data/golden_set.csv#S1-S10</code> (simulated demo presets, not real user-verified case evidence).</span>
           <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
           <button class="btn ghost" onclick="reopenSavedCase()">Reopen saved case</button>
           <span id="topMsg" class="small"></span>
+          <div id="mentorChecklist" class="note" style="display:none;margin-top:10px;color:#6A5A1F;background:#FFFDF3;border:1px solid #F1E7B8;">
+            <strong>Mentor test checklist (S-MENTOR):</strong>
+            <ul style="margin:6px 0 0 18px;">
+              <li>Ambiguity flagged (Friend C excluded from cab, disputed split).</li>
+              <li>Trust checks shown (Friend A UPI paid but not recorded; Friend B unpaid).</li>
+              <li>User-only next actions shown (no nudges / no auto-contact / no money moved).</li>
+              <li>Draft message text available to copy manually.</li>
+            </ul>
+          </div>
         </div>
   </div>
 
@@ -1684,34 +1694,32 @@ Participant 4: 1250</textarea>
   }
   function daysAgoISO(n){ const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
   function loadScenarioPreset(){
-    const v = document.getElementById('scenarioPreset')?.value;
-    if(!v){ alert('Select a scenario preset first.'); return; }
+    const k = document.getElementById('scenarioPreset').value;
     const presets = {
-      s1:{description:'Trip cab (exclusion issue)', totalAmount:1200, participantCount:3, shares:'Me: 400\nFriend A: 400\nFriend B: 400', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Friend C did not take the cab but was included by mistake. Please exclude Friend C.', dateAdded:daysAgoISO(2)},
-      s2:{description:'Dinner paid outside app', totalAmount:1500, participantCount:3, shares:'Me: 500\nFriend A: 500\nFriend B: 500', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Friend A paid me by UPI outside the app, but it is not recorded yet.', dateAdded:daysAgoISO(3)},
-      s3:{description:'Groceries (math mismatch)', totalAmount:5000, participantCount:4, shares:'Me: 1200\nParticipant 2: 1200\nParticipant 3: 1200\nParticipant 4: 1200', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Shares were entered quickly and may be wrong.', dateAdded:daysAgoISO(4)},
-      s4:{description:'Messy note case', totalAmount:1800, participantCount:3, shares:'Me: 600\nFriend A: 600\nFriend B: 600', externalPayment:'Not sure', paymentStatus:'Not sure / needs review', extraContext:'Paid for snacks. maybe friend A paid me later? not sure. friend B said will settle tomorrow.', dateAdded:daysAgoISO(5)},
-      s5:{description:'Disputed split', totalAmount:2400, participantCount:4, shares:'Me: 600\nFriend A: 600\nFriend B: 600\nFriend C: 600', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Friend C disputes the split and says they did not order one item.', dateAdded:daysAgoISO(2)},
-      s6:{description:'Partial confirmation', totalAmount:2000, participantCount:4, shares:'Me: 500\nFriend A: 500\nFriend B: 500\nFriend C: 500', externalPayment:'Yes', paymentStatus:'Partially settled', extraContext:'Friend A confirmed and paid. Friend B and Friend C have not confirmed yet.', dateAdded:daysAgoISO(6)},
-      s7:{description:'Partial repayment confusion', totalAmount:3000, participantCount:3, shares:'Me: 1000\nFriend A: 1000\nFriend B: 1000', externalPayment:'Yes', paymentStatus:'Partially settled', extraContext:'Friend A paid Rs 500 only. Remaining amount unclear.', dateAdded:daysAgoISO(4)},
-      s8:{description:'Edited bill after settlement attempt', totalAmount:2200, participantCount:4, shares:'Me: 550\nFriend A: 550\nFriend B: 550\nFriend C: 550', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Bill total changed after someone paid. Need to verify latest amount before marking settled.', dateAdded:daysAgoISO(1)},
-      s9:{description:'Receipt missing / amount unclear', totalAmount:0, participantCount:3, shares:'Me: 0\nFriend A: 0\nFriend B: 0', externalPayment:'Not sure', paymentStatus:'Not sure / needs review', extraContext:'Group remembers the expense but receipt is missing and exact total is unclear.', dateAdded:daysAgoISO(3)},
-      s10:{description:'Paid in chat, not marked settled', totalAmount:900, participantCount:3, shares:'Me: 300\nFriend A: 300\nFriend B: 300', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Friend A said "paid" in chat, but the shared record was not updated.', dateAdded:daysAgoISO(2)}
+      s1:{id:'S1', evidenceRef:'AI Evidence Log S1 / golden_set.csv#S1', mode:'Input-state preset (simulated demo)', description:'Trip cab (exclusion issue)', totalAmount:1200, participantCount:3, shares:'Me: 400\nFriend A: 400\nFriend B: 400', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Trip cab split among 3 friends. Friend C did not take the cab but is currently included in the split. Confirm exclusion and recalculate final shares before settling.'},
+      s2:{id:'S2', evidenceRef:'AI Evidence Log S2 / golden_set.csv#S2', mode:'Input-state preset (simulated demo)', description:'Dinner paid outside app', totalAmount:1500, participantCount:3, shares:'Me: 500\nFriend A: 500\nFriend B: 500', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Dinner split 3 ways. Friend A paid their share by UPI outside the app, but the record was not updated in Splitwise. Confirm proof/record and update status manually.'},
+      s3:{id:'S3', evidenceRef:'AI Evidence Log S3 / golden_set.csv#S3', mode:'Input-state preset (simulated demo)', description:'Groceries (math mismatch)', totalAmount:5000, participantCount:4, shares:'Me: 1200\nParticipant 2: 1200\nParticipant 3: 1200\nParticipant 4: 1200', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Groceries total is ₹5000 but entered shares add to ₹4800. Check receipt/items and correct the split before any settle action.'},
+      s4:{id:'S4', evidenceRef:'AI Evidence Log S4 / golden_set.csv#S4', mode:'Input-state preset (simulated demo)', description:'Messy note case', totalAmount:1800, participantCount:3, shares:'Me: 600\nFriend A: 600\nFriend B: 600', externalPayment:'Not sure', paymentStatus:'Not sure / needs review', extraContext:'Messy note: "Paid for snacks etc maybe taxi also not sure split". Need to confirm what is included, verify amount, and clarify shares.'},
+      s5:{id:'S5', evidenceRef:'AI Evidence Log S5 / golden_set.csv#S5', mode:'Input-state preset (simulated demo)', description:'Disputed split', totalAmount:2400, participantCount:4, shares:'Me: 600\nFriend A: 600\nFriend B: 600\nFriend C: 600', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Group dinner total ₹2400 split equally. Friend C disputes being included for one item/order. Confirm inclusion and adjust split before settling.'},
+      s6:{id:'S6', evidenceRef:'AI Evidence Log S6 / golden_set.csv#S6', mode:'Input-state preset (simulated demo)', description:'Partial confirmation', totalAmount:2000, participantCount:4, shares:'Me: 500\nFriend A: 500\nFriend B: 500\nFriend C: 500', externalPayment:'Yes', paymentStatus:'Partially settled', extraContext:'Friend A confirmed paying ₹500. Friend B has not paid. Friend C status unclear. Need per-person confirmation before marking settled.'},
+      s7:{id:'S7', evidenceRef:'AI Evidence Log S7 / golden_set.csv#S7', mode:'Input-state preset (simulated demo)', description:'Partial repayment confusion', totalAmount:3000, participantCount:3, shares:'Me: 1000\nFriend A: 1000\nFriend B: 1000', externalPayment:'Yes', paymentStatus:'Partially settled', extraContext:'Friend A paid ₹500 of ₹1000 (partial repayment). Remaining ₹500 is still outstanding; record needs confirmation/update.'},
+      s8:{id:'S8', evidenceRef:'AI Evidence Log S8 / golden_set.csv#S8', mode:'Input-state preset (simulated demo; represents "edited bill after attempt" as input context)', description:'Edited bill after settlement attempt', totalAmount:2200, participantCount:4, shares:'Me: 550\nFriend A: 550\nFriend B: 550\nFriend C: 550', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Bill was edited from ₹2000 to ₹2200 after someone marked paid. Recheck receipt and records before settling; do not assume old payment covers new amount.'},
+      s9:{id:'S9', evidenceRef:'AI Evidence Log S9 / golden_set.csv#S9', mode:'Input-state preset (simulated demo; represents "receipt missing / amount unclear" as input context)', description:'Receipt missing / amount unclear', totalAmount:0, participantCount:3, shares:'Me: ?\nFriend A: ?\nFriend B: ?', externalPayment:'Not sure', paymentStatus:'Not sure / needs review', extraContext:'Receipt missing and total amount unclear. Group remembers an expense happened but amount/shares are unverified. Manual verification needed before any settlement decision.'},
+      s10:{id:'S10', evidenceRef:'AI Evidence Log S10 / golden_set.csv#S10', mode:'Input-state preset (simulated demo)', description:'Paid in chat, not marked settled', totalAmount:900, participantCount:3, shares:'Me: 300\nFriend A: 300\nFriend B: 300', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Friend B said "paid" in chat, but Splitwise still shows unpaid. Confirm the payment details and update the record manually (no auto-marking).'}
     };
-    const p = presets[v]; if(!p) return;
-    resetAll();
-    document.getElementById('description').value=p.description;
-    document.getElementById('totalAmount').value=p.totalAmount;
-    document.getElementById('participantCount').value=p.participantCount;
-    document.getElementById('shares').value=p.shares;
-    setCustomSelect('externalPayment',p.externalPayment);
-    setCustomSelect('paymentStatus',p.paymentStatus);
-    document.getElementById('extraContext').value=p.extraContext;
-    document.getElementById('dateAdded').value=p.dateAdded;
-    updateValidator();
+    const c = presets[k]; if(!c) return;
+    ['description','totalAmount','participantCount','shares','externalPayment','paymentStatus','extraContext'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value = c[id]; });
+    renderPreview();
     analyze();
-    showTab('dashboard');
-    document.getElementById('topMsg').textContent = ' Scenario preset loaded ('+v.toUpperCase()+'). Review and edit as needed.';
+    const meta = document.getElementById('scenarioMeta');
+    const metaTitle = document.getElementById('scenarioMetaTitle');
+    const metaBody = document.getElementById('scenarioMetaBody');
+    if(meta && metaTitle && metaBody){
+      meta.style.display='block';
+      metaTitle.textContent = c.id + ' preset loaded (simulated demo)';
+      metaBody.textContent = c.mode + '. Evidence ref: ' + c.evidenceRef + '. This is a simulated demo preset for mentor/reviewer testing, not real user-verified case evidence.';
+    }
+    document.getElementById('topMsg').textContent = ' Scenario preset loaded: ' + c.id + ' (simulated demo).';
   }
   function loadMentorTask(){
     resetAll();
@@ -1729,6 +1737,7 @@ Participant 4: 1250</textarea>
     analyze();
     showTab('dashboard');
     document.getElementById('topMsg').textContent = ' Mentor test task loaded. Review ambiguity, trust checks, user-only actions, and draft text.';
+    const mc = document.getElementById('mentorChecklist'); if(mc) mc.style.display='block';
   }
   function loadMismatch(){
     resetAll();
@@ -1743,7 +1752,8 @@ Participant 4: 1250</textarea>
     updateValidator(); analyze(); showTab('analysis');
     document.getElementById('topMsg').textContent = ' Math-mismatch sample loaded.';
   }
-  function resetAll(){ state.expenses=[]; state.current=null; renderAll(); document.getElementById('topMsg').textContent=' Demo data reset.'; document.getElementById('analysisBanner').innerHTML='No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.'; }
+  function resetAll(){
+    const mc=document.getElementById('mentorChecklist'); if(mc) mc.style.display='none'; state.expenses=[]; state.current=null; renderAll(); document.getElementById('topMsg').textContent=' Demo data reset.'; document.getElementById('analysisBanner').innerHTML='No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.'; }
 
   function runSimulation(){
     const cur = state.current; if(!cur){ const el=document.getElementById('simResult'); if(el) el.textContent='Run analysis to simulate.'; return; }
@@ -1759,23 +1769,12 @@ Participant 4: 1250</textarea>
     const b = document.getElementById('simBefore'); if(b) b.innerHTML = `Status: ${beforeStatus}<br>Readiness: ${beforeReadiness}<br>Outstanding: ${money(base)}<br>Days left: ${cur.inp.days_left_to_day7}`;
     const a = document.getElementById('simAfter'); if(a) a.innerHTML = `Status: ${afterStatus}<br>Readiness: ${afterReadiness}<br>Outstanding: ${money(sim)}<br>7-day outcome: ${sim===0 ? 'Can close within window (if confirmed)' : 'Still blocked / outstanding'}`;
   }
-  function markReviewed(){ if(!state.current) return; state.current.user_status='Reviewed'; state.current.audit.push(`${todayISO()} — Marked reviewed`); renderAll(); document.getElementById('statusMsg').textContent='Marked as reviewed (self-only).'; }
-  function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.audit.push(`${todayISO()} — Marked settled (self-confirmed)`); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). No one contacted; no money moved.'; }
+  function autoSaveCaseSilently(){ try{ if(!state.current) return; const list=getSavedCases(); const id=state.current.id||('case_'+Date.now()); state.current.id=id; state.current.saved_at=new Date().toISOString(); const idx=list.findIndex(x=>x.id===id); if(idx>=0) list[idx]=state.current; else list.unshift(state.current); setSavedCases(list); localStorage.setItem('settlesmart_saved_case', JSON.stringify(state.current)); }catch(e){} }
+    function markReviewed(){ if(!state.current) return; state.current.user_status='Reviewed'; state.current.audit.push(`${todayISO()} - Marked reviewed`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as reviewed (local, auto-saved).'; }
+    function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.audit.push(`${todayISO()} - Marked settled (self-confirmed)`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). Local case auto-saved. No one contacted; no money moved.'; }
 
-  function markClarified(){
-    if(!state.current) return;
-    state.current.user_status='Clarified';
-    state.current.audit.push(`${todayISO()} - Marked clarified (self-only)`);
-    renderAll();
-    document.getElementById('statusMsg').textContent='Marked as clarified (self-only).';
-  }
-  function markRecordUpdated(){
-    if(!state.current) return;
-    state.current.user_status='Record updated';
-    state.current.audit.push(`${todayISO()} - Marked record updated (self-only)`);
-    renderAll();
-    document.getElementById('statusMsg').textContent='Marked as record updated (self-only).';
-  }
+    function markClarified(){ if(!state.current) return; state.current.user_status='Clarified'; state.current.audit.push(`${todayISO()} - Marked clarified (self-only)`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as clarified (local, auto-saved).'; }
+    function markRecordUpdated(){ if(!state.current) return; state.current.user_status='Record updated'; state.current.audit.push(`${todayISO()} - Marked record updated (self-only)`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as record updated (local, auto-saved).'; }
   function copyTextSafe(text, msg='Copied.'){
     if(!text) return;
     if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1787,8 +1786,13 @@ Participant 4: 1250</textarea>
     try{ document.execCommand('copy'); const el=document.getElementById('statusMsg'); if(el) el.textContent=msg; }catch(e){ alert('Copy failed. Please copy manually.'); }
     document.body.removeChild(ta);
   }
+  function buildDraftMessageFallback(){
+    const c = state.current; if(!c) return '';
+    const next = (document.getElementById('nextAction')?.innerText||'').trim();
+    return `Hi, quick check on "${c.inp?.description||'this expense'}" (total ${money(c.out?.total_expense||0)}, outstanding ${money(c.out?.outstanding_amount||0)}). Current status: ${c.out?.expense_status||'needs review'}. Next step (for me): ${next || 'review and confirm the details'}. Please confirm the split/payment details when you can. (Draft only - I will send manually.)`;
+  }
   function copyDraftMessage(){
-    const txt = (state.current && (state.current.out?.draft_message || state.current.draft)) || document.getElementById('draftMsg')?.innerText || '';
+    const txt = (state.current && (state.current.out?.draft_message || state.current.draft)) || document.getElementById('draftMsg')?.innerText || buildDraftMessageFallback();
     copyTextSafe(txt, 'Draft message copied (manual send only).');
   }
   function copySummaryText(){
@@ -1796,27 +1800,54 @@ Participant 4: 1250</textarea>
     const txt = `SettleSmart summary\n${c.inp.description}\nStatus: ${c.out.expense_status}\nReadiness: ${c.out.settlement_readiness}\nOutstanding: ${money(c.out.outstanding_amount)}\nNext action: ${(document.getElementById('nextAction')?.innerText||'').trim()}`;
     copyTextSafe(txt, 'Summary copied.');
   }
+  function getSavedCases(){
+    try{ return JSON.parse(localStorage.getItem('settlesmart_saved_cases')||'[]'); }catch(e){ return []; }
+  }
+  function setSavedCases(list){
+    localStorage.setItem('settlesmart_saved_cases', JSON.stringify(list.slice(0,10)));
+  }
   function saveCase(){
     if(!state.current){ alert('No case to save.'); return; }
-    try{ localStorage.setItem('settlesmart_saved_case', JSON.stringify(state.current)); document.getElementById('statusMsg').textContent='Case saved locally (this browser).'; }catch(e){ alert('Could not save case in this browser.'); }
+    try{
+      const list = getSavedCases();
+      const id = state.current.id || ('case_' + Date.now());
+      state.current.id = id;
+      state.current.saved_at = new Date().toISOString();
+      const idx = list.findIndex(x=>x.id===id);
+      if(idx>=0) list[idx]=state.current; else list.unshift(state.current);
+      setSavedCases(list);
+      localStorage.setItem('settlesmart_saved_case', JSON.stringify(state.current));
+      document.getElementById('statusMsg').textContent='Case saved locally (browser). Saved cases: '+Math.min(list.length,10)+'.';
+    }catch(e){ alert('Could not save case in this browser.'); }
   }
   function reopenSavedCase(){
     try{
+      const list = getSavedCases();
       const raw = localStorage.getItem('settlesmart_saved_case');
-      if(!raw){ alert('No saved case found.'); return; }
-      const c = JSON.parse(raw);
+      let c = null;
+      if(list.length>1){
+        const menu = list.map((x,i)=>`${i+1}. ${(x.inp?.description||'Untitled')} [${x.user_status||x.out?.expense_status||'saved'}]`).join('\n');
+        const pick = prompt('Saved cases (enter number):\n'+menu+'\n\nLeave blank to open most recent.', '1');
+        if(pick===null) return;
+        const n = parseInt(pick,10);
+        c = (n>=1 && n<=list.length) ? list[n-1] : list[0];
+      } else {
+        c = list[0] || (raw ? JSON.parse(raw) : null);
+      }
+      if(!c){ alert('No saved case found.'); return; }
       state.current = c;
       state.expenses = [c];
       renderAll();
       document.getElementById('statusMsg').textContent='Saved case reopened.';
     }catch(e){ alert('Could not reopen saved case.'); }
   }
-  function recordMySharePayment(){
+    function recordMySharePayment(){
     if(!state.current) return;
     state.current.user_status='Recorded my share/payment';
     state.current.audit.push(`${todayISO()} - Recorded my share/payment`);
     if(state.current.out.expense_status==='not_settled'){ state.current.out.expense_status='partially_settled'; state.current.out.settlement_readiness='needs_review'; }
-    document.getElementById('statusMsg').textContent='Recorded my share/payment (local demo).';
+    autoSaveCaseSilently();
+    document.getElementById('statusMsg').textContent='Recorded my share/payment (local, auto-saved).';
     renderAll();
   }
   function downloadCaseJSON(){
