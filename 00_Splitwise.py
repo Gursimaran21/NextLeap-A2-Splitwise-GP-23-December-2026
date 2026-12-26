@@ -637,17 +637,44 @@ india_html += '</div>'
 india_html += '<div style="margin:0 0 14px 0;padding:12px 14px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;color:#5A4F1F;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#6A5A1F;">Why this matters:</span> These patterns create delays and ambiguity before an expense is fully settled — directly affecting the 7-day settlement metric.</div>'
 st.markdown(india_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Common Friction Moments Before Settlement</h2>', unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Common Friction Moments Before Settlement</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">The moments where shared expenses usually get stuck before they are fully settled.</div>', unsafe_allow_html=True)
+
 frictions = [
-    "Unclear split (who was included, equal vs unequal).",
-    "Missing participant or wrong payer selected.",
-    "Amount mismatch between what was paid and what was entered.",
-    "Paid outside app but not recorded in Splitwise.",
-    "Partial payment made but marked/understood as fully settled.",
-    "No confirmation from the other person that the record looks right.",
-    "Awkward follow-up, so the balance stays unresolved past 7 days.",
+    ("Unclear split", "Who was included, and was it equal or unequal?", "Split confusion"),
+    ("Wrong people/details", "Missing participant or the wrong payer was selected.", "Data entry"),
+    ("Amount mismatch", "The entered amount doesn’t match what was actually paid.", "Mismatch"),
+    ("Paid outside app", "UPI/cash/bank transfer happened, but it wasn’t recorded in Splitwise.", "Record gap"),
+    ("Partial payment confusion", "A partial payment was made but assumed to be fully settled.", "Status confusion"),
+    ("No confirmation", "No one confirms the record looks right, so doubt remains.", "Trust gap"),
+    ("Awkward follow-up", "The balance stays unresolved past 7 days because follow-up feels uncomfortable.", "Delay"),
 ]
-st.markdown("<div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;'>" + "".join([f"<div style='color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:6px;'>• {f}</div>" for f in frictions]) + "</div>", unsafe_allow_html=True)
+
+friction_icons = [
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M8 7h8M8 12h8M8 17h5' stroke='#C94A4A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M16 11a2 2 0 1 0-2-2 2 2 0 0 0 2 2ZM8 11a2 2 0 1 0-2-2 2 2 0 0 0 2 2Z' stroke='#C94A4A' stroke-width='1.7'/><path d='M3 19c0-2.2 1.8-4 4-4h2' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M5 7h14M5 12h14M5 17h14' stroke='#C94A4A' stroke-width='1.7' stroke-linecap='round'/><path d='M8 5v14' stroke='#F08A7A' stroke-width='1.4'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M4 7h16v10H4z' stroke='#C94A4A' stroke-width='1.7'/><path d='M8 15h3' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='8' stroke='#C94A4A' stroke-width='1.7'/><path d='M12 7v6l4 2' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 3 19 6v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3Z' stroke='#C94A4A' stroke-width='1.7'/><path d='M9 12l2 2 4-5' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 7v5l3 2' stroke='#C94A4A' stroke-width='1.7' stroke-linecap='round'/><circle cx='12' cy='12' r='8' stroke='#F08A7A' stroke-width='1.7'/></svg>",
+]
+
+fr_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 14px 0;">'
+for i, ((title, desc, tag), icon) in enumerate(zip(frictions, friction_icons), start=1):
+    fr_html += (
+        "<div style=\"background:#FFFFFF;border:1px solid #F0DADA;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(201,74,74,0.04);min-height:150px;\">"
+        "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;\">"
+        f"<div style=\"width:36px;height:36px;border-radius:10px;background:#FFF7F7;border:1px solid #F3DADA;display:flex;align-items:center;justify-content:center;\">{icon}</div>"
+        f"<div style=\"font-size:10px;font-weight:800;color:#A03A3A;background:#FFF7F7;border:1px solid #F3DADA;border-radius:999px;padding:4px 8px;text-transform:uppercase;\">{tag}</div>"
+        "</div>"
+        f"<div style=\"font-size:11px;font-weight:800;color:#C94A4A;margin-bottom:4px;\">0{i}</div>"
+        f"<div style=\"font-weight:800;color:#7A2E2E;font-size:14px;line-height:1.35;margin-bottom:6px;\">{title}</div>"
+        f"<div style=\"color:#6A4A4A;font-size:12.5px;line-height:1.65;\">{desc}</div>"
+        "</div>"
+    )
+fr_html += '</div>'
+st.markdown(fr_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">7-Day Settlement Lens (Project Metric)</h2>', unsafe_allow_html=True)
 st.markdown("""<div style="background:#EAF9F4;border:1px solid #BFE8D8;border-radius:14px;padding:16px;margin-bottom:10px;">
