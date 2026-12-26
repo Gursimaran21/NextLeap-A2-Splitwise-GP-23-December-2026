@@ -761,10 +761,10 @@ faqs = [
     ("How does Splitwise reduce awkwardness around money?", "Splitwise’s mission is to make it easier to share expenses fairly and reduce stress/awkwardness in friendships and groups.", "https://www.splitwise.com/about"),
     ("Where can I find official details and updates?", "Use Splitwise’s official website pages (Home, About, Pro) for the latest public product details.", "https://www.splitwise.com/about"),
 ]
-for q, a, link in faqs:
+for i, (q, a, link) in enumerate(faqs, start=1):
     st.markdown(f"""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin-bottom:8px;">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
-  <div style="font-weight:700;color:#127A63;font-size:14px;line-height:1.5;">{q}</div>
+  <div style="font-weight:700;color:#127A63;font-size:14px;line-height:1.5;">{i}. {q}</div>
   <a href="{link}" target="_blank" style="color:#127A63;font-size:11px;font-weight:700;white-space:nowrap;text-decoration:none;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;background:#F7FCFA;">Source</a>
 </div>
 <div style="color:#2F5E57;font-size:13px;line-height:1.65;margin-top:6px;">{a}</div>
