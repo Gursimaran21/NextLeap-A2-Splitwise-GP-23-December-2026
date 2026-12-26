@@ -803,11 +803,52 @@ for title, desc, link, label, bg in feature_notes:
 notes_html += '</div>'
 st.markdown(notes_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Press / Social Proof (Public)</h2>', unsafe_allow_html=True)
-st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
-<div style="color:#2F5E57;font-size:13px;line-height:1.75;">Splitwise highlights public testimonials and press mentions on its homepage. For this project, use only quotes visible on the public homepage and attribute the source.</div>
-<div style="margin-top:8px;"><a href="https://www.splitwise.com/" target="_blank" style="color:#127A63;font-size:12px;">Source: splitwise.com homepage</a></div>
-</div>""", unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Press / Social Proof (Public)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Public quotes and mentions visible on Splitwise’s homepage (sourced).</div>', unsafe_allow_html=True)
+
+proof_items = [
+    ("Financial Times", "“Fundamental” for tracking finances. As good as WhatsApp for containing awkwardness.", "Press mention", "https://www.splitwise.com/"),
+    ("NY Times", "Makes it easy to split everything from your dinner bill to rent.", "Press mention", "https://www.splitwise.com/"),
+    ("Business Insider", "I never fight with roommates over bills because of this genius expense-splitting app", "Press mention", "https://www.splitwise.com/"),
+    ("iOS user (homepage)", "Life hack for group trips. Amazing tool to use when traveling with friends! Makes life so easy!!", "User quote", "https://www.splitwise.com/"),
+    ("Android user (homepage)", "So amazing to have this app manage balances and help keep money out of relationships. love it!", "User quote", "https://www.splitwise.com/"),
+    ("iOS user (homepage)", "I use it everyday. I use it for trips, roommates, loans. I love splitwise.", "User quote", "https://www.splitwise.com/"),
+    ("Splitwise homepage positioning", "Less stress when sharing expenses on trips, with housemates, with your partner, and with anyone.", "Public positioning", "https://www.splitwise.com/"),
+    ("Splitwise homepage CTA", "Keep track of your shared expenses and balances with housemates, trips, groups, friends, and family.", "Public positioning", "https://www.splitwise.com/"),
+    ("Platform availability (homepage)", "Free for iPhone, Android, and web.", "Product fact", "https://www.splitwise.com/"),
+    ("Core use cases (homepage)", "Track balances, organize expenses, add expenses easily, and pay friends back.", "Product fact", "https://www.splitwise.com/"),
+]
+
+proof_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 10px 0;">'
+for source_name, quote, kind, link in proof_items:
+    proof_html += (
+        "<div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;min-height:170px;box-shadow:0 2px 8px rgba(18,122,99,0.04);'>"
+        "<div style='display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;'>"
+        f"<div style='font-size:10px;font-weight:800;color:#127A63;background:#E8F8F2;border:1px solid #D7EFE7;border-radius:999px;padding:4px 9px;text-transform:uppercase;'>{kind}</div>"
+        f"<a href='{link}' target='_blank' style='color:#127A63;font-size:11px;font-weight:700;text-decoration:none;'>Source</a>"
+        "</div>"
+        f"<div style='color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:12px;'>{quote}</div>"
+        f"<div style='font-weight:700;color:#127A63;font-size:12px;'>— {source_name}</div>"
+        "</div>"
+    )
+proof_html += '</div>'
+proof_html += '''<div style="margin:0 0 10px 0;padding:14px 16px;background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;">
+<div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">Themes visible in public homepage proof</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">
+  <div style="background:#FFFFFF;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;"><b style="color:#127A63;">Less awkwardness</b><br>Money conversations feel less tense in relationships/groups.</div>
+  <div style="background:#FFFFFF;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;"><b style="color:#127A63;">Everyday usefulness</b><br>Used for trips, roommates, loans, dinners, and routine shared costs.</div>
+  <div style="background:#FFFFFF;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;"><b style="color:#127A63;">Trust in balances</b><br>Users value clear tracking of who owes what.</div>
+</div></div>'''
+proof_html += '''<div style="margin:0 0 10px 0;padding:14px 16px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;">
+<div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">How to use this proof in the project (safely)</div>
+<div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
+• Use only public homepage excerpts/mentions and keep source attribution.<br>
+• Treat social proof as context, not as user research evidence.<br>
+• Do not add private reviews, logged-in content, or unverifiable claims.<br>
+• Connect proof themes to the 7-day settlement problem (clarity, trust, follow-through) when relevant.
+</div></div>'''
+proof_html += "<div style='margin:0 0 14px 0;padding:10px 12px;background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:10px;color:#5F7C76;font-size:11.5px;line-height:1.6;'>Source: public testimonials/mentions displayed on <a href='https://www.splitwise.com/' target='_blank' style='color:#127A63;'>splitwise.com</a> homepage. Quotes shown as public homepage excerpts.</div>"
+st.markdown(proof_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise vs Settle Smart (Expanded)</h2>', unsafe_allow_html=True)
 cmp_rows = [
