@@ -499,20 +499,32 @@ flow_html += '</div>'
 flow_html += '<div style="margin:4px 0 14px 0;padding:12px 14px;background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:12px;color:#4F6F69;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#127A63;">Key idea:</span> Splitwise makes tracking and splitting easy — but settlement can still stall when details are unclear, payments happen outside the app, or confirmations are missing.</div>'
 st.markdown(flow_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:6px 0 10px 0;">Split Types Deep-Dive</h2>', unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:6px 0 6px 0;">Split Types Deep-Dive</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Different bills need different split logic — here’s how the common Splitwise split types work.</div>', unsafe_allow_html=True)
+
 split_rows = [
-    ("Equal split", "Total is divided evenly among selected people.", "Dinner bill of Rs 1,200 split among 4 people = Rs 300 each."),
-    ("Unequal amounts", "Assign exact amounts to each person.", "One person ordered extra item; pays Rs 500 while others pay Rs 300."),
-    ("Percentages", "Assign percent shares that add up to 100%.", "Roommate A pays 60%, Roommate B pays 40% of rent utility add-on."),
-    ("Shares/units", "Assign shares (e.g., 2 shares vs 1 share).", "Trip room split where one person gets a larger room."),
-    ("Adjustments/refunds", "Handle refunds or partial corrections by adding/updating records.", "One person gets refunded for a cancelled ticket; balances need correction."),
+    ("Equal split", "Total is divided evenly among selected people.", "Dinner bill of Rs 1,200 split among 4 people = Rs 300 each.", "Most common", "#E8F8F2", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><circle cx='7' cy='7' r='2' stroke='#127A63' stroke-width='1.6'/><circle cx='17' cy='7' r='2' stroke='#127A63' stroke-width='1.6'/><circle cx='7' cy='17' r='2' stroke='#127A63' stroke-width='1.6'/><circle cx='17' cy='17' r='2' stroke='#127A63' stroke-width='1.6'/><path d='M9 7h6M7 9v6M17 9v6M9 17h6' stroke='#1CC29F' stroke-width='1.4'/></svg>"),
+    ("Unequal amounts", "Assign exact amounts to each person.", "One person ordered extra item; pays Rs 500 while others pay Rs 300.", "Exact control", "#F3FBF8", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M4 7h16M4 12h10M4 17h7' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/><path d='M17 14v6M14 17h6' stroke='#127A63' stroke-width='1.6' stroke-linecap='round'/></svg>"),
+    ("Percentages", "Assign percent shares that add up to 100%.", "Roommate A pays 60%, Roommate B pays 40% of rent utility add-on.", "% based", "#FFFDF3", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='8' stroke='#1CC29F' stroke-width='1.7'/><path d='M12 4v8l5 3' stroke='#127A63' stroke-width='1.7' stroke-linecap='round'/></svg>"),
+    ("Shares / units", "Assign shares (e.g., 2 shares vs 1 share).", "Trip room split where one person gets a larger room (2 shares vs 1).", "Ratio based", "#F7FAFF", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 7h4v10H7zM13 10h4v7h-4z' stroke='#1CC29F' stroke-width='1.7'/><path d='M5 17h14' stroke='#127A63' stroke-width='1.6' stroke-linecap='round'/></svg>"),
+    ("Adjustments / refunds", "Handle refunds or partial corrections by adding/updating records.", "One person gets refunded for a cancelled ticket; balances need correction.", "Fix & correct", "#FFF8F7", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 8 3 12l4 4M17 8l4 4-4 4' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/><path d='M9 12h6' stroke='#127A63' stroke-width='1.7' stroke-linecap='round'/></svg>"),
 ]
-for name, desc, ex in split_rows:
-    st.markdown(f"""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin-bottom:8px;">
-<div style="font-weight:700;color:#127A63;font-size:14px;">{name}</div>
-<div style="color:#2F5E57;font-size:13px;line-height:1.65;margin-top:4px;"><b>What it means:</b> {desc}</div>
-<div style="color:#4F6F69;font-size:12px;line-height:1.6;margin-top:4px;"><b>Example:</b> {ex}</div>
-</div>""", unsafe_allow_html=True)
+
+split_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 14px 0;">'
+for name, desc, ex, tag, bg, icon in split_rows:
+    split_html += (
+        f"<div style=\"background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);min-height:190px;\">"
+        "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;\">"
+        f"<div style=\"width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;\">{icon}</div>"
+        f"<div style=\"font-size:10px;font-weight:800;color:#127A63;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:999px;padding:4px 9px;letter-spacing:0.3px;text-transform:uppercase;\">{tag}</div>"
+        "</div>"
+        f"<div style=\"font-weight:800;color:#127A63;font-size:15px;line-height:1.3;margin-bottom:6px;\">{name}</div>"
+        f"<div style=\"color:#2F5E57;font-size:12.5px;line-height:1.7;margin-bottom:10px;\">{desc}</div>"
+        f"<div style=\"background:#FFFFFF;border:1px solid #E6F3EE;border-radius:10px;padding:9px 10px;color:#4F6F69;font-size:11.5px;line-height:1.6;\"><span style=\"font-weight:700;color:#127A63;\">Example:</span> {ex}</div>"
+        "</div>"
+    )
+split_html += '</div>'
+st.markdown(split_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">"Settle Up" vs "Record Payment"</h2>', unsafe_allow_html=True)
 su1, su2 = st.columns(2)
