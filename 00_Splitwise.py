@@ -248,6 +248,7 @@ services = [
     ("Settle up / payment recording", "Record cash or online payments when settling with friends (payment integrations supported)."),
     ("Convenience features", "Quick expense entry, offline mode, cloud sync, spending totals/categories, 7+ languages, and 100+ currencies."),
     ("Splitwise Pro (paid services/features)", "Receipt scanning, itemization, currency conversion, charts/graphs, expense search, default split settings, transaction import (US), early access to features, ad-free experience."),
+    ("Multi-platform access (iOS, Android, web)", "Use Splitwise across mobile and web so group members can add expenses, check balances, and record settle-ups from different devices."),
 ]
 svc_icons = {
     "Shared expense tracking":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M4 7h16M4 12h16M4 17h10' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>",
@@ -257,6 +258,7 @@ svc_icons = {
     "Settle up / payment recording":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M3 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3V7Z' stroke='#1CC29F' stroke-width='1.8'/><circle cx='10' cy='12' r='2' stroke='#127A63' stroke-width='1.8'/></svg>",
     "Convenience features":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M13 2 4 14h7l-1 8 10-12h-7l0 0Z' stroke='#1CC29F' stroke-width='1.8' stroke-linejoin='round'/></svg>",
     "Splitwise Pro (paid services/features)":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='m12 3 2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 18.3 8 12.7 4 8.8 9.5 8 12 3Z' stroke='#1CC29F' stroke-width='1.7' stroke-linejoin='round'/></svg>",
+    "Multi-platform access (iOS, Android, web)":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M4 5h16v10H4V5Z' stroke='#1CC29F' stroke-width='1.8' stroke-linejoin='round'/><path d='M8 19h8' stroke='#127A63' stroke-width='1.8' stroke-linecap='round'/></svg>",
 }
 for i in range(0, len(services), 2):
     cols = st.columns(2)
@@ -626,6 +628,8 @@ india_points = [
     ("Small amounts get deprioritized", "Low-value dues feel “not worth chasing,” but they accumulate and reduce trust in the final balance.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M12 3v18M7 7c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/></svg>", "#F7FCFA"),
     ("Splits change after the fact", "Plans change (someone drops out, item added/removed), but the expense record is not updated consistently.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 7h11l-3-3M17 17H6l3 3' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>", "#FFFDF3"),
     ("No clear owner for closure", "Everyone assumes someone else will check/settle, so the expense stays unresolved past the 7-day window.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='8' r='3' stroke='#127A63' stroke-width='1.7'/><path d='M5 20c0-3.3 2.7-6 7-6s7 2.7 7 6' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/></svg>", "#F3FBF8"),
+    ("Partial payments create confusion", "Someone pays part now and promises the rest later, but the remaining amount is not tracked clearly.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/></svg>", "#FFFDF3"),
+    ("Proof exists, context missing", "A UPI screenshot or bank SMS may exist, but it is not linked to the exact expense/split in the group record.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 3h7l5 5v13H7z' stroke='#1CC29F' stroke-width='1.7' stroke-linejoin='round'/><path d='M14 3v5h5M9 13h6M9 17h4' stroke='#127A63' stroke-width='1.5' stroke-linecap='round'/></svg>", "#F7FAFF"),
 ]
 
 india_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 10px 0;">'
@@ -656,6 +660,10 @@ frictions = [
     ("Refund not tracked", "A refund/adjustment happened after the expense was added, but the record was never updated.", "Adjustment gap"),
     ("Group goes inactive", "After a trip/event, people stop checking the group and pending balances are forgotten.", "Drop-off"),
     ("No shared definition of settled", "One person thinks “paid” is enough, another expects the app record to be updated too.", "Expectation gap"),
+    ("Late edits after adding", "The amount, participants, or split changes later, but not everyone notices the updated record.", "Edit drift"),
+    ("Proxy payment confusion", "One person pays on behalf of another, making it unclear who actually owes and who should be marked settled.", "Proxy pay"),
+    ("Missing receipt or context", "When asked later, no one remembers the exact bill details, so the split is hard to verify.", "Memory gap"),
+    ("Multiple partial settlements", "The expense gets settled in chunks across cash/UPI, creating a messy trail and unclear remaining balance.", "Fragmented"),
 ]
 
 friction_icons = [
@@ -670,6 +678,10 @@ friction_icons = [
     "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M7 7h11l-3-3M17 17H6l3 3' stroke='#C94A4A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>",
     "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M17 8h2v8h-2M5 8H3v8h2M7 8h10v8H7z' stroke='#C94A4A' stroke-width='1.7'/><path d='M10 11h4' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
     "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z' stroke='#C94A4A' stroke-width='1.7'/><path d='M9.5 11.5 11 13l3.5-4' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M4 7h11M4 12h7M4 17h5' stroke='#C94A4A' stroke-width='1.7' stroke-linecap='round'/><path d='m15 15 2 2 4-5' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M7 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z' stroke='#C94A4A' stroke-width='1.7'/><path d='M3 19c0-2.2 1.8-4 4-4m10 4c0-2.2-1.8-4-4-4M9 14h6' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M7 4h7l3 3v13H7z' stroke='#C94A4A' stroke-width='1.7' stroke-linejoin='round'/><path d='M14 4v3h3M9.5 14h5M9.5 17h3' stroke='#F08A7A' stroke-width='1.5' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M5 7h14v4H5zM5 13h8v4H5zM16 13h3v4h-3z' stroke='#C94A4A' stroke-width='1.7' stroke-linejoin='round'/></svg>",
 ]
 
 fr_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 14px 0;">'
@@ -695,7 +707,7 @@ lens_html = """
 <div style="background:linear-gradient(135deg,#EAF9F4 0%,#F6FFFC 100%);border:1px solid #BFE8D8;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
     <div style="flex:1;min-width:260px;">
-      <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">North-star metric</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="width:24px;height:24px;border-radius:8px;background:#E8F8F2;border:1px solid #CFEADF;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="#127A63" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#1CC29F" stroke-width="1.8"/><path d="M12 2v2M22 12h-2M12 22v-2M2 12h2" stroke="#127A63" stroke-width="1.6" stroke-linecap="round"/></svg></div><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.4px;">North-star metric</div></div>
       <div style="font-size:20px;line-height:1.45;font-weight:800;color:#127A63;max-width:860px;">"Increase % of shared expenses fully settled within 7 days of being added."</div>
     </div>
     <div style="background:#FFFFFF;border:1px solid #CFEADF;border-radius:14px;padding:10px 14px;min-width:140px;text-align:center;">
@@ -786,6 +798,9 @@ feature_notes = [
     ("Default split settings", "Pro supports default splits for groups, useful when the same people split costs in a fixed ratio repeatedly.", "https://www.splitwise.com/pro", "Pro page", "#F7FCFA"),
     ("Balances and settle-up tracking", "Splitwise core product messaging emphasizes tracking balances and settling up with friends/roommates/travel groups.", "https://www.splitwise.com/", "Home page", "#FFFDF3"),
     ("Shared-finance stress reduction", "Splitwise About frames the product around fairness and reducing the stress of sharing money in relationships/groups.", "https://www.splitwise.com/about", "About page", "#F3FBF8"),
+    ("Trips, housemates, couples use cases", "Splitwise positions the product for everyday shared-life scenarios like trips, shared housing, and partner expenses.", "https://www.splitwise.com/", "Home page", "#EAF9F4"),
+    ("Organize and track group expenses", "Public homepage messaging highlights adding expenses easily, tracking balances, and organizing shared costs in one place.", "https://www.splitwise.com/", "Home page", "#FFFFFF"),
+    ("Free core product with paid upgrade", "Splitwise presents a free core experience across platforms, with Pro as an optional paid upgrade for advanced features.", "https://www.splitwise.com/", "Home page", "#F7FAFF"),
 ]
 
 notes_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 14px 0;">'
@@ -1243,13 +1258,13 @@ st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">What 
 
 boundary_html = """
 <div style="background:linear-gradient(135deg,#EAF9F4 0%,#F6FFFC 100%);border:1px solid #BFE8D8;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
-  <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">North-star metric</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="width:24px;height:24px;border-radius:8px;background:#E8F8F2;border:1px solid #CFEADF;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="#127A63" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#1CC29F" stroke-width="1.8"/><path d="M12 2v2M22 12h-2M12 22v-2M2 12h2" stroke="#127A63" stroke-width="1.6" stroke-linecap="round"/></svg></div><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.4px;">North-star metric</div></div>
   <div style="font-size:20px;line-height:1.45;font-weight:800;color:#127A63;">"Increase % of shared expenses fully settled within 7 days of being added."</div>
 </div>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 12px 0;">
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
-    <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">How Settle Smart supports the metric</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:9px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h4l2 7 4-14 2 7h4" stroke="#127A63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-weight:800;color:#127A63;font-size:14px;">How Settle Smart supports the metric</div></div>
     <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
       • Clarifies messy expense details into a structured case.<br>
       • Detects ambiguity/blockers before settlement.<br>
@@ -1258,7 +1273,7 @@ boundary_html = """
     </div>
   </div>
   <div style="background:#FFF8F7;border:1px solid #F2D8D6;border-radius:16px;padding:16px;">
-    <div style="font-weight:800;color:#A03A3A;font-size:14px;margin-bottom:8px;">What it does NOT do (hard boundary)</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:9px;background:#FFF1EF;border:1px solid #F2D8D6;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="#C94A4A" stroke-width="1.8"/><path d="M8 8l8 8" stroke="#C94A4A" stroke-width="1.8" stroke-linecap="round"/></svg></div><div style="font-weight:800;color:#A03A3A;font-size:14px;">What it does NOT do (hard boundary)</div></div>
     <div style="color:#7A2E2E;font-size:12.5px;line-height:1.75;">
       • Does not move money or collect/hold payment credentials.<br>
       • Does not contact anyone on the user's behalf.<br>
@@ -1267,7 +1282,7 @@ boundary_html = """
     </div>
   </div>
   <div style="background:#F7FAFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
-    <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">What “success” looks like</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:9px;background:#EEF6FF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 18.3 8 12.7 4 8.8 9.5 8 12 3Z" stroke="#127A63" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div style="font-weight:800;color:#127A63;font-size:14px;">What "success" looks like</div></div>
     <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
       • User understands what is settled vs unclear.<br>
       • User knows the next best action.<br>
