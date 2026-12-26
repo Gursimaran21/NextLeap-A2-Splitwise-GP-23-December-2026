@@ -1,4 +1,5 @@
 import base64
+import html
 import json
 from pathlib import Path
 
@@ -39,7 +40,23 @@ else:
 
 st.markdown("---")
 st.markdown("## Live AI analysis (Gemini) — optional")
-st.caption("Optional: run a live Gemini-structured settlement plan from your own input (uses only the information you provide). The prototype above remains the main demo.")
+st.caption("Optional: run a live Gemini-structured settlement plan from your own input. The prototype above remains the main demo.")
+
+st.markdown("""
+<div style="background:linear-gradient(135deg,#F4FBF8 0%,#FFFFFF 100%);border:1px solid #D9EEE7;border-radius:16px;padding:16px 18px;margin:8px 0 14px 0;">
+  <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+    <div style="width:38px;height:38px;border-radius:12px;background:#EAF8F2;border:1px solid #CFEADF;display:flex;align-items:center;justify-content:center;color:#1B8F73;font-weight:800;">AI</div>
+    <div style="flex:1;min-width:240px;">
+      <div style="color:#1F5C56;font-weight:800;font-size:16px;margin-bottom:4px;">Structured settlement plan (live Gemini)</div>
+      <div style="color:#55736F;font-size:13px;line-height:1.7;">Uses only the information you provide. Returns a structured plan (status, discrepancies, missing info, next actions). No money movement, no reminders, no contacting anyone.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span style="background:#EEF8F4;color:#247A64;border:1px solid #D3EAE1;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;">User-provided input only</span>
+      <span style="background:#FFF9E8;color:#8A6A12;border:1px solid #F1E3A8;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;">Manual next steps</span>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 DEMO_CASE = {
     "group_type": "Trip",
@@ -84,24 +101,71 @@ CACHED_SAMPLE = {
     "safety_note": "This analysis does not move money, contact anyone, or change payments. It uses only the information you provided."
 }
 
+def _render_plan(plan: dict, title: str = "Settlement plan"):
+    st.markdown(f"#### {title}")
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Status", str(plan.get("expense_status", "-")).replace("_", " "))
+    m2.metric("Readiness", str(plan.get("settlement_readiness", "-")).replace("_", " "))
+    m3.metric("Outstanding (Rs.)", f"{plan.get('outstanding_amount', 0):,.0f}")
+    conf = plan.get("confidence_0_1", None)
+    m4.metric("Confidence", f"{conf:.2f}" if isinstance(conf, (int,float)) else "-")
+
+    summary = html.escape(str(plan.get('summary','')))
+    safety = html.escape(str(plan.get('safety_note','')))
+    st.markdown(
+        f"""<div style="background:#F7FCFA;border:1px solid #DCEFEB;border-radius:12px;padding:12px 14px;margin:6px 0 10px 0;">
+        <div style="color:#205B53;font-weight:700;margin-bottom:4px;">Summary</div>
+        <div style="color:#476A67;font-size:13px;line-height:1.7;">{summary}</div>
+        <div style="color:#6B7C89;font-size:12px;margin-top:8px;">{safety}</div>
+        </div>""",
+        unsafe_allow_html=True,
+    )
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("**Discrepancies**")
+        items = plan.get("discrepancies", []) or ["No discrepancies listed."]
+        for x in items: st.markdown(f"- {x}")
+        st.markdown("**Missing information**")
+        items = plan.get("missing_information", []) or ["No missing information listed."]
+        for x in items: st.markdown(f"- {x}")
+    with c2:
+        st.markdown("**Recommended next actions (user-only)**")
+        items = plan.get("recommendations", []) or ["No recommendations listed."]
+        for x in items: st.markdown(f"- {x}")
+        st.markdown("**Clarifying questions**")
+        items = plan.get("clarifying_questions", []) or ["No clarifying questions listed."]
+        for x in items: st.markdown(f"- {x}")
+
+    with st.expander("View raw JSON"):
+        st.json(plan)
+
 if not has_api_key():
-    st.info("Demo mode: GEMINI_API_KEY is not configured. Showing a cached sample plan for the mentor test task. Add your key in .streamlit/secrets.toml or environment for live analysis.")
-    st.json(CACHED_SAMPLE)
+    st.warning("Demo mode: `GEMINI_API_KEY` is not configured. Live Gemini calls are disabled. Showing a cached sample plan for the mentor test task.")
+    st.markdown("**Cached sample (mentor test task)**")
+    _render_plan(CACHED_SAMPLE, title="Cached sample plan")
+    st.caption("Add `GEMINI_API_KEY` in `.streamlit/secrets.toml` or environment, then restart the app to enable live analysis.")
 else:
-    with st.form("live_gemini_form"):
+    st.success("Gemini key detected. You can run a live structured analysis.")
+    with st.form("live_gemini_form", clear_on_submit=False):
+        st.markdown("**Enter case details**")
         c1, c2 = st.columns(2)
         with c1:
             group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"], index=0)
-            description = st.text_input("Description", value=DEMO_CASE["description"])
+            description = st.text_input("Description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner")
             total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0)
-            who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"])
-            participants = st.text_input("Participants", value=DEMO_CASE["participants"])
+            who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.")
+            participants = st.text_input("Participants", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B")
         with c2:
             external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0)
             current_status = st.selectbox("Current status", ["Not sure / needs review", "Unsettled", "Partially settled", "Settled (all paid/recorded)"], index=0)
-            shares = st.text_area("Individual shares (one per line)", value=DEMO_CASE["shares"], height=100)
-        notes = st.text_area("Extra context / messy notes (role labels only)", value=DEMO_CASE["notes"], height=100)
-        submitted = st.form_submit_button("Generate live settlement plan")
+            shares = st.text_area("Individual shares (one per line)", value=DEMO_CASE["shares"], height=120, placeholder="Me: 3000\nFriend A: 3000")
+        notes = st.text_area("Extra context / messy notes (role labels only)", value=DEMO_CASE["notes"], height=110, placeholder="Add only what you know. No names/UPI IDs/phone numbers.")
+        b1, b2 = st.columns([1,3])
+        with b1:
+            submitted = st.form_submit_button("Generate live plan", type="primary")
+        with b2:
+            st.caption("Tip: start with the prefilled mentor test task, then edit inputs.")
 
     if submitted:
         user_prompt = MVP_USER_PROMPT.format(
@@ -115,19 +179,21 @@ else:
             current_status=current_status,
             notes=notes,
         )
-        try:
-            model_out, raw = generate_structured(
-                prompt=user_prompt,
-                system=MVP_SYSTEM_PROMPT,
-                schema_model=MVPOutput,
-                model="gemini-1.5-pro",
-                temperature=0.2,
-            )
-            st.success("Live plan generated.")
-            st.json(model_out.model_dump())
-            with st.expander("Raw JSON"):
-                st.code(raw, language="json")
-        except Exception as e:
-            st.error(f"Could not generate live plan: {e}")
-            st.info("Showing cached sample plan instead.")
-            st.json(CACHED_SAMPLE)
+        with st.spinner("Generating structured plan with Gemini..."):
+            try:
+                model_out, raw = generate_structured(
+                    prompt=user_prompt,
+                    system=MVP_SYSTEM_PROMPT,
+                    schema_model=MVPOutput,
+                    model="gemini-1.5-pro",
+                    temperature=0.2,
+                )
+                plan = model_out.model_dump()
+                st.success("Live plan generated.")
+                _render_plan(plan, title="Live settlement plan")
+                with st.expander("Raw model JSON"):
+                    st.code(raw, language="json")
+            except Exception as e:
+                st.error(f"Could not generate live plan: {e}")
+                st.info("Showing cached sample plan instead.")
+                _render_plan(CACHED_SAMPLE, title="Cached sample plan (fallback)")
