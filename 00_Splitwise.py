@@ -461,3 +461,266 @@ for i in range(0, len(cats), 3):
   <div style="font-weight:800;color:{accent};font-size:15px;line-height:1.35;margin-bottom:10px;">{title}</div>
   <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.7;">{lis}</ul>
 </div>''', unsafe_allow_html=True)
+
+
+# --- More Splitwise content (expanded) ---
+st.markdown('<h2 style="color:#1CC29F;margin:14px 0 6px 0;">How a Typical Splitwise Flow Works</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">From creating a group to closing the loop on balances — the typical Splitwise journey.</div>', unsafe_allow_html=True)
+
+flow_steps = [
+    ("01", "Create group", "Make a group for a trip, flat, couple, or event and add people.", "#E8F8F2", "<svg width='22' height='22' viewBox='0 0 24 24' fill='none'><path d='M16 11a2 2 0 1 0-2-2 2 2 0 0 0 2 2ZM8 11a2 2 0 1 0-2-2 2 2 0 0 0 2 2Z' stroke='#127A63' stroke-width='1.7'/><path d='M3 19c0-2.2 1.8-4 4-4h2c2.2 0 4 1.8 4 4M13 15h2c2.2 0 4 1.8 4 4' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/></svg>"),
+    ("02", "Add expense", "Enter amount, who paid, and who was involved in the expense.", "#F3FBF8", "<svg width='22' height='22' viewBox='0 0 24 24' fill='none'><path d='M12 5v14M5 12h14' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/><circle cx='12' cy='12' r='8' stroke='#127A63' stroke-width='1.6'/></svg>"),
+    ("03", "Choose split type", "Split equally or use unequal amounts, percentages, or shares.", "#FFFDF3", "<svg width='22' height='22' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='8' stroke='#1CC29F' stroke-width='1.7'/><path d='M12 4v16M4 12h16' stroke='#127A63' stroke-width='1.4'/></svg>"),
+    ("04", "Review balances", "Splitwise calculates who owes whom based on the group history.", "#F7FAFF", "<svg width='22' height='22' viewBox='0 0 24 24' fill='none'><path d='M4 19h16M7 16V9m5 7V5m5 11v-7' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>"),
+    ("05", "Settle up / record", "Record a payment when money is paid back so balances close cleanly.", "#EAF9F4", "<svg width='22' height='22' viewBox='0 0 24 24' fill='none'><path d='M20 7 9.5 17.5 4 12' stroke='#1CC29F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/><circle cx='12' cy='12' r='9' stroke='#127A63' stroke-width='1.4' opacity='.35'/></svg>"),
+]
+
+cards = []
+for num, title, desc, bg, icon in flow_steps:
+    cards.append(
+        "<div style=\"flex:1 1 180px;min-width:170px;max-width:240px;position:relative;\">"
+        f"<div style=\"background:{bg};border:1px solid #D7EFE7;border-radius:18px;padding:18px 16px 16px 16px;min-height:210px;box-shadow:0 2px 8px rgba(18,122,99,0.05);\">"
+        "<div style=\"display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;\">"
+        f"<div style=\"width:44px;height:44px;border-radius:14px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,0.04);\">{icon}</div>"
+        f"<div style=\"font-size:12px;font-weight:800;color:#1CC29F;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:999px;padding:4px 10px;letter-spacing:0.4px;\">STEP {num}</div>"
+        "</div>"
+        f"<div style=\"font-weight:800;color:#127A63;font-size:15px;line-height:1.35;margin-bottom:8px;\">{title}</div>"
+        f"<div style=\"color:#2F5E57;font-size:12.5px;line-height:1.7;\">{desc}</div>"
+        "</div></div>"
+    )
+
+arrow = "<div style=\"flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:#9ACFC0;font-size:22px;font-weight:700;padding-bottom:20px;\">&#8250;</div>"
+flow_html = '<div style="display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:6px 0 8px 0;">'
+for i, card in enumerate(cards):
+    flow_html += card
+    if i < len(cards) - 1:
+        flow_html += arrow
+flow_html += '</div>'
+flow_html += '<div style="margin:4px 0 14px 0;padding:12px 14px;background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:12px;color:#4F6F69;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#127A63;">Key idea:</span> Splitwise makes tracking and splitting easy — but settlement can still stall when details are unclear, payments happen outside the app, or confirmations are missing.</div>'
+st.markdown(flow_html, unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:6px 0 10px 0;">Split Types Deep-Dive</h2>', unsafe_allow_html=True)
+split_rows = [
+    ("Equal split", "Total is divided evenly among selected people.", "Dinner bill of Rs 1,200 split among 4 people = Rs 300 each."),
+    ("Unequal amounts", "Assign exact amounts to each person.", "One person ordered extra item; pays Rs 500 while others pay Rs 300."),
+    ("Percentages", "Assign percent shares that add up to 100%.", "Roommate A pays 60%, Roommate B pays 40% of rent utility add-on."),
+    ("Shares/units", "Assign shares (e.g., 2 shares vs 1 share).", "Trip room split where one person gets a larger room."),
+    ("Adjustments/refunds", "Handle refunds or partial corrections by adding/updating records.", "One person gets refunded for a cancelled ticket; balances need correction."),
+]
+for name, desc, ex in split_rows:
+    st.markdown(f"""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin-bottom:8px;">
+<div style="font-weight:700;color:#127A63;font-size:14px;">{name}</div>
+<div style="color:#2F5E57;font-size:13px;line-height:1.65;margin-top:4px;"><b>What it means:</b> {desc}</div>
+<div style="color:#4F6F69;font-size:12px;line-height:1.6;margin-top:4px;"><b>Example:</b> {ex}</div>
+</div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">"Settle Up" vs "Record Payment"</h2>', unsafe_allow_html=True)
+su1, su2 = st.columns(2)
+with su1:
+    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;">
+<div style="font-weight:800;color:#127A63;margin-bottom:8px;">Settle up (concept)</div>
+<div style="color:#2F5E57;font-size:13px;line-height:1.7;">Used when people want to clear balances between them. The goal is to bring the owed amount down to zero (fully or partially).</div>
+<div style="color:#4F6F69;font-size:12px;line-height:1.6;margin-top:8px;"><b>Common confusion:</b> "We settled on UPI" but forgot to record it in Splitwise.</div>
+</div>""", unsafe_allow_html=True)
+with su2:
+    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;">
+<div style="font-weight:800;color:#127A63;margin-bottom:8px;">Record payment (concept)</div>
+<div style="color:#2F5E57;font-size:13px;line-height:1.7;">A record in the app that a payment happened. This keeps balances accurate when money was paid in cash/UPI/bank transfer outside the app.</div>
+<div style="color:#4F6F69;font-size:12px;line-height:1.6;margin-top:8px;"><b>Common confusion:</b> Payment recorded but amount/sender/receiver details are wrong, so balance still looks off.</div>
+</div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Group Roles / Use Patterns</h2>', unsafe_allow_html=True)
+patterns = [
+    ("Flatmates", "Recurring rent/utilities/groceries; balances accumulate over time and need regular cleanup."),
+    ("Trips", "Many expenses in short bursts, mixed payers, and sometimes multi-currency needs."),
+    ("Couples", "Frequent small shared spends; fairness and clarity matter more than complex accounting."),
+    ("Office lunches / events", "One person pays quickly; reimbursement and confirmation can get delayed."),
+]
+pcols = st.columns(4)
+for col, (t, d) in zip(pcols, patterns):
+    with col:
+        st.markdown(f"""<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:150px;">
+<div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">{t}</div>
+<div style="color:#2F5E57;font-size:12px;line-height:1.65;">{d}</div></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">India Settlement Reality (Project Context)</h2>', unsafe_allow_html=True)
+st.markdown("""<div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:14px;padding:16px;margin-bottom:10px;">
+<ul style="margin:0 0 0 18px;padding:0;color:#5A4F1F;font-size:13px;line-height:1.8;">
+<li>UPI/cash/bank transfer often happens outside Splitwise, so the app balance can stay stale until someone records it.</li>
+<li>People may settle quickly in real life but forget to update the record, causing "looks unpaid" confusion.</li>
+<li>Small group expenses (food, cabs, groceries) create frequent micro-balances that are easy to ignore.</li>
+<li>In India groups, mixed payment modes (UPI + cash + one person paying later) increase reconciliation friction.</li>
+</ul>
+</div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Common Friction Moments Before Settlement</h2>', unsafe_allow_html=True)
+frictions = [
+    "Unclear split (who was included, equal vs unequal).",
+    "Missing participant or wrong payer selected.",
+    "Amount mismatch between what was paid and what was entered.",
+    "Paid outside app but not recorded in Splitwise.",
+    "Partial payment made but marked/understood as fully settled.",
+    "No confirmation from the other person that the record looks right.",
+    "Awkward follow-up, so the balance stays unresolved past 7 days.",
+]
+st.markdown("<div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;'>" + "".join([f"<div style='color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:6px;'>• {f}</div>" for f in frictions]) + "</div>", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">7-Day Settlement Lens (Project Metric)</h2>', unsafe_allow_html=True)
+st.markdown("""<div style="background:#EAF9F4;border:1px solid #BFE8D8;border-radius:14px;padding:16px;margin-bottom:10px;">
+<div style="font-weight:800;color:#127A63;margin-bottom:8px;">Metric: "Increase % of shared expenses fully settled within 7 days of being added."</div>
+<div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+<b>What "fully settled" means (practical):</b> the amount, split, and payment status are clear and the balance is actually closed (not just assumed).<br>
+<b>Where delays happen:</b> ambiguity in the split, missing confirmation, unrecorded outside payments, and no clear next step for the user.<br>
+<b>Why this matters:</b> the first 7 days are a useful window to catch confusion early before balances become stale and socially awkward.
+</div></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Public FAQ Highlights (Sourced)</h2>', unsafe_allow_html=True)
+faqs = [
+    ("How do I settle up?", "Splitwise help explains recording a payment/settle-up so balances reflect what was actually paid.", "https://support.splitwise.com/"),
+    ("How do groups and balances work?", "Groups collect shared expenses and Splitwise calculates who owes whom over time.", "https://support.splitwise.com/"),
+    ("What is Splitwise Pro?", "Pro adds features like receipt scanning, itemization, charts/exports and other advanced tools (see public pages).", "https://www.splitwise.com/pro"),
+]
+for q, a, link in faqs:
+    st.markdown(f"""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin-bottom:8px;">
+<div style="font-weight:700;color:#127A63;font-size:14px;">{q}</div>
+<div style="color:#2F5E57;font-size:13px;line-height:1.65;margin-top:4px;">{a}</div>
+<div style="margin-top:6px;"><a href="{link}" target="_blank" style="color:#127A63;font-size:12px;">Source</a></div>
+</div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Public Feature Notes (Sourced)</h2>', unsafe_allow_html=True)
+st.markdown("""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
+<ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+<li><b>Splitwise Pro (public page):</b> receipt scanning, itemization, charts/graphs, currency conversion, expense search, default splits, and ad-free experience (verify on source page for latest details). <a href="https://www.splitwise.com/pro" target="_blank" style="color:#127A63;">Source</a></li>
+<li><b>Splitwise About (public page):</b> fairness/calculators and mission to reduce stress around shared finances. <a href="https://www.splitwise.com/about" target="_blank" style="color:#127A63;">Source</a></li>
+<li><b>Splitwise Home (public page):</b> product positioning, platforms, and testimonials/social proof. <a href="https://www.splitwise.com/" target="_blank" style="color:#127A63;">Source</a></li>
+</ul>
+</div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Press / Social Proof (Public)</h2>', unsafe_allow_html=True)
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
+<div style="color:#2F5E57;font-size:13px;line-height:1.75;">Splitwise highlights public testimonials and press mentions on its homepage. For this project, use only quotes visible on the public homepage and attribute the source.</div>
+<div style="margin-top:8px;"><a href="https://www.splitwise.com/" target="_blank" style="color:#127A63;font-size:12px;">Source: splitwise.com homepage</a></div>
+</div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise vs Settle Smart (Expanded)</h2>', unsafe_allow_html=True)
+cmp_rows = [
+    ("Primary job", "Track shared expenses, balances, and settlements.", "Help the user resolve ambiguity and plan settlement for an expense case."),
+    ("Main input", "Structured expense entries and payments.", "Messy notes + structured context (user-provided only)."),
+    ("Handles ambiguity", "Limited; depends on users entering/correcting records.", "Detects ambiguity, asks for confirmation, labels assumptions."),
+    ("Output", "Balances, history, settle-up records.", "Plain-language summary, trust checks, 7-day checklist, manual-copy drafts."),
+    ("Money movement", "Supports payment/settle-up flows (product context).", "Does not move money or hold payment credentials."),
+    ("Contacts others", "Product communications may exist in-app/product context.", "Does not contact anyone on the user's behalf."),
+    ("Project boundary", "Context product being improved around.", "AI-native MVP layer focused on 7-day settlement clarity."),
+]
+st.markdown("""<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;overflow:hidden;font-size:13px;">
+<thead><tr style="background:#F3FBF8;color:#127A63;text-align:left;">
+<th style="padding:10px;border-bottom:1px solid #D7EFE7;">Dimension</th>
+<th style="padding:10px;border-bottom:1px solid #D7EFE7;">Splitwise</th>
+<th style="padding:10px;border-bottom:1px solid #D7EFE7;">Settle Smart</th>
+</tr></thead><tbody>""" + "".join([f"<tr><td style='padding:10px;border-bottom:1px solid #EDF7F4;color:#2F5E57;font-weight:600;'>{a}</td><td style='padding:10px;border-bottom:1px solid #EDF7F4;color:#2F5E57;'>{b}</td><td style='padding:10px;border-bottom:1px solid #EDF7F4;color:#2F5E57;'>{c}</td></tr>" for a,b,c in cmp_rows]) + """</tbody></table></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Where Splitwise Ends and Settle Smart Starts</h2>', unsafe_allow_html=True)
+st.markdown("""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;">
+  <div style="flex:1;min-width:220px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;margin-bottom:6px;">Splitwise handles</div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Expense logging, split math, group balances, and payment records.</div>
+  </div>
+  <div style="flex:0 0 52px;display:flex;align-items:center;justify-content:center;color:#127A63;font-size:22px;font-weight:800;">→</div>
+  <div style="flex:1;min-width:220px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:14px;">
+    <div style="font-weight:800;color:#6A5A1F;margin-bottom:6px;">Gap / ambiguity</div>
+    <div style="color:#5A4F1F;font-size:13px;line-height:1.7;">Unclear split, missing confirmation, unrecorded outside payment, "I thought it settled".</div>
+  </div>
+  <div style="flex:0 0 52px;display:flex;align-items:center;justify-content:center;color:#127A63;font-size:22px;font-weight:800;">→</div>
+  <div style="flex:1;min-width:220px;background:#EAF9F4;border:1px solid #BFE8D8;border-radius:12px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;margin-bottom:6px;">Settle Smart helps</div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Structure the case, surface blockers, propose user-only next steps, and track readiness for 7-day closure.</div>
+  </div>
+</div></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Problem-to-Feature Mapping</h2>', unsafe_allow_html=True)
+mapping = [
+    ("Messy expense details", "Messy-notes parsing + structured extraction"),
+    ("Math doesn't add up", "Consistency checks and no-guessing assumptions"),
+    ("Paid outside app but not reflected", "Ambiguity detection + record-update next action"),
+    ("No clear next step", "7-day personal checklist (user-only actions)"),
+    ("Unsure if safe to mark settled", "Trust checks + plain-language summary"),
+    ("Need to message/confirm manually", "Manual-copy draft (no auto-send)"),
+]
+for prob, feat in mapping:
+    st.markdown(f"""<div style="display:flex;gap:10px;align-items:stretch;margin-bottom:8px;flex-wrap:wrap;">
+<div style="flex:1;min-width:220px;background:#FFF8F7;border:1px solid #F2D8D6;border-radius:12px;padding:12px 14px;color:#7A2E2E;font-size:13px;"><b>Problem:</b> {prob}</div>
+<div style="flex:0 0 40px;display:flex;align-items:center;justify-content:center;color:#127A63;font-weight:800;">→</div>
+<div style="flex:1;min-width:220px;background:#F3FBF8;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;color:#2F5E57;font-size:13px;"><b>Settle Smart:</b> {feat}</div>
+</div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Mini Glossary (Expandable)</h2>', unsafe_allow_html=True)
+glossary = [
+    ("IOU", "A record that one person owes another person money."),
+    ("Settle up", "Clear a balance fully or partially so the owed amount is resolved."),
+    ("Simplify debts", "Reduce the number of payments in a group by netting balances."),
+    ("Recurring expense", "A repeating shared cost like rent, utilities, or subscriptions."),
+    ("Itemization", "Breaking a bill into individual items so each person pays for what they had."),
+    ("Balance", "The net amount someone owes or is owed after expenses are calculated."),
+]
+gcols = st.columns(3)
+for i, (term, meaning) in enumerate(glossary):
+    with gcols[i % 3]:
+        st.markdown(f"""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;min-height:110px;margin-bottom:10px;">
+<div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:4px;">{term}</div>
+<div style="color:#2F5E57;font-size:12px;line-height:1.65;">{meaning}</div></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">"Good Expense Record" Checklist</h2>', unsafe_allow_html=True)
+checklist = [
+    "Amount is correct and matches the actual bill/payment.",
+    "Payer is selected correctly.",
+    "All participants are included (and only the right people).",
+    "Split rule is clear (equal/unequal/percent/shares).",
+    "Date/context is noted so the expense is recognizable.",
+    "Any outside payment (UPI/cash/bank) is recorded.",
+    "Partial payments or refunds are reflected clearly.",
+    "Everyone relevant has enough context to confirm it's settled.",
+]
+st.markdown("<div style='background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;'>" + "".join([f"<div style='color:#2F5E57;font-size:13px;line-height:1.8;'>☐ {c}</div>" for c in checklist]) + "</div>", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Sample Scenarios (India)</h2>', unsafe_allow_html=True)
+scenarios = [
+    ("Goa trip", "Multiple people paid for cabs, food, and stay. One UPI payment happened outside the app and was never recorded; balances look wrong."),
+    ("Flat electricity bill", "Monthly bill is split but one roommate paid their share in cash and others still see an open balance."),
+    ("Office lunch", "One person paid the full amount. Split was meant to be unequal, but it was added as equal and nobody confirms the fix."),
+    ("Wedding shopping", "Friends bought items across shops; receipts and shares are messy, so the group delays settling for over a week."),
+]
+scols = st.columns(2)
+for i, (t, d) in enumerate(scenarios):
+    with scols[i % 2]:
+        st.markdown(f"""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:130px;margin-bottom:10px;">
+<div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:6px;">{t}</div>
+<div style="color:#2F5E57;font-size:13px;line-height:1.7;">{d}</div></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Visual Gallery / Screenshot Annotations</h2>', unsafe_allow_html=True)
+ann = [
+    ("Groups tab", "Shows group balances at a glance so users can spot what is still owed."),
+    ("Group details", "Shows expense history and running balances inside a specific group."),
+    ("Add expense", "Captures amount, payer, and split details — the source of most clarity issues."),
+    ("Record payment", "Used to mark a payment as settled/recorded so balances update."),
+    ("Friends tab", "Shows person-to-person balances outside a single group context."),
+]
+for name, desc in ann:
+    st.markdown(f"""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:10px;padding:10px 12px;margin-bottom:8px;">
+<span style="font-weight:700;color:#127A63;">{name}:</span> <span style="color:#2F5E57;font-size:13px;">{desc}</span></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Privacy & Data-Safety Note (Project-Specific)</h2>', unsafe_allow_html=True)
+st.markdown("""<div style="background:#FFF8F7;border:1px solid #F2D8D6;border-radius:14px;padding:16px;margin-bottom:10px;">
+<ul style="margin:0 0 0 18px;padding:0;color:#7A2E2E;font-size:13px;line-height:1.8;">
+<li>No UPI IDs, bank details, payment screenshots, phone numbers, or real names of people in respondents' groups are collected in project artifacts.</li>
+<li>Only public sources are used for research/context; no logged-in scraping or app scraping.</li>
+<li>Settle Smart demos use role labels only (Me / Friend A / Friend B) and user-provided sample inputs.</li>
+</ul></div>""", unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Metrics Boundary Note</h2>', unsafe_allow_html=True)
+st.markdown("""<div style="background:#EAF9F4;border:1px solid #BFE8D8;border-radius:14px;padding:16px;margin-bottom:10px;">
+<div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+<b>Supports the metric:</b> "Increase % of shared expenses fully settled within 7 days of being added."<br>
+<b>How:</b> by improving clarity, trust, and next-step planning for the user.<br>
+<b>Boundary:</b> Settle Smart does not move money, hold payment credentials, contact anyone on the user's behalf, or change UPI/payment flows.
+</div></div>""", unsafe_allow_html=True)
