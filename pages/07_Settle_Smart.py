@@ -39,7 +39,7 @@ else:
     st.warning("Prototype file not found: assets/settle_smart_prototype.html")
 
 st.markdown("---")
-st.markdown("## Live AI analysis (Gemini) — optional")
+st.markdown('<h2 style="color:#1CC29F;margin-bottom:0.25rem;">Live AI analysis (Gemini) - optional</h2>', unsafe_allow_html=True)
 st.caption("Optional: run a live Gemini-structured settlement plan from your own input. The prototype above remains the main demo.")
 
 st.markdown("""
