@@ -161,66 +161,115 @@ with sw_tabs[9]:
     </div>''', unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Market Snapshot (Splitwise)</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Directional, public-context snapshot (not a market-sizing claim).</div>', unsafe_allow_html=True)
-st.markdown('''<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 14px 0;">
-  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Category</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Shared-expense tracking / bill-splitting app for groups, trips, housemates, couples, and friends.</div>
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Directional, public-context snapshot for the project (not a market-sizing claim).</div>', unsafe_allow_html=True)
+
+st.markdown('''
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:6px 0 14px 0;">
+  <div style="background:linear-gradient(135deg,#F2FBF8,#FFFFFF);border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Category</div>
+    <div style="color:#127A63;font-size:20px;font-weight:800;line-height:1.2;margin-bottom:6px;">Shared-expense tracking</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Bill splitting + balance visibility for groups.</div>
   </div>
-  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Core user jobs</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Log expenses, split fairly, track balances, and settle up with less awkwardness.</div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Core users</div>
+    <div style="color:#127A63;font-size:20px;font-weight:800;line-height:1.2;margin-bottom:6px;">Groups & households</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Trips, flatmates, couples, friends, family.</div>
   </div>
-  <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:16px;padding:16px;">
-    <div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">India context</div>
-    <div style="color:#5A4F1F;font-size:13px;line-height:1.75;">Common in flatmate/trip/friend groups; actual settlement often happens via UPI/cash outside the app and must be recorded.</div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Business model</div>
+    <div style="color:#127A63;font-size:20px;font-weight:800;line-height:1.2;margin-bottom:6px;">Freemium</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Free core product + Splitwise Pro upgrades.</div>
   </div>
-  <div style="background:#F7FAFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Business model</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Freemium: free core product + Splitwise Pro for advanced features (receipt scan, itemization, charts, etc.).</div>
-  </div>
-  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Platforms</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Web, Android, iOS (public Splitwise homepage positioning).</div>
-  </div>
-  <div style="background:#EAF9F4;border:1px solid #BFE8D8;border-radius:16px;padding:16px;">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Market signal (directional)</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competition is shifting from “who can split bills” to “who reduces settlement friction” — especially in UPI-heavy India.</div>
-  </div>
-</div>''', unsafe_allow_html=True)
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Competitive Landscape (Splitwise)</h2>', unsafe_allow_html=True)
-st.markdown('''<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 14px 0;">
-  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">1. Global split apps</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Tricount, Settle Up, Splid compete on simplicity, travel use, low-friction sharing, and no-signup/group-link experiences.</div>
-  </div>
-  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">2. India-first split apps</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Splitkaro and similar apps compete on INR/UPI familiarity, free unlimited usage, local UX, and quick settlement recording.</div>
-  </div>
-  <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
-    <div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">3. Payment super-apps</div>
-    <div style="color:#5A4F1F;font-size:13px;line-height:1.75;">Google Pay/PhonePe/Paytm embed split features where payment already happens, reducing the need for a separate tracker.</div>
-  </div>
-  <div style="background:#F7FAFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
-    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">4. Informal workarounds</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">WhatsApp chats, UPI screenshots, mental math, cash, and spreadsheets remain the default "good enough" alternative for many groups.</div>
+  <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">India signal</div>
+    <div style="color:#6A5A1F;font-size:20px;font-weight:800;line-height:1.2;margin-bottom:6px;">UPI changes the game</div>
+    <div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Settlement often happens outside the tracker.</div>
   </div>
 </div>
 
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin:0 0 14px 0;">
-  <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">What this means for Splitwise (India)</div>
-  <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
-    • Splitwise competes strongly on <b>expense tracking structure</b> and <b>group history</b>.<br>
-    • Payment apps compete strongly on <b>settlement convenience</b>.<br>
-    • India-first apps compete on <b>local fit + free positioning</b>.<br>
-    • The open gap for this project: <b>clarity/trust/user-side closure</b> when an expense is still not fully settled within 7 days.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 14px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h10" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg></div><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;">Core user jobs</div></div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Log shared expenses, split fairly, track balances, reduce awkwardness, and settle up with confidence.</div>
   </div>
-</div>''', unsafe_allow_html=True)
+  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18M12 3v18" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg></div><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;">Platforms & reach</div></div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Web, Android, and iOS. Public product messaging also highlights multi-currency/language support for global groups.</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M7 7c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg></div><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;">How Splitwise makes money</div></div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Freemium model: core splitting stays free; Pro adds power features like receipt scanning, itemization, charts, and search.</div>
+  </div>
+</div>
 
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 14px 0;">
+  <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">India context</div>
+    <div style="color:#5A4F1F;font-size:13px;line-height:1.75;">Common in flatmate/trip/friend groups. Actual settlement often happens via UPI/cash outside the app, then gets recorded in Splitwise.</div>
+  </div>
+  <div style="background:#F7FAFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Competitive pressure</div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competition is shifting from “who can split bills” to “who reduces settlement friction” — especially in UPI-heavy India.</div>
+  </div>
+  <div style="background:#F7FFFC;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Opportunity signal for this project</div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">A gap remains around <b>clarity + trust + user-side next action</b> when an expense is still not fully settled within 7 days.</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Scale / market-share note (directional)</div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Exact India market-share/size numbers are not claimed here. Use public signals + primary research before any sizing statement in the final deck.</div>
+  </div>
+</div>
+''', unsafe_allow_html=True)
 
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Competitive Landscape (Splitwise)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Who Splitwise competes with in practice — from direct split apps to payment apps and informal workarounds.</div>', unsafe_allow_html=True)
 
+st.markdown('''
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:6px 0 14px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><div style="font-weight:800;color:#127A63;font-size:14px;">1. Global split apps</div><span style="font-size:10px;font-weight:800;color:#3A6EA5;background:#F7FAFF;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;">Direct</span></div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:8px;">Tricount, Settle Up, Splid, Kittysplit, Splitser etc.</div>
+    <div style="color:#5F7C76;font-size:12px;line-height:1.7;"><b>Compete on:</b> simplicity, travel use, low-friction sharing, no-signup/group-link flows.</div>
+  </div>
+  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><div style="font-weight:800;color:#127A63;font-size:14px;">2. India-first split apps</div><span style="font-size:10px;font-weight:800;color:#127A63;background:#E8F8F2;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;">Local</span></div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:8px;">Splitkaro, goDutch, The Hisaab and similar apps.</div>
+    <div style="color:#5F7C76;font-size:12px;line-height:1.7;"><b>Compete on:</b> INR/UPI familiarity, free positioning, local UX/language, quick settlement recording.</div>
+  </div>
+  <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><div style="font-weight:800;color:#6A5A1F;font-size:14px;">3. Payment super-apps</div><span style="font-size:10px;font-weight:800;color:#6A5A1F;background:#FFFBEA;border:1px solid #EFE7C8;border-radius:999px;padding:4px 8px;">Embedded</span></div>
+    <div style="color:#5A4F1F;font-size:13px;line-height:1.75;margin-bottom:8px;">Google Pay, PhonePe, Paytm split features.</div>
+    <div style="color:#6A5A1F;font-size:12px;line-height:1.7;"><b>Compete on:</b> settlement happening where payment already happens; less app-switching.</div>
+  </div>
+  <div style="background:#F7FAFF;border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><div style="font-weight:800;color:#127A63;font-size:14px;">4. Informal workarounds</div><span style="font-size:10px;font-weight:800;color:#5F7C76;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;">Default</span></div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:8px;">WhatsApp chats, UPI screenshots, mental math, cash, spreadsheets.</div>
+    <div style="color:#5F7C76;font-size:12px;line-height:1.7;"><b>Compete on:</b> zero setup and familiar habits — “good enough” for many groups.</div>
+  </div>
+</div>
 
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0 0 14px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:10px;">Where competition actually happens</div>
+    <div style="display:grid;gap:8px;">
+      <div style="padding:10px 12px;background:#F7FFFC;border:1px solid #E6F3EE;border-radius:10px;color:#2F5E57;font-size:12.5px;line-height:1.7;"><b>Onboarding:</b> who gets a group started fastest.</div>
+      <div style="padding:10px 12px;background:#F7FFFC;border:1px solid #E6F3EE;border-radius:10px;color:#2F5E57;font-size:12.5px;line-height:1.7;"><b>Settlement:</b> who makes paying back feel easiest (especially in India/UPI).</div>
+      <div style="padding:10px 12px;background:#F7FFFC;border:1px solid #E6F3EE;border-radius:10px;color:#2F5E57;font-size:12.5px;line-height:1.7;"><b>Trust:</b> who makes the split feel clear enough to act on.</div>
+      <div style="padding:10px 12px;background:#F7FFFC;border:1px solid #E6F3EE;border-radius:10px;color:#2F5E57;font-size:12.5px;line-height:1.7;"><b>Habit:</b> who becomes the default group ledger over time.</div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:10px;">What this means for Splitwise (India)</div>
+    <div style="display:grid;gap:8px;">
+      <div style="padding:10px 12px;background:#F7FAFF;border:1px solid #E6EEF5;border-radius:10px;color:#2F5E57;font-size:12.5px;line-height:1.7;">Splitwise competes strongly on <b>expense tracking structure</b> and <b>group history</b>.</div>
+      <div style="padding:10px 12px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:10px;color:#5A4F1F;font-size:12.5px;line-height:1.7;">Payment apps compete strongly on <b>settlement convenience</b>.</div>
+      <div style="padding:10px 12px;background:#EAF9F4;border:1px solid #D7EFE7;border-radius:10px;color:#2F5E57;font-size:12.5px;line-height:1.7;">India-first apps compete on <b>local fit + free positioning</b>.</div>
+      <div style="padding:10px 12px;background:#FFF8F2;border:1px solid #F3DFC9;border-radius:10px;color:#6A4A2F;font-size:12.5px;line-height:1.7;"><b>Open gap for this project:</b> clarity/trust/user-side closure when an expense is still not fully settled within 7 days.</div>
+    </div>
+  </div>
+</div>
+''', unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Global competitors of Splitwise</h2>', unsafe_allow_html=True)
 st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Global alternatives users compare with Splitwise. Country/origin labels are directional; verify latest product details before final deck.</div>', unsafe_allow_html=True)
@@ -246,39 +295,42 @@ cards += "</div>"
 st.markdown(cards, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Two Key Challengers Competing with Splitwise</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Detailed challenger profiles (directional, public-context comparison).</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Detailed challenger profiles (directional, public-context comparison). These two represent the biggest pressure patterns: low-friction split apps and payment-embedded split flows.</div>', unsafe_allow_html=True)
 
-st.markdown('''<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin:6px 0 14px 0;">
+st.markdown('''
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin:6px 0 14px 0;">
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
       <div>
         <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.35px;">Challenger 1</div>
-        <div style="font-weight:900;color:#127A63;font-size:22px;line-height:1.2;">Tricount</div>
+        <div style="font-weight:900;color:#127A63;font-size:24px;line-height:1.2;">Tricount</div>
       </div>
       <div style="font-size:10px;font-weight:800;color:#127A63;background:#E8F8F2;border:1px solid #D7EFE7;border-radius:999px;padding:5px 10px;">Global split app</div>
     </div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Overview</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">A group expense-splitting app popular for trips and casual groups, focused on quick setup and low-friction sharing.</div></div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Target users / use cases</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">Friends on trips, one-off events, mixed groups where not everyone wants to create a full account/setup.</div></div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Strengths</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Low onboarding friction (share/link-based collaboration)<br>• Good for short-lived groups and travel<br>• Simple expense logging and split visibility</div></div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Limitations vs Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Weaker long-term habit/network in some friend circles<br>• Less “default” for ongoing household ledgers<br>• Not India-UPI-native in the same way as payment apps</div></div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Pressure on Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competes on convenience and fast group setup, especially when users want “just split this trip” without heavy setup.</div></div>
-    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Can reduce setup friction, but does not fully solve ambiguity/trust/confirmation gaps that delay final settlement.</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Overview</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">A group expense-splitting app popular for trips and casual groups. It focuses on quick setup, shared visibility, and low-friction collaboration (including link-based sharing).</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Target users / use cases</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">Friends on trips, weekend plans, one-off events, and mixed groups where not everyone wants a heavy setup or long-term app habit.</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Strengths</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Low onboarding friction (easy group sharing/link-based collaboration)<br>• Good for short-lived groups and travel<br>• Simple expense logging and clear split visibility<br>• Feels lightweight when users just want to “split this trip”</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Limitations vs Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Weaker long-term habit/network in some friend circles<br>• Less “default” for ongoing household ledgers<br>• Not India-UPI-native in the same way as payment apps<br>• May not be the first choice for complex recurring group finance habits</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Why users choose it over Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">When the group wants speed and minimal setup more than a long-term ledger, Tricount can feel easier to start.</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Pressure on Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competes on convenience and fast group setup, especially for temporary groups and travel.</div></div>
+    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Can reduce setup friction, but does not fully solve ambiguity, trust, missing confirmations, or “who should do what next” — the gaps that can still delay settlement beyond 7 days.</div></div>
   </div>
 
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
       <div>
         <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.35px;">Challenger 2</div>
-        <div style="font-weight:900;color:#127A63;font-size:22px;line-height:1.2;">Google Pay (Split/Group expenses)</div>
+        <div style="font-weight:900;color:#127A63;font-size:24px;line-height:1.2;">Google Pay (Split/Group expenses)</div>
       </div>
       <div style="font-size:10px;font-weight:800;color:#6A5A1F;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:999px;padding:5px 10px;">India/payment challenger</div>
     </div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Overview</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">A payment app with embedded split/group expense features, positioned where users already communicate and pay.</div></div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Target users / use cases</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">India UPI users splitting everyday bills, group spends, and quick reimbursements inside an existing payment flow.</div></div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Strengths</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Payment and split in the same ecosystem<br>• High distribution and daily-use habit in India<br>• Lower “app switching” friction for settlement</div></div>
-    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Limitations vs Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Split tracking may feel secondary to payments<br>• Less rich cross-context expense ledger experience<br>• Group history/expense organization depth can be weaker for complex cases</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Overview</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">A payment app with embedded split/group expense features, positioned where users already communicate and pay. This makes split + collect/settle feel closer to one flow.</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Target users / use cases</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">India UPI users splitting everyday bills, group spends, quick reimbursements, and small social expenses inside an existing payment habit.</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Strengths</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Payment and split in the same ecosystem<br>• High distribution and daily-use habit in India<br>• Lower “app switching” friction for settlement<br>• Strong fit for quick collect/pay-back moments</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Limitations vs Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Split tracking may feel secondary to payments<br>• Less rich cross-context expense ledger experience<br>• Group history/expense organization depth can be weaker for complex cases<br>• Not optimized as a long-term shared-ledger system for every group type</div></div>
+    <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Why users choose it over Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">When the main goal is to collect/pay quickly through UPI, users may prefer the app where money already moves.</div></div>
     <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Pressure on Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competes on UPI-native convenience: users can request/settle closer to the moment of payment.</div></div>
-    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Improves payment convenience, but still may not resolve unclear splits, missing confirmations, or “already paid but not recorded” confusion.</div></div>
+    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Improves payment convenience, but still may not resolve unclear splits, missing confirmations, or “already paid but not recorded” confusion — which can keep expenses unresolved in practice.</div></div>
   </div>
 </div>''', unsafe_allow_html=True)
 
@@ -398,6 +450,12 @@ informal = [
     ("Cash reimbursement", "One person pays now, others return cash later with no shared ledger.", "No app needed, but no reliable record or closure trail.", "#FFFDF3"),
     ("Shared Google Sheets / Excel", "Manual tracker for flatmates or recurring bills.", "Flexible and transparent, but high effort and easy to drift.", "#F7FAFF"),
     ("Not recording small expenses at all", "Small spends stay informal and memory-based.", "Lowest effort now, but creates ambiguity and delayed settlement.", "#F7FFFC"),
+    ("UPI history as the ‘record’", "People rely on UPI app transaction history and screenshots instead of a shared expense ledger.", "Shows payment happened, but not the split logic or who still owes what.", "#FFFDF3"),
+    ("Verbal agreement / memory-based tracking", "Friends agree in chat or in person and assume everyone remembers the final balance.", "Breaks down when plans change, amounts are edited, or settlements are partial.", "#FFF8F7"),
+    ("Bill photo in chat, split later", "Someone drops the bill photo/total in the group and the split is discussed informally.", "Context gets buried in chat; no single source of truth for final amounts.", "#F7FAFF"),
+    ("One person fronts, settles later", "A single person pays for convenience and expects others to settle afterward.", "Creates pending dues and social friction when follow-up is delayed or forgotten.", "#F7FFFC"),
+    ("Partial payments with no clear ledger", "People send partial amounts over time (cash/UPI) without updating a shared record.", "Makes it hard to know what is actually settled vs. still pending.", "#FFFDF3"),
+    ("Different apps for chat and payment", "The split is discussed in one place and paid in another, with no connected record.", "Context fragmentation increases confusion and delays closure.", "#FFF8F7"),
 ]
 icards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0 16px 0;">'
 for title, desc, risk, bg in informal:
@@ -415,6 +473,10 @@ rows = [
     ("Core strength", "Mature ledger, split types (equal/exact/shares/itemized), group history, brand", "UPI deep-links, free unlimited tiers, AI receipt scanning, guest access"),
     ("Money movement", "<b>Does not move money</b> — user pays in their own UPI/bank app", "Many provide UPI deep-links or collect inside the payment app"),
     ("Free tier", "Capped free plan; Pro for ads/OCR", "Often free and unlimited"),
+    ("Onboarding & group setup", "Strong for ongoing groups; may feel heavier for one-off quick splits", "Often faster for one-off/UPI-first groups (guest links, no-signup, in-app flows)"),
+    ("Group history / audit trail", "Strong shared history and balances across time", "Varies; some are lighter and less ledger-oriented"),
+    ("Best fit use case", "Recurring groups, trips, flatmates, mixed-platform groups needing a clear ledger", "Quick India UPI settlements, casual one-off splits, local-language/simple flows"),
+    ("Trust/clarity for messy cases", "Good structure, but users may still manually interpret messy details", "Usually focused on capture/payment speed, not ambiguity explanation"),
     ("Where our MVP fits", "<b>Not competing on payments</b> (constraint). Competes at the <i>pre-settlement trust & clarity moment</i>: explaining messy input, flagging ambiguity, and giving the current user a personal next action — without nudging others or incentives.", "Mostly compete on settlement convenience / free limits, not trust/clarity/closure support"),
 ]
 cards = '<div style="display:grid;gap:10px;margin:8px 0 16px 0;">'
@@ -428,11 +490,13 @@ for dim, sw, comp in rows:
 cards += '</div>'
 st.markdown(cards, unsafe_allow_html=True)
 
-st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>Implication for the project</h2>", unsafe_allow_html=True)
+st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>Implication for Settle Smart</h2>", unsafe_allow_html=True)
 implications = [
-    ("Competitors win on convenience/free limits", "Most alternatives win on <b>settlement convenience / free limits</b>, not on <b>trust in the split</b> or <b>reducing awkwardness</b>."),
-    ("Constraints rule out payment-rail competition", "Nudges, incentives, and payment/UPI changes are out of scope, so this project should not compete on payment rails."),
-    ("Test the real 7-day bottleneck", "Discovery + primary research should test whether <b>clarity and trust</b> are the real 7-day bottleneck for the chosen segment, and whether an AI-assisted user-side plan creates value competitors miss."),
+    ("Do not compete on payment rails", "Settle Smart should not compete with UPI apps or Splitwise on payments, reminders, nudges, rewards, or social pressure. Its wedge is the <b>pre-settlement clarity moment</b>."),
+    ("Focus on messy, low-confidence cases", "The biggest opportunity is when users delay because the split feels unclear or untrusted (missing details, partial payments, edited bills, ‘I thought it was settled’)."),
+    ("Make the next step obvious for the user", "Settle Smart should turn messy input into a clear summary, flag ambiguity, show confidence, and give a <b>user-only 7-day action checklist</b>."),
+    ("Keep the human in control", "The user reviews and confirms before acting. Any message draft is <b>manual-copy only</b> and never auto-sent; no one else is contacted by the product."),
+    ("Measure value by closure confidence", "Success should be judged by whether users feel clear enough to act and whether shared expenses move to fully settled within 7 days (without policy-violating mechanics)."),
 ]
 cards = '<div style="display:grid;gap:10px;margin:8px 0 16px 0;">'
 for i, (title, body) in enumerate(implications, start=1):
@@ -495,30 +559,54 @@ st.markdown(cards, unsafe_allow_html=True)
 st.caption("Comparison is directional/high-level; verify current feature availability before final deck claims.")
 
 st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>5) Why users still choose Splitwise (despite alternatives)</h2>", unsafe_allow_html=True)
+st.markdown("<div style='color:#5F7C76;font-size:13px;margin-bottom:12px;'>Even with UPI apps and local alternatives, Splitwise keeps a strong “default ledger” position for many groups.</div>", unsafe_allow_html=True)
 reasons = [
-    ("Familiarity & network effect", "Groups already exist on Splitwise; switching means moving everyone."),
-    ("Cross-platform habit", "Works for mixed iOS/Android/web groups."),
-    ("Strong split logic", "Supports common and complex split cases better than manual methods."),
-    ("Readable history", "Balances and expense history are easier to audit than chat threads."),
-    ("Travel/group use case fit", "Especially useful for trips and recurring shared households."),
+    ("Familiarity & network effect", "Groups already exist on Splitwise; switching means moving everyone and rebuilding habits.", "High switching cost"),
+    ("Cross-platform habit", "Works across iPhone, Android, and web — useful when groups use mixed devices.", "Works for mixed groups"),
+    ("Strong split logic", "Handles equal/unequal, shares/percent, and practical edge cases better than chat/manual methods.", "Trust in the math"),
+    ("Readable history", "Balances and expense history are easier to audit than chat threads or screenshots.", "Shared source of truth"),
+    ("Travel/group use case fit", "Especially useful for trips and recurring shared households where costs accumulate over time.", "Built for ongoing groups"),
+    ("Neutral group ledger", "Feels like a shared record rather than one person’s payment app or personal note.", "Less awkward"),
+    ("Low mental load", "Running balances reduce repeated calculations and “who owes who” confusion.", "Less manual work"),
+    ("Good-enough settle-up workflow", "Even if payment happens outside, recording settlement keeps the ledger clear.", "Closure visibility"),
+    ("Works for messy real-life groups", "People join late, expenses change, and different members pay at different times — Splitwise handles this better than ad-hoc chat.", "Real-world flexibility"),
+    ("Trust built over time", "Users trust the app because it has stored past group history and settlements across many events/trips.", "History = confidence"),
 ]
-cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 16px 0;">'
-for title, desc in reasons:
-    cards += f'<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);"><div style="font-weight:800;color:#127A63;font-size:14px;line-height:1.35;margin-bottom:6px;">{title}</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">{desc}</div></div>'
+cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:8px 0 16px 0;">'
+for title, desc, tag in reasons:
+    cards += f'''<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;">
+    <div style="font-weight:800;color:#127A63;font-size:14px;line-height:1.35;">{title}</div>
+    <div style="font-size:10px;font-weight:800;color:#127A63;background:#E8F8F2;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;white-space:nowrap;">{tag}</div>
+  </div>
+  <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">{desc}</div>
+</div>'''
 cards += '</div>'
 st.markdown(cards, unsafe_allow_html=True)
 
 st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>6) Where competitors are stronger (India context)</h2>", unsafe_allow_html=True)
+st.markdown("<div style='color:#5F7C76;font-size:13px;margin-bottom:12px;'>In India, alternatives often win on payment proximity, price/free limits, and local convenience — not necessarily on better ledger clarity.</div>", unsafe_allow_html=True)
 strengths = [
-    ("UPI-native settlement flow", "Payment apps reduce \"track here, pay there\" friction.", "#FFFDF3"),
-    ("Free/unlimited positioning", "Some India-first apps market no caps as a key advantage.", "#E8F8F2"),
-    ("Low onboarding friction", "Guest links / no-signup flows can work better for one-off groups.", "#F7FAFF"),
-    ("Local language and India-first UX", "Some competitors emphasize INR/UPI/Hinglish/local needs.", "#F7FFFC"),
-    ("Fast capture features", "AI receipt scanning / itemization in free or cheaper tiers (claims vary).", "#FFF8F7"),
+    ("UPI-native settlement flow", "Payment apps reduce \"track here, pay there\" friction by keeping split + pay closer together.", "Settlement speed", "#FFFDF3"),
+    ("Free/unlimited positioning", "Some India-first apps market no caps as a key advantage for frequent users.", "Price/value", "#E8F8F2"),
+    ("Low onboarding friction", "Guest links / no-signup flows can work better for one-off groups and quick trips.", "Fast start", "#F7FAFF"),
+    ("Local language and India-first UX", "Some competitors emphasize INR, UPI, Hinglish/local context, and familiar flows.", "Local fit", "#F7FFFC"),
+    ("Fast capture features", "AI receipt scanning / itemization in free or cheaper tiers (claims vary).", "Capture convenience", "#FFF8F7"),
+    ("Payment-app distribution", "UPI apps already have daily habit and reach, so split features show up where users already are.", "Built-in distribution", "#FFFDF3"),
+    ("Quick collect/remind-within-payment-context", "Some payment flows make it easier to request money in the same place users pay (note: outside this project's nudge scope).", "Collection convenience", "#F7FAFF"),
+    ("Perceived “good enough” for small bills", "For small one-off spends, users may prefer a quick UPI request/chat over maintaining a full ledger.", "Low-effort default", "#F7FFFC"),
+    ("Faster perceived closure", "When payment and confirmation happen in the same app flow, users feel “done” sooner even if record-keeping is weaker.", "Closure feeling", "#FFFDF3"),
+    ("Local social/group sharing patterns", "India-first apps often optimize for WhatsApp-style sharing, local groups, and quick participant onboarding.", "Sharing fit", "#F7FAFF"),
 ]
-cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 16px 0;">'
-for title, desc, bg in strengths:
-    cards += f'<div style="background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);"><div style="font-weight:800;color:#127A63;font-size:14px;line-height:1.35;margin-bottom:6px;">{title}</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">{desc}</div></div>'
+cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:8px 0 16px 0;">'
+for title, desc, tag, bg in strengths:
+    cards += f'''<div style="background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;">
+    <div style="font-weight:800;color:#127A63;font-size:14px;line-height:1.35;">{title}</div>
+    <div style="font-size:10px;font-weight:800;color:#6A5A1F;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;white-space:nowrap;">{tag}</div>
+  </div>
+  <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">{desc}</div>
+</div>'''
 cards += '</div>'
 st.markdown(cards, unsafe_allow_html=True)
 
@@ -529,6 +617,9 @@ gaps = [
     ("No user-side closure plan", "Users know the balance but not the next step.", "Provide a 7-day checklist with user-only actions."),
     ("Settlement status is mentally tracked", "\"I thought it was settled\" persists.", "Case status: needs review / clarified / ready / settled."),
     ("People avoid awkward follow-up", "Delays closure beyond 7 days.", "Manual-copy draft (user sends themselves; no auto-send)."),
+    ("Partial payments are hard to track mentally", "Users lose track of what is paid vs pending after multiple small settlements.", "Show a clear paid/pending view and next action based on the current balance (user-confirmed)."),
+    ("Context is scattered across apps", "Split details live in chat, UPI history, screenshots, and memory.", "Bring user-provided context into one structured, reviewable summary before action."),
+    ("No confidence signal before action", "Users hesitate when they are unsure if the split is correct.", "Show confidence/assumptions so the user can verify before settling."),
 ]
 cards = '<div style="display:grid;gap:10px;margin:8px 0 16px 0;">'
 for gap, why, opp in gaps:
@@ -541,15 +632,31 @@ for gap, why, opp in gaps:
 cards += '</div>'
 st.markdown(cards, unsafe_allow_html=True)
 
-st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>8) Competitive takeaway for this project</h2>", unsafe_allow_html=True)
+st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>8) Competitive takeaway for Settle Smart</h2>", unsafe_allow_html=True)
+st.markdown("<div style='color:#5F7C76;font-size:13px;margin-bottom:12px;'>Settle Smart should win as a clarity-and-closure layer, not as another payments or reminder product.</div>", unsafe_allow_html=True)
 takeaways = [
-    ("Do not compete on", "Payments, UPI rails, reminders, nudges, rewards, or social pressure.", "#FFF8F7", "#A35A1F"),
-    ("Compete on", "Clarity, trust, and user-side settlement planning.", "#F7FFFC", "#127A63"),
-    ("Positioning", "\"Splitwise helps track and split. Settle Smart helps you close the loop within 7 days when details are messy.\"", "#F7FAFF", "#3A6EA5"),
-    ("Validation question", "Is ambiguity/trust (not just payment convenience) a major reason expenses remain unsettled after 7 days?", "#FFFDF3", "#6A5A1F"),
+    ("Do not compete on", "Payments, UPI rails, reminders, nudges, rewards, or social pressure.", "#FFF8F7", "#A35A1F", "Boundary"),
+    ("Compete on", "Clarity, trust, and user-side settlement planning for messy real-world splits.", "#F7FFFC", "#127A63", "Wedge"),
+    ("Settle Smart's wedge", "Help the current user understand a messy expense, see what's unclear, and choose a safe next action to close it within 7 days.", "#EAF9F4", "#127A63", "Core job"),
+    ("Positioning", "\"Splitwise helps track and split. Settle Smart helps you close the loop within 7 days when details are messy.\"", "#F7FAFF", "#3A6EA5", "Message"),
+    ("What to prove", "Users delay settlement not just because of payment friction, but because of ambiguity, low confidence, and missing closure steps.", "#FFFDF3", "#6A5A1F", "Hypothesis"),
+    ("Product guardrails", "User-confirmed actions only, manual-copy drafts only, no contacting others, no money movement, no sensitive payment/personal data.", "#FFFFFF", "#127A63", "Safety"),
+    ("Complement, don't replace", "Settle Smart should complement Splitwise’s ledger by handling the messy pre-settlement moment, not rebuild tracking or payments.", "#F7FFFC", "#127A63", "Strategy"),
+    ("Start with the highest-friction cases", "Focus first on unresolved/ambiguous expenses where users feel unsure (partial payments, missing details, unclear splits).", "#FFFDF3", "#6A5A1F", "Focus"),
+    ("Success signal", "Users understand the split, trust the next step, and move more shared expenses to fully settled within 7 days.", "#EAF9F4", "#127A63", "Metric"),
+    ("What to avoid building", "No feature creep into reminders, auto-messaging, gamification, wallets, or UPI/payment flows.", "#FFF8F7", "#A35A1F", "Avoid"),
+    ("Evidence to collect next", "Validate with real user examples: which ambiguity types cause delay, and whether clarity + checklist improves 7-day closure.", "#F7FAFF", "#3A6EA5", "Next proof"),
+    ("Decision rule for MVP", "Keep only features that help the user understand, verify, and close their own pending share within 7 days.", "#F7FFFC", "#127A63", "MVP rule"),
 ]
-cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0 16px 0;">'
-for label, body, bg, color in takeaways:
-    cards += f'<div style="background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);"><div style="font-size:10px;font-weight:800;color:{color};text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">{label}</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">{body}</div></div>'
+cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:8px 0 16px 0;">'
+for label, body, bg, color, tag in takeaways:
+    cards += f'''<div style="background:{bg};border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);position:relative;overflow:hidden;">
+  <div style="position:absolute;top:0;left:0;width:100%;height:4px;background:{color};opacity:0.25;"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+    <div style="font-size:10px;font-weight:800;color:{color};text-transform:uppercase;letter-spacing:0.35px;">{label}</div>
+    <div style="font-size:10px;font-weight:700;color:#5F7C76;background:#FFFFFF;border:1px solid #E6F3EE;border-radius:999px;padding:3px 8px;white-space:nowrap;">{tag}</div>
+  </div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.75;">{body}</div>
+</div>'''
 cards += '</div>'
 st.markdown(cards, unsafe_allow_html=True)
