@@ -147,25 +147,46 @@ if not has_api_key():
     st.caption("Add `GEMINI_API_KEY` in `.streamlit/secrets.toml` or environment, then restart the app to enable live analysis.")
 else:
     st.success("Gemini key detected. You can run a live structured analysis.")
+    st.markdown("""
+    <div style="background:#FFFFFF;border:1px solid #DCEFEB;border-radius:18px;padding:18px 18px 6px 18px;margin:8px 0 10px 0;box-shadow:0 4px 14px rgba(18,51,49,0.04);">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <div style="color:#1F5C56;font-size:20px;font-weight:800;margin-bottom:4px;">Enter case details</div>
+          <div style="color:#6B7C89;font-size:13px;line-height:1.7;">Fill in the shared-expense details below. Use role labels only (Me, Friend A). No names, UPI IDs, phone numbers, or screenshots.</div>
+        </div>
+        <div style="background:#F4FBF8;border:1px solid #D9EEE7;color:#2E6F66;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;">Prefilled mentor test task</div>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
     with st.form("live_gemini_form", clear_on_submit=False):
-        st.markdown("**Enter case details**")
+        st.markdown("##### Case basics")
         c1, c2 = st.columns(2)
         with c1:
-            group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"], index=0)
-            description = st.text_input("Description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner")
-            total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0)
-            who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.")
-            participants = st.text_input("Participants", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B")
+            group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"], index=0, help="Used to frame the scenario context.")
+            description = st.text_input("Expense description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner")
+            total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0, help="Total bill amount for this shared expense.")
         with c2:
-            external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0)
+            who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.")
+            participants = st.text_input("Participants (role labels)", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B")
+            external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0, help="Payment outside the app (e.g., cash/UPI) may need record confirmation.")
+
+        st.markdown("##### Split & status")
+        c3, c4 = st.columns([1,1])
+        with c3:
+            shares = st.text_area("Individual shares (one per line)", value=DEMO_CASE["shares"], height=140, placeholder="Me: 3000\nFriend A: 3000\nFriend B: 3000")
+        with c4:
             current_status = st.selectbox("Current status", ["Not sure / needs review", "Unsettled", "Partially settled", "Settled (all paid/recorded)"], index=0)
-            shares = st.text_area("Individual shares (one per line)", value=DEMO_CASE["shares"], height=120, placeholder="Me: 3000\nFriend A: 3000")
-        notes = st.text_area("Extra context / messy notes (role labels only)", value=DEMO_CASE["notes"], height=110, placeholder="Add only what you know. No names/UPI IDs/phone numbers.")
-        b1, b2 = st.columns([1,3])
+            st.markdown('<div style="background:#FBFDFC;border:1px solid #E6F1EE;border-radius:12px;padding:12px 13px;color:#607A78;font-size:12px;line-height:1.7;"><strong style="color:#2C6A62;">Tip</strong><br>Include amounts per person if known. If split is disputed or unclear, mention it in notes below.</div>', unsafe_allow_html=True)
+
+        st.markdown("##### Extra context")
+        notes = st.text_area("Messy notes / what happened (role labels only)", value=DEMO_CASE["notes"], height=120, placeholder="Example: Friend A paid by UPI but not recorded. Friend C disputes cab split. Receipt missing.")
+        st.caption("AI will only structure what you entered. It may flag missing info, but it will not guess or contact anyone.")
+
+        b1, b2 = st.columns([1.2,3])
         with b1:
-            submitted = st.form_submit_button("Generate live plan", type="primary")
+            submitted = st.form_submit_button("Generate live plan", type="primary", use_container_width=True)
         with b2:
-            st.caption("Tip: start with the prefilled mentor test task, then edit inputs.")
+            st.caption("Tip: start with the prefilled mentor test task, then edit inputs and regenerate.")
 
     if submitted:
         user_prompt = MVP_USER_PROMPT.format(
