@@ -591,19 +591,28 @@ su_html = """
 """
 st.markdown(su_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Group Roles / Use Patterns</h2>', unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Group Roles / Use Patterns</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Splitwise is used differently across group types — and each pattern creates different settlement friction.</div>', unsafe_allow_html=True)
+
 patterns = [
-    ("Flatmates", "Recurring rent/utilities/groceries; balances accumulate over time and need regular cleanup."),
-    ("Trips", "Many expenses in short bursts, mixed payers, and sometimes multi-currency needs."),
-    ("Couples", "Frequent small shared spends; fairness and clarity matter more than complex accounting."),
-    ("Office lunches / events", "One person pays quickly; reimbursement and confirmation can get delayed."),
+    ("Flatmates", "Recurring rent, utilities, and groceries; balances accumulate over time and need regular cleanup.", "Watch for: stale monthly balances", "#E8F8F2", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M3 10.5 12 3l9 7.5' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/><path d='M5 9.5V21h14V9.5' stroke='#127A63' stroke-width='1.7' stroke-linecap='round'/></svg>"),
+    ("Trips", "Many expenses in short bursts, mixed payers, and sometimes multi-currency needs.", "Watch for: messy post-trip settlement", "#F7FAFF", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M3 8h18l-2 11H5L3 8Z' stroke='#1CC29F' stroke-width='1.7'/><path d='M8 8V6a4 4 0 0 1 8 0v2' stroke='#127A63' stroke-width='1.7'/></svg>"),
+    ("Couples", "Frequent small shared spends where fairness and clarity matter more than complex accounting.", "Watch for: many small unresolved IOUs", "#FFFDF3", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z' stroke='#1CC29F' stroke-width='1.7'/></svg>"),
+    ("Office lunches / events", "One person pays quickly; reimbursement and confirmation can get delayed.", "Watch for: forgotten reimbursements", "#F3FBF8", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 7h10v10H7z' stroke='#1CC29F' stroke-width='1.7'/><path d='M9 4v3M15 4v3M7 11h10' stroke='#127A63' stroke-width='1.6' stroke-linecap='round'/></svg>"),
 ]
-pcols = st.columns(4)
-for col, (t, d) in zip(pcols, patterns):
-    with col:
-        st.markdown(f"""<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:150px;">
-<div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">{t}</div>
-<div style="color:#2F5E57;font-size:12px;line-height:1.65;">{d}</div></div>""", unsafe_allow_html=True)
+
+pat_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:6px 0 14px 0;">'
+for title, desc, watch, bg, icon in patterns:
+    pat_html += (
+        f"<div style=\"background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;min-height:185px;box-shadow:0 2px 8px rgba(18,122,99,0.04);\">"
+        f"<div style=\"width:42px;height:42px;border-radius:12px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;margin-bottom:12px;\">{icon}</div>"
+        f"<div style=\"font-weight:800;color:#127A63;font-size:15px;line-height:1.3;margin-bottom:6px;\">{title}</div>"
+        f"<div style=\"color:#2F5E57;font-size:12.5px;line-height:1.7;margin-bottom:10px;\">{desc}</div>"
+        f"<div style=\"display:inline-block;background:#FFFFFF;border:1px solid #E6F3EE;border-radius:999px;padding:5px 9px;color:#6A5A1F;font-size:10.5px;font-weight:700;line-height:1.4;\">{watch}</div>"
+        "</div>"
+    )
+pat_html += '</div>'
+st.markdown(pat_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">India Settlement Reality (Project Context)</h2>', unsafe_allow_html=True)
 st.markdown("""<div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:14px;padding:16px;margin-bottom:10px;">
