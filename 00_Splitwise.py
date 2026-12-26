@@ -770,14 +770,38 @@ for i, (q, a, link) in enumerate(faqs, start=1):
 <div style="color:#2F5E57;font-size:13px;line-height:1.65;margin-top:6px;">{a}</div>
 </div>""", unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Public Feature Notes (Sourced)</h2>', unsafe_allow_html=True)
-st.markdown("""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
-<ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
-<li><b>Splitwise Pro (public page):</b> receipt scanning, itemization, charts/graphs, currency conversion, expense search, default splits, and ad-free experience (verify on source page for latest details). <a href="https://www.splitwise.com/pro" target="_blank" style="color:#127A63;">Source</a></li>
-<li><b>Splitwise About (public page):</b> fairness/calculators and mission to reduce stress around shared finances. <a href="https://www.splitwise.com/about" target="_blank" style="color:#127A63;">Source</a></li>
-<li><b>Splitwise Home (public page):</b> product positioning, platforms, and testimonials/social proof. <a href="https://www.splitwise.com/" target="_blank" style="color:#127A63;">Source</a></li>
-</ul>
-</div>""", unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Public Feature Notes</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Public, source-backed notes from official Splitwise pages (verify on source for latest details).</div>', unsafe_allow_html=True)
+
+feature_notes = [
+    ("Splitwise Pro (overview)", "Receipt scanning, itemization, charts/graphs, currency conversion, expense search, default splits, and ad-free experience.", "https://www.splitwise.com/pro", "Pro page", "#E8F8F2"),
+    ("Receipts & itemization", "Pro helps turn receipt photos into itemized splits — useful for restaurants/groceries and complex bills.", "https://www.splitwise.com/pro", "Pro page", "#F3FBF8"),
+    ("Charts, search & controls", "Pro includes charts/graphs, expense search, and default split settings for better visibility and control.", "https://www.splitwise.com/pro", "Pro page", "#F7FAFF"),
+    ("Currency conversion", "Pro supports currency conversion using current rates — helpful for trips across countries/currencies.", "https://www.splitwise.com/pro", "Pro page", "#FFFDF3"),
+    ("Splitwise About (mission)", "Splitwise’s mission focuses on reducing stress around shared finances and helping people stay fair with each other.", "https://www.splitwise.com/about", "About page", "#FFFFFF"),
+    ("Fairness calculators", "The About page highlights fairness calculators for situations where a simple equal split is not enough.", "https://www.splitwise.com/about", "About page", "#F7FCFA"),
+    ("Splitwise Home (product positioning)", "Homepage messaging positions Splitwise for trips, housemates, couples, and everyday shared expenses.", "https://www.splitwise.com/", "Home page", "#F3FBF8"),
+    ("Platforms & social proof", "The homepage shows platform availability and public testimonials/press-style social proof.", "https://www.splitwise.com/", "Home page", "#EAF9F4"),
+    ("Ad-free & early access (Pro)", "Splitwise Pro highlights an ad-free experience and early access to new features.", "https://www.splitwise.com/pro", "Pro page", "#FFFFFF"),
+    ("Default split settings", "Pro supports default splits for groups, useful when the same people split costs in a fixed ratio repeatedly.", "https://www.splitwise.com/pro", "Pro page", "#F7FCFA"),
+    ("Balances and settle-up tracking", "Splitwise core product messaging emphasizes tracking balances and settling up with friends/roommates/travel groups.", "https://www.splitwise.com/", "Home page", "#FFFDF3"),
+    ("Shared-finance stress reduction", "Splitwise About frames the product around fairness and reducing the stress of sharing money in relationships/groups.", "https://www.splitwise.com/about", "About page", "#F3FBF8"),
+]
+
+notes_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 14px 0;">'
+for title, desc, link, label, bg in feature_notes:
+    notes_html += (
+        f"<div style='background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;min-height:170px;box-shadow:0 2px 8px rgba(18,122,99,0.04);'>"
+        "<div style='display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;'>"
+        f"<div style='font-weight:800;color:#127A63;font-size:15px;line-height:1.3;'>{title}</div>"
+        f"<a href='{link}' target='_blank' style='color:#127A63;font-size:11px;font-weight:700;white-space:nowrap;text-decoration:none;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;background:#FFFFFF;'>Source</a>"
+        "</div>"
+        f"<div style='color:#2F5E57;font-size:12.5px;line-height:1.7;margin-bottom:12px;'>{desc}</div>"
+        f"<div style='display:inline-block;font-size:10px;font-weight:800;color:#127A63;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:999px;padding:4px 9px;text-transform:uppercase;letter-spacing:0.3px;'>{label}</div>"
+        "</div>"
+    )
+notes_html += '</div>'
+st.markdown(notes_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Press / Social Proof (Public)</h2>', unsafe_allow_html=True)
 st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
