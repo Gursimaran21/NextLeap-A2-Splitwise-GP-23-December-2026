@@ -896,24 +896,76 @@ for dim, sw, ss in cmp_rows:
 cmp_html += "</div>"
 st.markdown(cmp_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Where Splitwise Ends and Settle Smart Starts</h2>', unsafe_allow_html=True)
-st.markdown("""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
-<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;">
-  <div style="flex:1;min-width:220px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px;">
-    <div style="font-weight:800;color:#127A63;margin-bottom:6px;">Splitwise handles</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Expense logging, split math, group balances, and payment records.</div>
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Where Splitwise Ends and Settle Smart Starts</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">The handoff point: Splitwise captures the expense record; Settle Smart steps in when the case is still unclear or not fully settled.</div>', unsafe_allow_html=True)
+
+handoff_html = """
+<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:18px;padding:16px;margin-bottom:12px;">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;">
+    <div style="flex:1;min-width:240px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;">
+      <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px;">Splitwise handles</div>
+      <div style="font-weight:800;color:#127A63;margin-bottom:8px;font-size:16px;">Record & calculate</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+        - Add expenses and groups<br>
+        - Split by equal/unequal/shares/percent<br>
+        - Show balances and who owes whom<br>
+        - Record payments / settle-up entries
+      </div>
+    </div>
+    <div style="flex:0 0 42px;display:flex;align-items:center;justify-content:center;color:#1CC29F;font-size:24px;font-weight:800;">&#8594;</div>
+    <div style="flex:1;min-width:240px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:14px;padding:16px;">
+      <div style="font-size:11px;font-weight:800;color:#8A7A3A;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px;">Gap / ambiguity</div>
+      <div style="font-weight:800;color:#6A5A1F;margin-bottom:8px;font-size:16px;">Still not truly settled</div>
+      <div style="color:#5A4F1F;font-size:13px;line-height:1.75;">
+        - Split is unclear or disputed<br>
+        - Payment happened outside app but not recorded<br>
+        - Amount/participant mismatch<br>
+        - "I thought it was settled" but no confirmation
+      </div>
+    </div>
+    <div style="flex:0 0 42px;display:flex;align-items:center;justify-content:center;color:#1CC29F;font-size:24px;font-weight:800;">&#8594;</div>
+    <div style="flex:1;min-width:240px;background:#EAF9F4;border:1px solid #BFE8D8;border-radius:14px;padding:16px;">
+      <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px;">Settle Smart helps</div>
+      <div style="font-weight:800;color:#127A63;margin-bottom:8px;font-size:16px;">Clarify & close</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
+        - Structure messy details into a case<br>
+        - Detect blockers and missing info<br>
+        - Give user-only next steps + 7-day checklist<br>
+        - Prepare manual-copy drafts (no auto-send)
+      </div>
+    </div>
   </div>
-  <div style="flex:0 0 52px;display:flex;align-items:center;justify-content:center;color:#127A63;font-size:22px;font-weight:800;">→</div>
-  <div style="flex:1;min-width:220px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:14px;">
-    <div style="font-weight:800;color:#6A5A1F;margin-bottom:6px;">Gap / ambiguity</div>
-    <div style="color:#5A4F1F;font-size:13px;line-height:1.7;">Unclear split, missing confirmation, unrecorded outside payment, "I thought it settled".</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 14px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Handoff example 1</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;"><b>Splitwise:</b> expense added. <b>Gap:</b> one person paid via UPI outside app. <b>Settle Smart:</b> flags missing record and gives a user-only update step.</div>
   </div>
-  <div style="flex:0 0 52px;display:flex;align-items:center;justify-content:center;color:#127A63;font-size:22px;font-weight:800;">→</div>
-  <div style="flex:1;min-width:220px;background:#EAF9F4;border:1px solid #BFE8D8;border-radius:12px;padding:14px;">
-    <div style="font-weight:800;color:#127A63;margin-bottom:6px;">Settle Smart helps</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Structure the case, surface blockers, propose user-only next steps, and track readiness for 7-day closure.</div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Handoff example 2</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;"><b>Splitwise:</b> equal split saved. <b>Gap:</b> participants disagree on shares. <b>Settle Smart:</b> highlights ambiguity and asks for confirmation before closure.</div>
   </div>
-</div></div>""", unsafe_allow_html=True)
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Handoff example 3</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;"><b>Splitwise:</b> balance still open. <b>Gap:</b> no clear next step after 3 days. <b>Settle Smart:</b> creates a 7-day personal checklist to reach settlement.</div>
+  </div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin:0 0 14px 0;">
+  <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">Signals that a case should move from Splitwise tracking to Settle Smart</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;">
+    <div style="background:#F7FCFA;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;">Balance is open but someone says "I already paid."</div>
+    <div style="background:#F7FCFA;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;">Split math or participants are disputed.</div>
+    <div style="background:#F7FCFA;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;">Expense is older than a few days with no confirmation.</div>
+    <div style="background:#F7FCFA;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;">User knows the next action but does not have a clear checklist.</div>
+  </div>
+  <div style="margin-top:10px;padding:10px 12px;background:#FFF8F7;border:1px solid #F2D8D6;border-radius:10px;color:#7A2E2E;font-size:12px;line-height:1.65;">
+    <b>Boundary:</b> Settle Smart does not replace Splitwise, move money, or contact anyone. It supports the user's decision and closure workflow.
+  </div>
+</div>
+"""
+st.markdown(handoff_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Problem-to-Feature Mapping</h2>', unsafe_allow_html=True)
 mapping = [
