@@ -614,15 +614,28 @@ for title, desc, watch, bg, icon in patterns:
 pat_html += '</div>'
 st.markdown(pat_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">India Settlement Reality (Project Context)</h2>', unsafe_allow_html=True)
-st.markdown("""<div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:14px;padding:16px;margin-bottom:10px;">
-<ul style="margin:0 0 0 18px;padding:0;color:#5A4F1F;font-size:13px;line-height:1.8;">
-<li>UPI/cash/bank transfer often happens outside Splitwise, so the app balance can stay stale until someone records it.</li>
-<li>People may settle quickly in real life but forget to update the record, causing "looks unpaid" confusion.</li>
-<li>Small group expenses (food, cabs, groceries) create frequent micro-balances that are easy to ignore.</li>
-<li>In India groups, mixed payment modes (UPI + cash + one person paying later) increase reconciliation friction.</li>
-</ul>
-</div>""", unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">India Settlement Reality</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">How shared expenses actually get settled in India — and why balances often stay “open” longer than they should.</div>', unsafe_allow_html=True)
+
+india_points = [
+    ("Paid outside, record lags", "UPI/cash/bank transfer often happens outside Splitwise, so the app balance can stay stale until someone records it.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 7h10v10H7z' stroke='#1CC29F' stroke-width='1.7'/><path d='M9 12h6M12 9v6' stroke='#127A63' stroke-width='1.6' stroke-linecap='round'/></svg>", "#F7FCFA"),
+    ("Settled in real life, not in app", "People may settle quickly in real life but forget to update the record, causing “looks unpaid” confusion.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M12 3v4M12 17v4M4 12H2M22 12h-2' stroke='#1CC29F' stroke-width='1.6' stroke-linecap='round'/><circle cx='12' cy='12' r='4' stroke='#127A63' stroke-width='1.7'/></svg>", "#FFFDF3"),
+    ("Micro-balances pile up", "Small group expenses (food, cabs, groceries) create frequent micro-balances that are easy to ignore.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M4 19h16M7 16V9m5 7V5m5 11v-7' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>", "#F3FBF8"),
+    ("Mixed payment modes", "UPI + cash + one person paying later increases reconciliation friction and makes “who owes what” unclear.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M3 7h18v10H3z' stroke='#1CC29F' stroke-width='1.7'/><path d='M7 12h4M15 12h2' stroke='#127A63' stroke-width='1.7' stroke-linecap='round'/></svg>", "#F7FAFF"),
+]
+
+india_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 10px 0;">'
+for title, desc, icon, bg in india_points:
+    india_html += (
+        f"<div style=\"background:{bg};border:1px solid #D7EFE7;border-radius:16px;padding:16px;min-height:165px;box-shadow:0 2px 8px rgba(18,122,99,0.04);\">"
+        f"<div style=\"width:42px;height:42px;border-radius:12px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;margin-bottom:12px;\">{icon}</div>"
+        f"<div style=\"font-weight:800;color:#127A63;font-size:14px;line-height:1.35;margin-bottom:6px;\">{title}</div>"
+        f"<div style=\"color:#2F5E57;font-size:12.5px;line-height:1.7;\">{desc}</div>"
+        "</div>"
+    )
+india_html += '</div>'
+india_html += '<div style="margin:0 0 14px 0;padding:12px 14px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;color:#5A4F1F;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#6A5A1F;">Why this matters:</span> These patterns create delays and ambiguity before an expense is fully settled — directly affecting the 7-day settlement metric.</div>'
+st.markdown(india_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Common Friction Moments Before Settlement</h2>', unsafe_allow_html=True)
 frictions = [
