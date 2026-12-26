@@ -203,7 +203,7 @@ steps = [
         "n": "2",
         "title": "AI parses and validates the details",
         "you_do": "Submit the expense for analysis.",
-        "app_does": "Gemini reads the expense and notes, checks arithmetic/consistency (shares vs total, participant count), detects missing confirmations/unrecorded outside payments/disputed items, separates facts from assumptions, and flags contradictions without guessing.",
+        "app_does": "Settle Smart's analysis logic reads the expense and notes, checks arithmetic/consistency (shares vs total, participant count), detects missing confirmations/unrecorded outside payments/disputed items, separates facts from assumptions, and flags contradictions without guessing.",
         "output": "A validated understanding of what is clear, missing, contradictory, or blocking settlement.",
         "body": "Important: if key information is missing, Settle Smart does not guess. It flags the gap and asks for user-side verification.",
         "tip": "<strong>Example checks:</strong> shares sum to Rs. 4,800 but total is Rs. 5,000; participant count mismatch; payment marked settled but confirmation is missing.",
@@ -214,7 +214,7 @@ steps = [
         "n": "3",
         "title": "Settle Smart generates a structured plan",
         "you_do": "Review the plan, ambiguity flags, and trust checks.",
-        "app_does": "Generates a plain-language summary, balance/split view, ambiguity flags, trust checks, missing-info questions, labeled safe assumptions, user-only next actions, a 7-day personal checklist, and optional copy-ready drafts.",
+        "app_does": "Generates a plain-language summary, balance/split view, ambiguity flags, trust checks, missing-info questions, labeled safe assumptions, user-only next actions, a 7-day personal checklist, and optional draft message text you can copy manually.",
         "output": "A practical user-side settlement plan (what is clear now, what blocks settlement, and what to do next).",
         "body": "The plan is designed for action: what is clear now, what is blocking settlement, what you should verify, and what you can do next (without contacting anyone automatically).",
         "tip": "<strong>Example output:</strong> \"Cannot mark settled yet - Rs. 200 mismatch\" + a checklist to verify receipt, fix split, and confirm records within 7 days.",
@@ -224,11 +224,11 @@ steps = [
     {
         "n": "4",
         "title": "You review, decide, and take action",
-        "you_do": "Verify facts (receipt/split/records), update details, choose next actions, and manually copy a draft only if you want to.",
-        "app_does": "Keeps actions user-only: no money movement, no reminders/nudges, no contacting anyone, no UPI/payment changes. Supports status tracking (needs review / clarified / record updated / settled).",
+        "you_do": "Verify facts (receipt/split/records), update details, choose next actions, and manually copy any draft text only if you want to.",
+        "app_does": "Keeps actions user-only: no money movement, no reminders/nudges, no contacting anyone, no UPI/payment changes. Supports manual status updates in the prototype (reviewed / settled) after user confirmation.",
         "output": "A user-confirmed closure path (or a clear blocked/needs-review status) with next steps.",
-        "body": "You stay in control: no money is moved, no one is contacted, and no payment/UPI flow is changed by the app. You can mark the status as needs review, clarified, record updated, or settled based on your own confirmation.",
-        "tip": "<strong>Example action:</strong> correct the split, mark \"record updated\" after checking the outside UPI payment, then manually copy a clarification draft if needed.",
+        "body": "You stay in control: no money is moved, no one is contacted, and no payment/UPI flow is changed by the app. You can review the case, update details, and mark it as reviewed or settled in the prototype based on your own confirmation.",
+        "tip": "<strong>Example action:</strong> correct the split, update the record after checking the outside UPI payment, then manually copy a clarification draft if needed.",
         "why": "<strong>Why this matters:</strong> User control preserves trust, while clear next actions help resolve blockers without awkward nudges.",
         "out": "You stay in control while closing settlement blockers faster and with less awkward back-and-forth.",
     },
@@ -272,7 +272,7 @@ st.markdown(
   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
     <div style="background:#FFFFFF;border:1px solid #E3F2EE;border-radius:10px;padding:12px;"><div style="font-weight:700;color:#1CC29F;font-size:12px;margin-bottom:4px;">INPUT</div><div style="color:#2F5E57;font-size:13px;line-height:1.6;">One shared expense + optional messy context (role labels only).</div></div>
     <div style="background:#FFFFFF;border:1px solid #E3F2EE;border-radius:10px;padding:12px;"><div style="font-weight:700;color:#1CC29F;font-size:12px;margin-bottom:4px;">AI JOB</div><div style="color:#2F5E57;font-size:13px;line-height:1.6;">Parse, validate, flag ambiguity, and structure the situation.</div></div>
-    <div style="background:#FFFFFF;border:1px solid #E3F2EE;border-radius:10px;padding:12px;"><div style="font-weight:700;color:#1CC29F;font-size:12px;margin-bottom:4px;">OUTPUT</div><div style="color:#2F5E57;font-size:13px;line-height:1.6;">A personal settlement plan (summary, checks, next actions, 7-day checklist, drafts).</div></div>
+    <div style="background:#FFFFFF;border:1px solid #E3F2EE;border-radius:10px;padding:12px;"><div style="font-weight:700;color:#1CC29F;font-size:12px;margin-bottom:4px;">OUTPUT</div><div style="color:#2F5E57;font-size:13px;line-height:1.6;">A personal settlement plan (summary, checks, next actions, 7-day checklist, draft text to copy manually).</div></div>
     <div style="background:#FFFFFF;border:1px solid #E3F2EE;border-radius:10px;padding:12px;"><div style="font-weight:700;color:#1CC29F;font-size:12px;margin-bottom:4px;">USER CONTROL</div><div style="color:#2F5E57;font-size:13px;line-height:1.6;">You review and decide; no money movement or auto-contact.</div></div>
   </div>
 </div>
@@ -290,7 +290,7 @@ st.markdown(
       <div style="font-weight:800;color:#127A63;font-size:14px;">See the blocker</div>
     </div>
     <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
-      <strong>User sees:</strong> the unresolved expense, pending amount, days since added, and the top blocker.<br>
+      <strong>User sees:</strong> after running a demo case (or adding an expense), the unresolved expense, pending amount, days since added, and the top blocker.<br>
       <strong>Typical blockers:</strong> split confusion, amount mismatch, missing confirmation, or paid-outside-but-not-recorded.<br>
       <strong>Why it matters:</strong> the user starts with one clear problem instead of scanning the whole group.
     </div>
@@ -323,8 +323,8 @@ st.markdown(
       <div style="font-weight:800;color:#127A63;font-size:14px;">Get a settlement summary</div>
     </div>
     <div style="color:#2F5E57;font-size:13px;line-height:1.75;">
-      <strong>User gets:</strong> a clear summary, 7-day checklist, and optional draft message to copy manually.<br>
-      <strong>User decides:</strong> edit the record, mark clarified, mark as settled, or do nothing.<br>
+      <strong>User gets:</strong> a clear summary, 7-day checklist, and optional draft message text to copy manually.<br>
+      <strong>User decides:</strong> edit the record, mark reviewed, mark as settled (after confirmation), or do nothing.<br>
       <strong>Boundary:</strong> no auto-send, no nudges, no payment action, no contacting others.
     </div>
   </div>
@@ -336,7 +336,7 @@ st.markdown(
   </div>
   <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
     <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">What Settle Smart returns</div>
-    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Structured case, blocker, next action, 7-day plan, and a copy-ready draft (if useful).</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Structured case, blocker, next action, 7-day plan, and draft message text you can copy manually (if useful).</div>
   </div>
   <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
     <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">What stays with the user</div>
@@ -347,15 +347,15 @@ st.markdown(
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
     <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Example (30-second flow)</div>
     <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
-      <strong>Input:</strong> “Dinner Rs 1,200, I paid, split with Friend A/B, maybe paid outside.”<br>
-      <strong>AI finds:</strong> record says pending but note suggests outside payment — confirmation gap.<br>
-      <strong>Next step:</strong> check whether it was recorded in Splitwise; then mark settled/clarified.
+      <strong>Input:</strong> "Dinner Rs 1,200, I paid, split with Friend A/B, maybe paid outside."<br>
+      <strong>AI finds:</strong> record says pending but note suggests outside payment - confirmation gap.<br>
+      <strong>Next step:</strong> check whether it was recorded in Splitwise; then mark reviewed or settled (after confirmation).
     </div>
   </div>
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
     <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Second example (mismatch case)</div>
     <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
-      <strong>Input:</strong> “Trip cab Rs 900, split 3 ways, but total entered as Rs 600.”<br>
+      <strong>Input:</strong> "Trip cab Rs 900, split 3 ways, but total entered as Rs 600."<br>
       <strong>AI finds:</strong> amount mismatch and unclear per-person share.<br>
       <strong>Next step:</strong> correct the amount/split, then confirm the pending balance before settling.
     </div>
@@ -366,7 +366,7 @@ st.markdown(
       • Clarify the split before asking anyone.<br>
       • Fix a wrong amount/payer/participant record.<br>
       • Confirm an outside payment was actually recorded.<br>
-      • Mark the case as ready to settle or already settled.
+      • Mark the case as reviewed, or mark settled after confirmation.
     </div>
   </div>
 </div>
@@ -374,16 +374,16 @@ st.markdown(
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
     <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Before vs after Settle Smart</div>
     <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
-      <strong>Before:</strong> “I think this was settled, but I’m not sure.”<br>
-      <strong>After:</strong> “I know what’s pending, what’s unclear, and the next safe step to close it.”
+      <strong>Before:</strong> "I think this was settled, but I'm not sure."<br>
+      <strong>After:</strong> "I know what's pending, what's unclear, and the next safe step to close it."
     </div>
   </div>
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;">
-    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Day 0 → Day 7 mini timeline</div>
+    <div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Day 0 -> Day 7 mini timeline</div>
     <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
-      <strong>Day 0–1:</strong> add/spot the case.<br>
-      <strong>Day 2–3:</strong> clarify split/mismatch.<br>
-      <strong>Day 4–6:</strong> confirm record/payment status.<br>
+      <strong>Day 0-1:</strong> add/spot the case.<br>
+      <strong>Day 2-3:</strong> clarify split/mismatch.<br>
+      <strong>Day 4-6:</strong> confirm record/payment status.<br>
       <strong>Day 7:</strong> close with confidence (settled or clearly resolved).
     </div>
   </div>
@@ -395,7 +395,7 @@ st.markdown(
   </div>
 </div>
 <div style="background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:12px;padding:12px 14px;color:#4F6F69;font-size:12.5px;line-height:1.7;margin-bottom:10px;">
-  <span style="font-weight:700;color:#127A63;">Typical outcome:</span> the user moves from “I’m not sure this is settled” to a clear, confidence-backed next step — without auto-contact, nudges, or payment actions.
+  <span style="font-weight:700;color:#127A63;">Typical outcome:</span> the user moves from "I'm not sure this is settled" to a clear, confidence-backed next step - without auto-contact, nudges, or payment actions.
 </div>
 ''',
     unsafe_allow_html=True,
@@ -464,11 +464,13 @@ st.markdown(
       <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">7</div>
       <div style="flex:1;">
         <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User updates the record after confirmation</div>
-        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Records what was actually paid/confirmed (user-side).<br>• Keeps the status aligned with reality: needs review, clarified, record updated, or settled.<br>• Avoids marking “settled” when evidence is still missing.</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">- Records what was actually paid/confirmed (user-side).<br>- Keeps the status aligned with reality: reviewed, clarified, record updated, or settled.<br>- Avoids marking "settled" when evidence is still missing.</div>
       </div>
     </div>
   </div>
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">8</div>  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
     <div style="display:flex;gap:12px;align-items:flex-start;">
       <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">8</div>
       <div style="flex:1;">
@@ -491,7 +493,7 @@ st.markdown(
       <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">10</div>
       <div style="flex:1;">
         <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User rechecks if details change</div>
-        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Re-runs or updates the case when new info appears (new receipt, corrected amount, partial payment).<br>• Confirms the updated summary before taking action.<br>• Prevents stale assumptions from blocking closure.</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">- Updates the case and re-runs analysis when new info appears (new receipt, corrected amount, partial payment).<br>- Saves/reopens the current case locally (browser demo) if they need to continue later.<br>- Confirms the updated summary before taking action to prevent stale assumptions.</div>
       </div>
     </div>
   </div>
@@ -500,7 +502,7 @@ st.markdown(
       <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">11</div>
       <div style="flex:1;">
         <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User closes the loop within 7 days</div>
-        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Completes the remaining user-only action (verify, record, confirm, or settle).<br>• Uses the 7-day checklist to avoid the case going stale.<br>• Reaches a clear end state: settled, or clearly blocked with known next step.</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">- Completes the remaining user-only action (verify, record, confirm, or settle).<br>- Uses the 7-day checklist to avoid the case going stale.<br>- Reaches a clear end state: settled, or clearly blocked with known next step.</div>
       </div>
     </div>
   </div>
@@ -509,7 +511,7 @@ st.markdown(
       <div style="min-width:34px;height:34px;border-radius:10px;background:#1CC29F;border:1px solid #1CC29F;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center;">12</div>
       <div style="flex:1;">
         <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">Outcome and metric impact</div>
-        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Expense moves from <strong>unclear</strong> to <strong>ready to settle</strong> (or <strong>settled</strong> when confirmed).<br>• Blockers are resolved faster through clear next steps, supporting the 7-day settlement metric.<br>• Guardrails hold throughout: no money movement, no payment credentials, no nudges, no contacting others, no UPI/payment changes.</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">- Expense moves from <strong>unclear</strong> to <strong>ready to settle</strong> (or <strong>settled</strong> when confirmed).<br>- Blockers are resolved faster through clear next steps, supporting the 7-day settlement metric.<br>- Guardrails hold throughout: no money movement, no payment credentials, no nudges, no contacting others, no UPI/payment changes.<br>- <em>Note:</em> This is an intended product flow; the current embedded demo implements the core steps with basic local save/reopen.</div>
       </div>
     </div>
   </div>
@@ -553,17 +555,18 @@ for i in range(0, len(items), 2):
             )
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">Example scenarios</h2>', unsafe_allow_html=True)
+st.caption("S1-S10 are example cases. In the Settle Smart demo prototype, use quick presets (demo, mentor test, mismatch) and edit inputs to test the other scenarios.")
 scenarios = [
-    ("Trip expense (exclusion issue)", "A cab was included for someone who didn't travel. Settle Smart flags the split mismatch, explains the impact, and suggests a user-side correction before settlement.", "#E8F8F2", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18l-2 12H5L3 7Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
-    ("Outside UPI payment not recorded", "Someone paid outside the app but the record wasn't updated. Settle Smart flags the trust gap, asks for confirmation, and suggests updating the record (no payment action).", "#F7FAFF", "#3A6EA5", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h14l-4-4M17 17H3l4 4" stroke="#3A6EA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
-    ("Math mismatch", "Shares don't add up to the total (e.g., Rs. 4,800 vs Rs. 5,000). Settle Smart blocks \"settled now\" and shows the exact difference.", "#FFF8F7", "#8A1F1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8l8 8M16 8l-8 8" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/></svg>'),
-    ("Messy note / incomplete context", "User pastes informal notes. Settle Smart extracts structured details, highlights missing info, and labels assumptions instead of guessing.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h10" stroke="#6A5A1F" stroke-width="2" stroke-linecap="round"/></svg>'),
-    ("Disputed split", "One participant disagrees with an item in the split. Settle Smart marks the case as needs review and gives user-only next steps to clarify and confirm.", "#FFF8F7", "#8A1F1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9v4" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#8A1F1F"/><circle cx="12" cy="12" r="9" stroke="#8A1F1F" stroke-width="2"/></svg>'),
-    ("Partial confirmation", "Some people confirmed, others didn't. Settle Smart shows what's confirmed vs pending and creates a 7-day checklist to close the remaining blockers.", "#F7FCFA", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg>'),
-    ("Partial repayment confusion", "A friend paid part of the amount but no one is sure what remains. Settle Smart separates paid vs pending and gives a user-only next step to confirm the balance.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="#6A5A1F" stroke-width="2" stroke-linecap="round"/></svg>'),
-    ("Edited bill after settlement attempt", "The total changed after someone already paid. Settle Smart flags the changed context, asks the user to verify the latest amount, and prevents a premature “settled” status.", "#F7FAFF", "#3A6EA5", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20h4l10-10-4-4L4 16v4Z" stroke="#3A6EA5" stroke-width="2" stroke-linejoin="round"/></svg>'),
-    ("Receipt missing / amount unclear", "The group remembers the expense but not the exact total. Settle Smart asks for the missing details, labels assumptions, and keeps the case in review until verified.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h7l5 5v13H7z" stroke="#6A5A1F" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#6A5A1F" stroke-width="2"/></svg>'),
-    ("Paid in chat, not marked settled", "Someone says “paid” in chat, but the shared record is not updated. Settle Smart separates confirmation from record update and gives a user-only checklist to close the loop.", "#F7FCFA", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="m9 10 2 2 4-4" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("S1 - Trip expense (exclusion issue)", "A cab was included for someone who didn't travel. Settle Smart flags the split mismatch, explains the impact, and suggests a user-side correction before settlement.", "#E8F8F2", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18l-2 12H5L3 7Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("S2 - Outside UPI payment not recorded", "Someone paid outside the app but the record wasn't updated. Settle Smart flags the trust gap, asks for confirmation, and suggests updating the record (no payment action).", "#F7FAFF", "#3A6EA5", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h14l-4-4M17 17H3l4 4" stroke="#3A6EA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("S3 - Math mismatch", "Shares don't add up to the total (e.g., Rs. 4,800 vs Rs. 5,000). Settle Smart blocks \"settled now\" and shows the exact difference.", "#FFF8F7", "#8A1F1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8l8 8M16 8l-8 8" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("S4 - Messy note / incomplete context", "User pastes informal notes. Settle Smart extracts structured details, highlights missing info, and labels assumptions instead of guessing.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h10" stroke="#6A5A1F" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("S5 - Disputed split", "One participant disagrees with an item in the split. Settle Smart marks the case as needs review and gives user-only next steps to clarify and confirm.", "#FFF8F7", "#8A1F1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9v4" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#8A1F1F"/><circle cx="12" cy="12" r="9" stroke="#8A1F1F" stroke-width="2"/></svg>'),
+    ("S6 - Partial confirmation", "Some people confirmed, others didn't. Settle Smart shows what's confirmed vs pending and creates a 7-day checklist to close the remaining blockers.", "#F7FCFA", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg>'),
+    ("S7 - Partial repayment confusion", "A friend paid part of the amount but no one is sure what remains. Settle Smart separates paid vs pending and gives a user-only next step to confirm the balance.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="#6A5A1F" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("S8 - Edited bill after settlement attempt", "The total changed after someone already paid. Settle Smart flags the changed context, asks the user to verify the latest amount, and prevents a premature \"settled\" status.", "#F7FAFF", "#3A6EA5", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20h4l10-10-4-4L4 16v4Z" stroke="#3A6EA5" stroke-width="2" stroke-linejoin="round"/></svg>'),
+    ("S9 - Receipt missing / amount unclear", "The group remembers the expense but not the exact total. Settle Smart asks for the missing details, labels assumptions, and keeps the case in review until verified.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h7l5 5v13H7z" stroke="#6A5A1F" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#6A5A1F" stroke-width="2"/></svg>'),
+    ("S10 - Paid in chat, not marked settled", "Someone says \"paid\" in chat, but the shared record is not updated. Settle Smart separates confirmation from record update and gives a user-only checklist to close the loop.", "#F7FCFA", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="m9 10 2 2 4-4" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
 ]
 for i in range(0, len(scenarios), 2):
     cols = st.columns(2)
@@ -817,11 +820,11 @@ st.markdown(
   <div style="font-weight:700;color:#6A5A1F;margin-bottom:8px;">Mentor test task</div>
   <div style="color:#6A5A1F;font-size:14px;line-height:1.7;">
     Trip, total <code>12000</code>, paid by <code>Me</code>, 3 days since added; four equal shares of <code>3000</code> with Friend C excluded from the <code>2400</code> cab; Friend A paid by UPI but not recorded; Friend B unpaid; Friend C disputes the split. 
-    <strong>Verify:</strong> the plan flags ambiguity, lists trust checks, gives user-only actions, and offers manual-copy drafts.
+    <strong>Verify:</strong> the plan flags ambiguity, lists trust checks, gives user-only actions, and provides draft message text you can copy manually.
   </div>
 </div>
 <div style="background:#E8F8F2;border:1px solid #CFEFE5;border-radius:14px;padding:14px 16px;margin-top:12px;color:#127A63;font-size:14px;line-height:1.7;">
-  <strong>Demo mode:</strong> if <code>GEMINI_API_KEY</code> is not configured, the page shows a cached sample plan for the mentor test task. In live mode, use your own API key in environment/secrets.
+  <strong>How to test in the current demo:</strong> open the <strong>Settle Smart</strong> page and click <strong>Load mentor test task</strong> (or load the demo case and edit inputs). The current Settle Smart page embeds an interactive prototype for this flow; no Gemini API key is required for this demo.
 </div>
 ''',
     unsafe_allow_html=True,

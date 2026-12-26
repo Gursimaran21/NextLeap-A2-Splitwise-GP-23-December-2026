@@ -654,8 +654,24 @@
         <div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin:8px 0 4px;">
           <div style="font-size:12px;font-weight:700;color:#127a63;margin-bottom:8px;">Quick demo actions</div>
           <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
+          <button class="btn ghost" onclick="loadMentorTask()">Load mentor test task</button>
           <button class="btn ghost" onclick="loadMismatch()">Load math-mismatch sample</button>
+          <select id="scenarioPreset" style="padding:8px 10px;border-radius:10px;border:1px solid #cfe3dd;color:#24524a;background:#fff;max-width:260px;">
+            <option value="">Load scenario preset...</option>
+            <option value="s1">S1 Trip exclusion issue</option>
+            <option value="s2">S2 Outside UPI not recorded</option>
+            <option value="s3">S3 Math mismatch</option>
+            <option value="s4">S4 Messy note/incomplete context</option>
+            <option value="s5">S5 Disputed split</option>
+            <option value="s6">S6 Partial confirmation</option>
+            <option value="s7">S7 Partial repayment confusion</option>
+            <option value="s8">S8 Edited bill after settlement attempt</option>
+            <option value="s9">S9 Receipt missing / amount unclear</option>
+            <option value="s10">S10 Paid in chat, not marked settled</option>
+          </select>
+          <button class="btn ghost" onclick="loadScenarioPreset()">Load selected scenario</button>
           <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
+          <button class="btn ghost" onclick="reopenSavedCase()">Reopen saved case</button>
           <span id="topMsg" class="small"></span>
         </div>
   </div>
@@ -1066,10 +1082,17 @@ Participant 4: 1250</textarea>
           <h3 style="color:#1CC29F;">Manual status update (user-only)</h3>
           <p class="small">No one is contacted. No money is moved.</p>
           <button class="btn ghost" onclick="markReviewed()">Mark as reviewed</button>
+          <button class="btn ghost" onclick="markClarified()">Mark as clarified</button>
+          <button class="btn ghost" onclick="markRecordUpdated()">Mark as record updated</button>
           <button class="btn" id="settleBtn" onclick="markSettled()">Mark as settled</button>
           <button class="btn ghost" onclick="recordMySharePayment()">Record my share/payment</button>
+          <button class="btn ghost" onclick="copySummaryText()">Copy summary</button>
+          <button class="btn ghost" onclick="copyDraftMessage()">Copy draft message</button>
+          <button class="btn ghost" onclick="saveCase()">Save case</button>
+          <button class="btn ghost" onclick="reopenSavedCase()">Reopen saved case</button>
           <button class="btn ghost" onclick="downloadHTMLReport()">Download HTML report</button>
           <button class="btn ghost" onclick="downloadCaseJSON()">Download case JSON</button>
+          <button class="btn ghost" onclick="exportDashboardCSV()">Export dashboard CSV</button>
           <div id="statusMsg" class="small" style="margin-top:8px;"></div>
           <h3 style="margin-top:12px;color:#1CC29F;">Audit trail</h3>
           <ul id="audit" style="color:#1CC29F;"></ul>
@@ -1659,6 +1682,54 @@ Participant 4: 1250</textarea>
     showTab('dashboard');
     document.getElementById('topMsg').textContent = ' Demo case loaded. Review the dashboard, then open Analysis/Summary tabs.';
   }
+  function daysAgoISO(n){ const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
+  function loadScenarioPreset(){
+    const v = document.getElementById('scenarioPreset')?.value;
+    if(!v){ alert('Select a scenario preset first.'); return; }
+    const presets = {
+      s1:{description:'Trip cab (exclusion issue)', totalAmount:1200, participantCount:3, shares:'Me: 400\nFriend A: 400\nFriend B: 400', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Friend C did not take the cab but was included by mistake. Please exclude Friend C.', dateAdded:daysAgoISO(2)},
+      s2:{description:'Dinner paid outside app', totalAmount:1500, participantCount:3, shares:'Me: 500\nFriend A: 500\nFriend B: 500', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Friend A paid me by UPI outside the app, but it is not recorded yet.', dateAdded:daysAgoISO(3)},
+      s3:{description:'Groceries (math mismatch)', totalAmount:5000, participantCount:4, shares:'Me: 1200\nParticipant 2: 1200\nParticipant 3: 1200\nParticipant 4: 1200', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Shares were entered quickly and may be wrong.', dateAdded:daysAgoISO(4)},
+      s4:{description:'Messy note case', totalAmount:1800, participantCount:3, shares:'Me: 600\nFriend A: 600\nFriend B: 600', externalPayment:'Not sure', paymentStatus:'Not sure / needs review', extraContext:'Paid for snacks. maybe friend A paid me later? not sure. friend B said will settle tomorrow.', dateAdded:daysAgoISO(5)},
+      s5:{description:'Disputed split', totalAmount:2400, participantCount:4, shares:'Me: 600\nFriend A: 600\nFriend B: 600\nFriend C: 600', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Friend C disputes the split and says they did not order one item.', dateAdded:daysAgoISO(2)},
+      s6:{description:'Partial confirmation', totalAmount:2000, participantCount:4, shares:'Me: 500\nFriend A: 500\nFriend B: 500\nFriend C: 500', externalPayment:'Yes', paymentStatus:'Partially settled', extraContext:'Friend A confirmed and paid. Friend B and Friend C have not confirmed yet.', dateAdded:daysAgoISO(6)},
+      s7:{description:'Partial repayment confusion', totalAmount:3000, participantCount:3, shares:'Me: 1000\nFriend A: 1000\nFriend B: 1000', externalPayment:'Yes', paymentStatus:'Partially settled', extraContext:'Friend A paid Rs 500 only. Remaining amount unclear.', dateAdded:daysAgoISO(4)},
+      s8:{description:'Edited bill after settlement attempt', totalAmount:2200, participantCount:4, shares:'Me: 550\nFriend A: 550\nFriend B: 550\nFriend C: 550', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Bill total changed after someone paid. Need to verify latest amount before marking settled.', dateAdded:daysAgoISO(1)},
+      s9:{description:'Receipt missing / amount unclear', totalAmount:0, participantCount:3, shares:'Me: 0\nFriend A: 0\nFriend B: 0', externalPayment:'Not sure', paymentStatus:'Not sure / needs review', extraContext:'Group remembers the expense but receipt is missing and exact total is unclear.', dateAdded:daysAgoISO(3)},
+      s10:{description:'Paid in chat, not marked settled', totalAmount:900, participantCount:3, shares:'Me: 300\nFriend A: 300\nFriend B: 300', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Friend A said "paid" in chat, but the shared record was not updated.', dateAdded:daysAgoISO(2)}
+    };
+    const p = presets[v]; if(!p) return;
+    resetAll();
+    document.getElementById('description').value=p.description;
+    document.getElementById('totalAmount').value=p.totalAmount;
+    document.getElementById('participantCount').value=p.participantCount;
+    document.getElementById('shares').value=p.shares;
+    setCustomSelect('externalPayment',p.externalPayment);
+    setCustomSelect('paymentStatus',p.paymentStatus);
+    document.getElementById('extraContext').value=p.extraContext;
+    document.getElementById('dateAdded').value=p.dateAdded;
+    updateValidator();
+    analyze();
+    showTab('dashboard');
+    document.getElementById('topMsg').textContent = ' Scenario preset loaded ('+v.toUpperCase()+'). Review and edit as needed.';
+  }
+  function loadMentorTask(){
+    resetAll();
+    const d = new Date(); d.setDate(d.getDate()-3);
+    const iso = d.toISOString().slice(0,10);
+    document.getElementById('description').value='Trip expense (mentor test task)';
+    document.getElementById('totalAmount').value=12000;
+    document.getElementById('participantCount').value=4;
+    document.getElementById('shares').value='Me: 3000\nFriend A: 3000\nFriend B: 3000\nFriend C: 3000';
+    setCustomSelect('externalPayment','Yes');
+    setCustomSelect('paymentStatus','Not sure / needs review');
+    document.getElementById('extraContext').value='Paid by Me. Friend C excluded from Rs 2400 cab. Friend A paid by UPI but not recorded. Friend B unpaid. Friend C disputes the split.';
+    document.getElementById('dateAdded').value=iso;
+    updateValidator();
+    analyze();
+    showTab('dashboard');
+    document.getElementById('topMsg').textContent = ' Mentor test task loaded. Review ambiguity, trust checks, user-only actions, and draft text.';
+  }
   function loadMismatch(){
     resetAll();
     document.getElementById('description').value='Groceries (math mismatch sample)';
@@ -1691,6 +1762,55 @@ Participant 4: 1250</textarea>
   function markReviewed(){ if(!state.current) return; state.current.user_status='Reviewed'; state.current.audit.push(`${todayISO()} — Marked reviewed`); renderAll(); document.getElementById('statusMsg').textContent='Marked as reviewed (self-only).'; }
   function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.audit.push(`${todayISO()} — Marked settled (self-confirmed)`); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). No one contacted; no money moved.'; }
 
+  function markClarified(){
+    if(!state.current) return;
+    state.current.user_status='Clarified';
+    state.current.audit.push(`${todayISO()} - Marked clarified (self-only)`);
+    renderAll();
+    document.getElementById('statusMsg').textContent='Marked as clarified (self-only).';
+  }
+  function markRecordUpdated(){
+    if(!state.current) return;
+    state.current.user_status='Record updated';
+    state.current.audit.push(`${todayISO()} - Marked record updated (self-only)`);
+    renderAll();
+    document.getElementById('statusMsg').textContent='Marked as record updated (self-only).';
+  }
+  function copyTextSafe(text, msg='Copied.'){
+    if(!text) return;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=>{ const el=document.getElementById('statusMsg'); if(el) el.textContent=msg; }).catch(()=>fallbackCopy(text,msg));
+    } else { fallbackCopy(text,msg); }
+  }
+  function fallbackCopy(text,msg){
+    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); const el=document.getElementById('statusMsg'); if(el) el.textContent=msg; }catch(e){ alert('Copy failed. Please copy manually.'); }
+    document.body.removeChild(ta);
+  }
+  function copyDraftMessage(){
+    const txt = (state.current && (state.current.out?.draft_message || state.current.draft)) || document.getElementById('draftMsg')?.innerText || '';
+    copyTextSafe(txt, 'Draft message copied (manual send only).');
+  }
+  function copySummaryText(){
+    const c = state.current; if(!c) return;
+    const txt = `SettleSmart summary\n${c.inp.description}\nStatus: ${c.out.expense_status}\nReadiness: ${c.out.settlement_readiness}\nOutstanding: ${money(c.out.outstanding_amount)}\nNext action: ${(document.getElementById('nextAction')?.innerText||'').trim()}`;
+    copyTextSafe(txt, 'Summary copied.');
+  }
+  function saveCase(){
+    if(!state.current){ alert('No case to save.'); return; }
+    try{ localStorage.setItem('settlesmart_saved_case', JSON.stringify(state.current)); document.getElementById('statusMsg').textContent='Case saved locally (this browser).'; }catch(e){ alert('Could not save case in this browser.'); }
+  }
+  function reopenSavedCase(){
+    try{
+      const raw = localStorage.getItem('settlesmart_saved_case');
+      if(!raw){ alert('No saved case found.'); return; }
+      const c = JSON.parse(raw);
+      state.current = c;
+      state.expenses = [c];
+      renderAll();
+      document.getElementById('statusMsg').textContent='Saved case reopened.';
+    }catch(e){ alert('Could not reopen saved case.'); }
+  }
   function recordMySharePayment(){
     if(!state.current) return;
     state.current.user_status='Recorded my share/payment';
@@ -1703,6 +1823,16 @@ Participant 4: 1250</textarea>
     if(!state.current){ alert('No case selected.'); return; }
     const blob = new Blob([JSON.stringify(state.current,null,2)], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_case.json'; a.click();
+  }
+  function exportDashboardCSV(){
+    const rows = [['description','group_type','total','status','readiness','outstanding','date_added']];
+    const list = state.expenses && state.expenses.length ? state.expenses : (state.current ? [state.current] : []);
+    list.forEach(c=>{
+      rows.push([c.inp?.description||'', c.inp?.group_type||'', c.out?.total_expense||'', c.out?.expense_status||'', c.out?.settlement_readiness||'', c.out?.outstanding_amount||'', c.inp?.date_added||'']);
+    });
+    const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_dashboard.csv'; a.click();
   }
   function downloadHTMLReport(){
     if(!state.current){ alert('No case selected.'); return; }
