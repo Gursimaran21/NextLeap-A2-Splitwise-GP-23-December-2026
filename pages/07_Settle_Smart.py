@@ -38,8 +38,8 @@ else:
     st.warning("Prototype file not found: assets/settle_smart_prototype.html")
 
 st.markdown("---")
-st.markdown("## Live Gemini analysis (optional)")
-st.caption("Use this for a live structured settlement plan from your own input. Uses only the information you provide.")
+st.markdown("## Live AI analysis (Gemini) — optional")
+st.caption("Optional: run a live Gemini-structured settlement plan from your own input (uses only the information you provide). The prototype above remains the main demo.")
 
 DEMO_CASE = {
     "group_type": "Trip",
