@@ -740,17 +740,34 @@ lens_html = """
 """
 st.markdown(lens_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Public FAQ Highlights (Sourced)</h2>', unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Public FAQ Highlights</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Quick public-reference answers to common Splitwise questions (see sources for full/latest details).</div>', unsafe_allow_html=True)
 faqs = [
-    ("How do I settle up?", "Splitwise help explains recording a payment/settle-up so balances reflect what was actually paid.", "https://support.splitwise.com/"),
-    ("How do groups and balances work?", "Groups collect shared expenses and Splitwise calculates who owes whom over time.", "https://support.splitwise.com/"),
-    ("What is Splitwise Pro?", "Pro adds features like receipt scanning, itemization, charts/exports and other advanced tools (see public pages).", "https://www.splitwise.com/pro"),
+    ("How do I settle up?", "Splitwise lets you record payments/settle up so balances reflect what was actually paid (see official product pages for details).", "https://www.splitwise.com/"),
+    ("How do groups and balances work?", "Groups collect shared expenses and Splitwise calculates who owes whom over time across the group.", "https://www.splitwise.com/"),
+    ("What is Splitwise Pro?", "Pro adds features like receipt scanning, itemization, charts/graphs, currency conversion, expense search, default splits, and an ad-free experience.", "https://www.splitwise.com/pro"),
+    ("How do I add an expense and split it?", "You can add an expense with payer/participants and choose a split method (equal or other split options) based on the situation.", "https://www.splitwise.com/"),
+    ("What does 'simplify debts' mean?", "Simplify debts reduces the number of payments needed in a group by restructuring who pays whom while keeping totals fair.", "https://www.splitwise.com/"),
+    ("Can I use Splitwise for trips and shared households?", "Splitwise is positioned for trips, housemates, couples, friends, and other shared-cost scenarios.", "https://www.splitwise.com/"),
+    ("How do receipts and itemization help?", "Receipt scanning and itemization (Pro) help break down complex bills so each person’s share is clearer.", "https://www.splitwise.com/pro"),
+    ("What if someone paid outside the app?", "You can record a cash/UPI/bank transfer payment in Splitwise so balances stay accurate.", "https://www.splitwise.com/"),
+    ("Does Splitwise support multiple currencies?", "Splitwise supports multi-currency use cases (especially useful for travel), and Pro includes currency conversion features.", "https://www.splitwise.com/pro"),
+    ("Can I use Splitwise offline?", "Splitwise highlights offline use as part of its product experience; details may vary by platform/version (see official site).", "https://www.splitwise.com/"),
+    ("What are fairness calculators?", "Splitwise’s About page mentions fairness calculators to help people split shared costs more fairly in specific situations.", "https://www.splitwise.com/about"),
+    ("Can I track spending with charts and exports?", "Splitwise Pro includes charts/graphs and spending-related tools that help users understand balances and trends.", "https://www.splitwise.com/pro"),
+    ("Is Splitwise free to use?", "Splitwise offers a free core experience and a paid Pro plan for advanced features (see official pages for current plan details).", "https://www.splitwise.com/pro"),
+    ("What platforms does Splitwise support?", "Splitwise is available on web and mobile platforms (including Android and iOS), with signup/login via the official site.", "https://www.splitwise.com/"),
+    ("Can Splitwise handle recurring expenses?", "Splitwise supports recurring/shared expense workflows used for ongoing household costs like rent and utilities.", "https://www.splitwise.com/"),
+    ("How does Splitwise reduce awkwardness around money?", "Splitwise’s mission is to make it easier to share expenses fairly and reduce stress/awkwardness in friendships and groups.", "https://www.splitwise.com/about"),
+    ("Where can I find official details and updates?", "Use Splitwise’s official website pages (Home, About, Pro) for the latest public product details.", "https://www.splitwise.com/about"),
 ]
 for q, a, link in faqs:
     st.markdown(f"""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin-bottom:8px;">
-<div style="font-weight:700;color:#127A63;font-size:14px;">{q}</div>
-<div style="color:#2F5E57;font-size:13px;line-height:1.65;margin-top:4px;">{a}</div>
-<div style="margin-top:6px;"><a href="{link}" target="_blank" style="color:#127A63;font-size:12px;">Source</a></div>
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+  <div style="font-weight:700;color:#127A63;font-size:14px;line-height:1.5;">{q}</div>
+  <a href="{link}" target="_blank" style="color:#127A63;font-size:11px;font-weight:700;white-space:nowrap;text-decoration:none;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;background:#F7FCFA;">Source</a>
+</div>
+<div style="color:#2F5E57;font-size:13px;line-height:1.65;margin-top:6px;">{a}</div>
 </div>""", unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Public Feature Notes (Sourced)</h2>', unsafe_allow_html=True)
