@@ -850,7 +850,9 @@ proof_html += '''<div style="margin:0 0 10px 0;padding:14px 16px;background:#FFF
 proof_html += "<div style='margin:0 0 14px 0;padding:10px 12px;background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:10px;color:#5F7C76;font-size:11.5px;line-height:1.6;'>Source: public testimonials/mentions displayed on <a href='https://www.splitwise.com/' target='_blank' style='color:#127A63;'>splitwise.com</a> homepage. Quotes shown as public homepage excerpts.</div>"
 st.markdown(proof_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Splitwise vs Settle Smart (Expanded)</h2>', unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Splitwise vs Settle Smart (Expanded)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">A clear boundary: Splitwise tracks and splits expenses; Settle Smart helps the user resolve ambiguity and plan settlement.</div>', unsafe_allow_html=True)
+
 cmp_rows = [
     ("Primary job", "Track shared expenses, balances, and settlements.", "Help the user resolve ambiguity and plan settlement for an expense case."),
     ("Main input", "Structured expense entries and payments.", "Messy notes + structured context (user-provided only)."),
@@ -860,12 +862,39 @@ cmp_rows = [
     ("Contacts others", "Product communications may exist in-app/product context.", "Does not contact anyone on the user's behalf."),
     ("Project boundary", "Context product being improved around.", "AI-native MVP layer focused on 7-day settlement clarity."),
 ]
-st.markdown("""<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;overflow:hidden;font-size:13px;">
-<thead><tr style="background:#F3FBF8;color:#127A63;text-align:left;">
-<th style="padding:10px;border-bottom:1px solid #D7EFE7;">Dimension</th>
-<th style="padding:10px;border-bottom:1px solid #D7EFE7;">Splitwise</th>
-<th style="padding:10px;border-bottom:1px solid #D7EFE7;">Settle Smart</th>
-</tr></thead><tbody>""" + "".join([f"<tr><td style='padding:10px;border-bottom:1px solid #EDF7F4;color:#2F5E57;font-weight:600;'>{a}</td><td style='padding:10px;border-bottom:1px solid #EDF7F4;color:#2F5E57;'>{b}</td><td style='padding:10px;border-bottom:1px solid #EDF7F4;color:#2F5E57;'>{c}</td></tr>" for a,b,c in cmp_rows]) + """</tbody></table></div>""", unsafe_allow_html=True)
+
+cmp_html = """
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px 0;">
+  <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:16px;padding:14px 16px;">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;">Product context</div>
+    <div style="font-size:20px;font-weight:900;color:#127A63;">Splitwise</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.6;margin-top:4px;">Tracks shared expenses and balances.</div>
+  </div>
+  <div style="background:#EAF9F4;border:1px solid #BFE8D8;border-radius:16px;padding:14px 16px;">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;">AI-native MVP</div>
+    <div style="font-size:20px;font-weight:900;color:#127A63;">Settle Smart</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.6;margin-top:4px;">Guides the user to clarity and 7-day closure.</div>
+  </div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin:0 0 14px 0;">
+"""
+for dim, sw, ss in cmp_rows:
+    cmp_html += f"""
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(18,122,99,0.03);">
+    <div style="display:inline-block;font-size:10px;font-weight:800;color:#127A63;background:#F3FBF8;border:1px solid #D7EFE7;border-radius:999px;padding:4px 10px;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.3px;">{dim}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+      <div style="background:#FBFEFD;border:1px solid #E8F3EF;border-radius:12px;padding:12px;">
+        <div style="font-size:11px;font-weight:800;color:#5F7C76;margin-bottom:5px;">Splitwise</div>
+        <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">{sw}</div>
+      </div>
+      <div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:12px;padding:12px;">
+        <div style="font-size:11px;font-weight:800;color:#127A63;margin-bottom:5px;">Settle Smart</div>
+        <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">{ss}</div>
+      </div>
+    </div>
+  </div>"""
+cmp_html += "</div>"
+st.markdown(cmp_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Where Splitwise Ends and Settle Smart Starts</h2>', unsafe_allow_html=True)
 st.markdown("""<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:10px;">
