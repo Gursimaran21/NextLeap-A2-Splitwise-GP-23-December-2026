@@ -1,22 +1,8 @@
-import base64
 from pathlib import Path
 
 import streamlit as st
 
-_icon = Path(__file__).resolve().parents[1] / "assets" / "About Settle Smart_ Trust, Community, Togetherness.png"
-if _icon.exists():
-    _b64 = base64.b64encode(_icon.read_bytes()).decode()
-    st.markdown(
-        f"""
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
-  <img src="data:image/png;base64,{_b64}" alt="About Settle Smart icon" style="width:56px;height:56px;object-fit:contain;" />
-  <h1 style="color:#1CC29F;margin:0;">About Settle Smart</h1>
-</div>
-""",
-        unsafe_allow_html=True,
-    )
-else:
-    st.markdown('<h1 style="color:#1CC29F;">About Settle Smart</h1>', unsafe_allow_html=True)
+st.markdown('<h1 style="color:#1CC29F;">About Settle Smart</h1>', unsafe_allow_html=True)
 st.caption("Product overview for the AI-native MVP - before you open the interactive Settle Smart page")
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">What is Settle Smart?</h2>', unsafe_allow_html=True)
@@ -38,7 +24,12 @@ with c1:
     st.markdown(
         '''
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:260px;">
-  <div style="font-weight:700;color:#1CC29F;margin-bottom:10px;font-size:16px;">What it does</div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+    <div style="width:30px;height:30px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg>
+    </div>
+    <div style="font-weight:700;color:#1CC29F;font-size:16px;">What it does</div>
+  </div>
   <div style="color:#2F5E57;line-height:1.8;font-size:14px;">
     Takes user-provided expense details (and optional messy notes), then uses AI to:
     <ul style="margin:8px 0 0 18px;padding:0;">
@@ -57,7 +48,12 @@ with c2:
     st.markdown(
         '''
 <div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:260px;">
-  <div style="font-weight:700;color:#8A1F1F;margin-bottom:10px;font-size:16px;">What it does not do</div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+    <div style="width:30px;height:30px;border-radius:10px;background:#FDECEC;border:1px solid #F2D7D5;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#8A1F1F" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div style="font-weight:700;color:#8A1F1F;font-size:16px;">What it does not do</div>
+  </div>
   <div style="color:#6B3A3A;line-height:1.8;font-size:14px;">
     <ul style="margin:8px 0 0 18px;padding:0;">
       <li>Does <strong>not</strong> move money</li>
@@ -77,7 +73,12 @@ st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">Business metric this 
 st.markdown(
     '''
 <div style="background:linear-gradient(135deg,#1CC29F 0%,#17A887 100%);color:#FFFFFF;border-radius:16px;padding:18px 20px;margin:0 0 14px 0;box-shadow:0 2px 10px rgba(28,194,159,0.18);">
-  <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;opacity:0.95;margin-bottom:6px;">NORTH STAR METRIC</div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+    <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="#FFFFFF" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#FFFFFF" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="#FFFFFF"/></svg>
+    </div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;opacity:0.95;">NORTH STAR METRIC</div>
+  </div>
   <div style="font-size:24px;font-weight:800;line-height:1.3;">Increase % of shared expenses fully settled within 7 days of being added.</div>
   <div style="margin-top:8px;font-size:14px;opacity:0.95;">Focus: faster closure of shared expenses (not just adding expenses or tracking balances).</div>
 </div>
@@ -90,7 +91,7 @@ with m1:
     st.markdown(
         '''
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:220px;">
-  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">Why this metric</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M7 7c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg></div><div style="font-weight:700;color:#127A63;">Why this metric</div></div>
   <div style="color:#2F5E57;font-size:14px;line-height:1.7;">
     <ul style="margin:0 0 0 18px;padding:0;">
       <li>Shared expenses stay unresolved due to unclear splits, missing confirmations, or unrecorded outside payments.</li>
@@ -105,7 +106,7 @@ with m2:
     st.markdown(
         '''
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:220px;">
-  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">What "fully settled" means</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg></div><div style="font-weight:700;color:#127A63;">What "fully settled" means</div></div>
   <div style="color:#2F5E57;font-size:14px;line-height:1.7;">
     <ul style="margin:0 0 0 18px;padding:0;">
       <li>Amount is understood and split correctly.</li>
@@ -121,7 +122,7 @@ with m3:
     st.markdown(
         '''
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:220px;">
-  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">How Settle Smart influences it</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/></svg></div><div style="font-weight:700;color:#127A63;">How Settle Smart influences it</div></div>
   <div style="color:#2F5E57;font-size:14px;line-height:1.7;">
     <ul style="margin:0 0 0 18px;padding:0;">
       <li>Surfaces blockers early (ambiguity flags + trust checks).</li>
@@ -151,22 +152,31 @@ st.markdown(
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">Who this is for</h2>', unsafe_allow_html=True)
 who = [
-    ("Splitwise users in India", "Managing shared expenses across trips, flats, food orders, events, or office groups."),
-    ("The person who paid or tracks it", "Wants to know whether an expense can actually be marked settled - with clear reasons."),
-    ("Users stuck before settlement", "Split, payment record, or context is unclear (missing confirmation, dispute, or outside UPI paid but not recorded)."),
-    ("Flatmates / roommates", "Handling recurring shared bills where small mismatches and missed records pile up over time."),
-    ("Trip / event organizers", "Dealing with messy group expenses, exclusions (e.g., someone did not take a cab), and partial payments."),
-    ("People who want clarity without awkwardness", "Need a personal next-step plan and manual-copy drafts - without nudges, reminders, or payment automation."),
+    ("Splitwise users in India", "Managing shared expenses across trips, flats, food orders, events, or office groups.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.67 0-8 1.34-8 4v1h10v-1c0-1.1.45-2.1 1.2-2.9C9.9 13.4 8.9 13 8 13Zm8 0c-.9 0-1.9.4-3.2 1.1.75.8 1.2 1.8 1.2 2.9v1h10v-1c0-2.66-5.33-4-8-4Z" fill="#127A63"/></svg>'),
+    ("The person who paid or tracks it", "Wants to know whether an expense can actually be marked settled - with clear reasons.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2" stroke="#127A63" stroke-width="2" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("Users stuck before settlement", "Split, payment record, or context is unclear (missing confirmation, dispute, or outside UPI paid but not recorded).", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Flatmates / roommates", "Handling recurring shared bills where small mismatches and missed records pile up over time.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#127A63" stroke-width="2"/></svg>'),
+    ("Trip / event organizers", "Dealing with messy group expenses, exclusions (e.g., someone did not take a cab), and partial payments.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18l-2 12H5L3 7Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("People who want clarity without awkwardness", "Need a personal next-step plan and manual-copy drafts - without nudges, reminders, or payment automation.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/></svg>'),
+    ("Office lunch / team outing planners", "Managing quick group bills where one person pays first and settlement gets delayed.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 7V3m8 4V3M4 11h16M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Users juggling UPI, cash, and app records", "Need one clear view when some payments happened outside the app and records don’t match.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h14l-4-4M17 17H3l4 4" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("Users who want a safe next step before closing", "Want to confirm assumptions and take the right user-only action before marking an expense settled.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("People handling partial repayments", "Need clarity when someone has paid only part of their share and the balance is still confusing.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Users returning to an old group expense", "Want to quickly understand what happened and what is still pending days after the expense was added.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 1 0 3-6.7" stroke="#127A63" stroke-width="2" stroke-linecap="round"/><path d="M3 4v5h5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v5l3 3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Users who prefer private, low-pressure closure", "Want help deciding their own next step without the app nudging or messaging anyone else.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 5 6v5c0 5 3.5 7.5 7 9 3.5-1.5 7-4 7-9V6l-7-3Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
 ]
-rows = [who[:3], who[3:]]
+rows = [who[:3], who[3:6], who[6:9], who[9:]]
 for row in rows:
     cols = st.columns(3)
-    for col, (title, desc) in zip(cols, row):
+    for col, (title, desc, icon) in zip(cols, row):
         with col:
             st.markdown(
                 f'''
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:150px;margin-bottom:12px;">
-  <div style="display:inline-block;background:#E8F8F2;color:#127A63;border:1px solid #CFEFE5;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin-bottom:10px;">FOR</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+    <div style="display:inline-block;background:#E8F8F2;color:#127A63;border:1px solid #CFEFE5;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;">FOR</div>
+    <div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{icon}</div>
+  </div>
   <div style="font-weight:700;color:#127A63;margin-bottom:6px;font-size:15px;line-height:1.4;">{title}</div>
   <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
 </div>
@@ -273,45 +283,114 @@ st.markdown(
 st.markdown('<h3 style="color:#127A63;margin-top:18px;margin-bottom:8px;">How Settle Smart works end-to-end</h3>', unsafe_allow_html=True)
 st.markdown(
     '''
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:6px;color:#2F5E57;font-size:14px;line-height:1.7;">
-  <div style="margin-bottom:12px;">
-    <strong>1. User adds one expense</strong>
-    <ul style="margin:6px 0 0 18px;padding:0;">
-      <li>Enters structured fields (group type, description, total, who paid, participants/shares, paid/recorded status, days since added, goal).</li>
-      <li>Optionally pastes messy notes using role labels only (Me / Friend A / Friend B).</li>
-    </ul>
+<div style="display:grid;gap:12px;margin-bottom:6px;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">1</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User adds one expense</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Enters structured fields (group type, description, total, who paid, participants/shares, paid/recorded status, days since added, goal).<br>• Optionally pastes messy notes using role labels only (Me / Friend A / Friend B).</div>
+      </div>
+    </div>
   </div>
-  <div style="margin-bottom:12px;">
-    <strong>2. App prepares and validates the input</strong>
-    <ul style="margin:6px 0 0 18px;padding:0;">
-      <li>Checks share-total math and participant-count consistency.</li>
-      <li>Detects missing confirmations, disputed items, and unrecorded outside payments.</li>
-      <li>Separates confirmed facts from assumptions and flags contradictions (no guessing).</li>
-    </ul>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">2</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">App prepares and validates the input</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Checks share-total math and participant-count consistency.<br>• Detects missing confirmations, disputed items, and unrecorded outside payments.<br>• Separates confirmed facts from assumptions and flags contradictions (no guessing).</div>
+      </div>
+    </div>
   </div>
-  <div style="margin-bottom:12px;">
-    <strong>3. AI generates a structured settlement plan</strong>
-    <ul style="margin:6px 0 0 18px;padding:0;">
-      <li>Plain-language summary of what is settled vs unclear.</li>
-      <li>Balance/split view, ambiguity flags, trust checks, and missing-info questions.</li>
-      <li>User-only next actions, a 7-day personal checklist, and optional manual-copy drafts.</li>
-    </ul>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">3</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">AI generates a structured settlement plan</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Plain-language summary of what is settled vs unclear.<br>• Balance/split view, ambiguity flags, trust checks, and missing-info questions.<br>• User-only next actions, a 7-day personal checklist, and optional manual-copy drafts.</div>
+      </div>
+    </div>
   </div>
-  <div style="margin-bottom:12px;">
-    <strong>4. User reviews and takes action (user-only)</strong>
-    <ul style="margin:6px 0 0 18px;padding:0;">
-      <li>Verifies receipt/split/records and corrects details if needed.</li>
-      <li>Updates status (needs review / clarified / record updated / settled) based on confirmation.</li>
-      <li>Manually copies a draft message only if they choose to (nothing is auto-sent).</li>
-    </ul>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">4</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User reviews and takes action (user-only)</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Verifies receipt/split/records and corrects details if needed.<br>• Updates status (needs review / clarified / record updated / settled) based on confirmation.<br>• Manually copies a draft message only if they choose to (nothing is auto-sent).</div>
+      </div>
+    </div>
   </div>
-  <div>
-    <strong>5. Outcome and metric impact</strong>
-    <ul style="margin:6px 0 0 18px;padding:0;">
-      <li>Expense moves from <strong>unclear</strong> to <strong>ready to settle</strong> (or <strong>settled</strong> when confirmed).</li>
-      <li>Blockers are resolved faster through clear next steps, supporting the 7-day settlement metric.</li>
-      <li>Guardrails hold throughout: no money movement, no payment credentials, no nudges, no contacting others, no UPI/payment changes.</li>
-    </ul>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">5</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User follows the 7-day plan (private)</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Uses the checklist to verify details, record payments, or confirm what’s pending.<br>• Revisits the case as new info appears (e.g., partial payment or corrected split).<br>• Keeps control of timing and communication; no reminders are sent by the app.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">6</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User handles exceptions (if any)</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Handles partial payments, missing confirmations, disputes, or “paid outside but not recorded”.<br>• Rechecks the split if the expense was edited or someone was excluded.<br>• Uses the app’s prompts to resolve the blocker before taking the next action.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">7</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User updates the record after confirmation</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Records what was actually paid/confirmed (user-side).<br>• Keeps the status aligned with reality: needs review, clarified, record updated, or settled.<br>• Avoids marking “settled” when evidence is still missing.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">8</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User confirms closure</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Confirms the split and payment/record status before marking anything settled.<br>• Marks the case as clarified/ready/settled based on what is actually true.<br>• If something is still unclear, the case stays in review instead of being guessed as settled.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">9</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User chooses the right closure path</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Decides whether to pay, record a past payment, clarify a split, or wait for missing confirmation.<br>• Uses the app’s suggested next action as guidance, not an automatic action.<br>• Keeps the decision user-owned and context-specific.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">10</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User rechecks if details change</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Re-runs or updates the case when new info appears (new receipt, corrected amount, partial payment).<br>• Confirms the updated summary before taking action.<br>• Prevents stale assumptions from blocking closure.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">11</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User closes the loop within 7 days</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Completes the remaining user-only action (verify, record, confirm, or settle).<br>• Uses the 7-day checklist to avoid the case going stale.<br>• Reaches a clear end state: settled, or clearly blocked with known next step.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(135deg,#F2FBF8 0%,#FFFFFF 100%);border:1px solid #BFE8D8;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="min-width:34px;height:34px;border-radius:10px;background:#1CC29F;border:1px solid #1CC29F;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center;">12</div>
+      <div style="flex:1;">
+        <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">Outcome and metric impact</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Expense moves from <strong>unclear</strong> to <strong>ready to settle</strong> (or <strong>settled</strong> when confirmed).<br>• Blockers are resolved faster through clear next steps, supporting the 7-day settlement metric.<br>• Guardrails hold throughout: no money movement, no payment credentials, no nudges, no contacting others, no UPI/payment changes.</div>
+      </div>
+    </div>
   </div>
 </div>
 ''',
@@ -320,25 +399,32 @@ st.markdown(
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">What the MVP gives you</h2>', unsafe_allow_html=True)
 items = [
-    ("Plain-language summary", "What the expense is, what is settled, and what is still unclear - in simple, user-facing language."),
-    ("Balance & split view", "Who owes what based on the user-provided split, including payer/share context."),
-    ("Ambiguity flags", "Math mismatches, missing confirmations, disputed items, or unrecorded outside payments that block settlement."),
-    ("Trust checks", "What the user should verify before treating the expense as settled (receipt, record, split, confirmation)."),
-    ("Missing-info questions", "Clear prompts for details the user still needs to confirm (without guessing)."),
-    ("Safe assumptions (labeled)", "Any assumptions are explicitly marked so the user can accept or correct them."),
-    ("User-only next actions", "Concrete steps the user can take (check receipt, update record, confirm split, mark clarified, etc.)."),
-    ("7-day personal checklist", "A practical day-by-day plan to move the expense toward full settlement within 7 days."),
-    ("Manual-copy drafts", "Optional clarification/record-update drafts the user can copy and send themselves (no auto-send)."),
-    ("Status visibility", "Shows whether the case is ready to settle, needs review, or blocked."),
+    ("Plain-language summary", "Explains what the expense is, what is settled, and what is still unclear in simple user-facing language.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h10" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Balance & split view", "Shows who owes what based on the user-provided split, including payer/share context and amounts.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h10v10H7z" stroke="#127A63" stroke-width="2"/><path d="M9 11h6M9 15h4" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Ambiguity flags", "Highlights math mismatches, missing confirmations, disputed items, or unrecorded outside payments that block settlement.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v5" stroke="#127A63" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#127A63"/><path d="M10.3 4.5l-7 12A2 2 0 0 0 5 19.5h14a2 2 0 0 0 1.7-3l-7-12a2 2 0 0 0-3.4 0Z" stroke="#127A63" stroke-width="2"/></svg>'),
+    ("Trust checks", "Lists what the user should verify before treating the expense as settled (receipt, record, split, confirmation).", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/></svg>'),
+    ("Missing-info questions", "Prompts the user for details still needed to confirm the case, without guessing or inventing facts.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 9a3 3 0 1 1 5.2 2c-.9.9-2.2 1.5-2.2 3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#127A63"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg>'),
+    ("Safe assumptions (labeled)", "Makes any assumption explicit and visible so the user can accept, edit, or reject it.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h10M4 18h7" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("User-only next actions", "Gives concrete steps the user can take now (check receipt, update record, confirm split, mark clarified).", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("7-day personal checklist", "Turns the next steps into a practical day-by-day plan to move the expense toward full settlement within 7 days.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 7V3m8 4V3M4 11h16M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Manual-copy drafts", "Provides optional clarification/record-update drafts the user can copy and send themselves (never auto-sent).", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/></svg>'),
+    ("Status visibility", "Shows whether the case is ready to settle, needs review, or blocked — and why.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h4l2 7 4-14 2 7h6" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("Paid vs. pending clarity", "Separates what is already paid/recorded from what is still pending so the user knows the true remaining amount.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Ready-to-settle decision support", "Helps the user decide when it’s safe to mark settled vs. when to wait for confirmation or correction.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg>'),
+    ("Why it’s blocked (clear reason)", "Explains exactly what is preventing closure (e.g., mismatch, missing confirmation, disputed item, unrecorded payment).", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="10" width="14" height="10" rx="2" stroke="#127A63" stroke-width="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("One-expense focused case view", "Keeps the full context for a single expense in one place so the user can review and close it without losing details.", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h7l5 5v13H7z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#127A63" stroke-width="2"/></svg>'),
 ]
 for i in range(0, len(items), 2):
     cols = st.columns(2)
-    for col, (title, desc) in zip(cols, items[i:i+2]):
+    for col, (title, desc, icon) in zip(cols, items[i:i+2]):
         with col:
             st.markdown(
                 f'''
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;margin-bottom:12px;min-height:112px;">
-  <div style="font-weight:700;color:#127A63;font-size:15px;margin-bottom:6px;">{title}</div>
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;margin-bottom:12px;min-height:126px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{icon}</div>
+    <div style="font-weight:700;color:#127A63;font-size:15px;line-height:1.35;">{title}</div>
+  </div>
   <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
 </div>
 ''',
@@ -347,21 +433,28 @@ for i in range(0, len(items), 2):
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">Example scenarios</h2>', unsafe_allow_html=True)
 scenarios = [
-    ("Trip expense (exclusion issue)", "A cab was included for someone who didn't travel. Settle Smart flags the split mismatch, explains the impact, and suggests a user-side correction before settlement.", "#E8F8F2", "#127A63"),
-    ("Outside UPI payment not recorded", "Someone paid outside the app but the record wasn't updated. Settle Smart flags the trust gap, asks for confirmation, and suggests updating the record (no payment action).", "#F7FAFF", "#3A6EA5"),
-    ("Math mismatch", "Shares don't add up to the total (e.g., Rs. 4,800 vs Rs. 5,000). Settle Smart blocks \"settled now\" and shows the exact difference.", "#FFF8F7", "#8A1F1F"),
-    ("Messy note / incomplete context", "User pastes informal notes. Settle Smart extracts structured details, highlights missing info, and labels assumptions instead of guessing.", "#FFFDF3", "#6A5A1F"),
-    ("Disputed split", "One participant disagrees with an item in the split. Settle Smart marks the case as needs review and gives user-only next steps to clarify and confirm.", "#FFF8F7", "#8A1F1F"),
-    ("Partial confirmation", "Some people confirmed, others didn't. Settle Smart shows what's confirmed vs pending and creates a 7-day checklist to close the remaining blockers.", "#F7FCFA", "#127A63"),
+    ("Trip expense (exclusion issue)", "A cab was included for someone who didn't travel. Settle Smart flags the split mismatch, explains the impact, and suggests a user-side correction before settlement.", "#E8F8F2", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18l-2 12H5L3 7Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Outside UPI payment not recorded", "Someone paid outside the app but the record wasn't updated. Settle Smart flags the trust gap, asks for confirmation, and suggests updating the record (no payment action).", "#F7FAFF", "#3A6EA5", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h14l-4-4M17 17H3l4 4" stroke="#3A6EA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("Math mismatch", "Shares don't add up to the total (e.g., Rs. 4,800 vs Rs. 5,000). Settle Smart blocks \"settled now\" and shows the exact difference.", "#FFF8F7", "#8A1F1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8l8 8M16 8l-8 8" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Messy note / incomplete context", "User pastes informal notes. Settle Smart extracts structured details, highlights missing info, and labels assumptions instead of guessing.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h10" stroke="#6A5A1F" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Disputed split", "One participant disagrees with an item in the split. Settle Smart marks the case as needs review and gives user-only next steps to clarify and confirm.", "#FFF8F7", "#8A1F1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9v4" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#8A1F1F"/><circle cx="12" cy="12" r="9" stroke="#8A1F1F" stroke-width="2"/></svg>'),
+    ("Partial confirmation", "Some people confirmed, others didn't. Settle Smart shows what's confirmed vs pending and creates a 7-day checklist to close the remaining blockers.", "#F7FCFA", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg>'),
+    ("Partial repayment confusion", "A friend paid part of the amount but no one is sure what remains. Settle Smart separates paid vs pending and gives a user-only next step to confirm the balance.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="#6A5A1F" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("Edited bill after settlement attempt", "The total changed after someone already paid. Settle Smart flags the changed context, asks the user to verify the latest amount, and prevents a premature “settled” status.", "#F7FAFF", "#3A6EA5", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20h4l10-10-4-4L4 16v4Z" stroke="#3A6EA5" stroke-width="2" stroke-linejoin="round"/></svg>'),
+    ("Receipt missing / amount unclear", "The group remembers the expense but not the exact total. Settle Smart asks for the missing details, labels assumptions, and keeps the case in review until verified.", "#FFFDF3", "#6A5A1F", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h7l5 5v13H7z" stroke="#6A5A1F" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#6A5A1F" stroke-width="2"/></svg>'),
+    ("Paid in chat, not marked settled", "Someone says “paid” in chat, but the shared record is not updated. Settle Smart separates confirmation from record update and gives a user-only checklist to close the loop.", "#F7FCFA", "#127A63", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="m9 10 2 2 4-4" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
 ]
 for i in range(0, len(scenarios), 2):
     cols = st.columns(2)
-    for col, (title, desc, bg, accent) in zip(cols, scenarios[i:i+2]):
+    for col, (title, desc, bg, accent, icon) in zip(cols, scenarios[i:i+2]):
         with col:
             st.markdown(
                 f'''
-<div style="background:{bg};border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:12px;min-height:140px;">
-  <div style="font-weight:700;color:{accent};font-size:15px;margin-bottom:8px;">{title}</div>
+<div style="background:{bg};border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:12px;min-height:150px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <div style="width:28px;height:28px;border-radius:10px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{icon}</div>
+    <div style="font-weight:700;color:{accent};font-size:15px;line-height:1.35;">{title}</div>
+  </div>
   <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
 </div>
 ''',
@@ -373,13 +466,15 @@ c1, c2, c3 = st.columns(3)
 with c1:
     st.markdown(
         '''
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:280px;">
-  <div style="font-weight:700;color:#6B7280;margin-bottom:8px;">Non-AI baseline</div>
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:400px;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#F3F4F6;border:1px solid #E5E7EB;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h10" stroke="#6B7280" stroke-width="2" stroke-linecap="round"/></svg></div><div style="font-weight:700;color:#6B7280;">Non-AI baseline</div></div>
   <div style="color:#2F5E57;font-size:14px;line-height:1.7;">
     <ul style="margin:0 0 0 18px;padding:0;">
       <li>Static split calculator works only when input is already clean and structured.</li>
       <li>FAQs/rules explain concepts, but cannot interpret a specific messy expense case.</li>
       <li>Fixed forms/checklists cannot adapt to exclusions, partial confirmations, disputes, or unrecorded outside payments.</li>
+      <li>Manual notes/spreadsheets require the user to do all interpretation and follow-up planning themselves.</li>
+      <li>Generic reminders (if used) would not explain <em>why</em> a case is blocked or what to verify first.</li>
     </ul>
   </div>
 </div>
@@ -389,14 +484,16 @@ with c1:
 with c2:
     st.markdown(
         '''
-<div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:280px;">
-  <div style="font-weight:700;color:#8A1F1F;margin-bottom:8px;">Where the baseline fails</div>
+<div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:400px;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#FDECEC;border:1px solid #F2D7D5;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v5" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#8A1F1F"/><circle cx="12" cy="12" r="9" stroke="#8A1F1F" stroke-width="2"/></svg></div><div style="font-weight:700;color:#8A1F1F;">Where the baseline fails</div></div>
   <div style="color:#6B3A3A;font-size:14px;line-height:1.7;">
     <ul style="margin:0 0 0 18px;padding:0;">
       <li>Cannot parse unstructured notes ("Friend C didn't take cab", "A paid outside app").</li>
       <li>Cannot detect contradictions (shares don't add up, settled status but confirmation missing).</li>
       <li>Cannot produce case-specific next steps, 7-day checklist, and clarification drafts.</li>
       <li>Forces manual reasoning through ambiguity, delaying settlement.</li>
+      <li>Cannot separate confirmed facts from assumptions, so users may act on wrong or incomplete context.</li>
+      <li>Does not adapt guidance when the case changes (partial payment, edited total, new confirmation).</li>
     </ul>
   </div>
 </div>
@@ -406,14 +503,16 @@ with c2:
 with c3:
     st.markdown(
         '''
-<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:280px;">
-  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">Why AI is needed in Settle Smart</div>
+<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:400px;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="M18.5 14l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="#127A63"/></svg></div><div style="font-weight:700;color:#127A63;">Why AI is needed in Settle Smart</div></div>
   <div style="color:#2F5E57;font-size:14px;line-height:1.7;">
     <ul style="margin:0 0 0 18px;padding:0;">
       <li>Converts messy real-world input into structured, checkable fields.</li>
       <li>Surfaces trust gaps explicitly (missing confirmation, unrecorded payment, disputed split).</li>
       <li>Refuses to guess missing facts; labels assumptions and asks for verification.</li>
       <li>Produces a contextual, schema-validated personal plan (<code>MVPOutput</code>) with user-only next actions and manual-copy drafts.</li>
+      <li>Explains the blocker in plain language so the user knows what to do next.</li>
+      <li>Adapts the plan to the specific case while staying within safety constraints (no nudges, no payments, no auto-send).</li>
     </ul>
   </div>
 </div>
@@ -424,8 +523,23 @@ with c3:
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">How it supports the 7-day settlement metric</h2>', unsafe_allow_html=True)
 st.markdown(
     '''
-<div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-bottom:14px;color:#2F5E57;line-height:1.7;">
-  Settle Smart targets <strong>pre-settlement friction</strong> (confusion about amount, who paid, missing records, unresolved disputes) and helps users move expenses from <strong>"unclear"</strong> to <strong>"ready to settle"</strong> faster.
+<div style="background:linear-gradient(135deg,#F3FBF8 0%,#FFFFFF 100%);border:1px solid #D7EFE7;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+    <div style="width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19h16M7 16V9m5 7V5m5 11v-7" stroke="#127A63" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div style="font-weight:800;color:#127A63;font-size:16px;line-height:1.2;">How Settle Smart moves the metric</div>
+      <div style="color:#5F7C76;font-size:12.5px;line-height:1.6;">From unclear expense to confident closure within 7 days.</div>
+    </div>
+  </div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:12px;">Settle Smart targets <strong>pre-settlement friction</strong> (confusion about amount, who paid, missing records, unresolved disputes) and helps users move expenses from <strong>"unclear"</strong> to <strong>"ready to settle"</strong> faster.</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Reduces delay from confusion</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Makes the split and pending amount understandable quickly.</div></div>
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Surfaces blockers early</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Flags missing confirmation, mismatch, or unrecorded outside payment before Day 7.</div></div>
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Turns ambiguity into action</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Gives a user-only next step and 7-day checklist instead of a vague balance.</div></div>
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Improves closure confidence</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Users settle when facts are verified, not when they are guessing.</div></div>
+  </div>
 </div>
 ''',
     unsafe_allow_html=True,
@@ -443,8 +557,29 @@ for col, (day, title, desc) in zip(cols, days):
         st.markdown(
             f'''
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:170px;margin-bottom:12px;">
-  <div style="display:inline-block;background:#E8F8F2;color:#127A63;border:1px solid #CFEFE5;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin-bottom:8px;">{day}</div>
+  <div style="display:inline-block;background:#E8F8F2;color:#127A63;border:1px solid #D7EFE7;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin-bottom:8px;">{day}</div>
   <div style="font-weight:700;color:#127A63;margin-bottom:6px;font-size:15px;">{title}</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
+</div>
+''',
+            unsafe_allow_html=True,
+        )
+
+metric_cards = [
+    ("What improves", "Time-to-clarity, confidence to act, and % of expenses fully settled within 7 days.", "#F7FFFC", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19h16M7 15l4-4 3 3 5-7" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ("What does not change", "No money movement, no UPI/payment changes, no reminders, no nudges, no contacting others.", "#FFF8F7", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#8A1F1F" stroke-width="2"/><path d="M8 8l8 8" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/></svg>'),
+    ("How to read success", "A case is successful when the user understands the split, resolves blockers, and confirms closure within 7 days.", "#FFFDF3", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#6A5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#6A5A1F" stroke-width="2"/></svg>'),
+]
+mcols = st.columns(3)
+for col, (title, desc, bg, icon) in zip(mcols, metric_cards):
+    with col:
+        st.markdown(
+            f'''
+<div style="background:{bg};border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:120px;margin-bottom:12px;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+    <div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{icon}</div>
+    <div style="font-weight:700;color:#127A63;font-size:14px;">{title}</div>
+  </div>
   <div style="color:#2F5E57;font-size:13px;line-height:1.7;">{desc}</div>
 </div>
 ''',
@@ -456,7 +591,7 @@ with b1:
     st.markdown(
         '''
 <div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:150px;">
-  <div style="font-weight:700;color:#8A1F1F;margin-bottom:8px;">Before</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#FDECEC;border:1px solid #F2D7D5;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#8A1F1F" stroke-width="2"/><path d="M8 8l8 8" stroke="#8A1F1F" stroke-width="2" stroke-linecap="round"/></svg></div><div style="font-weight:700;color:#8A1F1F;">Before</div></div>
   <div style="color:#6B3A3A;font-size:14px;line-height:1.7;">"I think this is settled, but I'm not sure." <br><strong>Result:</strong> expense stays pending.</div>
 </div>
 ''',
@@ -466,7 +601,7 @@ with b2:
     st.markdown(
         '''
 <div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:150px;">
-  <div style="font-weight:700;color:#127A63;margin-bottom:8px;">After</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg></div><div style="font-weight:700;color:#127A63;">After</div></div>
   <div style="color:#2F5E57;font-size:14px;line-height:1.7;">"I know exactly what's missing and what to do next." <br><strong>Result:</strong> faster path to confirmed settlement.</div>
 </div>
 ''',
@@ -476,8 +611,8 @@ with b2:
 st.markdown(
     '''
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;margin-top:12px;">
-  <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Blocker-to-action examples (how delay is reduced)</div>
-  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><div style="width:28px;height:28px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/></svg></div><div style="font-weight:700;color:#127A63;">Blocker-to-action examples (how delay is reduced)</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
     <div style="background:#F7FCFA;border:1px solid #E3F2EE;border-radius:10px;padding:12px;color:#2F5E57;font-size:13px;line-height:1.7;"><strong style="color:#127A63;">Math mismatch</strong><br>Shows exact difference -> user fixes split -> ready to settle.</div>
     <div style="background:#F7FCFA;border:1px solid #E3F2EE;border-radius:10px;padding:12px;color:#2F5E57;font-size:13px;line-height:1.7;"><strong style="color:#127A63;">Outside UPI paid but not recorded</strong><br>Flags trust gap -> user verifies and updates record -> avoids false "unsettled".</div>
     <div style="background:#F7FCFA;border:1px solid #E3F2EE;border-radius:10px;padding:12px;color:#2F5E57;font-size:13px;line-height:1.7;"><strong style="color:#127A63;">Disputed item / exclusion</strong><br>Marks needs review -> user clarifies with manual-copy draft -> reduces back-and-forth.</div>

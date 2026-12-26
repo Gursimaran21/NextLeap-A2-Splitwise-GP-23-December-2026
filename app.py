@@ -28,6 +28,12 @@ st.markdown(
         padding-inline: 0.5rem !important;
         justify-content: center !important;
     }
+    @media (max-width: 900px) {
+        [data-testid="stTopNav"] {
+            min-width: max-content !important;
+            justify-content: flex-start !important;
+        }
+    }
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"],
     [data-testid="stTopNav"] a[data-testid="stTopNavLink"] span {
         font-size: 0.88rem !important;
@@ -53,9 +59,12 @@ st.markdown(
             justify-content: center !important;
         }
     }
-    /* Remove the empty 16px spacer created by the style-injection element */
-    [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child {
-        display: none !important;
+    /* Keep style-injection spacer small */
+    [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child:has(style) {
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
     }
     </style>
     """,
