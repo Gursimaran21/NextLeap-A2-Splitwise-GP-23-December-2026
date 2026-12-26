@@ -535,10 +535,10 @@ st.markdown(
   </div>
   <div style="color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:12px;">Settle Smart targets <strong>pre-settlement friction</strong> (confusion about amount, who paid, missing records, unresolved disputes) and helps users move expenses from <strong>"unclear"</strong> to <strong>"ready to settle"</strong> faster.</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Reduces delay from confusion</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Makes the split and pending amount understandable quickly.</div></div>
-    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Surfaces blockers early</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Flags missing confirmation, mismatch, or unrecorded outside payment before Day 7.</div></div>
-    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Turns ambiguity into action</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Gives a user-only next step and 7-day checklist instead of a vague balance.</div></div>
-    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#127A63;font-size:13px;margin-bottom:4px;">Improves closure confidence</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Users settle when facts are verified, not when they are guessing.</div></div>
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="width:26px;height:26px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 7v5l3 3" stroke="#127A63" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg></div><div style="font-weight:700;color:#127A63;font-size:13px;">Reduces delay from confusion</div></div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Makes the split and pending amount understandable quickly.</div></div>
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="width:26px;height:26px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v5" stroke="#127A63" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#127A63"/><circle cx="12" cy="12" r="9" stroke="#127A63" stroke-width="2"/></svg></div><div style="font-weight:700;color:#127A63;font-size:13px;">Surfaces blockers early</div></div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Flags missing confirmation, mismatch, or unrecorded outside payment before Day 7.</div></div>
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="width:26px;height:26px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-weight:700;color:#127A63;font-size:13px;">Turns ambiguity into action</div></div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Gives a user-only next step and 7-day checklist instead of a vague balance.</div></div>
+    <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="width:26px;height:26px;border-radius:8px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3Z" stroke="#127A63" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="#127A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-weight:700;color:#127A63;font-size:13px;">Improves closure confidence</div></div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Users settle when facts are verified, not when they are guessing.</div></div>
   </div>
 </div>
 ''',
@@ -627,27 +627,28 @@ st.markdown(
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">Product constraints (hard rules)</h2>', unsafe_allow_html=True)
 constraints = [
-    ("1", "No money movement / no payment actions", ["Does not move money, collect payments, or trigger UPI/payment flows.", "Does not hold payment credentials or access bank/UPI accounts.", "No changes to payments or UPI."]),
-    ("2", "No contacting others / no nudges", ["Does not contact anyone in a group on the user's behalf.", "Does not send automated reminders or nudges to people who owe money.", "Draft messages are manual-copy only; the user chooses whether to send them."]),
-    ("3", "No incentives / gamification", ["No monetary incentives, rewards, cashback, discounts, or gamification."]),
-    ("4", "Data & privacy boundaries", ["Uses only user-provided / publicly accessible information.", "Do not enter: UPI IDs, bank details, payment screenshots, phone numbers, or real names of people in respondents' groups.", "Use role labels only (Me / Friend A / Friend B) when sharing examples or notes."]),
-    ("5", "AI behavior guardrails", ["AI can summarize, validate, flag ambiguity, and suggest user-only next steps.", "AI must not guess missing facts; it should label assumptions and ask for verification.", "Final decisions (edit record, mark clarified, mark settled) remain with the user."]),
+    ("1", "No money movement / no payment actions", ["Does not move money, collect payments, or trigger UPI/payment flows.", "Does not hold payment credentials or access bank/UPI accounts.", "No changes to payments or UPI.", "Does not read or verify bank/UPI balances."]),
+    ("2", "No contacting others / no nudges", ["Does not contact anyone in a group on the user's behalf.", "Does not send automated reminders or nudges to people who owe money.", "Draft messages are manual-copy only; the user chooses whether to send them.", "No auto-messages to groups, contacts, or individuals."]),
+    ("3", "No incentives / gamification", ["No monetary incentives, rewards, cashback, discounts, or gamification.", "No streaks, badges, or pressure mechanics to force settlement behavior."]),
+    ("4", "Data & privacy boundaries", ["Uses only user-provided / publicly accessible information.", "Do not enter: UPI IDs, bank details, payment screenshots, phone numbers, or real names of people in respondents' groups.", "Use role labels only (Me / Friend A / Friend B) when sharing examples or notes.", "No logged-in scraping or app scraping."]),
+    ("5", "AI behavior guardrails", ["AI can summarize, validate, flag ambiguity, and suggest user-only next steps.", "AI must not guess missing facts; it should label assumptions and ask for verification.", "Final decisions (edit record, mark clarified, mark settled) remain with the user.", "AI output is structured and reviewable before any user action."]),
+    ("6", "Scope & control boundaries", ["Works on one expense/case at a time from user-provided input.", "User can edit inputs and rerun analysis when details change.", "The product supports decisions; it does not take actions on the user's behalf.", "Designed to complement Splitwise, not replace tracking or payment flows."]),
 ]
 row1 = st.columns(3)
 for col, (n, title, items) in zip(row1, constraints[:3]):
     with col:
         lis = "".join([f"<li>{it}</li>" for it in items])
         st.markdown(f'''
-<div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:220px;margin-bottom:12px;">
+<div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:240px;margin-bottom:12px;">
   <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="background:#8A1F1F;color:#fff;border-radius:999px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">{n}</span><div style="font-weight:700;color:#8A1F1F;font-size:15px;">{title}</div></div>
   <ul style="margin:0 0 0 18px;padding:0;color:#6B3A3A;font-size:13px;line-height:1.7;">{lis}</ul>
 </div>''', unsafe_allow_html=True)
-row2 = st.columns(2)
+row2 = st.columns(3)
 for col, (n, title, items) in zip(row2, constraints[3:]):
     with col:
         lis = "".join([f"<li>{it}</li>" for it in items])
         st.markdown(f'''
-<div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:180px;margin-bottom:12px;">
+<div style="background:#FFF8F7;border:1px solid #F2D7D5;border-radius:14px;padding:16px;min-height:240px;margin-bottom:12px;">
   <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="background:#8A1F1F;color:#fff;border-radius:999px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">{n}</span><div style="font-weight:700;color:#8A1F1F;font-size:15px;">{title}</div></div>
   <ul style="margin:0 0 0 18px;padding:0;color:#6B3A3A;font-size:13px;line-height:1.7;">{lis}</ul>
 </div>''', unsafe_allow_html=True)
