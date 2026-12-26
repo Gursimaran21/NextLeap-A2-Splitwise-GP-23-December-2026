@@ -622,6 +622,10 @@ india_points = [
     ("Settled in real life, not in app", "People may settle quickly in real life but forget to update the record, causing “looks unpaid” confusion.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M12 3v4M12 17v4M4 12H2M22 12h-2' stroke='#1CC29F' stroke-width='1.6' stroke-linecap='round'/><circle cx='12' cy='12' r='4' stroke='#127A63' stroke-width='1.7'/></svg>", "#FFFDF3"),
     ("Micro-balances pile up", "Small group expenses (food, cabs, groceries) create frequent micro-balances that are easy to ignore.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M4 19h16M7 16V9m5 7V5m5 11v-7' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/></svg>", "#F3FBF8"),
     ("Mixed payment modes", "UPI + cash + one person paying later increases reconciliation friction and makes “who owes what” unclear.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M3 7h18v10H3z' stroke='#1CC29F' stroke-width='1.7'/><path d='M7 12h4M15 12h2' stroke='#127A63' stroke-width='1.7' stroke-linecap='round'/></svg>", "#F7FAFF"),
+    ("Context gets lost in chats", "Expense details are often scattered across WhatsApp messages, making it hard to confirm the final split later.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M4 5h16v10H8l-4 4V5Z' stroke='#1CC29F' stroke-width='1.7' stroke-linejoin='round'/><path d='M8 9h8M8 12h5' stroke='#127A63' stroke-width='1.5' stroke-linecap='round'/></svg>", "#FFFFFF"),
+    ("Small amounts get deprioritized", "Low-value dues feel “not worth chasing,” but they accumulate and reduce trust in the final balance.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M12 3v18M7 7c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/></svg>", "#F7FCFA"),
+    ("Splits change after the fact", "Plans change (someone drops out, item added/removed), but the expense record is not updated consistently.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 7h11l-3-3M17 17H6l3 3' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>", "#FFFDF3"),
+    ("No clear owner for closure", "Everyone assumes someone else will check/settle, so the expense stays unresolved past the 7-day window.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='8' r='3' stroke='#127A63' stroke-width='1.7'/><path d='M5 20c0-3.3 2.7-6 7-6s7 2.7 7 6' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/></svg>", "#F3FBF8"),
 ]
 
 india_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 10px 0;">'
@@ -648,6 +652,10 @@ frictions = [
     ("Partial payment confusion", "A partial payment was made but assumed to be fully settled.", "Status confusion"),
     ("No confirmation", "No one confirms the record looks right, so doubt remains.", "Trust gap"),
     ("Awkward follow-up", "The balance stays unresolved past 7 days because follow-up feels uncomfortable.", "Delay"),
+    ("Duplicate or confusing entries", "The same expense is added twice or edited unclearly, so nobody trusts the final balance.", "Record noise"),
+    ("Refund not tracked", "A refund/adjustment happened after the expense was added, but the record was never updated.", "Adjustment gap"),
+    ("Group goes inactive", "After a trip/event, people stop checking the group and pending balances are forgotten.", "Drop-off"),
+    ("No shared definition of settled", "One person thinks “paid” is enough, another expects the app record to be updated too.", "Expectation gap"),
 ]
 
 friction_icons = [
@@ -658,6 +666,10 @@ friction_icons = [
     "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='8' stroke='#C94A4A' stroke-width='1.7'/><path d='M12 7v6l4 2' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
     "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 3 19 6v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3Z' stroke='#C94A4A' stroke-width='1.7'/><path d='M9 12l2 2 4-5' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
     "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 7v5l3 2' stroke='#C94A4A' stroke-width='1.7' stroke-linecap='round'/><circle cx='12' cy='12' r='8' stroke='#F08A7A' stroke-width='1.7'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M8 8h10v10H8z' stroke='#C94A4A' stroke-width='1.7'/><path d='M6 16H5a1 1 0 0 1-1-1V5h10a1 1 0 0 1 1 1v1' stroke='#F08A7A' stroke-width='1.7'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M7 7h11l-3-3M17 17H6l3 3' stroke='#C94A4A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M17 8h2v8h-2M5 8H3v8h2M7 8h10v8H7z' stroke='#C94A4A' stroke-width='1.7'/><path d='M10 11h4' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
+    "<svg width='18' height='18' viewBox='0 0 24 24' fill='none'><path d='M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z' stroke='#C94A4A' stroke-width='1.7'/><path d='M9.5 11.5 11 13l3.5-4' stroke='#F08A7A' stroke-width='1.7' stroke-linecap='round'/></svg>",
 ]
 
 fr_html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 14px 0;">'
@@ -676,14 +688,57 @@ for i, ((title, desc, tag), icon) in enumerate(zip(frictions, friction_icons), s
 fr_html += '</div>'
 st.markdown(fr_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">7-Day Settlement Lens (Project Metric)</h2>', unsafe_allow_html=True)
-st.markdown("""<div style="background:#EAF9F4;border:1px solid #BFE8D8;border-radius:14px;padding:16px;margin-bottom:10px;">
-<div style="font-weight:800;color:#127A63;margin-bottom:8px;">Metric: "Increase % of shared expenses fully settled within 7 days of being added."</div>
-<div style="color:#2F5E57;font-size:13px;line-height:1.75;">
-<b>What "fully settled" means (practical):</b> the amount, split, and payment status are clear and the balance is actually closed (not just assumed).<br>
-<b>Where delays happen:</b> ambiguity in the split, missing confirmation, unrecorded outside payments, and no clear next step for the user.<br>
-<b>Why this matters:</b> the first 7 days are a useful window to catch confusion early before balances become stale and socially awkward.
-</div></div>""", unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">7-Day Settlement Lens</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">A practical lens for measuring whether shared expenses actually reach closure — not just whether they were added.</div>', unsafe_allow_html=True)
+
+lens_html = """
+<div style="background:linear-gradient(135deg,#EAF9F4 0%,#F6FFFC 100%);border:1px solid #BFE8D8;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:260px;">
+      <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">North-star metric</div>
+      <div style="font-size:20px;line-height:1.45;font-weight:800;color:#127A63;max-width:860px;">"Increase % of shared expenses fully settled within 7 days of being added."</div>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #CFEADF;border-radius:14px;padding:10px 14px;min-width:140px;text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:#1CC29F;line-height:1;">7</div>
+      <div style="font-size:11px;font-weight:700;color:#127A63;margin-top:4px;">day window</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+    <div style="flex:1;min-width:70px;background:#1CC29F;color:#fff;font-size:10px;font-weight:700;padding:7px 8px;border-radius:999px;text-align:center;">Day 1<br>Added</div>
+    <div style="color:#7FB8A8;font-weight:700;">→</div>
+    <div style="flex:1;min-width:70px;background:#BFE8D8;color:#127A63;font-size:10px;font-weight:700;padding:7px 8px;border-radius:999px;text-align:center;">Day 2-3<br>Clarify</div>
+    <div style="color:#7FB8A8;font-weight:700;">→</div>
+    <div style="flex:1;min-width:70px;background:#D7F1E8;color:#127A63;font-size:10px;font-weight:700;padding:7px 8px;border-radius:999px;text-align:center;">Day 4-6<br>Confirm</div>
+    <div style="color:#7FB8A8;font-weight:700;">→</div>
+    <div style="flex:1;min-width:70px;background:#127A63;color:#fff;font-size:10px;font-weight:700;padding:7px 8px;border-radius:999px;text-align:center;">Day 7<br>Settled</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 14px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
+    <div style="width:40px;height:40px;border-radius:12px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 7 9.5 17.5 4 12" stroke="#1CC29F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:6px;">What “fully settled” means</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">The amount, split, and payment status are clear and the balance is actually closed (not just assumed).</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
+    <div style="width:40px;height:40px;border-radius:12px;background:#FFF8F2;border:1px solid #F3DFC9;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="#D97745" stroke-width="1.8" stroke-linecap="round"/><path d="M10.3 4.5l-7 12A2 2 0 0 0 5 19.5h14a2 2 0 0 0 1.7-3l-7-12a2 2 0 0 0-3.4 0Z" stroke="#E6A06A" stroke-width="1.8"/></svg>
+    </div>
+    <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:6px;">Where delays happen</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Ambiguity in the split, missing confirmation, unrecorded outside payments, and no clear next step for the user.</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;">
+    <div style="width:40px;height:40px;border-radius:12px;background:#F7FAFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1CC29F" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="#127A63" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </div>
+    <div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:6px;">Why the first 7 days matter</div>
+    <div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">The first 7 days are a useful window to catch confusion early before balances become stale and socially awkward.</div>
+  </div>
+</div>
+"""
+st.markdown(lens_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Public FAQ Highlights (Sourced)</h2>', unsafe_allow_html=True)
 faqs = [
