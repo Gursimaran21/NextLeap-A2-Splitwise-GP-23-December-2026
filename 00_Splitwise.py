@@ -526,20 +526,70 @@ for name, desc, ex, tag, bg, icon in split_rows:
 split_html += '</div>'
 st.markdown(split_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">"Settle Up" vs "Record Payment"</h2>', unsafe_allow_html=True)
-su1, su2 = st.columns(2)
-with su1:
-    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;">
-<div style="font-weight:800;color:#127A63;margin-bottom:8px;">Settle up (concept)</div>
-<div style="color:#2F5E57;font-size:13px;line-height:1.7;">Used when people want to clear balances between them. The goal is to bring the owed amount down to zero (fully or partially).</div>
-<div style="color:#4F6F69;font-size:12px;line-height:1.6;margin-top:8px;"><b>Common confusion:</b> "We settled on UPI" but forgot to record it in Splitwise.</div>
-</div>""", unsafe_allow_html=True)
-with su2:
-    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:170px;">
-<div style="font-weight:800;color:#127A63;margin-bottom:8px;">Record payment (concept)</div>
-<div style="color:#2F5E57;font-size:13px;line-height:1.7;">A record in the app that a payment happened. This keeps balances accurate when money was paid in cash/UPI/bank transfer outside the app.</div>
-<div style="color:#4F6F69;font-size:12px;line-height:1.6;margin-top:8px;"><b>Common confusion:</b> Payment recorded but amount/sender/receiver details are wrong, so balance still looks off.</div>
-</div>""", unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Settle Up vs Record Payment</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">They sound similar, but they solve different problems in the settlement flow.</div>', unsafe_allow_html=True)
+
+su_html = """
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:6px 0 10px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:42px;height:42px;border-radius:12px;background:#E8F8F2;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 7 9.5 17.5 4 12" stroke="#1CC29F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:800;color:#127A63;font-size:16px;line-height:1.2;">Settle Up</div>
+          <div style="font-size:11px;color:#5F7C76;margin-top:2px;">The goal: clear the balance</div>
+        </div>
+      </div>
+      <div style="font-size:10px;font-weight:800;color:#127A63;background:#E8F8F2;border:1px solid #CFEADF;border-radius:999px;padding:5px 10px;">OUTCOME</div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#127A63;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">What it means</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Used when people want to clear balances between them. The goal is to bring the owed amount down to zero (fully or partially).</div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#127A63;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">When it happens</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">After everyone agrees on the amount and the payer/receiver confirms the balance is resolved.</div>
+    </div>
+    <div style="background:#FFF8F2;border:1px solid #F3DFC9;border-radius:12px;padding:10px 12px;">
+      <div style="font-size:11px;font-weight:800;color:#A35A1F;margin-bottom:4px;">Common confusion</div>
+      <div style="color:#6A4A2F;font-size:12px;line-height:1.65;">“We settled on UPI” — but nobody recorded it in Splitwise, so the app still shows an open balance.</div>
+    </div>
+  </div>
+
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:42px;height:42px;border-radius:12px;background:#F3FBF8;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="#1CC29F" stroke-width="1.8" stroke-linecap="round"/><path d="M17 16l2 2 3-4" stroke="#127A63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:800;color:#127A63;font-size:16px;line-height:1.2;">Record Payment</div>
+          <div style="font-size:11px;color:#5F7C76;margin-top:2px;">The action: log the payment</div>
+        </div>
+      </div>
+      <div style="font-size:10px;font-weight:800;color:#127A63;background:#F3FBF8;border:1px solid #CFEADF;border-radius:999px;padding:5px 10px;">APP RECORD</div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#127A63;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">What it means</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">A record in the app that a payment happened. This keeps balances accurate when money was paid in cash/UPI/bank transfer outside the app.</div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#127A63;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">When it happens</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">When someone actually pays and the group needs the Splitwise balance to reflect that payment.</div>
+    </div>
+    <div style="background:#FFF8F2;border:1px solid #F3DFC9;border-radius:12px;padding:10px 12px;">
+      <div style="font-size:11px;font-weight:800;color:#A35A1F;margin-bottom:4px;">Common confusion</div>
+      <div style="color:#6A4A2F;font-size:12px;line-height:1.65;">Payment was recorded, but amount/sender/receiver details were wrong — so the balance still looks off.</div>
+    </div>
+  </div>
+</div>
+<div style="margin:0 0 14px 0;padding:12px 14px;background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:12px;color:#4F6F69;font-size:12px;line-height:1.7;">
+<span style="font-weight:700;color:#127A63;">Key difference:</span> <b>Settle up</b> is the real-world outcome (balance cleared). <b>Record payment</b> is the app action that makes Splitwise reflect that outcome accurately.
+</div>
+"""
+st.markdown(su_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Group Roles / Use Patterns</h2>', unsafe_allow_html=True)
 patterns = [
