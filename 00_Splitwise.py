@@ -967,21 +967,55 @@ handoff_html = """
 """
 st.markdown(handoff_html, unsafe_allow_html=True)
 
-st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Problem-to-Feature Mapping</h2>', unsafe_allow_html=True)
+st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Problem-to-Feature Mapping</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Each real settlement problem maps to a specific Settle Smart capability.</div>', unsafe_allow_html=True)
+
 mapping = [
-    ("Messy expense details", "Messy-notes parsing + structured extraction"),
-    ("Math doesn't add up", "Consistency checks and no-guessing assumptions"),
-    ("Paid outside app but not reflected", "Ambiguity detection + record-update next action"),
-    ("No clear next step", "7-day personal checklist (user-only actions)"),
-    ("Unsure if safe to mark settled", "Trust checks + plain-language summary"),
-    ("Need to message/confirm manually", "Manual-copy draft (no auto-send)"),
+    ("Messy expense details", "Messy-notes parsing + structured extraction", "Input clarity"),
+    ("Math doesn't add up", "Consistency checks and no-guessing assumptions", "Validation"),
+    ("Paid outside app but not reflected", "Ambiguity detection + record-update next action", "Record sync"),
+    ("No clear next step", "7-day personal checklist (user-only actions)", "Action plan"),
+    ("Unsure if safe to mark settled", "Trust checks + plain-language summary", "Trust"),
+    ("Need to message/confirm manually", "Manual-copy draft (no auto-send)", "Communication"),
 ]
-for prob, feat in mapping:
-    st.markdown(f"""<div style="display:flex;gap:10px;align-items:stretch;margin-bottom:8px;flex-wrap:wrap;">
-<div style="flex:1;min-width:220px;background:#FFF8F7;border:1px solid #F2D8D6;border-radius:12px;padding:12px 14px;color:#7A2E2E;font-size:13px;"><b>Problem:</b> {prob}</div>
-<div style="flex:0 0 40px;display:flex;align-items:center;justify-content:center;color:#127A63;font-weight:800;">→</div>
-<div style="flex:1;min-width:220px;background:#F3FBF8;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;color:#2F5E57;font-size:13px;"><b>Settle Smart:</b> {feat}</div>
-</div>""", unsafe_allow_html=True)
+
+map_html = '<div style="display:flex;flex-direction:column;gap:12px;margin:6px 0 14px 0;">'
+for i, (prob, feat, tag) in enumerate(mapping, start=1):
+    map_html += f"""
+    <div style="background:#FFFFFF;border:1px solid #E7EFED;border-radius:18px;padding:14px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:30px;height:30px;border-radius:999px;background:#F3FBF8;border:1px solid #D7EFE7;color:#127A63;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;">{i:02d}</div>
+          <div style="font-size:12px;color:#5F7C76;font-weight:700;">Settlement mapping</div>
+        </div>
+        <div style="font-size:10px;font-weight:800;color:#127A63;background:#F3FBF8;border:1px solid #D7EFE7;border-radius:999px;padding:5px 10px;text-transform:uppercase;letter-spacing:0.3px;">{tag}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(220px,1fr) 56px minmax(220px,1fr);gap:10px;align-items:stretch;">
+        <div style="background:linear-gradient(180deg,#FFF8F7 0%,#FFF3F2 100%);border:1px solid #F2D8D6;border-radius:14px;padding:14px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;border:1px solid #F2D8D6;display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="#C94A4A" stroke-width="1.8" stroke-linecap="round"/><path d="M10.3 4.5l-7 12A2 2 0 0 0 5 19.5h14a2 2 0 0 0 1.7-3l-7-12a2 2 0 0 0-3.4 0Z" stroke="#E07A7A" stroke-width="1.8"/></svg>
+            </div>
+            <div style="font-size:11px;font-weight:800;color:#B44A4A;text-transform:uppercase;letter-spacing:0.35px;">Problem</div>
+          </div>
+          <div style="color:#7A2E2E;font-size:14px;line-height:1.65;font-weight:700;">{prob}</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;">
+          <div style="width:42px;height:42px;border-radius:999px;background:#F3FBF8;border:1px solid #D7EFE7;color:#1CC29F;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 2px 6px rgba(18,122,99,0.06);">&#8594;</div>
+        </div>
+        <div style="background:linear-gradient(180deg,#F4FBF8 0%,#ECF9F3 100%);border:1px solid #CFEADF;border-radius:14px;padding:14px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;border:1px solid #D7EFE7;display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 7 9.5 17.5 4 12" stroke="#1CC29F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;">Settle Smart</div>
+          </div>
+          <div style="color:#245B52;font-size:14px;line-height:1.65;font-weight:700;">{feat}</div>
+        </div>
+      </div>
+    </div>"""
+map_html += '</div>'
+st.markdown(map_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 10px 0;">Mini Glossary (Expandable)</h2>', unsafe_allow_html=True)
 glossary = [
