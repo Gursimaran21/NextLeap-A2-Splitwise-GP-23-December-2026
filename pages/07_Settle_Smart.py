@@ -51,14 +51,20 @@ components.html("""
     }
     ul[role="listbox"] li,
     div[role="listbox"] li,
-    li[role="option"] {
+    li[role="option"],
+    ul[role="listbox"] li * {
       color: #1CC29F !important;
       -webkit-text-fill-color: #1CC29F !important;
     }
     ul[role="listbox"] li:hover,
+    ul[role="listbox"] li:hover *,
     li[role="option"]:hover,
-    li[role="option"][aria-selected="true"] {
+    li[role="option"]:hover *,
+    li[role="option"][aria-selected="true"],
+    li[role="option"][aria-selected="true"] * {
       background-color: #E8F8F2 !important;
+      color: #1CC29F !important;
+      -webkit-text-fill-color: #1CC29F !important;
     }
   `;
   doc.head.appendChild(style);
@@ -68,6 +74,15 @@ components.html("""
       el.style.setProperty('border','1px solid #1CC29F','important');
       el.style.setProperty('border-radius','8px','important');
       el.style.setProperty('background','#FFFFFF','important');
+    });
+    doc.querySelectorAll('li[role="option"], ul[role="listbox"] li').forEach(opt=>{
+      opt.style.setProperty('color','#1CC29F','important');
+      opt.style.setProperty('-webkit-text-fill-color','#1CC29F','important');
+      if(!opt.dataset.ssHover){
+        opt.dataset.ssHover='1';
+        opt.addEventListener('mouseenter', ()=>{ opt.style.setProperty('background-color','#E8F8F2','important'); opt.style.setProperty('color','#1CC29F','important'); });
+        opt.addEventListener('mouseleave', ()=>{ if(opt.getAttribute('aria-selected')!=='true'){ opt.style.setProperty('background-color','#FFFFFF','important'); opt.style.setProperty('color','#1CC29F','important'); } });
+      }
     });
   }
   styleMenus();
