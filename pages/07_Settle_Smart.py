@@ -159,7 +159,12 @@ else:
     </div>
     """, unsafe_allow_html=True)
     with st.form("live_gemini_form", clear_on_submit=False):
-        st.markdown("##### Case basics")
+        st.markdown('''
+        <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 16px 6px 16px;margin:4px 0 12px 0;">
+          <div style="font-weight:800;color:#1CC29F;font-size:22px;margin-bottom:4px;">Case basics</div>
+          <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-bottom:10px;">Enter the core expense details (same structured inputs used before analysis).</div>
+        </div>
+        ''', unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         with c1:
             group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"], index=0, help="Used to frame the scenario context.")
@@ -170,15 +175,25 @@ else:
             participants = st.text_input("Participants (role labels)", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B")
             external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0, help="Payment outside the app (e.g., cash/UPI) may need record confirmation.")
 
-        st.markdown("##### Split & status")
+        st.markdown('''
+        <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 16px 6px 16px;margin:10px 0 12px 0;">
+          <div style="font-weight:800;color:#1CC29F;font-size:20px;margin-bottom:4px;">Split & status</div>
+          <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-bottom:10px;">Add share details and the current settlement status.</div>
+        </div>
+        ''', unsafe_allow_html=True)
         c3, c4 = st.columns([1,1])
         with c3:
             shares = st.text_area("Individual shares (one per line)", value=DEMO_CASE["shares"], height=140, placeholder="Me: 3000\nFriend A: 3000\nFriend B: 3000")
         with c4:
             current_status = st.selectbox("Current status", ["Not sure / needs review", "Unsettled", "Partially settled", "Settled (all paid/recorded)"], index=0)
-            st.markdown('<div style="background:#FBFDFC;border:1px solid #E6F1EE;border-radius:12px;padding:12px 13px;color:#607A78;font-size:12px;line-height:1.7;"><strong style="color:#2C6A62;">Tip</strong><br>Include amounts per person if known. If split is disputed or unclear, mention it in notes below.</div>', unsafe_allow_html=True)
+            st.markdown('<div style="background:#E8F8F2;border:1px solid #BFE8DB;border-radius:12px;padding:12px 13px;color:#4F7A74;font-size:12px;line-height:1.7;"><strong style="color:#1B8F73;">Tip</strong><br>Include amounts per person if known. If split is disputed or unclear, mention it in notes below.</div>', unsafe_allow_html=True)
 
-        st.markdown("##### Extra context")
+        st.markdown('''
+        <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 16px 6px 16px;margin:10px 0 12px 0;">
+          <div style="font-weight:800;color:#1CC29F;font-size:20px;margin-bottom:4px;">Extra context</div>
+          <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-bottom:10px;">Add messy notes or missing context (role labels only).</div>
+        </div>
+        ''', unsafe_allow_html=True)
         notes = st.text_area("Messy notes / what happened (role labels only)", value=DEMO_CASE["notes"], height=120, placeholder="Example: Friend A paid by UPI but not recorded. Friend C disputes cab split. Receipt missing.")
         st.caption("AI will only structure what you entered. It may flag missing info, but it will not guess or contact anyone.")
 
