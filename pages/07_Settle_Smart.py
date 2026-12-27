@@ -148,13 +148,41 @@ if not has_api_key():
 else:
     st.success("Gemini key detected. You can run a live structured analysis.")
     st.markdown("""
-    <div style="background:#FFFFFF;border:1px solid #DCEFEB;border-radius:18px;padding:18px 18px 6px 18px;margin:8px 0 10px 0;box-shadow:0 4px 14px rgba(18,51,49,0.04);">
+    <style>
+    div[data-testid="stForm"]{
+      background:#FBFFFD !important;
+      border:2px solid #BFE8DB !important;
+      border-radius:16px !important;
+      padding:18px 18px 10px 18px !important;
+      box-shadow:0 2px 8px rgba(18,122,99,0.04) !important;
+    }
+    div[data-testid="stForm"] label p, div[data-testid="stForm"] label{
+      color:#2F5E57 !important;
+      font-weight:600 !important;
+    }
+    div[data-testid="stForm"] [data-baseweb="input"] > div,
+    div[data-testid="stForm"] [data-baseweb="select"] > div,
+    div[data-testid="stForm"] textarea{
+      background:#FFFFFF !important;
+      border-color:#CFEADF !important;
+      border-radius:12px !important;
+    }
+    div[data-testid="stForm"] button[kind="primaryFormSubmit"],
+    div[data-testid="stForm"] button[data-testid="stBaseButton-primaryFormSubmit"]{
+      background:#1CC29F !important;
+      border-color:#1CC29F !important;
+      color:#FFFFFF !important;
+      border-radius:10px !important;
+      font-weight:700 !important;
+    }
+    </style>
+    <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 18px 6px 18px;margin:8px 0 10px 0;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px;">
         <div>
-          <div style="color:#1F5C56;font-size:20px;font-weight:800;margin-bottom:4px;">Enter case details</div>
+          <div style="font-weight:800;color:#1CC29F;font-size:22px;margin-bottom:4px;">Enter case details</div>
           <div style="color:#6B7C89;font-size:13px;line-height:1.7;">Fill in the shared-expense details below. Use role labels only (Me, Friend A). No names, UPI IDs, phone numbers, or screenshots.</div>
         </div>
-        <div style="background:#F4FBF8;border:1px solid #D9EEE7;color:#2E6F66;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;">Prefilled mentor test task</div>
+        <div style="background:#E8F8F2;border:1px solid #1CC29F;color:#1B8F73;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;">Prefilled mentor test task</div>
       </div>
     </div>
     """, unsafe_allow_html=True)
