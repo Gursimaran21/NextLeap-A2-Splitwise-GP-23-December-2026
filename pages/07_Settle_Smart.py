@@ -73,8 +73,14 @@ components.html("""
         ['Individual shares (one per line)','Messy notes / what happened (role labels only)'].forEach(label=>{
           const ta = doc.querySelector(`textarea[aria-label="${label}"]`);
           if(!ta) return;
-          const box = ta.closest('[data-baseweb="textarea"]');
-          if(box){ box.style.setProperty('border','none','important'); box.style.setProperty('box-shadow','none','important'); box.style.setProperty('padding','0','important'); box.style.setProperty('background','transparent','important'); }
+          const area = ta.closest('[data-testid="stTextArea"]') || ta.parentElement;
+          if(area){
+            area.querySelectorAll('div[data-baseweb="textarea"], div[data-baseweb="base-input"], div[data-baseweb="textarea"] > div').forEach(w=>{
+              w.style.setProperty('border','none','important');
+              w.style.setProperty('box-shadow','none','important');
+              w.style.setProperty('background','transparent','important');
+            });
+          }
           ta.style.setProperty('border','1px solid #1CC29F','important');
           ta.style.setProperty('border-radius','8px','important');
           ta.style.setProperty('background-color','#FFFFFF','important');
@@ -279,14 +285,15 @@ else:
       border-radius:8px !important;
       box-shadow:none !important;
     }
-    /* Textareas: simple like prototype "Paste expense note / voice-transcript text" box */
-    div[data-testid="stForm"] [data-baseweb="textarea"] > div {
+    /* Textareas: simple like prototype "Paste expense note / voice-transcript text" box (no double border) */
+    div[data-testid="stForm"] div[data-testid="stTextArea"] div[data-baseweb="textarea"],
+    div[data-testid="stForm"] div[data-testid="stTextArea"] div[data-baseweb="base-input"],
+    div[data-testid="stForm"] div[data-testid="stTextArea"] div[data-baseweb="textarea"] > div {
       border:none !important;
       box-shadow:none !important;
       background:transparent !important;
-      padding:0 !important;
     }
-    div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
+    div[data-testid="stForm"] div[data-testid="stTextArea"] textarea {
       border:1px solid #1CC29F !important;
       border-radius:8px !important;
       box-shadow:none !important;
