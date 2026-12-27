@@ -73,9 +73,14 @@ components.html("""
         ['Individual shares (one per line)','Messy notes / what happened (role labels only)'].forEach(label=>{
           const ta = doc.querySelector(`textarea[aria-label="${label}"]`);
           if(!ta) return;
-          const box = ta.closest('[data-baseweb="textarea"]') || ta.closest('[data-baseweb="base-input"]') || ta.parentElement;
-          if(box){ box.style.setProperty('border','1px solid #1CC29F','important'); box.style.setProperty('border-width','1px','important'); box.style.setProperty('border-radius','8px','important'); box.style.setProperty('box-shadow','none','important'); }
-          ta.style.setProperty('border','none','important'); ta.style.setProperty('box-shadow','none','important');
+          const box = ta.closest('[data-baseweb="textarea"]');
+          if(box){ box.style.setProperty('border','none','important'); box.style.setProperty('box-shadow','none','important'); box.style.setProperty('padding','0','important'); box.style.setProperty('background','transparent','important'); }
+          ta.style.setProperty('border','1px solid #1CC29F','important');
+          ta.style.setProperty('border-radius','8px','important');
+          ta.style.setProperty('background-color','#FFFFFF','important');
+          ta.style.setProperty('color','#1CC29F','important');
+          ta.style.setProperty('-webkit-text-fill-color','#1CC29F','important');
+          ta.style.setProperty('box-shadow','none','important');
         });
       }
       function markHover(e){
@@ -274,18 +279,21 @@ else:
       border-radius:8px !important;
       box-shadow:none !important;
     }
+    /* Textareas: simple like prototype "Paste expense note / voice-transcript text" box */
     div[data-testid="stForm"] [data-baseweb="textarea"] > div {
-      background:#FFFFFF !important;
-      background-color:#FFFFFF !important;
+      border:none !important;
+      box-shadow:none !important;
+      background:transparent !important;
+      padding:0 !important;
+    }
+    div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
       border:1px solid #1CC29F !important;
       border-radius:8px !important;
       box-shadow:none !important;
-    }
-    div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
-      border:none !important;
-      box-shadow:none !important;
       background:#FFFFFF !important;
       background-color:#FFFFFF !important;
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
     }
     div[data-testid="stForm"] input,
     div[data-testid="stForm"] [data-baseweb="input"] input {
