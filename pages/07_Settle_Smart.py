@@ -616,11 +616,16 @@ else:
         notes = st.text_area("Messy notes / what happened (role labels only)", value=DEMO_CASE["notes"], height=120, placeholder="Example: Friend A paid by UPI but not recorded. Friend C disputes cab split. Receipt missing.")
         st.caption("AI will only structure what you entered. It may flag missing info, but it will not guess or contact anyone.")
 
-        b1, b2 = st.columns([1.2,3])
+        b1, b2, b3 = st.columns([1.2,1.2,2.6])
         with b1:
             submitted = st.form_submit_button(L["generate"], type="primary", use_container_width=True)
         with b2:
+            clear_plan = st.form_submit_button("Clear Generate live plan", type="primary", use_container_width=True)
+        with b3:
             st.caption("Tip: start with the prefilled mentor test task, then edit inputs and regenerate.")
+
+    if clear_plan:
+        st.session_state.pop("live_plan_result", None)
 
     if submitted:
         participant_count = len([p for p in [x.strip() for x in str(participants).replace("\n", ",").split(",")] if p])
@@ -657,10 +662,18 @@ else:
                     model="gemini-3.5-flash-lite",
                     temperature=0.2,
                 )
-                plan = model_out.model_dump()
-                st.success("Live plan generated.")
-                _render_plan(plan, title="Live settlement plan")
-                st.markdown("""
+                st.session_state["live_plan_result"] = {"ok": True, "plan": model_out.model_dump(), "raw": raw}
+            except Exception as e:
+                st.session_state["live_plan_result"] = {"ok": False, "error": str(e)}
+
+    result = st.session_state.get("live_plan_result")
+    if result:
+        if result.get("ok"):
+            plan = result["plan"]
+            raw = result.get("raw", "")
+            st.success("Live plan generated.")
+            _render_plan(plan, title="Live settlement plan")
+            st.markdown("""
                 <style>
                 div[data-testid="stExpander"] details {
                   background:#FBFFFD !important;
@@ -694,10 +707,10 @@ else:
                     <div style="background:#E8F8F2;border:1px solid #BFE8DB;color:#167A63;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;">JSON</div>
                   </div>
                 """, unsafe_allow_html=True)
-                with st.expander("Show raw JSON", expanded=False):
-                    st.code(raw, language="json")
-                st.markdown("""</div>""", unsafe_allow_html=True)
-            except Exception as e:
-                st.error(f"Could not generate live plan: {e}")
-                st.info("Showing cached sample plan instead.")
-                _render_plan(CACHED_SAMPLE, title="Cached sample plan (fallback)")
+            with st.expander("Show raw JSON", expanded=False):
+                st.code(raw, language="json")
+            st.markdown("""</div>""", unsafe_allow_html=True)
+        else:
+            st.error(f"Could not generate live plan: {result.get('error','Unknown error')}")
+            st.info("Showing cached sample plan instead.")
+            _render_plan(CACHED_SAMPLE, title="Cached sample plan (fallback)")
