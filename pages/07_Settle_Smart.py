@@ -160,9 +160,27 @@ else:
     """, unsafe_allow_html=True)
     with st.form("live_gemini_form", clear_on_submit=False):
         st.markdown('''
-        <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 16px 6px 16px;margin:4px 0 12px 0;">
-          <div style="font-weight:800;color:#1CC29F;font-size:22px;margin-bottom:4px;">Case basics</div>
-          <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-bottom:10px;">Enter the core expense details (same structured inputs used before analysis).</div>
+        <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 16px 10px 16px;margin:4px 0 12px 0;">
+          <div style="font-weight:800;color:#1CC29F;font-size:22px;margin-bottom:10px;">Case basics</div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
+            <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
+              <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Group type</div>
+              <div style="font-size:20px;font-weight:800;color:#1CC29F;">Trip</div>
+            </div>
+            <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
+              <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Total amount</div>
+              <div style="font-size:20px;font-weight:800;color:#1CC29F;">Rs. 12,000</div>
+            </div>
+            <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
+              <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Participants</div>
+              <div style="font-size:20px;font-weight:800;color:#1CC29F;">4</div>
+            </div>
+            <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
+              <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Current status</div>
+              <div style="font-size:18px;font-weight:800;color:#1CC29F;">Needs review</div>
+            </div>
+          </div>
+          <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-top:10px;">Edit the case details below (prefilled mentor test task).</div>
         </div>
         ''', unsafe_allow_html=True)
         c1, c2 = st.columns(2)
