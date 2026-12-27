@@ -288,6 +288,13 @@ else:
     div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
       color:#1CC29F !important;
       -webkit-text-fill-color:#1CC29F !important;
+      background-color:#FFFFFF !important;
+    }
+    div[data-testid="stForm"] [data-baseweb="input"] > div,
+    div[data-testid="stForm"] [data-baseweb="base-input"],
+    div[data-testid="stForm"] [data-baseweb="textarea"] > div {
+      background:#FFFFFF !important;
+      background-color:#FFFFFF !important;
     }
     div[data-testid="stForm"] input::placeholder,
     div[data-testid="stForm"] textarea::placeholder {
