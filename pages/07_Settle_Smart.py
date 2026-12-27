@@ -265,8 +265,14 @@ else:
     div[data-testid="stForm"] [data-baseweb="textarea"] textarea{
       background:#FFFFFF !important;
       border:1px solid #1CC29F !important;
+      border-width:1px !important;
       border-radius:8px !important;
       box-shadow:none !important;
+    }
+    div[data-testid="stForm"] textarea[aria-label="Individual shares (one per line)"],
+    div[data-testid="stForm"] textarea[aria-label="Messy notes / what happened (role labels only)"]{
+      border:1px solid #1CC29F !important;
+      border-width:1px !important;
     }
     /* Select dropdowns (match Priority queue style) */
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
