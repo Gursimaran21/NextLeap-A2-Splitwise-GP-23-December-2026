@@ -271,9 +271,10 @@ else:
     div[data-testid="stSelectbox"] div[role="combobox"],
     div[data-testid="stSelectbox"] > div > div{
       background:#FFFFFF !important;
-      border:1px solid #1CC29F !important;
+      border:2px solid #1CC29F !important;
       border-radius:8px !important;
       color:#1CC29F !important;
+      box-shadow:none !important;
     }
     div[data-testid="stSelectbox"] [data-baseweb="select"] span,
     div[data-testid="stSelectbox"] [data-baseweb="select"] div,
@@ -362,8 +363,9 @@ else:
             st.markdown("""<style>
             /* Group type dropdown text/border color */
             .st-key-group_type_select [data-baseweb="select"] > div{
-                border:1px solid #1CC29F !important;
+                border:2px solid #1CC29F !important;
                 background:#FFFFFF !important;
+                box-shadow:none !important;
             }
             .st-key-group_type_select [data-baseweb="select"] *,
             .st-key-group_type_select [data-baseweb="select"] div,
