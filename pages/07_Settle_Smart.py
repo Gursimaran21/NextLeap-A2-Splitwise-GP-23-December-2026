@@ -232,6 +232,21 @@ else:
         ''', unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         with c1:
+            st.markdown("""<div id="group-type-marker"></div>
+            <style>
+            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] div,
+            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] span,
+            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] input,
+            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] svg {
+                color:#1CC29F !important;
+                -webkit-text-fill-color:#1CC29F !important;
+                fill:#1CC29F !important;
+            }
+            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] > div {
+                border:1px solid #1CC29F !important;
+                background:#FFFFFF !important;
+            }
+            </style>""", unsafe_allow_html=True)
             group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"], index=0, help="Used to frame the scenario context.")
             description = st.text_input("Expense description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner")
             total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0, help="Total bill amount for this shared expense.")
