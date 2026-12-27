@@ -157,7 +157,7 @@ else:
       box-shadow:0 2px 8px rgba(18,122,99,0.04) !important;
     }
     div[data-testid="stForm"] label p, div[data-testid="stForm"] label{
-      color:#2F5E57 !important;
+      color:#1CC29F !important;
       font-weight:600 !important;
     }
     div[data-testid="stForm"] [data-baseweb="input"] > div,
