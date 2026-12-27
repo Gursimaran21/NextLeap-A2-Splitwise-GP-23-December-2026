@@ -1,6 +1,8 @@
 import base64
 import html
 import json
+import re
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import streamlit as st
@@ -572,16 +574,24 @@ else:
             st.caption("Tip: start with the prefilled mentor test task, then edit inputs and regenerate.")
 
     if submitted:
+        participant_count = len([p for p in [x.strip() for x in str(participants).replace("\n", ",").split(",")] if p])
+        if participant_count == 0:
+            participant_count = len([l for l in str(shares).splitlines() if l.strip()])
+        m_days = re.search(r"(\d+)\s*day", str(notes), re.I)
+        days_since_added = int(m_days.group(1)) if m_days else 0
+        date_added = (datetime.now() - timedelta(days=days_since_added)).strftime("%Y-%m-%d")
         user_prompt = MVP_USER_PROMPT.format(
             group_type=group_type,
             description=description,
             total_amount=total_amount,
+            participant_count=participant_count,
             who_paid=who_paid,
-            participants=participants,
-            shares=shares,
-            external_payment_made=external_payment_made,
-            current_status=current_status,
-            notes=notes,
+            individual_shares=shares,
+            external_payment=external_payment_made,
+            payment_status=current_status,
+            date_added=date_added,
+            days_since_added=days_since_added,
+            extra_context=notes,
         )
         if lang == "Hindi (हिंदी)":
             user_prompt += "\n\nOutput language instruction: Return summary, discrepancies, missing_information, recommendations, clarifying_questions, and safety_note in simple Hindi (Devanagari) for demo localization. Keep JSON keys and enum-like status values in English (e.g., needs_review, not_ready). Keep amounts/names/role labels as provided."
