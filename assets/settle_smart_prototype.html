@@ -1436,7 +1436,7 @@ Participant 4: 1250</textarea>
     const prevUserStatus = rec.user_status;
     rec.user_status = st;
     if(st==='Confirmed external payment'){
-      const wasForcedSettled = (rec.user_status==='Settled' || rec.user_status==='Recorded my share/payment' || rec.out.expense_status==='settled');
+      const wasForcedSettled = (prevUserStatus==='Settled' || rec.out.expense_status==='settled');
       rec.out.missing_information = (rec.out.missing_information||[]).filter(m=>!(/confirm/i.test(m)));
       if(!rec.out.missing_information.length) rec.out.missing_information=['None identified from provided input.'];
       rec.out.discrepancies = (rec.out.discrepancies||[]).filter(d=>!(/external payment is reported but not confirmed|contradiction: marked settled while external payment is unconfirmed/i.test(d)));
@@ -1447,10 +1447,12 @@ Participant 4: 1250</textarea>
         rec.out.outstanding_amount = fallbackOutstanding;
         rec.out.settled_amount = Math.max(0, Number(rec.out.total_expense||0) - fallbackOutstanding);
       }
-      if(Number(rec.out.outstanding_amount||0)===0 && !wasForcedSettled){
+      const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
+      const hasMissing = (rec.out.missing_information||[]).some(m=>m && m!=='None identified from provided input.');
+      if(Number(rec.out.outstanding_amount||0)===0 && !wasForcedSettled && !hasMath && !hasMissing){
         rec.out.expense_status='settled'; rec.out.settlement_readiness='ready'; rec.out.payment_status='settled';
       } else {
-        rec.out.expense_status='partially_settled';
+        rec.out.expense_status = (hasMath || hasMissing) ? 'needs_review' : 'partially_settled';
         rec.out.settlement_readiness='needs_review';
         rec.out.payment_status='partially_settled';
       }
@@ -1460,12 +1462,18 @@ Participant 4: 1250</textarea>
       if(!rec.out.missing_information.length) rec.out.missing_information=['None identified from provided input.'];
       const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
       const hasConfirm = (rec.out.missing_information||[]).some(m=>/confirm/i.test(m));
-      if(!hasMath && !hasConfirm){
+      const hasMissing = (rec.out.missing_information||[]).some(m=>m && m!=='None identified from provided input.');
+      if(!hasMath && !hasConfirm && !hasMissing && Number(rec.out.outstanding_amount||0)===0){
         rec.out.outstanding_amount = 0;
         rec.out.settled_amount = rec.out.total_expense;
         rec.out.expense_status='settled';
         rec.out.settlement_readiness='ready';
         rec.out.payment_status='settled';
+      } else {
+        if(rec.out.expense_status==='not_settled' || rec.out.expense_status==='settled'){ rec.out.expense_status='partially_settled'; }
+        if(hasMath){ rec.out.expense_status='needs_review'; }
+        rec.out.settlement_readiness='needs_review';
+        if(rec.out.expense_status!=='needs_review') rec.out.payment_status='partially_settled';
       }
     }
     if(st==='Settled'){
@@ -1479,8 +1487,8 @@ Participant 4: 1250</textarea>
     }
     if(st!=='Settled' && st!=='Recorded my share/payment' && st!=='Confirmed external payment'){
       // Neutral/review statuses should not leave a previously forced-settled case stuck as settled.
-      const wasSettled = (prevUserStatus==='Settled' || prevUserStatus==='Recorded my share/payment' || rec.out.expense_status==='settled' || rec.out.settlement_readiness==='ready');
-      if(wasSettled){
+      const wasForcedSettled = (prevUserStatus==='Settled' || rec.out.expense_status==='settled');
+      if(wasForcedSettled){
         if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0){
           const fallbackOutstanding = Math.round(Number(rec.out.total_expense||0) * 0.3);
           rec.out.outstanding_amount = fallbackOutstanding;
@@ -2264,9 +2272,28 @@ Participant 4: 1250</textarea>
   }
     function recordMySharePayment(){
     if(!state.current) return;
-    state.current.user_status='Recorded my share/payment';
-    state.current.audit.push(`${todayISO()} - Recorded my share/payment`);
-    if(state.current.out.expense_status==='not_settled'){ state.current.out.expense_status='partially_settled'; state.current.out.settlement_readiness='needs_review'; }
+    const rec = state.current;
+    rec.user_status='Recorded my share/payment';
+    rec.audit.push(`${todayISO()} - Recorded my share/payment`);
+    rec.out.missing_information = (rec.out.missing_information||[]).filter(m=>!(/your own share\/payment|record/i.test(m)));
+    if(!rec.out.missing_information.length) rec.out.missing_information=['None identified from provided input.'];
+    const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
+    const hasConfirm = (rec.out.missing_information||[]).some(m=>/confirm/i.test(m));
+    const hasMissing = (rec.out.missing_information||[]).some(m=>m && m!=='None identified from provided input.');
+    if(!hasMath && !hasConfirm && !hasMissing && Number(rec.out.outstanding_amount||0)===0){
+      rec.out.outstanding_amount = 0;
+      rec.out.settled_amount = rec.out.total_expense;
+      rec.out.expense_status='settled';
+      rec.out.settlement_readiness='ready';
+      rec.out.payment_status='settled';
+      rec.out.discrepancies = (rec.out.discrepancies||[]).filter(d=>!/No major discrepancy detected/i.test(d));
+      if(!rec.out.discrepancies.length) rec.out.discrepancies=['No major discrepancy detected from the provided fields.'];
+    } else {
+      if(rec.out.expense_status==='not_settled' || rec.out.expense_status==='settled'){ rec.out.expense_status='partially_settled'; }
+      if(hasMath){ rec.out.expense_status='needs_review'; }
+      rec.out.settlement_readiness='needs_review';
+      if(rec.out.expense_status!=='needs_review') rec.out.payment_status='partially_settled';
+    }
     autoSaveCaseSilently();
     document.getElementById('statusMsg').textContent='Recorded my share/payment (local, auto-saved).';
     renderAll();
