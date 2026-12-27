@@ -63,6 +63,11 @@ components.html("""
           el.style.setProperty('border-radius','8px','important');
           el.style.setProperty('background','#FFFFFF','important');
         });
+        const who = doc.querySelector('input[aria-label="Who paid initially"]');
+        if (who) {
+          const box = who.closest('[data-baseweb="input"]') || who.parentElement;
+          if (box) { box.style.setProperty('border','1px solid #1CC29F','important'); box.style.setProperty('border-radius','8px','important'); }
+        }
       }
       function markHover(e){
         const opt = e.target && e.target.closest ? e.target.closest('li[role="option"], div[role="option"]') : null;
@@ -381,9 +386,12 @@ else:
             st.markdown("""<style>
             .st-key-who_paid_input div[data-baseweb="input"] > div,
             .st-key-who_paid_input div[data-baseweb="base-input"],
-            div[data-testid="stTextInput"]:has(input[aria-label="Who paid initially"]) div[data-baseweb="input"] > div {
+            .st-key-who_paid_input [data-baseweb="input"],
+            div[data-testid="stTextInput"]:has(input[aria-label="Who paid initially"]) div[data-baseweb="input"] > div,
+            div[data-testid="stTextInput"]:has(input[aria-label="Who paid initially"]) div[data-baseweb="base-input"] {
               border:1px solid #1CC29F !important;
               border-radius:8px !important;
+              box-shadow:none !important;
             }
             </style>""", unsafe_allow_html=True)
             participants = st.text_input("Participants (role labels)", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B")
