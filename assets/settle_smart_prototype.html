@@ -1538,7 +1538,7 @@ Participant 4: 1250</textarea>
         rec.out.payment_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status;
       }
     }
-    if((rec.preset_id==='S3' || /groceries \(math mismatch\)/i.test(rec.inp?.description||'') || /math mismatch sample/i.test(rec.inp?.description||''))){
+    if((rec.preset_id==='S3' || rec.preset_id==='S9' || /groceries \(math mismatch\)/i.test(rec.inp?.description||'') || /math mismatch sample/i.test(rec.inp?.description||'') || /receipt missing \/ amount unclear/i.test(rec.inp?.description||''))){
       if(st==='Settled'){
         rec.out.expense_status='settled'; rec.out.settlement_readiness='ready'; rec.out.payment_status='settled';
         rec.out.outstanding_amount=0; rec.out.settled_amount=rec.out.total_expense;
