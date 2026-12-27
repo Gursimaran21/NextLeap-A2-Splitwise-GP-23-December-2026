@@ -186,6 +186,11 @@ else:
       fill:#1CC29F !important;
       color:#1CC29F !important;
     }
+    div[data-testid="stSelectbox"] [data-baseweb="singlevalue"],
+    div[data-testid="stSelectbox"] [class*="singleValue"]{
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+    }
     div[data-testid="stForm"] button[kind="primaryFormSubmit"],
     div[data-testid="stForm"] button[data-testid="stBaseButton-primaryFormSubmit"]{
       background:#1CC29F !important;
@@ -232,22 +237,28 @@ else:
         ''', unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown("""<div id="group-type-marker"></div>
-            <style>
-            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] div,
-            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] span,
-            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] input,
-            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] svg {
-                color:#1CC29F !important;
-                -webkit-text-fill-color:#1CC29F !important;
-                fill:#1CC29F !important;
-            }
-            div[data-testid="stElementContainer"]:has(#group-type-marker) + div[data-testid="stElementContainer"] [data-baseweb="select"] > div {
+            group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"], index=0, help="Used to frame the scenario context.", key="group_type_select")
+            st.markdown("""<style>
+            /* Group type dropdown text/border color */
+            .st-key-group_type_select [data-baseweb="select"] > div{
                 border:1px solid #1CC29F !important;
                 background:#FFFFFF !important;
             }
+            .st-key-group_type_select [data-baseweb="select"] *,
+            .st-key-group_type_select [data-baseweb="select"] div,
+            .st-key-group_type_select [data-baseweb="select"] span,
+            .st-key-group_type_select [data-baseweb="select"] input,
+            .st-key-group_type_select [data-baseweb="singlevalue"],
+            .st-key-group_type_select [data-baseweb="select"] [class*="singleValue"],
+            .st-key-group_type_select [data-baseweb="select"] [class*="placeholder"] {
+                color:#1CC29F !important;
+                -webkit-text-fill-color:#1CC29F !important;
+            }
+            .st-key-group_type_select [data-baseweb="select"] svg {
+                fill:#1CC29F !important;
+                color:#1CC29F !important;
+            }
             </style>""", unsafe_allow_html=True)
-            group_type = st.selectbox("Group type", ["Trip", "Flatmates", "Couple", "Colleagues", "Family", "Other"], index=0, help="Used to frame the scenario context.")
             description = st.text_input("Expense description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner")
             total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0, help="Total bill amount for this shared expense.")
         with c2:
