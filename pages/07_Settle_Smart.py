@@ -57,6 +57,15 @@ components.html("""
       `;
       doc.head.appendChild(style);
 
+      function clearDefaultOptionBg(){
+        doc.querySelectorAll('li[role="option"], div[role="option"]').forEach(o=>{
+          if(!o.matches(':hover')){
+            o.style.setProperty('background-color','#FFFFFF','important');
+            o.style.setProperty('color','#1CC29F','important');
+            o.querySelectorAll('*').forEach(c=>{ c.style.setProperty('background-color','transparent','important'); c.style.setProperty('color','#1CC29F','important'); });
+          }
+        });
+      }
       function paint(){
         doc.querySelectorAll('ul[role="listbox"], div[role="listbox"], div[data-baseweb="menu"]').forEach(el=>{
           el.style.setProperty('border','1px solid #1CC29F','important');
@@ -64,10 +73,8 @@ components.html("""
           el.style.setProperty('background','#FFFFFF','important');
           if(!el.dataset.ssInit){
             el.dataset.ssInit = '1';
-            el.querySelectorAll('li[role="option"], div[role="option"]').forEach(o=>{
-              o.style.setProperty('background-color','#FFFFFF','important');
-              o.style.setProperty('color','#1CC29F','important');
-            });
+            setTimeout(clearDefaultOptionBg, 30);
+            setTimeout(clearDefaultOptionBg, 120);
           }
         });
         ['Who paid initially','Expense description','Participants (role labels)','Total amount (Rs.)'].forEach(label=>{
@@ -110,9 +117,9 @@ components.html("""
         });
       }
       paint();
-      new MutationObserver(paint).observe(doc.body,{childList:true,subtree:true});
+      new MutationObserver(()=>{ paint(); }).observe(doc.body,{childList:true,subtree:true});
       doc.addEventListener('mouseover', markHover, true);
-      doc.addEventListener('click', ()=>setTimeout(paint,60), true);
+      doc.addEventListener('click', ()=>{ setTimeout(paint,60); setTimeout(clearDefaultOptionBg,80); setTimeout(clearDefaultOptionBg,180); }, true);
     }catch(e){}
   }
   run(document);
