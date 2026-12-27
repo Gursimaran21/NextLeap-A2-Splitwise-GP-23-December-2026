@@ -39,9 +39,11 @@
     #dashFilter, #dashFilter option { color:#1CC29F !important; font-weight:400; }
     .custom-select{position:relative;width:100%}
     .custom-select-btn{width:100%;padding:10px 12px;border:1px solid #1CC29F;border-radius:8px;background:#fff;color:#1CC29F;font:inherit;font-size:14px;text-align:left;cursor:pointer;box-sizing:border-box}
-    .custom-select-menu{display:none;position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #1CC29F;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.08);overflow:auto;max-height:260px}
+    .custom-select-menu{display:none;position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #1CC29F;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.08);overflow-y:auto;overflow-x:hidden;max-height:260px;background-clip:padding-box}
     .custom-select-menu.open{display:block}
     .custom-select-option{padding:10px 12px;color:#1CC29F;cursor:pointer;background:#fff;font-size:14px}
+.custom-select-option:first-child{border-top-left-radius:7px;border-top-right-radius:7px}
+.custom-select-option:last-child{border-bottom-left-radius:7px;border-bottom-right-radius:7px}
     .custom-select-option:hover{background:#E8F8F2;color:#1CC29F}
     input[type="date"]{accent-color:#1CC29F;}
     input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer; filter: invert(56%) sepia(52%) saturate(468%) hue-rotate(116deg) brightness(93%) contrast(92%);}
