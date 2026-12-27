@@ -1501,12 +1501,25 @@ Participant 4: 1250</textarea>
           rec.out.outstanding_amount = fallbackOutstanding;
           rec.out.settled_amount = Math.max(0, Number(rec.out.total_expense||0) - fallbackOutstanding);
         }
-        rec.out.expense_status='needs_review';
-        rec.out.settlement_readiness='needs_review';
-        rec.out.payment_status = (Number(rec.out.outstanding_amount||0)>0) ? 'partially_settled' : 'unknown';
         if(!rec.out.missing_information || rec.out.missing_information.length===0 || rec.out.missing_information[0]==='None identified from provided input.'){
           rec.out.missing_information=['Review the case details and confirm records before marking settled.'];
         }
+      }
+      // Restore baseline status based on case state (also used after rolling back from forced-settled).
+      const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
+      const hasMissing = (rec.out.missing_information||[]).some(m=>m && m!=='None identified from provided input.');
+      if(Number(rec.out.outstanding_amount||0)<=0 && !hasMath && !hasMissing){
+        rec.out.expense_status='settled';
+        rec.out.settlement_readiness='ready';
+        rec.out.payment_status='settled';
+      } else if(hasMath){
+        rec.out.expense_status='needs_review';
+        rec.out.settlement_readiness='needs_review';
+        rec.out.payment_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status;
+      } else {
+        rec.out.expense_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : 'needs_review';
+        rec.out.settlement_readiness = 'needs_review';
+        rec.out.payment_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status;
       }
     }
     rec.audit.push(`${todayISO()} - Status set to ${st}`);
