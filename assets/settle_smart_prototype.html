@@ -2126,6 +2126,7 @@ Participant 4: 1250</textarea>
   }
   function loadScenarioPreset(){
     const k = document.getElementById('scenarioPreset').value;
+    const selectedLabel = (document.getElementById('scenarioPresetBtn')?.textContent || '').replace('▾','').trim();
     const presets = {
       s1:{id:'S1', evidenceRef:'AI Evidence Log S1 / golden_set.csv#S1', mode:'Input-state preset (simulated demo)', description:'Trip cab (exclusion issue)', totalAmount:1200, participantCount:3, shares:'Me: 400\nFriend A: 400\nFriend B: 400', externalPayment:'No', paymentStatus:'Not sure / needs review', extraContext:'Trip cab split among 3 friends. Friend C did not take the cab but is currently included in the split. Confirm exclusion and recalculate final shares before settling.'},
       s2:{id:'S2', evidenceRef:'AI Evidence Log S2 / golden_set.csv#S2', mode:'Input-state preset (simulated demo)', description:'Dinner paid outside app', totalAmount:1500, participantCount:3, shares:'Me: 500\nFriend A: 500\nFriend B: 500', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Dinner split 3 ways. Friend A paid their share by UPI outside the app, but the record was not updated in Splitwise. Confirm proof/record and update status manually.'},
@@ -2139,6 +2140,8 @@ Participant 4: 1250</textarea>
       s10:{id:'S10', evidenceRef:'AI Evidence Log S10 / golden_set.csv#S10', mode:'Input-state preset (simulated demo)', description:'Paid in chat, not marked settled', totalAmount:900, participantCount:3, shares:'Me: 300\nFriend A: 300\nFriend B: 300', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Friend B said "paid" in chat, but Splitwise still shows unpaid. Confirm the payment details and update the record manually (no auto-marking).'}
     };
     const c = presets[k]; if(!c) return;
+    resetAll();
+    pickScenarioPreset(k, selectedLabel || (c.id + ' preset'));
     state.activePresetId = c.id;
     document.getElementById('description').value = c.description;
     document.getElementById('totalAmount').value = c.totalAmount;
