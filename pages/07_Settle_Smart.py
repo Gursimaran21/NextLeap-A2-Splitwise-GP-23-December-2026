@@ -41,6 +41,10 @@ components.html("""
   style.id = id;
   style.textContent = `
     div[data-baseweb="popover"] [role="listbox"],
+    div[data-baseweb="popover"] > div,
+    div[data-baseweb="popover"] [data-baseweb="menu"],
+    div[data-baseweb="menu"],
+    div[data-baseweb="menu"] > ul,
     div[data-baseweb="menu"] ul,
     ul[role="listbox"] {
       border:1px solid #1CC29F !important;
