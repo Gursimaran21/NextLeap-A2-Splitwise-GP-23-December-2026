@@ -52,9 +52,7 @@ components.html("""
       border-radius:8px !important;
       background:#FFFFFF !important;
     }
-    div[data-baseweb="popover"] * {
-      border-color:#1CC29F !important;
-    }
+    div[data-baseweb="popover"] * { border-color:#1CC29F !important; }
     div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * ,
     div[data-baseweb="menu"] li, div[data-baseweb="menu"] li * ,
     ul[role="listbox"] li, ul[role="listbox"] li * ,
@@ -73,6 +71,23 @@ components.html("""
     }
   `;
   doc.head.appendChild(style);
+
+  function styleMenus(){
+    doc.querySelectorAll('[data-baseweb="popover"], [data-baseweb="menu"], ul[role="listbox"]').forEach(el=>{
+      el.style.border = '1px solid #1CC29F';
+      el.style.borderRadius = '8px';
+      el.querySelectorAll('[role="option"], li').forEach(opt=>{
+        opt.style.color = '#1CC29F';
+        opt.style.webkitTextFillColor = '#1CC29F';
+        opt.addEventListener('mouseenter', ()=>{ opt.style.backgroundColor='#E8F8F2'; });
+        opt.addEventListener('mouseleave', ()=>{ if(opt.getAttribute('aria-selected')!=='true') opt.style.backgroundColor='#FFFFFF'; });
+      });
+    });
+  }
+  styleMenus();
+  const obs = new MutationObserver(styleMenus);
+  obs.observe(doc.body, {childList:true, subtree:true});
+  setTimeout(()=>obs.disconnect(), 30000);
 })();
 </script>
 """, height=0)
