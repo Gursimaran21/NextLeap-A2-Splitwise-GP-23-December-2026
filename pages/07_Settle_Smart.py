@@ -415,6 +415,19 @@ else:
               border-radius:8px !important;
               box-shadow:none !important;
             }
+            .st-key-total_amount_input button,
+            .st-key-total_amount_input button svg,
+            .st-key-total_amount_input [data-testid="stNumberInputStepDown"] svg,
+            .st-key-total_amount_input [data-testid="stNumberInputStepUp"] svg {
+              color:#1CC29F !important;
+              fill:#1CC29F !important;
+            }
+            /* help/question mark icon color match */
+            div[data-testid="stForm"] [data-testid="stTooltipIcon"] svg,
+            div[data-testid="stForm"] [data-testid="stTooltipIcon"] {
+              color:#1CC29F !important;
+              fill:#1CC29F !important;
+            }
             </style>""", unsafe_allow_html=True)
         with c2:
             who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.", key="who_paid_input")
