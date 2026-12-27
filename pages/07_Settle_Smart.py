@@ -377,7 +377,14 @@ else:
             description = st.text_input("Expense description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner")
             total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0, help="Total bill amount for this shared expense.")
         with c2:
-            who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.")
+            who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.", key="who_paid_input")
+            st.markdown("""<style>
+            .st-key-who_paid_input div[data-baseweb="input"] > div,
+            .st-key-who_paid_input div[data-baseweb="base-input"]{
+              border:1px solid #1CC29F !important;
+              border-radius:8px !important;
+            }
+            </style>""", unsafe_allow_html=True)
             participants = st.text_input("Participants (role labels)", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B")
             external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0, help="Payment outside the app (e.g., cash/UPI) may need record confirmation.")
 
