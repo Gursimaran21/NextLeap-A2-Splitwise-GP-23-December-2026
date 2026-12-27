@@ -26,10 +26,58 @@ if _icon.exists():
     )
 else:
     st.markdown("<h1 style='color:#1CC29F; margin-bottom:0;'>Settle Smart</h1>", unsafe_allow_html=True)
-st.caption(
-    "Helps a user understand shared-expense settlement status and what needs review. "
-    "No money movement, no reminders, no contacting anyone."
+st.markdown(
+    "<div style='color:#5f6b7a;font-size:0.9rem;margin-top:-2px;margin-bottom:0.25rem;'>Helps a user understand shared-expense settlement status and what needs review. No money movement, no reminders, no contacting anyone.</div>",
+    unsafe_allow_html=True,
 )
+
+st.markdown('''
+<style>
+/* Global dropdown option styling (BaseWeb portal) */
+div[data-baseweb="popover"], div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] [role="listbox"],
+div[data-baseweb="menu"], div[data-baseweb="menu"] ul, ul[role="listbox"] {
+  border:1px solid #1CC29F !important;
+  border-radius:8px !important;
+}
+div[data-baseweb="popover"] * { border-color:#1CC29F !important; }
+div[data-baseweb="popover"] li,
+div[data-baseweb="popover"] li *,
+div[data-baseweb="menu"] li,
+div[data-baseweb="menu"] li *,
+ul[role="listbox"] li,
+ul[role="listbox"] li *,
+li[role="option"],
+li[role="option"] *,
+div[role="option"],
+div[role="option"] * {
+  color:#1CC29F !important;
+  -webkit-text-fill-color:#1CC29F !important;
+}
+div[data-baseweb="popover"] li:hover,
+div[data-baseweb="popover"] li:hover *,
+div[data-baseweb="menu"] li:hover,
+div[data-baseweb="menu"] li:hover *,
+ul[role="listbox"] li:hover,
+ul[role="listbox"] li:hover *,
+li[role="option"]:hover,
+li[role="option"]:hover *,
+li[role="option"][aria-selected="true"],
+li[role="option"][aria-selected="true"] * {
+  background-color:#E8F8F2 !important;
+  color:#1CC29F !important;
+  -webkit-text-fill-color:#1CC29F !important;
+}
+</style>
+''', unsafe_allow_html=True)
+
+# Interactive prototype (standalone HTML)
+_proto_path = Path(__file__).resolve().parents[1] / "assets" / "settle_smart_prototype.html"
+if _proto_path.exists():
+    components.html(_proto_path.read_text(encoding="utf-8"), height=900, scrolling=True)
+else:
+    st.warning("Prototype file not found: assets/settle_smart_prototype.html")
+
 components.html("""
 <script>
 (function(){
@@ -127,52 +175,6 @@ components.html("""
 })();
 </script>
 """, height=0)
-st.markdown('''
-<style>
-/* Global dropdown option styling (BaseWeb portal) */
-div[data-baseweb="popover"], div[data-baseweb="popover"] > div,
-div[data-baseweb="popover"] [role="listbox"],
-div[data-baseweb="menu"], div[data-baseweb="menu"] ul, ul[role="listbox"] {
-  border:1px solid #1CC29F !important;
-  border-radius:8px !important;
-}
-div[data-baseweb="popover"] * { border-color:#1CC29F !important; }
-div[data-baseweb="popover"] li,
-div[data-baseweb="popover"] li *,
-div[data-baseweb="menu"] li,
-div[data-baseweb="menu"] li *,
-ul[role="listbox"] li,
-ul[role="listbox"] li *,
-li[role="option"],
-li[role="option"] *,
-div[role="option"],
-div[role="option"] * {
-  color:#1CC29F !important;
-  -webkit-text-fill-color:#1CC29F !important;
-}
-div[data-baseweb="popover"] li:hover,
-div[data-baseweb="popover"] li:hover *,
-div[data-baseweb="menu"] li:hover,
-div[data-baseweb="menu"] li:hover *,
-ul[role="listbox"] li:hover,
-ul[role="listbox"] li:hover *,
-li[role="option"]:hover,
-li[role="option"]:hover *,
-li[role="option"][aria-selected="true"],
-li[role="option"][aria-selected="true"] * {
-  background-color:#E8F8F2 !important;
-  color:#1CC29F !important;
-  -webkit-text-fill-color:#1CC29F !important;
-}
-</style>
-''', unsafe_allow_html=True)
-
-# Interactive prototype (standalone HTML)
-_proto_path = Path(__file__).resolve().parents[1] / "assets" / "settle_smart_prototype.html"
-if _proto_path.exists():
-    components.html(_proto_path.read_text(encoding="utf-8"), height=900, scrolling=True)
-else:
-    st.warning("Prototype file not found: assets/settle_smart_prototype.html")
 
 st.markdown("---")
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:0.25rem;">Live AI analysis (Gemini) - optional</h2>', unsafe_allow_html=True)
