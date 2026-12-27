@@ -1155,6 +1155,7 @@ Participant 4: 1250</textarea>
           <button class="btn ghost" onclick="downloadHTMLReport()">Download HTML report</button>
           <button class="btn ghost" onclick="downloadCaseJSON()">Download case JSON</button>
           <button class="btn ghost" onclick="exportDashboardCSV()">Export dashboard CSV</button>
+          <button class="btn ghost" onclick="exportDashboardXLSX()">Export dashboard XLSX</button>
           <div id="statusMsg" class="small" style="margin-top:8px;"></div>
           <h3 style="margin-top:12px;color:#1CC29F;">Audit trail</h3>
           <ul id="audit" style="color:#1CC29F;"></ul>
@@ -2253,6 +2254,9 @@ Participant 4: 1250</textarea>
     const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], {type:'text/csv'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='settlesmart_dashboard.csv'; a.click();
+  }
+  function exportDashboardXLSX(){
+    return downloadDashboardXLSX();
   }
   function downloadHTMLReport(){
     if(!state.current){ alert('No case selected.'); return; }
