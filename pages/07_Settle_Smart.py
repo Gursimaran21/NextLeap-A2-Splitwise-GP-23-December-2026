@@ -68,6 +68,13 @@ components.html("""
           const box = who.closest('[data-baseweb="input"]') || who.parentElement;
           if (box) { box.style.setProperty('border','1px solid #1CC29F','important'); box.style.setProperty('border-radius','8px','important'); }
         }
+        ['Individual shares (one per line)','Messy notes / what happened (role labels only)'].forEach(label=>{
+          const ta = doc.querySelector(`textarea[aria-label="${label}"]`);
+          if(!ta) return;
+          const box = ta.closest('[data-baseweb="textarea"]') || ta.closest('[data-baseweb="base-input"]') || ta.parentElement;
+          if(box){ box.style.setProperty('border','1px solid #1CC29F','important'); box.style.setProperty('border-width','1px','important'); box.style.setProperty('border-radius','8px','important'); box.style.setProperty('box-shadow','none','important'); }
+          ta.style.setProperty('border','none','important'); ta.style.setProperty('box-shadow','none','important');
+        });
       }
       function markHover(e){
         const opt = e.target && e.target.closest ? e.target.closest('li[role="option"], div[role="option"]') : null;
@@ -260,19 +267,18 @@ else:
       font-weight:600 !important;
     }
     div[data-testid="stForm"] [data-baseweb="input"] > div,
-    div[data-testid="stForm"] textarea,
-    div[data-testid="stForm"] [data-baseweb="textarea"] > div,
-    div[data-testid="stForm"] [data-baseweb="textarea"] textarea{
+    div[data-testid="stForm"] [data-baseweb="textarea"] > div{
       background:#FFFFFF !important;
       border:1px solid #1CC29F !important;
       border-width:1px !important;
       border-radius:8px !important;
       box-shadow:none !important;
     }
-    div[data-testid="stForm"] textarea[aria-label="Individual shares (one per line)"],
-    div[data-testid="stForm"] textarea[aria-label="Messy notes / what happened (role labels only)"]{
-      border:1px solid #1CC29F !important;
-      border-width:1px !important;
+    div[data-testid="stForm"] [data-baseweb="textarea"] textarea,
+    div[data-testid="stForm"] textarea{
+      border:none !important;
+      box-shadow:none !important;
+      background:transparent !important;
     }
     /* Select dropdowns (match Priority queue style) */
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
