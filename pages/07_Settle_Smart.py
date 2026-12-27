@@ -167,16 +167,24 @@ else:
       border-radius:12px !important;
     }
     /* Select dropdowns (match Priority queue style) */
-    div[data-testid="stForm"] [data-baseweb="select"] > div{
+    div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+    div[data-testid="stSelectbox"] div[role="combobox"],
+    div[data-testid="stSelectbox"] > div > div{
       background:#FFFFFF !important;
       border:1px solid #1CC29F !important;
       border-radius:8px !important;
-    }
-    div[data-testid="stForm"] [data-baseweb="select"] *{
       color:#1CC29F !important;
     }
-    div[data-testid="stForm"] [data-baseweb="select"] svg{
+    div[data-testid="stSelectbox"] [data-baseweb="select"] span,
+    div[data-testid="stSelectbox"] [data-baseweb="select"] div,
+    div[data-testid="stSelectbox"] [data-baseweb="select"] input,
+    div[data-testid="stSelectbox"] *{
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+    }
+    div[data-testid="stSelectbox"] svg{
       fill:#1CC29F !important;
+      color:#1CC29F !important;
     }
     div[data-testid="stForm"] button[kind="primaryFormSubmit"],
     div[data-testid="stForm"] button[data-testid="stBaseButton-primaryFormSubmit"]{
