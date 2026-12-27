@@ -35,10 +35,18 @@ components.html("""
 (function(){
   const doc = window.parent && window.parent.document ? window.parent.document : document;
   const id = 'settlesmart-dropdown-style';
-  if (doc.getElementById(id)) return;
+  const existing = doc.getElementById(id);
+  if (existing) existing.remove();
   const style = doc.createElement('style');
   style.id = id;
   style.textContent = `
+    div[data-baseweb="popover"] [role="listbox"],
+    div[data-baseweb="menu"] ul,
+    ul[role="listbox"] {
+      border:1px solid #1CC29F !important;
+      border-radius:8px !important;
+      background:#FFFFFF !important;
+    }
     div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * ,
     div[data-baseweb="menu"] li, div[data-baseweb="menu"] li * ,
     ul[role="listbox"] li, ul[role="listbox"] li * ,
@@ -46,12 +54,14 @@ components.html("""
     div[role="option"], div[role="option"] * {
       color:#1CC29F !important;
       -webkit-text-fill-color:#1CC29F !important;
+      background-color:#FFFFFF !important;
     }
     li[role="option"]:hover, li[role="option"]:hover *,
     li[role="option"][aria-selected="true"], li[role="option"][aria-selected="true"] *,
     div[role="option"]:hover, div[role="option"]:hover * {
       background-color:#E8F8F2 !important;
       color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
     }
   `;
   doc.head.appendChild(style);
