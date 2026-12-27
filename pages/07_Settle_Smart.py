@@ -68,7 +68,7 @@ components.html("""
         const opt = e.target && e.target.closest ? e.target.closest('li[role="option"], div[role="option"]') : null;
         if(!opt) return;
         doc.querySelectorAll('li[role="option"], div[role="option"]').forEach(o=>{
-          const on = (o===opt) || o.getAttribute('aria-selected')==='true';
+          const on = (o===opt);
           o.style.setProperty('background-color', on ? '#E8F8F2' : '#FFFFFF', 'important');
           o.style.setProperty('color','#1CC29F','important');
           o.querySelectorAll('*').forEach(c=>{ c.style.setProperty('color','#1CC29F','important'); c.style.setProperty('-webkit-text-fill-color','#1CC29F','important'); c.style.setProperty('background-color', on ? '#E8F8F2' : 'transparent','important'); });
