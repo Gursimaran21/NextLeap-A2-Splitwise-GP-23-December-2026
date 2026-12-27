@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-st.title("9) Success Metrics")
+st.markdown('<h1 style="color:#1CC29F;">Success Metrics</h1>', unsafe_allow_html=True)
 
 st.subheader("Business / product metrics")
 metrics = pd.DataFrame([
