@@ -2210,25 +2210,56 @@ Participant 4: 1250</textarea>
       document.getElementById('statusMsg').textContent='Case saved locally (browser). Saved cases: '+Math.min(list.length,10)+'.';
     }catch(e){ alert('Could not save case in this browser.'); }
   }
-  function reopenSavedCase(){
+  function closeReopenModal(){
+    const m = document.getElementById('reopenModal'); if(m) m.remove();
+  }
+  function reopenSavedCaseByIndex(idx){
     try{
       const list = getSavedCases();
-      const raw = localStorage.getItem('settlesmart_saved_case');
-      let c = null;
-      if(list.length>1){
-        const menu = list.map((x,i)=>`${i+1}. ${(x.inp?.description||'Untitled')} [${x.user_status||x.out?.expense_status||'saved'}]`).join('\n');
-        const pick = prompt('Saved cases (enter number):\n'+menu+'\n\nLeave blank to open most recent.', '1');
-        if(pick===null) return;
-        const n = parseInt(pick,10);
-        c = (n>=1 && n<=list.length) ? list[n-1] : list[0];
-      } else {
-        c = list[0] || (raw ? JSON.parse(raw) : null);
-      }
+      const c = list[idx];
       if(!c){ alert('No saved case found.'); return; }
       state.current = c;
       state.expenses = [c];
       renderAll();
-      document.getElementById('statusMsg').textContent='Saved case reopened.';
+      closeReopenModal();
+      const msg = document.getElementById('statusMsg'); if(msg) msg.textContent='Saved case reopened.';
+      const top = document.getElementById('topMsg'); if(top) top.textContent=' Saved case reopened.';
+    }catch(e){ alert('Could not reopen saved case.'); }
+  }
+  function reopenSavedCase(){
+    try{
+      const list = getSavedCases();
+      const raw = localStorage.getItem('settlesmart_saved_case');
+      if(!list.length && raw){
+        const c = JSON.parse(raw);
+        if(c){ state.current=c; state.expenses=[c]; renderAll(); const msg=document.getElementById('statusMsg'); if(msg) msg.textContent='Saved case reopened.'; return; }
+      }
+      if(!list.length){ alert('No saved case found.'); return; }
+      if(list.length===1){ reopenSavedCaseByIndex(0); return; }
+      closeReopenModal();
+      const modal = document.createElement('div');
+      modal.id = 'reopenModal';
+      modal.style.cssText = 'position:fixed;inset:0;background:rgba(31,41,55,.35);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+      const items = list.map((x,i)=>{
+        const title = (x.inp?.description||'Untitled').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const meta = `${x.user_status||x.out?.expense_status||'saved'} • ${x.inp?.date_added||''} • ${x.saved_at ? new Date(x.saved_at).toLocaleString() : 'saved locally'}`;
+        return `<button onclick="reopenSavedCaseByIndex(${i})" style="display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid #BFE8DB;background:#FBFFFD;border-radius:10px;cursor:pointer;">
+          <div style="font-weight:700;color:#1CC29F;">${i+1}. ${title}</div>
+          <div style="font-size:12px;color:#5f6b7a;margin-top:4px;">${meta.replace(/</g,'&lt;')}</div>
+        </button>`;
+      }).join('');
+      modal.innerHTML = `<div style="background:#fff;border:2px solid #BFE8DB;border-radius:14px;max-width:680px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;">
+          <div>
+            <div style="font-weight:800;color:#1CC29F;font-size:18px;">Reopen saved case</div>
+            <div style="font-size:12px;color:#5f6b7a;margin-top:4px;">Select a locally saved case to continue. (localStorage only)</div>
+          </div>
+          <button onclick="closeReopenModal()" style="border:1px solid #BFE8DB;background:#fff;color:#1CC29F;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700;">Close</button>
+        </div>
+        <div style="max-height:360px;overflow:auto;">${items}</div>
+      </div>`;
+      modal.addEventListener('click', (e)=>{ if(e.target===modal) closeReopenModal(); });
+      document.body.appendChild(modal);
     }catch(e){ alert('Could not reopen saved case.'); }
   }
     function recordMySharePayment(){
