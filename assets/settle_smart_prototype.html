@@ -1523,7 +1523,7 @@ Participant 4: 1250</textarea>
       }
     }
     // Scenario-specific demo mapping (explicit requested behavior)
-    if((rec.preset_id==='S1' || rec.preset_id==='S4' || /trip cab \(exclusion issue\)/i.test(rec.inp?.description||'') || /messy note case|messy note\/incomplete/i.test(rec.inp?.description||''))){
+    if((rec.preset_id==='S1' || rec.preset_id==='S4' || rec.preset_id==='S5' || /trip cab \(exclusion issue\)/i.test(rec.inp?.description||'') || /messy note case|messy note\/incomplete/i.test(rec.inp?.description||'') || /disputed split/i.test(rec.inp?.description||''))){
       if(st==='Settled'){
         rec.out.expense_status='settled'; rec.out.settlement_readiness='ready'; rec.out.payment_status='settled';
         rec.out.outstanding_amount=0; rec.out.settled_amount=rec.out.total_expense;
