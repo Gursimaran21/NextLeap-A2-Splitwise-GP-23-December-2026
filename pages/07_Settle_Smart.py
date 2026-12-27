@@ -63,6 +63,13 @@ components.html("""
           el.style.setProperty('border-radius','8px','important');
           el.style.setProperty('background','#FFFFFF','important');
         });
+        // remove default highlight on open; hover handler will apply #E8F8F2
+        doc.querySelectorAll('li[role="option"], div[role="option"]').forEach(o=>{
+          if(!o.matches(':hover')){
+            o.style.setProperty('background-color','#FFFFFF','important');
+            o.style.setProperty('color','#1CC29F','important');
+          }
+        });
         ['Who paid initially','Expense description','Participants (role labels)','Total amount (Rs.)'].forEach(label=>{
           const inp = doc.querySelector(`input[aria-label="${label}"]`);
           if (inp) {
