@@ -661,7 +661,8 @@
           <div class="custom-select" id="scenarioPresetWrap" style="max-width:360px;min-width:280px;">
             <input type="hidden" id="scenarioPreset" value="">
             <button type="button" class="custom-select-btn" id="scenarioPresetBtn" onclick="toggleScenarioPresetMenu()">Load scenario preset (simulated demo) <span style="float:right;color:#1CC29F;">&#9662;</span></button>
-            <div class="custom-select-menu" id="scenarioPresetMenu">
+            <div class="custom-select-menu" id="scenarioPresetMenu" style="overflow:hidden;">
+              <div style="max-height:260px;overflow-y:auto;overflow-x:hidden;border-radius:8px;">
               <div class="custom-select-option selected" data-value="" onclick="pickScenarioPreset('','Load scenario preset (simulated demo)')">Load scenario preset (simulated demo)</div>
               <div class="custom-select-option" data-value="s1" onclick="pickScenarioPreset('s1','S1 Trip exclusion issue')">S1 Trip exclusion issue</div>
               <div class="custom-select-option" data-value="s2" onclick="pickScenarioPreset('s2','S2 Outside UPI not recorded')">S2 Outside UPI not recorded</div>
@@ -673,6 +674,7 @@
               <div class="custom-select-option" data-value="s8" onclick="pickScenarioPreset('s8','S8 Edited bill after attempt (input-state)')">S8 Edited bill after attempt (input-state)</div>
               <div class="custom-select-option" data-value="s9" onclick="pickScenarioPreset('s9','S9 Receipt missing / amount unclear (input-state)')">S9 Receipt missing / amount unclear (input-state)</div>
               <div class="custom-select-option" data-value="s10" onclick="pickScenarioPreset('s10','S10 Paid in chat, not marked settled')">S10 Paid in chat, not marked settled</div>
+              </div>
             </div>
           </div>
           <button class="btn ghost" onclick="loadScenarioPreset()">Load selected scenario</button>
