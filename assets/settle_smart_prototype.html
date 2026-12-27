@@ -2201,6 +2201,13 @@ Participant 4: 1250</textarea>
     const ms=document.getElementById('manageStatus'); if(ms) ms.value='Not reviewed';
     const msBtn=document.getElementById('manageStatusBtn'); if(msBtn) msBtn.innerHTML = 'Not reviewed <span style="float:right;color:#1CC29F;">&#9662;</span>';
     document.querySelectorAll('#manageStatusMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value==='Not reviewed'));
+    const sp=document.getElementById('scenarioPreset'); if(sp) sp.value='';
+    const spBtn=document.getElementById('scenarioPresetBtn'); if(spBtn) spBtn.innerHTML = 'Load scenario preset (simulated demo) <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#scenarioPresetMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===''));
+    const spm=document.getElementById('scenarioPresetMenu'); if(spm) spm.classList.remove('open');
+    const smeta=document.getElementById('scenarioMeta'); if(smeta) smeta.style.display='none';
+    const smt=document.getElementById('scenarioMetaTitle'); if(smt) smt.textContent='';
+    const smb=document.getElementById('scenarioMetaBody'); if(smb) smb.textContent='';
     renderAll();
     document.getElementById('topMsg').textContent=' Demo data reset.';
     document.getElementById('analysisBanner').innerHTML='No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.';
