@@ -40,8 +40,9 @@ components.html("""
   const style = doc.createElement('style');
   style.id = id;
   style.textContent = `
-    div[data-baseweb="popover"] [role="listbox"],
+    div[data-baseweb="popover"],
     div[data-baseweb="popover"] > div,
+    div[data-baseweb="popover"] [role="listbox"],
     div[data-baseweb="popover"] [data-baseweb="menu"],
     div[data-baseweb="menu"],
     div[data-baseweb="menu"] > ul,
@@ -50,6 +51,9 @@ components.html("""
       border:1px solid #1CC29F !important;
       border-radius:8px !important;
       background:#FFFFFF !important;
+    }
+    div[data-baseweb="popover"] * {
+      border-color:#1CC29F !important;
     }
     div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * ,
     div[data-baseweb="menu"] li, div[data-baseweb="menu"] li * ,
@@ -75,6 +79,13 @@ components.html("""
 st.markdown('''
 <style>
 /* Global dropdown option styling (BaseWeb portal) */
+div[data-baseweb="popover"], div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] [role="listbox"],
+div[data-baseweb="menu"], div[data-baseweb="menu"] ul, ul[role="listbox"] {
+  border:1px solid #1CC29F !important;
+  border-radius:8px !important;
+}
+div[data-baseweb="popover"] * { border-color:#1CC29F !important; }
 div[data-baseweb="popover"] li,
 div[data-baseweb="popover"] li *,
 div[data-baseweb="menu"] li,
