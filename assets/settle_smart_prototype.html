@@ -1230,6 +1230,8 @@ Participant 4: 1250</textarea>
     const btn=document.getElementById('manageSelectBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
     document.querySelectorAll('#manageSelectMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
     const m=document.getElementById('manageSelectMenu'); if(m) m.classList.remove('open');
+    const idx = Number(value);
+    if(!isNaN(idx) && state.expenses[idx]) pickManageStatus(state.expenses[idx].user_status || 'Not reviewed');
   }
   function toggleDetailSelectMenu(){ toggleMenuById('detailSelectMenu'); }
   function pickDetailSelect(value,label){
@@ -1295,7 +1297,7 @@ Participant 4: 1250</textarea>
     if(st==='Settled'){ state.expenses[idx].out.expense_status='settled'; state.expenses[idx].out.settlement_readiness='ready'; state.expenses[idx].out.outstanding_amount=0; state.expenses[idx].out.settled_amount=state.expenses[idx].out.total_expense; }
     state.expenses[idx].audit.push(`${todayISO()} - Status set to ${st}`);
     if(state.current===state.expenses[idx]) renderAll(); else renderAll();
-    document.getElementById('statusMsg').textContent='Status updated.';
+    document.getElementById('statusMsg').textContent='Status updated to: ' + st + '.';
   }
 
   function openSelected(){
@@ -1645,6 +1647,15 @@ Participant 4: 1250</textarea>
     if(sel){ sel.value = selectedCase.value; }
     if(selMenu){ selMenu.innerHTML = caseOptions.map(o=>`<div class="custom-select-option ${o.selected?'selected':''}" data-value="${o.value}" onclick="pickManageSelect('${o.value}', '${o.label.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${o.label}</div>`).join(''); }
     if(selBtn){ selBtn.innerHTML = selectedCase.label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>'; }
+    const selIdx = Number(selectedCase.value);
+    if(!isNaN(selIdx) && state.expenses[selIdx]){
+      const us = state.expenses[selIdx].user_status || 'Not reviewed';
+      const ms = document.getElementById('manageStatus');
+      const msBtn = document.getElementById('manageStatusBtn');
+      if(ms) ms.value = us;
+      if(msBtn) msBtn.innerHTML = us + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
+      document.querySelectorAll('#manageStatusMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===us));
+    }
 
     const dsel = document.getElementById('detailSelect');
     const dselMenu = document.getElementById('detailSelectMenu');
@@ -1669,7 +1680,7 @@ Participant 4: 1250</textarea>
       return (a.inp.days_left_to_day7||0)-(b.inp.days_left_to_day7||0);
     });
     const tb = document.getElementById('expenseTable');
-    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); const b=topBlocker(e); const due=e.inp.days_left_to_day7<0?`<span class='pill bad'>Overdue ${Math.abs(e.inp.days_left_to_day7)}d</span>`:(e.inp.days_left_to_day7<=2?`<span class='pill warn'>D-${e.inp.days_left_to_day7}</span>`:(e.user_status==='Settled'||e.out.expense_status==='settled'?`<span class='pill good'>Settled</span>`:`<span class='pill good'>D-${e.inp.days_left_to_day7}</span>`)); return `<tr style="color:#1CC29F;"><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.outstanding_amount)}</td><td><span class="pill ${e.out.settlement_readiness==='ready'?'good':'warn'}">${e.out.expense_status}</span></td><td><strong>${b.type}</strong><div class="small" style="color:#1CC29F;">${b.action}</div></td><td>${due}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="7" class="small" style="color:#1CC29F;">No expenses for this filter. Try "Run demo case".</td></tr>';
+    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); const b=topBlocker(e); const due=e.inp.days_left_to_day7<0?`<span class='pill bad'>Overdue ${Math.abs(e.inp.days_left_to_day7)}d</span>`:(e.inp.days_left_to_day7<=2?`<span class='pill warn'>D-${e.inp.days_left_to_day7}</span>`:(e.user_status==='Settled'||e.out.expense_status==='settled'?`<span class='pill good'>Settled</span>`:`<span class='pill good'>D-${e.inp.days_left_to_day7}</span>`)); return `<tr style="color:#1CC29F;"><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.outstanding_amount)}</td><td><span class="pill ${e.out.settlement_readiness==='ready'?'good':'warn'}">${e.out.expense_status}</span><div class="small" style="color:#1CC29F;margin-top:4px;">User: ${e.user_status||'Not reviewed'}</div></td><td><strong>${b.type}</strong><div class="small" style="color:#1CC29F;">${b.action}</div></td><td>${due}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="7" class="small" style="color:#1CC29F;">No expenses for this filter. Try "Run demo case".</td></tr>';
 
     // analysis/summary
     const cur = state.current;
