@@ -262,43 +262,92 @@ CACHED_SAMPLE = {
 }
 
 def _render_plan(plan: dict, title: str = "Settlement plan"):
-    st.markdown(f"#### {title}")
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Status", str(plan.get("expense_status", "-")).replace("_", " "))
-    m2.metric("Readiness", str(plan.get("settlement_readiness", "-")).replace("_", " "))
-    m3.metric("Outstanding (Rs.)", f"{plan.get('outstanding_amount', 0):,.0f}")
+    def _esc(v): return html.escape(str(v))
+    def _pill(text, tone="warn"):
+        colors = {
+            "warn": ("#FFF7E6", "#F2DEA8", "#8A5A00"),
+            "ok": ("#E8F8F2", "#BFE8DB", "#167A63"),
+            "bad": ("#FDECEC", "#EFCACA", "#A33A3A"),
+            "neutral": ("#F6FAF9", "#DCEFEB", "#2F5E57"),
+        }
+        bg, bd, fg = colors.get(tone, colors["neutral"])
+        return f"<span style='display:inline-block;padding:6px 12px;border-radius:999px;background:{bg};border:1px solid {bd};color:{fg};font-weight:700;font-size:12px;'>{_esc(text)}</span>"
+
+    status = str(plan.get("expense_status", "-")).replace("_", " ")
+    readiness = str(plan.get("settlement_readiness", "-")).replace("_", " ")
+    outstanding = plan.get("outstanding_amount", 0)
     conf = plan.get("confidence_0_1", None)
-    m4.metric("Confidence", f"{conf:.2f}" if isinstance(conf, (int,float)) else "-")
+    conf_txt = f"{conf:.2f}" if isinstance(conf, (int, float)) else "-"
+    status_tone = "ok" if "settled" in status.lower() and "not" not in status.lower() and "partially" not in status.lower() else ("warn" if "review" in status.lower() or "partial" in status.lower() else "neutral")
+    readiness_tone = "ok" if readiness.lower() == "ready" else ("warn" if "review" in readiness.lower() or "not ready" in readiness.lower() else "neutral")
 
-    summary = html.escape(str(plan.get('summary','')))
-    safety = html.escape(str(plan.get('safety_note','')))
-    st.markdown(
-        f"""<div style="background:#F7FCFA;border:1px solid #DCEFEB;border-radius:12px;padding:12px 14px;margin:6px 0 10px 0;">
-        <div style="color:#205B53;font-weight:700;margin-bottom:4px;">Summary</div>
-        <div style="color:#476A67;font-size:13px;line-height:1.7;">{summary}</div>
-        <div style="color:#6B7C89;font-size:12px;margin-top:8px;">{safety}</div>
-        </div>""",
-        unsafe_allow_html=True,
-    )
+    summary = _esc(plan.get("summary", ""))
+    safety = _esc(plan.get("safety_note", ""))
 
-    c1, c2 = st.columns(2)
-    with c1:
-        st.markdown("**Discrepancies**")
-        items = plan.get("discrepancies", []) or ["No discrepancies listed."]
-        for x in items: st.markdown(f"- {x}")
-        st.markdown("**Missing information**")
-        items = plan.get("missing_information", []) or ["No missing information listed."]
-        for x in items: st.markdown(f"- {x}")
-    with c2:
-        st.markdown("**Recommended next actions (user-only)**")
-        items = plan.get("recommendations", []) or ["No recommendations listed."]
-        for x in items: st.markdown(f"- {x}")
-        st.markdown("**Clarifying questions**")
-        items = plan.get("clarifying_questions", []) or ["No clarifying questions listed."]
-        for x in items: st.markdown(f"- {x}")
+    st.markdown(f"""
+    <div style="background:linear-gradient(135deg,#F7FCFA 0%,#FFFFFF 100%);border:1px solid #D7EFE7;border-radius:18px;padding:18px 18px 14px 18px;margin:8px 0 14px 0;box-shadow:0 2px 10px rgba(18,122,99,0.04);">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <div style="color:#1CC29F;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;">Gemini structured output</div>
+          <div style="color:#1F5C56;font-size:24px;font-weight:800;line-height:1.2;">{_esc(title)}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">{_pill(status, status_tone)}{_pill(readiness, readiness_tone)}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;">
+        <div style="background:#FFFFFF;border:1px solid #DCEFEB;border-radius:14px;padding:14px;">
+          <div style="color:#6B7C89;font-size:12px;font-weight:700;margin-bottom:6px;">Status</div>
+          <div style="color:#1F5C56;font-size:22px;font-weight:800;line-height:1.2;">{_esc(status.title())}</div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #DCEFEB;border-radius:14px;padding:14px;">
+          <div style="color:#6B7C89;font-size:12px;font-weight:700;margin-bottom:6px;">Readiness</div>
+          <div style="color:#1F5C56;font-size:22px;font-weight:800;line-height:1.2;">{_esc(readiness.title())}</div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #DCEFEB;border-radius:14px;padding:14px;">
+          <div style="color:#6B7C89;font-size:12px;font-weight:700;margin-bottom:6px;">Outstanding (Rs.)</div>
+          <div style="color:#1F5C56;font-size:22px;font-weight:800;line-height:1.2;">{outstanding:,.0f}</div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #DCEFEB;border-radius:14px;padding:14px;">
+          <div style="color:#6B7C89;font-size:12px;font-weight:700;margin-bottom:6px;">Confidence</div>
+          <div style="color:#1F5C56;font-size:22px;font-weight:800;line-height:1.2;">{_esc(conf_txt)}</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;background:#F7FCFA;border:1px solid #DCEFEB;border-radius:14px;padding:14px 16px;">
+        <div style="color:#205B53;font-weight:800;margin-bottom:6px;">Summary</div>
+        <div style="color:#476A67;font-size:13px;line-height:1.75;">{summary}</div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #D7E8E3;color:#6B7C89;font-size:12px;line-height:1.7;">{safety}</div>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    with st.expander("View raw JSON"):
-        st.json(plan)
+    def _list_card(title, items, tone="neutral"):
+        palette = {
+            "warn": ("#FFF9F2", "#F2E2C8", "#8A5A00"),
+            "ok": ("#F4FBF8", "#D7EFE7", "#1B8F73"),
+            "info": ("#F7FAFC", "#DCEFEB", "#205B53"),
+            "neutral": ("#FBFFFD", "#DCEFEB", "#205B53"),
+        }
+        bg, bd, fg = palette.get(tone, palette["neutral"])
+        safe_items = items or ["None."]
+        lis = "".join([f"<li style='margin:0 0 8px 0;color:#4F6B68;line-height:1.7;'>{_esc(x)}</li>" for x in safe_items])
+        return f"""<div style="background:{bg};border:1px solid {bd};border-radius:14px;padding:14px 16px;height:100%;">
+          <div style="color:{fg};font-weight:800;margin-bottom:10px;font-size:14px;">{_esc(title)}</div>
+          <ul style="margin:0;padding-left:18px;">{lis}</ul>
+        </div>"""
+
+    disc = plan.get("discrepancies", []) or ["No discrepancies listed."]
+    miss = plan.get("missing_information", []) or ["No missing information listed."]
+    recs = plan.get("recommendations", []) or ["No recommendations listed."]
+    qs = plan.get("clarifying_questions", []) or ["No clarifying questions listed."]
+
+    st.markdown(f"""
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px 0;">
+      {_list_card("Discrepancies", disc, "warn")}
+      {_list_card("Missing information", miss, "neutral")}
+      {_list_card("Recommended next actions (user-only)", recs, "ok")}
+      {_list_card("Clarifying questions", qs, "info")}
+    </div>
+    """, unsafe_allow_html=True)
+
 
 if not has_api_key():
     st.warning("Demo mode: `GEMINI_API_KEY` is not configured. Live Gemini calls are disabled. Showing a cached sample plan for the mentor test task.")
@@ -611,8 +660,43 @@ else:
                 plan = model_out.model_dump()
                 st.success("Live plan generated.")
                 _render_plan(plan, title="Live settlement plan")
-                with st.expander("Raw model JSON"):
+                st.markdown("""
+                <style>
+                div[data-testid="stExpander"] details {
+                  background:#FBFFFD !important;
+                  border:1px solid #D7EFE7 !important;
+                  border-radius:14px !important;
+                  overflow:hidden;
+                }
+                div[data-testid="stExpander"] details summary {
+                  padding: 12px 14px !important;
+                  color:#1F5C56 !important;
+                  font-weight:700 !important;
+                }
+                div[data-testid="stExpander"] details summary:hover {
+                  background:#F4FBF8 !important;
+                }
+                div[data-testid="stExpander"] details[open] summary {
+                  border-bottom:1px solid #E6F2EE !important;
+                  background:#F7FCFA !important;
+                }
+                div[data-testid="stExpander"] [data-testid="stCode"]{
+                  border-radius:10px !important;
+                }
+                </style>
+                <div style="background:#FBFFFD;border:1px solid #D7EFE7;border-radius:16px;padding:16px 16px 10px 16px;margin:8px 0 10px 0;">
+                  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px;">
+                    <div>
+                      <div style="color:#1CC29F;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;">Developer / audit view</div>
+                      <div style="color:#1F5C56;font-size:20px;font-weight:800;line-height:1.2;">Raw model JSON</div>
+                      <div style="color:#6B7C89;font-size:12px;line-height:1.7;margin-top:6px;">Unedited structured output returned by Gemini (for review/debugging).</div>
+                    </div>
+                    <div style="background:#E8F8F2;border:1px solid #BFE8DB;color:#167A63;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;">JSON</div>
+                  </div>
+                """, unsafe_allow_html=True)
+                with st.expander("Show raw JSON", expanded=False):
                     st.code(raw, language="json")
+                st.markdown("""</div>""", unsafe_allow_html=True)
             except Exception as e:
                 st.error(f"Could not generate live plan: {e}")
                 st.info("Showing cached sample plan instead.")
