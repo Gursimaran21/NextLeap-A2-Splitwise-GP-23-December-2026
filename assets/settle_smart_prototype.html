@@ -1294,7 +1294,15 @@ Participant 4: 1250</textarea>
     if(isNaN(idx) || !state.expenses[idx]) return;
     const st = document.getElementById('manageStatus').value;
     state.expenses[idx].user_status = st;
-    if(st==='Settled'){ state.expenses[idx].out.expense_status='settled'; state.expenses[idx].out.settlement_readiness='ready'; state.expenses[idx].out.outstanding_amount=0; state.expenses[idx].out.settled_amount=state.expenses[idx].out.total_expense; }
+    if(st==='Settled'){
+      state.expenses[idx].out.expense_status='settled';
+      state.expenses[idx].out.settlement_readiness='ready';
+      state.expenses[idx].out.outstanding_amount=0;
+      state.expenses[idx].out.settled_amount=state.expenses[idx].out.total_expense;
+      state.expenses[idx].out.missing_information=['None identified from provided input.'];
+      state.expenses[idx].out.discrepancies=['No major discrepancy detected from the provided fields.'];
+      state.expenses[idx].out.payment_status='settled';
+    }
     state.expenses[idx].audit.push(`${todayISO()} - Status set to ${st}`);
     if(state.current===state.expenses[idx]) renderAll(); else renderAll();
     document.getElementById('statusMsg').textContent='Status updated to: ' + st + '.';
@@ -1547,11 +1555,13 @@ Participant 4: 1250</textarea>
   function topBlocker(cur){
     if(!cur) return {type:'none', text:'No blocker detected.', action:'Mark as settled only if confirmed.'};
     const out=cur.out, inp=cur.inp;
+    const isSettled = (cur.user_status==='Settled' || out.expense_status==='settled') && Number(out.outstanding_amount||0)===0;
+    if(isSettled) return {type:'none', text:'No blocker detected.', action:'Marked as settled by you (self-confirmed).'};
     const math = (out.discrepancies||[]).find(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
     if(math) return {type:'Math mismatch', text:math, action:'Apply/fix the split so shares match the total, then re-analyze.'};
-    const conf = (out.missing_information||[]).find(m=>/confirm/i.test(m)) || ((inp.external_payment==='Yes' && out.missing_information.length) ? out.missing_information[0] : null);
+    const conf = (out.missing_information||[]).find(m=>/confirm/i.test(m)) || ((inp.external_payment==='Yes' && (out.missing_information||[]).length) ? out.missing_information[0] : null);
     if(conf) return {type:'Missing confirmation', text:conf, action:'Confirm the external payment yourself and record it (no one is contacted).'};
-    const miss = (out.missing_information||[])[0];
+    const miss = (out.missing_information||[]).find(m=>m && m!=='None identified from provided input.');
     if(miss) return {type:'Missing record/info', text:miss, action:'Record the missing info or your own share/payment, then re-check.'};
     if(Number(out.outstanding_amount)>0) return {type:'Outstanding amount', text:`Outstanding amount is ${money(out.outstanding_amount)}.`, action:'Record/confirm remaining payments until outstanding is zero.'};
     return {type:'none', text:'No blocker detected.', action:'Mark as settled only after you confirm every share is paid/recorded.'};
@@ -1933,7 +1943,7 @@ Participant 4: 1250</textarea>
   }
   function autoSaveCaseSilently(){ try{ if(!state.current) return; const list=getSavedCases(); const id=state.current.id||('case_'+Date.now()); state.current.id=id; state.current.saved_at=new Date().toISOString(); const idx=list.findIndex(x=>x.id===id); if(idx>=0) list[idx]=state.current; else list.unshift(state.current); setSavedCases(list); localStorage.setItem('settlesmart_saved_case', JSON.stringify(state.current)); }catch(e){} }
     function markReviewed(){ if(!state.current) return; state.current.user_status='Reviewed'; state.current.audit.push(`${todayISO()} - Marked reviewed`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as reviewed (local, auto-saved).'; }
-    function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.audit.push(`${todayISO()} - Marked settled (self-confirmed)`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). Local case auto-saved. No one contacted; no money moved.'; }
+    function markSettled(){ if(!state.current) return; if(document.getElementById('settleBtn').disabled) return; state.current.user_status='Settled'; state.current.out.expense_status='settled'; state.current.out.settlement_readiness='ready'; state.current.out.outstanding_amount=0; state.current.out.settled_amount=state.current.out.total_expense; state.current.out.missing_information=['None identified from provided input.']; state.current.out.discrepancies=['No major discrepancy detected from the provided fields.']; state.current.out.payment_status='settled'; state.current.audit.push(`${todayISO()} - Marked settled (self-confirmed)`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as settled (self-confirmed). Local case auto-saved. No one contacted; no money moved.'; }
 
     function markClarified(){ if(!state.current) return; state.current.user_status='Clarified'; state.current.audit.push(`${todayISO()} - Marked clarified (self-only)`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as clarified (local, auto-saved).'; }
     function markRecordUpdated(){ if(!state.current) return; state.current.user_status='Record updated'; state.current.audit.push(`${todayISO()} - Marked record updated (self-only)`); autoSaveCaseSilently(); renderAll(); document.getElementById('statusMsg').textContent='Marked as record updated (local, auto-saved).'; }
