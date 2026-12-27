@@ -426,16 +426,16 @@ else:
             .st-key-total_amount_input button:active,
             .st-key-total_amount_input [data-testid="stNumberInputStepDown"]:hover,
             .st-key-total_amount_input [data-testid="stNumberInputStepUp"]:hover {
-              color:#1CC29F !important;
-              background-color:#E8F8F2 !important;
+              color:#FFFFFF !important;
+              background-color:#1CC29F !important;
               border-color:#1CC29F !important;
             }
             .st-key-total_amount_input button:hover svg,
             .st-key-total_amount_input button:active svg,
             .st-key-total_amount_input [data-testid="stNumberInputStepDown"]:hover svg,
             .st-key-total_amount_input [data-testid="stNumberInputStepUp"]:hover svg {
-              color:#1CC29F !important;
-              fill:#1CC29F !important;
+              color:#FFFFFF !important;
+              fill:#FFFFFF !important;
             }
             /* help/question mark icon color match */
             div[data-testid="stForm"] [data-testid="stTooltipIcon"] svg,
