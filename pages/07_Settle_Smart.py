@@ -268,27 +268,35 @@ else:
       color:#1CC29F !important;
       font-weight:600 !important;
     }
-    div[data-testid="stForm"] [data-baseweb="input"] > div,
-    div[data-testid="stForm"] [data-baseweb="textarea"] > div{
+    div[data-testid="stForm"] [data-baseweb="input"] > div {
       background:#FFFFFF !important;
       border:1px solid #1CC29F !important;
-      border-width:1px !important;
       border-radius:8px !important;
       box-shadow:none !important;
     }
-    div[data-testid="stForm"] [data-baseweb="textarea"] textarea,
-    div[data-testid="stForm"] textarea{
+    div[data-testid="stForm"] [data-baseweb="textarea"] > div {
+      background:#FFFFFF !important;
+      border:1px solid #1CC29F !important;
+      border-radius:8px !important;
+      box-shadow:none !important;
+    }
+    div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
       border:none !important;
       box-shadow:none !important;
       background:transparent !important;
     }
     div[data-testid="stForm"] input,
-    div[data-testid="stForm"] textarea,
-    div[data-testid="stForm"] [data-baseweb="input"] input,
-    div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
+    div[data-testid="stForm"] [data-baseweb="input"] input {
       color:#1CC29F !important;
       -webkit-text-fill-color:#1CC29F !important;
       background-color:#FFFFFF !important;
+    }
+    div[data-testid="stForm"] textarea,
+    div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+      background:transparent !important;
+      background-color:transparent !important;
     }
     div[data-testid="stForm"] [data-baseweb="input"] > div,
     div[data-testid="stForm"] [data-baseweb="base-input"],
