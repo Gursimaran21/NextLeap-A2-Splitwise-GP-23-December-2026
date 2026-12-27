@@ -654,7 +654,39 @@
   </div>
 
         <div style="background:#F3FBF8;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin:8px 0 4px;">
-          <div style="font-size:12px;font-weight:700;color:#127a63;margin-bottom:8px;">Quick demo actions</div>
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+            <div style="font-size:12px;font-weight:700;color:#127a63;" id="lblQuickDemo">Quick demo actions</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="small" style="color:#5F7C78;">Language / भाषा</span>
+              <select id="uiLang" onchange="applyUiLang(this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid #1CC29F;color:#1CC29F;background:#fff;font:inherit;font-size:12px;">
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिंदी)</option>
+                <option value="hinglish">Hinglish</option>
+                <option value="mr">Marathi (phase-wise)</option>
+                <option value="bn">Bengali (phase-wise)</option>
+                <option value="ta">Tamil (phase-wise)</option>
+                <option value="te">Telugu (phase-wise)</option>
+                <option value="kn">Kannada (phase-wise)</option>
+                <option value="ml">Malayalam (phase-wise)</option>
+                <option value="gu">Gujarati (phase-wise)</option>
+                <option value="pa">Punjabi (phase-wise)</option>
+                <option value="or">Odia (phase-wise)</option>
+                <option value="as">Assamese (phase-wise)</option>
+                <option value="ur">Urdu (phase-wise)</option>
+                <option value="kok">Konkani (phase-wise)</option>
+                <option value="mni">Manipuri/Meitei (phase-wise)</option>
+                <option value="ne">Nepali (phase-wise)</option>
+                <option value="sa">Sanskrit (phase-wise)</option>
+                <option value="sd">Sindhi (phase-wise)</option>
+                <option value="ks">Kashmiri (phase-wise)</option>
+                <option value="doi">Dogri (phase-wise)</option>
+                <option value="mai">Maithili (phase-wise)</option>
+                <option value="sat">Santali (phase-wise)</option>
+                <option value="brx">Bodo (phase-wise)</option>
+                <option value="other">Other Indian languages (phase-wise)</option>
+              </select>
+            </div>
+          </div>
           <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
           <button class="btn ghost" onclick="loadMentorTask()">Load mentor test task</button>
           <button class="btn ghost" onclick="loadMismatch()">Load math-mismatch sample</button>
@@ -1708,6 +1740,63 @@ Participant 4: 1250</textarea>
     document.getElementById('topMsg').textContent = ' Demo case loaded. Review the dashboard, then open Analysis/Summary tabs.';
   }
   function daysAgoISO(n){ const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
+  const UI_LANG = {
+    en: {
+      quickDemo:'Quick demo actions',
+      runDemo:'▶ Run demo case (10-sec mentor view)',
+      mentor:'Load mentor test task',
+      mismatch:'Load math-mismatch sample',
+      loadScenario:'Load selected scenario',
+      reset:'Reset demo data',
+      reopen:'Reopen saved case',
+      home:'Home Dashboard',
+      add:'Add Expense Information',
+      analysis:'AI Expense Analysis',
+      summary:'Settlement Summary'
+    },
+    hi: {
+      quickDemo:'Quick demo actions / त्वरित डेमो कार्रवाइयाँ',
+      runDemo:'▶ Run demo case / डेमो केस चलाएँ',
+      mentor:'Load mentor test task / मेंटर टेस्ट टास्क लोड करें',
+      mismatch:'Load math-mismatch sample / गणना मेल न खाने वाला सैंपल',
+      loadScenario:'Load selected scenario / चुना गया परिदृश्य लोड करें',
+      reset:'Reset demo data / डेमो डेटा रीसेट करें',
+      reopen:'Reopen saved case / सेव किया केस फिर खोलें',
+      home:'Home Dashboard / होम डैशबोर्ड',
+      add:'Add Expense Information / खर्च जानकारी जोड़ें',
+      analysis:'AI Expense Analysis / AI खर्च विश्लेषण',
+      summary:'Settlement Summary / सेटलमेंट सारांश'
+    },
+    hinglish: {
+      quickDemo:'Quick demo actions / quick demo actions',
+      runDemo:'▶ Run demo case / demo case chalao',
+      mentor:'Load mentor test task / mentor test task load karo',
+      mismatch:'Load math-mismatch sample / math mismatch sample load karo',
+      loadScenario:'Load selected scenario / selected scenario load karo',
+      reset:'Reset demo data / demo data reset karo',
+      reopen:'Reopen saved case / saved case wapas kholo',
+      home:'Home Dashboard / Home Dashboard',
+      add:'Add Expense Information / expense info add karo',
+      analysis:'AI Expense Analysis / AI expense analysis',
+      summary:'Settlement Summary / settlement summary'
+    }
+  };
+  function applyUiLang(lang){
+    const t = UI_LANG[lang] || UI_LANG.en;
+    const setText = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+    setText('lblQuickDemo', t.quickDemo);
+    const byOnclick = (fn, val) => { const b=document.querySelector(`button[onclick="${fn}"]`); if(b) b.textContent=val; };
+    byOnclick('loadDemo()', t.runDemo);
+    byOnclick('loadMentorTask()', t.mentor);
+    byOnclick('loadMismatch()', t.mismatch);
+    byOnclick('loadScenarioPreset()', t.loadScenario);
+    byOnclick('resetAll()', t.reset);
+    byOnclick('reopenSavedCase()', t.reopen);
+    const tab = (id, step, val) => { const b=document.getElementById(id); if(b) b.innerHTML = `<span class="step">${step}</span>${val}`; };
+    tab('tabbtn-dashboard','1',t.home); tab('tabbtn-add','2',t.add); tab('tabbtn-analysis','3',t.analysis); tab('tabbtn-summary','4',t.summary);
+    const topMsg = document.getElementById('topMsg');
+    if(topMsg && !UI_LANG[lang] && lang !== 'en'){ topMsg.textContent = ' Phase-wise language selected (demo currently localizes key UI for English/Hindi/Hinglish).'; }
+  }
   function loadScenarioPreset(){
     const k = document.getElementById('scenarioPreset').value;
     const presets = {

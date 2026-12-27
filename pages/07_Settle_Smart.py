@@ -177,6 +177,21 @@ else:
 st.markdown("---")
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:0.25rem;">Live AI analysis (Gemini) - optional</h2>', unsafe_allow_html=True)
 st.caption("Optional: run a live Gemini-structured settlement plan from your own input. The prototype above remains the main demo.")
+lang = st.selectbox(
+    "Language / भाषा (demo)",
+    ["English", "Hindi (हिंदी)", "Hinglish", "Marathi (phase-wise)", "Bengali (phase-wise)", "Tamil (phase-wise)", "Telugu (phase-wise)", "Kannada (phase-wise)", "Malayalam (phase-wise)", "Gujarati (phase-wise)", "Punjabi (phase-wise)", "Odia (phase-wise)", "Assamese (phase-wise)", "Urdu (phase-wise)", "Konkani (phase-wise)", "Manipuri/Meitei (phase-wise)", "Nepali (phase-wise)", "Sanskrit (phase-wise)", "Sindhi (phase-wise)", "Kashmiri (phase-wise)", "Dogri (phase-wise)", "Maithili (phase-wise)", "Santali (phase-wise)", "Bodo (phase-wise)", "Other Indian languages (phase-wise)"],
+    index=0,
+    help="Demo localization: English/Hindi/Hinglish supported now; other Indian languages listed for phase-wise rollout."
+)
+_LANG = {
+    "English": {"needs_review":"Needs review", "settled":"Settled", "not_ready":"Not ready", "ready":"Ready", "generate":"Generate live plan"},
+    "Hindi (हिंदी)": {"needs_review":"Needs review / समीक्षा ज़रूरी", "settled":"Settled / सेटल्ड", "not_ready":"Not ready / तैयार नहीं", "ready":"Ready / तैयार", "generate":"Generate live plan / लाइव प्लान बनाएं"},
+    "Hinglish": {"needs_review":"Needs review / check karna baaki", "settled":"Settled / settle ho gaya", "not_ready":"Not ready / abhi ready nahi", "ready":"Ready / ready hai", "generate":"Generate live plan / live plan banao"},
+}
+L = _LANG.get(lang, _LANG["English"])
+st.caption(f"Key terms: **{L['needs_review']}** · **{L['settled']}** · **{L['not_ready']}** · **{L['ready']}**")
+if lang not in ["English", "Hindi (हिंदी)", "Hinglish"]:
+    st.info(f"{lang} selected (phase-wise). Demo currently applies full key-term localization for English/Hindi/Hinglish; AI output can still be requested in this language.")
 
 st.markdown("""
 <div style="background:linear-gradient(135deg,#F4FBF8 0%,#FFFFFF 100%);border:1px solid #D9EEE7;border-radius:16px;padding:16px 18px;margin:8px 0 14px 0;">
@@ -545,7 +560,7 @@ else:
 
         b1, b2 = st.columns([1.2,3])
         with b1:
-            submitted = st.form_submit_button("Generate live plan", type="primary", use_container_width=True)
+            submitted = st.form_submit_button(L["generate"], type="primary", use_container_width=True)
         with b2:
             st.caption("Tip: start with the prefilled mentor test task, then edit inputs and regenerate.")
 
@@ -561,6 +576,12 @@ else:
             current_status=current_status,
             notes=notes,
         )
+        if lang == "Hindi (हिंदी)":
+            user_prompt += "\n\nOutput language instruction: Return summary, discrepancies, missing_information, recommendations, clarifying_questions, and safety_note in simple Hindi (Devanagari) for demo localization. Keep JSON keys and enum-like status values in English (e.g., needs_review, not_ready). Keep amounts/names/role labels as provided."
+        elif lang == "Hinglish":
+            user_prompt += "\n\nOutput language instruction: Return summary, discrepancies, missing_information, recommendations, clarifying_questions, and safety_note in simple Hinglish (easy Hindi-English mix) for demo localization. Keep JSON keys and enum-like status values in English (e.g., needs_review, not_ready). Keep amounts/names/role labels as provided."
+        elif lang != "English":
+            user_prompt += f"\n\nOutput language instruction: Return summary, discrepancies, missing_information, recommendations, clarifying_questions, and safety_note in simple {lang.replace(' (phase-wise)','')} for demo localization. Keep JSON keys and enum-like status values in English (e.g., needs_review, not_ready). Keep amounts/names/role labels as provided."
         with st.spinner("Generating structured plan with Gemini..."):
             try:
                 model_out, raw = generate_structured(
