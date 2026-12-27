@@ -21,18 +21,26 @@ def has_api_key() -> bool:
     return bool(key and key != "your-gemini-api-key-here")
 
 
-def _get_model(system: str, model_name: str = "gemini-1.5-pro"):
+def get_model_name(default: str = "gemini-3.5-flash-lite") -> str:
+    try:
+        name = st.secrets.get("GEMINI_MODEL")
+    except Exception:
+        name = None
+    return (name or os.getenv("GEMINI_MODEL") or default).strip()
+
+
+def _get_model(system: str, model_name: str = "gemini-3.5-flash-lite"):
     import google.generativeai as genai
 
     genai.configure(api_key=get_api_key())
     return genai.GenerativeModel(model_name=model_name, system_instruction=system)
 
 
-def generate_text(prompt: str, system: str = "", model: str = "gemini-1.5-pro", temperature: float = 0.3) -> str:
+def generate_text(prompt: str, system: str = "", model: str = "gemini-3.5-flash-lite", temperature: float = 0.3) -> str:
     """Generate plain text from Gemini."""
     if not has_api_key():
         raise RuntimeError("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml or environment.")
-    model_client = _get_model(system=system, model_name=model)
+    model_client = _get_model(system=system, model_name=(model or get_model_name()))
     resp = model_client.generate_content(prompt, generation_config={"temperature": temperature})
     return (resp.text or "").strip()
 
@@ -41,7 +49,7 @@ def generate_structured(
     prompt: str,
     system: str,
     schema_model: Type[BaseModel],
-    model: str = "gemini-1.5-pro",
+    model: str = "gemini-3.5-flash-lite",
     model_name: str | None = None,
     temperature: float = 0.2,
 ) -> Tuple[BaseModel, str]:
@@ -49,7 +57,7 @@ def generate_structured(
     if not has_api_key():
         raise RuntimeError("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml or environment.")
 
-    resolved_model = model_name or model
+    resolved_model = model_name or model or get_model_name()
     model_client = _get_model(system=system, model_name=resolved_model)
     schema_hint = json.dumps(schema_model.model_json_schema(), ensure_ascii=False)
     full_prompt = (
@@ -62,6 +70,7 @@ def generate_structured(
         resp = model_client.generate_content(
             p,
             generation_config={"temperature": temp, "response_mime_type": "application/json"},
+            request_options={"timeout": 60},
         )
         return (resp.text or "").strip()
 

@@ -605,7 +605,7 @@ else:
                     prompt=user_prompt,
                     system=MVP_SYSTEM_PROMPT,
                     schema_model=MVPOutput,
-                    model="gemini-1.5-pro",
+                    model="gemini-3.5-flash-lite",
                     temperature=0.2,
                 )
                 plan = model_out.model_dump()
