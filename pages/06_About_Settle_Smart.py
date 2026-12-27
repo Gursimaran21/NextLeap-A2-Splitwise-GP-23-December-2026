@@ -470,12 +470,10 @@ st.markdown(
   </div>
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
     <div style="display:flex;gap:12px;align-items:flex-start;">
-      <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">8</div>  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
-    <div style="display:flex;gap:12px;align-items:flex-start;">
       <div style="min-width:34px;height:34px;border-radius:10px;background:#E8F8F2;border:1px solid #D7EFE7;color:#127A63;font-weight:800;display:flex;align-items:center;justify-content:center;">8</div>
       <div style="flex:1;">
         <div style="font-weight:800;color:#127A63;font-size:15px;margin-bottom:6px;">User confirms closure</div>
-        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Confirms the split and payment/record status before marking anything settled.<br>• Marks the case as clarified/ready/settled based on what is actually true.<br>• If something is still unclear, the case stays in review instead of being guessed as settled.</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.75;">- Confirms the split and payment/record status before marking anything settled.<br>- Marks the case as clarified/ready/settled based on what is actually true.<br>- If something is still unclear, the case stays in review instead of being guessed as settled.</div>
       </div>
     </div>
   </div>
