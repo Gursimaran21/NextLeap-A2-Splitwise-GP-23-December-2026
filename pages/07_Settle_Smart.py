@@ -30,6 +30,66 @@ st.caption(
     "Helps a user understand shared-expense settlement status and what needs review. "
     "No money movement, no reminders, no contacting anyone."
 )
+components.html("""
+<script>
+(function(){
+  const doc = window.parent && window.parent.document ? window.parent.document : document;
+  const id = 'settlesmart-dropdown-style';
+  if (doc.getElementById(id)) return;
+  const style = doc.createElement('style');
+  style.id = id;
+  style.textContent = `
+    div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * ,
+    div[data-baseweb="menu"] li, div[data-baseweb="menu"] li * ,
+    ul[role="listbox"] li, ul[role="listbox"] li * ,
+    li[role="option"], li[role="option"] * ,
+    div[role="option"], div[role="option"] * {
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+    }
+    li[role="option"]:hover, li[role="option"]:hover *,
+    li[role="option"][aria-selected="true"], li[role="option"][aria-selected="true"] *,
+    div[role="option"]:hover, div[role="option"]:hover * {
+      background-color:#E8F8F2 !important;
+      color:#1CC29F !important;
+    }
+  `;
+  doc.head.appendChild(style);
+})();
+</script>
+""", height=0)
+st.markdown('''
+<style>
+/* Global dropdown option styling (BaseWeb portal) */
+div[data-baseweb="popover"] li,
+div[data-baseweb="popover"] li *,
+div[data-baseweb="menu"] li,
+div[data-baseweb="menu"] li *,
+ul[role="listbox"] li,
+ul[role="listbox"] li *,
+li[role="option"],
+li[role="option"] *,
+div[role="option"],
+div[role="option"] * {
+  color:#1CC29F !important;
+  -webkit-text-fill-color:#1CC29F !important;
+}
+div[data-baseweb="popover"] li:hover,
+div[data-baseweb="popover"] li:hover *,
+div[data-baseweb="menu"] li:hover,
+div[data-baseweb="menu"] li:hover *,
+ul[role="listbox"] li:hover,
+ul[role="listbox"] li:hover *,
+li[role="option"]:hover,
+li[role="option"]:hover *,
+li[role="option"][aria-selected="true"],
+li[role="option"][aria-selected="true"] * {
+  background-color:#E8F8F2 !important;
+  color:#1CC29F !important;
+  -webkit-text-fill-color:#1CC29F !important;
+}
+</style>
+''', unsafe_allow_html=True)
 
 # Interactive prototype (standalone HTML)
 _proto_path = Path(__file__).resolve().parents[1] / "assets" / "settle_smart_prototype.html"
