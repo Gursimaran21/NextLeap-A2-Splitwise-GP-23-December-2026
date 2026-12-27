@@ -656,18 +656,18 @@
           <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
           <button class="btn ghost" onclick="loadMentorTask()">Load mentor test task</button>
           <button class="btn ghost" onclick="loadMismatch()">Load math-mismatch sample</button>
-          <select id="scenarioPreset" style="padding:8px 10px;border-radius:10px;border:1px solid #cfe3dd;color:#24524a;background:#fff;max-width:320px;">
-            <option value="">Load scenario preset (simulated demo)...</option>
-            <option value="s1">S1 Trip exclusion issue</option>
-            <option value="s2">S2 Outside UPI not recorded</option>
-            <option value="s3">S3 Math mismatch</option>
-            <option value="s4">S4 Messy note/incomplete context</option>
-            <option value="s5">S5 Disputed split</option>
-            <option value="s6">S6 Partial confirmation</option>
-            <option value="s7">S7 Partial repayment confusion</option>
-            <option value="s8">S8 Edited bill after attempt (input-state)</option>
-            <option value="s9">S9 Receipt missing / amount unclear (input-state)</option>
-            <option value="s10">S10 Paid in chat, not marked settled</option>
+          <select id="scenarioPreset" style="padding:10px 12px;border-radius:8px;border:1px solid #1CC29F;color:#1CC29F;background:#fff;max-width:320px;font:inherit;font-size:14px;">
+            <option value="" style="color:#1CC29F;">Load scenario preset (simulated demo)...</option>
+            <option value="s1" style="color:#1CC29F;">S1 Trip exclusion issue</option>
+            <option value="s2" style="color:#1CC29F;">S2 Outside UPI not recorded</option>
+            <option value="s3" style="color:#1CC29F;">S3 Math mismatch</option>
+            <option value="s4" style="color:#1CC29F;">S4 Messy note/incomplete context</option>
+            <option value="s5" style="color:#1CC29F;">S5 Disputed split</option>
+            <option value="s6" style="color:#1CC29F;">S6 Partial confirmation</option>
+            <option value="s7" style="color:#1CC29F;">S7 Partial repayment confusion</option>
+            <option value="s8" style="color:#1CC29F;">S8 Edited bill after attempt (input-state)</option>
+            <option value="s9" style="color:#1CC29F;">S9 Receipt missing / amount unclear (input-state)</option>
+            <option value="s10" style="color:#1CC29F;">S10 Paid in chat, not marked settled</option>
           </select>
           <button class="btn ghost" onclick="loadScenarioPreset()">Load selected scenario</button>
           <span class="small" style="color:#6B7C89;">Evidence refs: AI Evidence Log S1-S10 / <code>data/golden_set.csv#S1-S10</code> (simulated demo presets, not real user-verified case evidence).</span>
