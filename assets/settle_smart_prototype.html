@@ -865,6 +865,7 @@
           <button class="btn ghost" onclick="clearReconstructCase()">Clear Reconstruct case from note</button>
           <button class="btn ghost" onclick="sanitizeNote()">Sanitize PII in note</button>
           <button class="btn ghost" onclick="resetSanitizeNote()">Reset Sanitize PII in note</button>
+          <button class="btn ghost" onclick="clearSanitizeNote()">Clear Sanitize PII in note</button>
         </div>
         <span id="extractMsg" class="small"></span> <span id="sanitizeMsg" class="small"></span>
         <details open style="margin-top:10px;">
@@ -1341,6 +1342,14 @@ Participant 4: 1250</textarea>
   }
   function sanitizeText(text){
     return (text||'').replace(/\b[\w.-]+@[\w.-]+\.\w+\b/g,'[redacted-email]').replace(/\b(?:\+91[-\s]?)?[6-9]\d{9}\b/g,'[redacted-phone]').replace(/\b[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}\b/g,'[redacted-upi]').replace(/\b\d{9,18}\b/g,'[redacted-number]');
+  }
+  function clearSanitizeNote(){
+    const note = document.getElementById('messyNote');
+    if(note) note.value = '';
+    const rawSan = document.getElementById('sanitizeInput');
+    if(rawSan) rawSan.value = '';
+    const msg = document.getElementById('sanitizeMsg');
+    if(msg) msg.textContent = '';
   }
   function resetSanitizeNote(){
     const note = document.getElementById('messyNote');
