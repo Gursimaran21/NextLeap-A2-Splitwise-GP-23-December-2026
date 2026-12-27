@@ -33,48 +33,55 @@ st.caption(
 components.html("""
 <script>
 (function(){
-  const doc = window.parent && window.parent.document ? window.parent.document : document;
-  const id = 'settlesmart-dropdown-style';
-  const existing = doc.getElementById(id);
-  if (existing) existing.remove();
-  const style = doc.createElement('style');
-  style.id = id;
-  style.textContent = `
-    ul[role="listbox"], div[role="listbox"], div[data-baseweb="menu"], div[data-baseweb="popover"] > div {
-      border: 1px solid #1CC29F !important;
-      border-radius: 8px !important;
-      background: #FFFFFF !important;
-    }
-    li[role="option"], li[role="option"] * {
-      color: #1CC29F !important;
-      -webkit-text-fill-color: #1CC29F !important;
-    }
-    li[role="option"][aria-selected="true"], li[role="option"][aria-selected="true"] * {
-      background-color: #E8F8F2 !important;
-    }
-  `;
-  doc.head.appendChild(style);
+  function run(doc){
+    try{
+      const id = 'settlesmart-dropdown-style';
+      const existing = doc.getElementById(id);
+      if (existing) existing.remove();
+      const style = doc.createElement('style');
+      style.id = id;
+      style.textContent = `
+        ul[role="listbox"], div[role="listbox"], div[data-baseweb="menu"], div[data-baseweb="popover"] > div {
+          border: 1px solid #1CC29F !important;
+          border-radius: 8px !important;
+          background: #FFFFFF !important;
+        }
+        li[role="option"], li[role="option"] *, div[role="option"], div[role="option"] * {
+          color: #1CC29F !important;
+          -webkit-text-fill-color: #1CC29F !important;
+        }
+        li[role="option"][aria-selected="true"], li[role="option"][aria-selected="true"] *,
+        div[role="option"][aria-selected="true"], div[role="option"][aria-selected="true"] * {
+          background-color: #E8F8F2 !important;
+        }
+      `;
+      doc.head.appendChild(style);
 
-  function paint(){
-    doc.querySelectorAll('ul[role="listbox"], div[role="listbox"], div[data-baseweb="menu"]').forEach(el=>{
-      el.style.setProperty('border','1px solid #1CC29F','important');
-      el.style.setProperty('border-radius','8px','important');
-      el.style.setProperty('background','#FFFFFF','important');
-    });
+      function paint(){
+        doc.querySelectorAll('ul[role="listbox"], div[role="listbox"], div[data-baseweb="menu"]').forEach(el=>{
+          el.style.setProperty('border','1px solid #1CC29F','important');
+          el.style.setProperty('border-radius','8px','important');
+          el.style.setProperty('background','#FFFFFF','important');
+        });
+      }
+      function markHover(e){
+        const opt = e.target && e.target.closest ? e.target.closest('li[role="option"], div[role="option"]') : null;
+        if(!opt) return;
+        doc.querySelectorAll('li[role="option"], div[role="option"]').forEach(o=>{
+          const on = (o===opt) || o.getAttribute('aria-selected')==='true';
+          o.style.setProperty('background-color', on ? '#E8F8F2' : '#FFFFFF', 'important');
+          o.style.setProperty('color','#1CC29F','important');
+          o.querySelectorAll('*').forEach(c=>{ c.style.setProperty('color','#1CC29F','important'); c.style.setProperty('-webkit-text-fill-color','#1CC29F','important'); c.style.setProperty('background-color', on ? '#E8F8F2' : 'transparent','important'); });
+        });
+      }
+      paint();
+      new MutationObserver(paint).observe(doc.body,{childList:true,subtree:true});
+      doc.addEventListener('mouseover', markHover, true);
+      doc.addEventListener('click', ()=>setTimeout(paint,60), true);
+    }catch(e){}
   }
-  function markHover(e){
-    const opt = e.target && e.target.closest ? e.target.closest('li[role="option"]') : null;
-    doc.querySelectorAll('li[role="option"]').forEach(o=>{
-      const on = (o===opt) || o.getAttribute('aria-selected')==='true';
-      o.style.setProperty('background-color', on ? '#E8F8F2' : '#FFFFFF', 'important');
-      o.style.setProperty('color','#1CC29F','important');
-      o.querySelectorAll('*').forEach(c=>{ c.style.setProperty('color','#1CC29F','important'); c.style.setProperty('background-color', on ? '#E8F8F2' : 'transparent','important'); });
-    });
-  }
-  paint();
-  new MutationObserver(paint).observe(doc.body,{childList:true,subtree:true});
-  doc.addEventListener('mouseover', markHover, true);
-  doc.addEventListener('click', ()=>setTimeout(paint,60), true);
+  run(document);
+  try{ if(window.parent && window.parent.document) run(window.parent.document); }catch(e){}
 })();
 </script>
 """, height=0)
