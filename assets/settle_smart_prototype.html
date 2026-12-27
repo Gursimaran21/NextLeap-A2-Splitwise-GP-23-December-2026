@@ -1538,6 +1538,16 @@ Participant 4: 1250</textarea>
         rec.out.payment_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status;
       }
     }
+    if((rec.preset_id==='S3' || /groceries \(math mismatch\)/i.test(rec.inp?.description||'') || /math mismatch sample/i.test(rec.inp?.description||''))){
+      if(st==='Settled'){
+        rec.out.expense_status='settled'; rec.out.settlement_readiness='ready'; rec.out.payment_status='settled';
+        rec.out.outstanding_amount=0; rec.out.settled_amount=rec.out.total_expense;
+      } else {
+        if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0 && prevUserStatus==='Settled'){ const fb=Math.round(Number(rec.out.total_expense||0)*0.3); rec.out.outstanding_amount=fb; rec.out.settled_amount=Math.max(0,Number(rec.out.total_expense||0)-fb); }
+        rec.out.expense_status='needs_review'; rec.out.settlement_readiness='needs_review';
+        rec.out.payment_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status;
+      }
+    }
     rec.audit.push(`${todayISO()} - Status set to ${st}`);
     renderAll();
     const f = (document.getElementById('dashFilter')||{}).value || 'all';
