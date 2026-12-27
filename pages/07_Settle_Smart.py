@@ -282,6 +282,18 @@ else:
       box-shadow:none !important;
       background:transparent !important;
     }
+    div[data-testid="stForm"] input,
+    div[data-testid="stForm"] textarea,
+    div[data-testid="stForm"] [data-baseweb="input"] input,
+    div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+    }
+    div[data-testid="stForm"] input::placeholder,
+    div[data-testid="stForm"] textarea::placeholder {
+      color:#7FCDBB !important;
+      -webkit-text-fill-color:#7FCDBB !important;
+    }
     /* Select dropdowns (match Priority queue style) */
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
     div[data-testid="stSelectbox"] div[role="combobox"],
