@@ -35,46 +35,59 @@ components.html("""
 (function(){
   const doc = window.parent && window.parent.document ? window.parent.document : document;
   const id = 'settlesmart-dropdown-style';
-  const old = doc.getElementById(id); if (old) old.remove();
+  const existing = doc.getElementById(id);
+  if (existing) existing.remove();
   const style = doc.createElement('style');
   style.id = id;
   style.textContent = `
-    /* Match Priority queue menu container (.custom-select-menu border:1px solid #1CC29F) */
-    ul[role="listbox"]{
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
+    div[data-baseweb="popover"] [role="listbox"],
+    div[data-baseweb="popover"] [data-baseweb="menu"],
+    div[data-baseweb="menu"],
+    div[data-baseweb="menu"] > ul,
+    div[data-baseweb="menu"] ul,
+    ul[role="listbox"] {
       border:1px solid #1CC29F !important;
       border-radius:8px !important;
       background:#FFFFFF !important;
-      box-shadow:0 6px 16px rgba(0,0,0,.08) !important;
     }
-    /* Match Priority queue option text (#1CC29F) */
-    ul[role="listbox"] li[role="option"],
-    ul[role="listbox"] li[role="option"] *{
+    div[data-baseweb="popover"] * { border-color:#1CC29F !important; }
+    div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * ,
+    div[data-baseweb="menu"] li, div[data-baseweb="menu"] li * ,
+    ul[role="listbox"] li, ul[role="listbox"] li * ,
+    li[role="option"], li[role="option"] * ,
+    div[role="option"], div[role="option"] * {
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+      background-color:#FFFFFF !important;
+    }
+    li[role="option"]:hover, li[role="option"]:hover *,
+    li[role="option"][aria-selected="true"], li[role="option"][aria-selected="true"] *,
+    div[role="option"]:hover, div[role="option"]:hover * {
+      background-color:#E8F8F2 !important;
       color:#1CC29F !important;
       -webkit-text-fill-color:#1CC29F !important;
     }
-    ul[role="listbox"] li[role="option"]:hover,
-    ul[role="listbox"] li[role="option"][aria-selected="true"],
-    ul[role="listbox"] li[role="option"]:hover *,
-    ul[role="listbox"] li[role="option"][aria-selected="true"] *{
-      background-color:#E8F8F2 !important;
-      color:#1CC29F !important;
-    }
   `;
   doc.head.appendChild(style);
+
   function styleMenus(){
-    doc.querySelectorAll('ul[role="listbox"]').forEach(menu=>{
-      menu.style.setProperty('border','1px solid #1CC29F','important');
-      menu.style.setProperty('border-radius','8px','important');
-      menu.style.setProperty('background','#FFFFFF','important');
-    });
-    doc.querySelectorAll('ul[role="listbox"] li[role="option"]').forEach(opt=>{
-      opt.style.setProperty('color','#1CC29F','important');
-      opt.style.setProperty('-webkit-text-fill-color','#1CC29F','important');
+    doc.querySelectorAll('[data-baseweb="popover"], [data-baseweb="menu"], ul[role="listbox"]').forEach(el=>{
+      el.style.border = '1px solid #1CC29F';
+      el.style.borderRadius = '8px';
+      el.querySelectorAll('[role="option"], li').forEach(opt=>{
+        opt.style.color = '#1CC29F';
+        opt.style.webkitTextFillColor = '#1CC29F';
+        opt.addEventListener('mouseenter', ()=>{ opt.style.backgroundColor='#E8F8F2'; });
+        opt.addEventListener('mouseleave', ()=>{ if(opt.getAttribute('aria-selected')!=='true') opt.style.backgroundColor='#FFFFFF'; });
+      });
     });
   }
   styleMenus();
-  new MutationObserver(styleMenus).observe(doc.body,{childList:true,subtree:true});
-  doc.addEventListener('click', ()=>setTimeout(styleMenus,60));
+  const obs = new MutationObserver(styleMenus);
+  obs.observe(doc.body, {childList:true, subtree:true});
+  setTimeout(()=>obs.disconnect(), 30000);
 })();
 </script>
 """, height=0)
