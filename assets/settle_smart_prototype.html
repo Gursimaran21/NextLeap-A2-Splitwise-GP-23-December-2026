@@ -862,10 +862,14 @@
         <textarea id="messyNote" style="border-color:#1CC29F;color:#1CC29F;">Paid 5000 for dinner, 4 people. I paid. P3 paid 1250 cash outside app but not confirmed.</textarea>
         <div class="btns">
           <button class="btn" onclick="extractNote()">Reconstruct case from note</button>
+          <button class="btn ghost" onclick="clearReconstructCase()">Clear Reconstruct case from note</button>
           <button class="btn ghost" onclick="sanitizeNote()">Sanitize PII in note</button>
         </div>
         <span id="extractMsg" class="small"></span> <span id="sanitizeMsg" class="small"></span>
-        <div id="extractPreview" class="banner" style="margin-top:10px;color:#1CC29F;"><strong style="color:#1CC29F;">Before/After preview:</strong> No extraction yet.</div>
+        <details open style="margin-top:10px;">
+          <summary class="small" style="cursor:pointer;font-weight:700;color:#1CC29F;">Before/After preview</summary>
+          <div id="extractPreview" class="banner" style="margin-top:8px;color:#1CC29F;">No extraction yet.</div>
+        </details>
         <div class="row r2" style="margin-top:8px;">
           <div class="note" style="color:#1CC29F;"><strong>AI assumptions (flagged)</strong><ul id="extractAssumptions"><li>None yet.</li></ul></div>
           <div class="note" style="color:#1CC29F;"><strong>Clarifying questions (1-2)</strong><ul id="extractQuestions"><li>None yet.</li></ul></div>
@@ -1423,6 +1427,16 @@ Participant 4: 1250</textarea>
     document.getElementById('analyzeMsg').textContent = 'Suggested split applied. Review and analyze.';
   }
 
+  function clearReconstructCase(){
+    const prev = document.getElementById('extractPreview');
+    if(prev) prev.innerHTML = 'No extraction yet.';
+    const a = document.getElementById('extractAssumptions');
+    const q = document.getElementById('extractQuestions');
+    if(a) a.innerHTML = '<li>None yet.</li>';
+    if(q) q.innerHTML = '<li>None yet.</li>';
+    const msg = document.getElementById('extractMsg');
+    if(msg) msg.textContent = '';
+  }
   function extractNote(){
     const note = document.getElementById('messyNote').value || '';
     const before = note.trim() || '(empty note)';
