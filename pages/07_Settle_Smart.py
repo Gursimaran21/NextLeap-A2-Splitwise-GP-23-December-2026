@@ -199,6 +199,27 @@ else:
       border-radius:10px !important;
       font-weight:700 !important;
     }
+    /* Dropdown menu options (opened list) */
+    div[data-baseweb="popover"] [role="listbox"],
+    div[data-baseweb="popover"] ul{
+      border:1px solid #1CC29F !important;
+      border-radius:8px !important;
+    }
+    div[data-baseweb="popover"] li,
+    div[data-baseweb="popover"] [role="option"],
+    div[data-baseweb="popover"] [role="option"] *{
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+      background:#FFFFFF !important;
+    }
+    div[data-baseweb="popover"] [role="option"]:hover,
+    div[data-baseweb="popover"] [role="option"]:hover *,
+    div[data-baseweb="popover"] li:hover,
+    div[data-baseweb="popover"] li:hover *{
+      background:#E8F8F2 !important;
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+    }
     </style>
     <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 18px 6px 18px;margin:8px 0 10px 0;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px;">
