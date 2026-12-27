@@ -1522,6 +1522,22 @@ Participant 4: 1250</textarea>
         rec.out.payment_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status;
       }
     }
+    // Scenario-specific demo mapping (explicit requested behavior)
+    if((rec.preset_id==='S1' || /trip cab \(exclusion issue\)/i.test(rec.inp?.description||''))){
+      if(st==='Settled'){
+        rec.out.expense_status='settled'; rec.out.settlement_readiness='ready'; rec.out.payment_status='settled';
+        rec.out.outstanding_amount=0; rec.out.settled_amount=rec.out.total_expense;
+        rec.out.missing_information=['None identified from provided input.'];
+        rec.out.discrepancies=['No major discrepancy detected from the provided fields.'];
+      } else if(st==='Reviewed'){
+        if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0){ const fb=Math.round(Number(rec.out.total_expense||0)*0.3); rec.out.outstanding_amount=fb; rec.out.settled_amount=Math.max(0,Number(rec.out.total_expense||0)-fb); }
+        rec.out.expense_status='partially_settled'; rec.out.settlement_readiness='needs_review'; rec.out.payment_status='partially_settled';
+      } else {
+        if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0 && prevUserStatus==='Settled'){ const fb=Math.round(Number(rec.out.total_expense||0)*0.3); rec.out.outstanding_amount=fb; rec.out.settled_amount=Math.max(0,Number(rec.out.total_expense||0)-fb); }
+        rec.out.expense_status='needs_review'; rec.out.settlement_readiness='needs_review';
+        rec.out.payment_status = Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status;
+      }
+    }
     rec.audit.push(`${todayISO()} - Status set to ${st}`);
     renderAll();
     const f = (document.getElementById('dashFilter')||{}).value || 'all';
@@ -2017,7 +2033,7 @@ Participant 4: 1250</textarea>
     res.audit = [`${todayISO()} - Analyzed`];
     state.current = res;
     const existing = state.expenses.findIndex(e=>e.inp.description.toLowerCase()===res.inp.description.toLowerCase() && Number(e.inp.total_amount)===Number(res.inp.total_amount));
-    const rec = { ...res, user_status:'Not reviewed' };
+    const rec = { ...res, user_status:'Not reviewed', preset_id: state.activePresetId || (state.current && state.current.preset_id) || null };
     if(existing>=0) state.expenses[existing]=rec; else state.expenses.push(rec);
     state.current = rec;
     renderAll();
@@ -2113,9 +2129,17 @@ Participant 4: 1250</textarea>
       s10:{id:'S10', evidenceRef:'AI Evidence Log S10 / golden_set.csv#S10', mode:'Input-state preset (simulated demo)', description:'Paid in chat, not marked settled', totalAmount:900, participantCount:3, shares:'Me: 300\nFriend A: 300\nFriend B: 300', externalPayment:'Yes', paymentStatus:'Not sure / needs review', extraContext:'Friend B said "paid" in chat, but Splitwise still shows unpaid. Confirm the payment details and update the record manually (no auto-marking).'}
     };
     const c = presets[k]; if(!c) return;
-    ['description','totalAmount','participantCount','shares','externalPayment','paymentStatus','extraContext'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value = c[id]; });
-    renderPreview();
+    state.activePresetId = c.id;
+    document.getElementById('description').value = c.description;
+    document.getElementById('totalAmount').value = c.totalAmount;
+    document.getElementById('participantCount').value = c.participantCount;
+    document.getElementById('shares').value = c.shares;
+    setCustomSelect('externalPayment', c.externalPayment);
+    setCustomSelect('paymentStatus', c.paymentStatus);
+    document.getElementById('extraContext').value = c.extraContext;
+    updateValidator();
     analyze();
+    if(state.current) state.current.preset_id = c.id;
     const meta = document.getElementById('scenarioMeta');
     const metaTitle = document.getElementById('scenarioMetaTitle');
     const metaBody = document.getElementById('scenarioMetaBody');
@@ -2159,7 +2183,7 @@ Participant 4: 1250</textarea>
   }
   function resetAll(){
     const mc=document.getElementById('mentorChecklist'); if(mc) mc.style.display='none';
-    state.expenses=[]; state.current=null;
+    state.expenses=[]; state.current=null; state.activePresetId=null;
     const df=document.getElementById('dashFilter'); if(df) df.value='all';
     const dfBtn=document.getElementById('dashFilterBtn'); if(dfBtn) dfBtn.innerHTML = 'All (urgent first) <span style="float:right;color:#1CC29F;">&#9662;</span>';
     document.querySelectorAll('#dashFilterMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value==='all'));
