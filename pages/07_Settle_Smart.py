@@ -276,6 +276,7 @@ else:
     }
     div[data-testid="stForm"] [data-baseweb="textarea"] > div {
       background:#FFFFFF !important;
+      background-color:#FFFFFF !important;
       border:1px solid #1CC29F !important;
       border-radius:8px !important;
       box-shadow:none !important;
@@ -283,7 +284,8 @@ else:
     div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
       border:none !important;
       box-shadow:none !important;
-      background:transparent !important;
+      background:#FFFFFF !important;
+      background-color:#FFFFFF !important;
     }
     div[data-testid="stForm"] input,
     div[data-testid="stForm"] [data-baseweb="input"] input {
@@ -295,8 +297,8 @@ else:
     div[data-testid="stForm"] [data-baseweb="textarea"] textarea {
       color:#1CC29F !important;
       -webkit-text-fill-color:#1CC29F !important;
-      background:transparent !important;
-      background-color:transparent !important;
+      background:#FFFFFF !important;
+      background-color:#FFFFFF !important;
     }
     div[data-testid="stForm"] [data-baseweb="input"] > div,
     div[data-testid="stForm"] [data-baseweb="base-input"],
