@@ -1293,19 +1293,84 @@ Participant 4: 1250</textarea>
     const idx = Number((document.getElementById('manageSelect')||{}).value);
     if(isNaN(idx) || !state.expenses[idx]) return;
     const st = document.getElementById('manageStatus').value;
-    state.expenses[idx].user_status = st;
-    if(st==='Settled'){
-      state.expenses[idx].out.expense_status='settled';
-      state.expenses[idx].out.settlement_readiness='ready';
-      state.expenses[idx].out.outstanding_amount=0;
-      state.expenses[idx].out.settled_amount=state.expenses[idx].out.total_expense;
-      state.expenses[idx].out.missing_information=['None identified from provided input.'];
-      state.expenses[idx].out.discrepancies=['No major discrepancy detected from the provided fields.'];
-      state.expenses[idx].out.payment_status='settled';
+    const rec = state.expenses[idx];
+    const prevUserStatus = rec.user_status;
+    rec.user_status = st;
+    if(st==='Confirmed external payment'){
+      const wasForcedSettled = (rec.user_status==='Settled' || rec.user_status==='Recorded my share/payment' || rec.out.expense_status==='settled');
+      rec.out.missing_information = (rec.out.missing_information||[]).filter(m=>!(/confirm/i.test(m)));
+      if(!rec.out.missing_information.length) rec.out.missing_information=['None identified from provided input.'];
+      rec.out.discrepancies = (rec.out.discrepancies||[]).filter(d=>!(/external payment is reported but not confirmed|contradiction: marked settled while external payment is unconfirmed/i.test(d)));
+      if(!rec.out.discrepancies.length) rec.out.discrepancies=['No major discrepancy detected from the provided fields.'];
+      // External payment confirmation alone does not mean fully settled.
+      if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0 && wasForcedSettled){
+        const fallbackOutstanding = Math.round(Number(rec.out.total_expense||0) * 0.3);
+        rec.out.outstanding_amount = fallbackOutstanding;
+        rec.out.settled_amount = Math.max(0, Number(rec.out.total_expense||0) - fallbackOutstanding);
+      }
+      if(Number(rec.out.outstanding_amount||0)===0 && !wasForcedSettled){
+        rec.out.expense_status='settled'; rec.out.settlement_readiness='ready'; rec.out.payment_status='settled';
+      } else {
+        rec.out.expense_status='partially_settled';
+        rec.out.settlement_readiness='needs_review';
+        rec.out.payment_status='partially_settled';
+      }
     }
-    state.expenses[idx].audit.push(`${todayISO()} - Status set to ${st}`);
-    if(state.current===state.expenses[idx]) renderAll(); else renderAll();
-    document.getElementById('statusMsg').textContent='Status updated to: ' + st + '.';
+    if(st==='Recorded my share/payment'){
+      rec.out.missing_information = (rec.out.missing_information||[]).filter(m=>!(/your own share\/payment|record/i.test(m)));
+      if(!rec.out.missing_information.length) rec.out.missing_information=['None identified from provided input.'];
+      const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
+      const hasConfirm = (rec.out.missing_information||[]).some(m=>/confirm/i.test(m));
+      if(!hasMath && !hasConfirm){
+        rec.out.outstanding_amount = 0;
+        rec.out.settled_amount = rec.out.total_expense;
+        rec.out.expense_status='settled';
+        rec.out.settlement_readiness='ready';
+        rec.out.payment_status='settled';
+      }
+    }
+    if(st==='Settled'){
+      rec.out.expense_status='settled';
+      rec.out.settlement_readiness='ready';
+      rec.out.outstanding_amount=0;
+      rec.out.settled_amount=rec.out.total_expense;
+      rec.out.missing_information=['None identified from provided input.'];
+      rec.out.discrepancies=['No major discrepancy detected from the provided fields.'];
+      rec.out.payment_status='settled';
+    }
+    if(st!=='Settled' && st!=='Recorded my share/payment' && st!=='Confirmed external payment'){
+      // Neutral/review statuses should not leave a previously forced-settled case stuck as settled.
+      const wasSettled = (prevUserStatus==='Settled' || prevUserStatus==='Recorded my share/payment' || rec.out.expense_status==='settled' || rec.out.settlement_readiness==='ready');
+      if(wasSettled){
+        if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0){
+          const fallbackOutstanding = Math.round(Number(rec.out.total_expense||0) * 0.3);
+          rec.out.outstanding_amount = fallbackOutstanding;
+          rec.out.settled_amount = Math.max(0, Number(rec.out.total_expense||0) - fallbackOutstanding);
+        }
+        rec.out.expense_status='needs_review';
+        rec.out.settlement_readiness='needs_review';
+        rec.out.payment_status = (Number(rec.out.outstanding_amount||0)>0) ? 'partially_settled' : 'unknown';
+        if(!rec.out.missing_information || rec.out.missing_information.length===0 || rec.out.missing_information[0]==='None identified from provided input.'){
+          rec.out.missing_information=['Review the case details and confirm records before marking settled.'];
+        }
+      }
+    }
+    rec.audit.push(`${todayISO()} - Status set to ${st}`);
+    renderAll();
+    const f = (document.getElementById('dashFilter')||{}).value || 'all';
+    const inView = filteredExpenses().some(e=>e===rec);
+    let filterNote = '';
+    if((!inView || filteredExpenses().length===0) && f!=='all' && state.expenses.length>0){
+      pickDashFilter('all','All (urgent first)');
+      filterNote = ' Filter reset to "All (urgent first)" so the updated case stays visible.';
+    }
+    const note = (st==='Reviewed') ? ' (Review noted. Blockers/missing confirmation may still remain.)'
+      : (st==='Confirmed') ? ' (Confirmation noted. Record details if still outstanding.)'
+      : (st==='Confirmed external payment') ? ' (External payment marked confirmed/recorded by you. Re-analyze if other details changed.)'
+      : (st==='Recorded my share/payment') ? ' (Your share/payment recorded. Re-analyze if other details changed.)'
+      : (st==='Settled') ? ' (Marked settled by you.)'
+      : '';
+    document.getElementById('statusMsg').textContent='Status updated to: ' + st + '.' + note + filterNote;
   }
 
   function openSelected(){
@@ -1559,7 +1624,7 @@ Participant 4: 1250</textarea>
     if(isSettled) return {type:'none', text:'No blocker detected.', action:'Marked as settled by you (self-confirmed).'};
     const math = (out.discrepancies||[]).find(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
     if(math) return {type:'Math mismatch', text:math, action:'Apply/fix the split so shares match the total, then re-analyze.'};
-    const conf = (out.missing_information||[]).find(m=>/confirm/i.test(m)) || ((inp.external_payment==='Yes' && (out.missing_information||[]).length) ? out.missing_information[0] : null);
+    const conf = (out.missing_information||[]).find(m=>/confirm/i.test(m));
     if(conf) return {type:'Missing confirmation', text:conf, action:'Confirm the external payment yourself and record it (no one is contacted).'};
     const miss = (out.missing_information||[]).find(m=>m && m!=='None identified from provided input.');
     if(miss) return {type:'Missing record/info', text:miss, action:'Record the missing info or your own share/payment, then re-check.'};
@@ -1690,7 +1755,7 @@ Participant 4: 1250</textarea>
       return (a.inp.days_left_to_day7||0)-(b.inp.days_left_to_day7||0);
     });
     const tb = document.getElementById('expenseTable');
-    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); const b=topBlocker(e); const due=e.inp.days_left_to_day7<0?`<span class='pill bad'>Overdue ${Math.abs(e.inp.days_left_to_day7)}d</span>`:(e.inp.days_left_to_day7<=2?`<span class='pill warn'>D-${e.inp.days_left_to_day7}</span>`:(e.user_status==='Settled'||e.out.expense_status==='settled'?`<span class='pill good'>Settled</span>`:`<span class='pill good'>D-${e.inp.days_left_to_day7}</span>`)); return `<tr style="color:#1CC29F;"><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.outstanding_amount)}</td><td><span class="pill ${e.out.settlement_readiness==='ready'?'good':'warn'}">${e.out.expense_status}</span><div class="small" style="color:#1CC29F;margin-top:4px;">User: ${e.user_status||'Not reviewed'}</div></td><td><strong>${b.type}</strong><div class="small" style="color:#1CC29F;">${b.action}</div></td><td>${due}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : '<tr><td colspan="7" class="small" style="color:#1CC29F;">No expenses for this filter. Try "Run demo case".</td></tr>';
+    tb.innerHTML = view.length ? view.map((e)=>{ const i=state.expenses.indexOf(e); const b=topBlocker(e); const due=e.inp.days_left_to_day7<0?`<span class='pill bad'>Overdue ${Math.abs(e.inp.days_left_to_day7)}d</span>`:(e.inp.days_left_to_day7<=2?`<span class='pill warn'>D-${e.inp.days_left_to_day7}</span>`:(e.user_status==='Settled'||e.out.expense_status==='settled'?`<span class='pill good'>Settled</span>`:`<span class='pill good'>D-${e.inp.days_left_to_day7}</span>`)); return `<tr style="color:#1CC29F;"><td>${i+1}</td><td>${e.inp.description}</td><td>${money(e.out.outstanding_amount)}</td><td><span class="pill ${e.out.settlement_readiness==='ready'?'good':'warn'}">${e.out.expense_status}</span><div class="small" style="color:#1CC29F;margin-top:4px;">User: ${e.user_status||'Not reviewed'}</div></td><td><strong>${b.type}</strong><div class="small" style="color:#1CC29F;">${b.action}</div></td><td>${due}</td><td><button class='btn ghost' onclick='openCase(${i})'>Open</button></td></tr>`; }).join('') : `<tr><td colspan="7" class="small" style="color:#1CC29F;">No expenses match the current filter (${(document.getElementById('dashFilter')||{}).value||'all'}). Switch Priority filter to "All (urgent first)" to see cases.</td></tr>`;
 
     // analysis/summary
     const cur = state.current;
