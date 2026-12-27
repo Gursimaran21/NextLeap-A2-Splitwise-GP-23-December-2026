@@ -656,19 +656,23 @@
           <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
           <button class="btn ghost" onclick="loadMentorTask()">Load mentor test task</button>
           <button class="btn ghost" onclick="loadMismatch()">Load math-mismatch sample</button>
-          <select id="scenarioPreset" style="padding:10px 12px;border-radius:8px;border:1px solid #1CC29F;color:#1CC29F;background:#fff;max-width:320px;font:inherit;font-size:14px;">
-            <option value="" style="color:#1CC29F;">Load scenario preset (simulated demo)</option>
-            <option value="s1" style="color:#1CC29F;">S1 Trip exclusion issue</option>
-            <option value="s2" style="color:#1CC29F;">S2 Outside UPI not recorded</option>
-            <option value="s3" style="color:#1CC29F;">S3 Math mismatch</option>
-            <option value="s4" style="color:#1CC29F;">S4 Messy note/incomplete context</option>
-            <option value="s5" style="color:#1CC29F;">S5 Disputed split</option>
-            <option value="s6" style="color:#1CC29F;">S6 Partial confirmation</option>
-            <option value="s7" style="color:#1CC29F;">S7 Partial repayment confusion</option>
-            <option value="s8" style="color:#1CC29F;">S8 Edited bill after attempt (input-state)</option>
-            <option value="s9" style="color:#1CC29F;">S9 Receipt missing / amount unclear (input-state)</option>
-            <option value="s10" style="color:#1CC29F;">S10 Paid in chat, not marked settled</option>
-          </select>
+          <div class="custom-select" id="scenarioPresetWrap" style="max-width:360px;min-width:280px;">
+            <input type="hidden" id="scenarioPreset" value="">
+            <button type="button" class="custom-select-btn" id="scenarioPresetBtn" onclick="toggleScenarioPresetMenu()">Load scenario preset (simulated demo) <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+            <div class="custom-select-menu" id="scenarioPresetMenu">
+              <div class="custom-select-option selected" data-value="" onclick="pickScenarioPreset('','Load scenario preset (simulated demo)')">Load scenario preset (simulated demo)</div>
+              <div class="custom-select-option" data-value="s1" onclick="pickScenarioPreset('s1','S1 Trip exclusion issue')">S1 Trip exclusion issue</div>
+              <div class="custom-select-option" data-value="s2" onclick="pickScenarioPreset('s2','S2 Outside UPI not recorded')">S2 Outside UPI not recorded</div>
+              <div class="custom-select-option" data-value="s3" onclick="pickScenarioPreset('s3','S3 Math mismatch')">S3 Math mismatch</div>
+              <div class="custom-select-option" data-value="s4" onclick="pickScenarioPreset('s4','S4 Messy note/incomplete context')">S4 Messy note/incomplete context</div>
+              <div class="custom-select-option" data-value="s5" onclick="pickScenarioPreset('s5','S5 Disputed split')">S5 Disputed split</div>
+              <div class="custom-select-option" data-value="s6" onclick="pickScenarioPreset('s6','S6 Partial confirmation')">S6 Partial confirmation</div>
+              <div class="custom-select-option" data-value="s7" onclick="pickScenarioPreset('s7','S7 Partial repayment confusion')">S7 Partial repayment confusion</div>
+              <div class="custom-select-option" data-value="s8" onclick="pickScenarioPreset('s8','S8 Edited bill after attempt (input-state)')">S8 Edited bill after attempt (input-state)</div>
+              <div class="custom-select-option" data-value="s9" onclick="pickScenarioPreset('s9','S9 Receipt missing / amount unclear (input-state)')">S9 Receipt missing / amount unclear (input-state)</div>
+              <div class="custom-select-option" data-value="s10" onclick="pickScenarioPreset('s10','S10 Paid in chat, not marked settled')">S10 Paid in chat, not marked settled</div>
+            </div>
+          </div>
           <button class="btn ghost" onclick="loadScenarioPreset()">Load selected scenario</button>
           <span class="small" style="color:#6B7C89;">Evidence refs: AI Evidence Log S1-S10 / <code>data/golden_set.csv#S1-S10</code> (simulated demo presets, not real user-verified case evidence).</span>
           <button class="btn ghost" onclick="resetAll()">Reset demo data</button>
@@ -1145,6 +1149,13 @@ Participant 4: 1250</textarea>
     const m=document.getElementById(menuId); if(m) m.classList.remove('open');
     if(typeof after==='function') after();
     else if(typeof after==='string' && typeof window[after]==='function') window[after]();
+  }
+  function toggleScenarioPresetMenu(){ toggleMenuById('scenarioPresetMenu'); }
+  function pickScenarioPreset(value,label){
+    const sel=document.getElementById('scenarioPreset'); if(sel){ sel.value=value; }
+    const btn=document.getElementById('scenarioPresetBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#scenarioPresetMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
+    const m=document.getElementById('scenarioPresetMenu'); if(m) m.classList.remove('open');
   }
   function toggleDashFilter(){
     toggleMenuById('dashFilterMenu');
