@@ -257,8 +257,8 @@ else:
     div[data-testid="stForm"] [data-baseweb="input"] > div,
     div[data-testid="stForm"] textarea{
       background:#FFFFFF !important;
-      border-color:#CFEADF !important;
-      border-radius:12px !important;
+      border:1px solid #1CC29F !important;
+      border-radius:8px !important;
     }
     /* Select dropdowns (match Priority queue style) */
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
