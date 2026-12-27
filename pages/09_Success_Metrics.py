@@ -30,3 +30,150 @@ st.markdown("""
 - Ensure drafts are neutral and labeled manual-copy only.
 - Check for false certainty: outputs must show ambiguity flags/missing questions when input is incomplete.
 """)
+
+st.subheader("North-star metric decomposition")
+st.markdown("""
+**North star:** % shared expenses fully settled within 7 days of being added.
+
+**Formula:**  
+`(Number of shared expenses fully settled within 7 days / Total shared expenses created in the same period) × 100`
+
+**Practical decomposition (funnel):**
+1. Expense created
+2. User opens/views the expense or balance
+3. User understands what is pending (clarity)
+4. User takes a user-side action (checks split, confirms record, copies draft, records payment)
+5. Missing info/ambiguity resolved
+6. All shares marked/recorded as paid
+7. Fully settled within 7 days
+""")
+
+funnel = pd.DataFrame([
+    {"stage":"Created","metric":"# shared expenses created","why_it_matters":"Denominator / baseline volume"},
+    {"stage":"Viewed","metric":"% expenses viewed within 24h","why_it_matters":"Awareness / entry into workflow"},
+    {"stage":"Clarified","metric":"% expenses with blocker/ambiguity identified","why_it_matters":"Settle Smart detects the issue"},
+    {"stage":"Actioned","metric":"% viewed expenses with user-side action within 24h","why_it_matters":"Leading indicator of progress"},
+    {"stage":"Resolved blockers","metric":"% flagged expenses with ambiguity resolved before day 3","why_it_matters":"Removes trust/math/confirmation blockers"},
+    {"stage":"Settled","metric":"% expenses fully settled within 7 days","why_it_matters":"North-star outcome"},
+])
+st.dataframe(funnel, use_container_width=True)
+
+st.subheader("Metric formulas (clarity for measurement)")
+formulas = pd.DataFrame([
+    {"metric":"7-day settlement rate (North Star)","numerator":"Expenses fully settled within 7 days","denominator":"Expenses created","notes":"Use same cohort window"},
+    {"metric":"24h user-side action rate","numerator":"Expenses where user took a user-side action within 24h of view","denominator":"Expenses viewed","notes":"Action = record/check/copy plan/confirm"},
+    {"metric":"Ambiguity resolved before day 3","numerator":"Flagged expenses with blocker resolved before day 3","denominator":"Flagged expenses","notes":"Only for expenses with ambiguity flags"},
+    {"metric":"Outside payment recorded within 24h","numerator":"Outside payments recorded within 24h","denominator":"Outside payments reported/identified","notes":"Tracks recording gap closure"},
+    {"metric":"Dispute complaint rate (guardrail)","numerator":"Expenses with wrong-split/dispute complaint","denominator":"Expenses where Settle Smart flow used","notes":"Should not increase"},
+    {"metric":"Trust score (guardrail)","numerator":"Avg rating (1-5)","denominator":"Survey responses","notes":"Track by scenario type"},
+])
+st.dataframe(formulas, use_container_width=True)
+
+st.subheader("Measurement plan (MVP / pilot)")
+st.markdown("""
+- **Baseline window:** Measure current 7-day settlement rate for a comparable expense cohort before pilot (or use self-reported baseline).
+- **Pilot window:** 2–4 weeks (or minimum 30–50 analyzed expenses for directional read).
+- **Unit of analysis:** Expense-level (primary) + user-level (secondary).
+- **Comparison:** Before vs after (or exposed vs not exposed) for similar expense types.
+- **Data sources:** prototype/demo usage logs (anonymized), structured outputs, manual review sheet, short post-task survey.
+- **Caveat:** This MVP demo uses simulated/local data; production measurement needs instrumented product events.
+""")
+
+st.subheader("Suggested targets (MVP directional)")
+targets = pd.DataFrame([
+    {"metric":"7-day settlement rate","target":"Improvement vs baseline (directional)","why":"North-star; even +5–10 pp is meaningful for MVP signal"},
+    {"metric":"24h user-side action rate","target":">= 40%","why":"Shows users act after seeing clarity"},
+    {"metric":"Ambiguity resolved before day 3","target":">= 50% of flagged cases","why":"Reduces delay from confusion"},
+    {"metric":"Schema pass rate","target":">= 98% after retry","why":"Structured output reliability"},
+    {"metric":"Critical error rate","target":"0","why":"No invented facts/unsafe actions"},
+    {"metric":"Trust score","target":">= 4.0 / 5","why":"Users must trust plan before acting"},
+])
+st.dataframe(targets, use_container_width=True)
+
+st.subheader("Instrumentation / events to log (when productized)")
+events = pd.DataFrame([
+    {"event":"expense_created","properties":"expense_id, created_at, group_type, amount_bucket","used_for":"North-star denominator"},
+    {"event":"settle_smart_opened","properties":"expense_id, timestamp, source","used_for":"Funnel entry"},
+    {"event":"analysis_generated","properties":"expense_id, status, blockers_count, has_math_mismatch","used_for":"AI usage + blocker detection"},
+    {"event":"user_action_taken","properties":"expense_id, action_type (copy_draft/mark_reviewed/record_payment/check_split), timestamp","used_for":"24h action rate"},
+    {"event":"ambiguity_resolved","properties":"expense_id, blocker_type, resolved_at","used_for":"Day-3 resolution"},
+    {"event":"expense_settled","properties":"expense_id, settled_at, days_to_settle","used_for":"North-star numerator"},
+    {"event":"feedback_submitted","properties":"expense_id, trust_score, complaint_type, comment","used_for":"Guardrails"},
+])
+st.dataframe(events, use_container_width=True)
+
+st.subheader("Decision rules (what to do with the metrics)")
+st.markdown("""
+- **Proceed / invest more:** 7-day settlement improves and guardrails stay stable (no rise in disputes/critical errors).
+- **Iterate:** users view but don’t act (improve CTA/copy), or ambiguity flags are high but unresolved (improve prompts/checklist).
+- **Pause / redesign:** trust score is low, dispute complaints rise, or outputs contain critical errors (invented facts/unsafe actions).
+- **Guardrail override:** any critical safety issue (unsafe advice, auto-action behavior, wrong money guidance) blocks rollout.
+""")
+
+st.subheader("Sample weekly readout / dashboard (mock numbers)")
+st.caption("Illustrative example only (not real product data).")
+weekly = pd.DataFrame([
+    {"week":"Week 1 (baseline)","expenses_created":120,"settled_within_7d_%":42,"viewed_within_24h_%":58,"user_action_24h_%":21,"ambiguity_resolved_by_day3_%":18,"outside_payment_recorded_24h_%":24,"dispute_complaints":"3","trust_score_avg":"3.6","critical_errors":"0"},
+    {"week":"Week 2 (pilot)","expenses_created":128,"settled_within_7d_%":47,"viewed_within_24h_%":64,"user_action_24h_%":33,"ambiguity_resolved_by_day3_%":36,"outside_payment_recorded_24h_%":39,"dispute_complaints":"2","trust_score_avg":"4.0","critical_errors":"0"},
+    {"week":"Week 3 (pilot)","expenses_created":135,"settled_within_7d_%":51,"viewed_within_24h_%":67,"user_action_24h_%":39,"ambiguity_resolved_by_day3_%":44,"outside_payment_recorded_24h_%":45,"dispute_complaints":"2","trust_score_avg":"4.2","critical_errors":"0"},
+    {"week":"Week 4 (pilot)","expenses_created":132,"settled_within_7d_%":54,"viewed_within_24h_%":69,"user_action_24h_%":43,"ambiguity_resolved_by_day3_%":49,"outside_payment_recorded_24h_%":48,"dispute_complaints":"1","trust_score_avg":"4.3","critical_errors":"0"},
+])
+st.dataframe(weekly, use_container_width=True)
+st.markdown("""
+**How to read this mock:** north-star improves (42% → 54%) while guardrails stay stable (complaints do not rise, critical errors remain 0).  
+If action rate rises but settlement does not, investigate blocker types and post-action friction.
+""")
+
+st.subheader("Experiment design (pre/post or A/B setup)")
+st.markdown("""
+**Option A — Pre/Post (MVP-friendly):**
+- **Pre period:** 2 weeks baseline (no Settle Smart)
+- **Post period:** 2–4 weeks with Settle Smart available
+- **Compare:** same metric definitions and similar expense mix
+- **Pros:** simple for hackathon/MVP
+- **Cons:** seasonality/mix changes can bias results
+
+**Option B — A/B test (productized):**
+- **Control:** existing Splitwise flow
+- **Treatment:** existing flow + Settle Smart entry point
+- **Randomization unit:** user (preferred) or expense cohort (if feature entry is expense-level)
+- **Primary metric:** % expenses fully settled within 7 days
+- **Guardrails:** dispute complaints, trust score, critical error rate
+- **Success rule:** statistically/directionally positive lift on north star with no guardrail regression
+""")
+
+exp_design = pd.DataFrame([
+    {"design":"Pre/Post","when_to_use":"MVP demo / early pilot","sample_size_directional":"30–50+ analyzed expenses","main_risk":"Confounding (time/mix)","mitigation":"Compare similar expense types + track guardrails"},
+    {"design":"A/B Test","when_to_use":"Production rollout","sample_size_directional":"Power-based (depends on baseline & MDE)","main_risk":"Exposure contamination","mitigation":"User-level assignment + consistent logging"},
+])
+st.dataframe(exp_design, use_container_width=True)
+
+st.subheader("Segmentation (to avoid hiding important patterns)")
+seg = pd.DataFrame([
+    {"segment":"Expense type","examples":"Trip, flat/roommates, dinner/outing, office/team","why_segment":"Different urgency, split complexity, and social dynamics"},
+    {"segment":"Group size","examples":"Small (2–4), medium (5–8), large (9+)","why_segment":"Larger groups increase ambiguity and confirmation overhead"},
+    {"segment":"Amount bucket","examples":"Low / medium / high (relative)","why_segment":"Higher amounts may need more trust/confirmation"},
+    {"segment":"Payment mode","examples":"In-app recorded, outside-app UPI/cash, mixed","why_segment":"Outside payments create recording gaps"},
+    {"segment":"Blocker type","examples":"Math mismatch, missing confirmation, disputed split, unclear amount","why_segment":"Shows which problem Settle Smart solves best"},
+    {"segment":"User role","examples":"Payer/coordinator, participant who owes","why_segment":"Needs and actions differ by role"},
+])
+st.dataframe(seg, use_container_width=True)
+
+st.subheader("Reporting cadence / owners (weekly)")
+cadence = pd.DataFrame([
+    {"cadence":"Daily (light)","owner":"PM / builder","what_to_review":"Critical errors, broken flows, obvious drop-offs","output":"Quick fixes / bug list"},
+    {"cadence":"Weekly","owner":"PM + Eng + Design","what_to_review":"North star, funnel, guardrails, top blocker types","output":"Weekly readout + next experiments"},
+    {"cadence":"Bi-weekly","owner":"PM + Support/QA","what_to_review":"Dispute complaints, trust feedback, golden-set review","output":"Prompt/UX updates + quality actions"},
+    {"cadence":"Monthly","owner":"PM + stakeholders","what_to_review":"Trend, rollout decision, segment performance","output":"Proceed / iterate / pause decision"},
+])
+st.dataframe(cadence, use_container_width=True)
+
+st.subheader("What not to optimize (vanity metrics / unsafe shortcuts)")
+st.markdown("""
+- **Do not optimize only for:** number of AI plans generated, clicks on “Generate”, or time spent in the feature (can go up even when confusion remains).
+- **Do not optimize by:** pushing users to mark settled quickly without confirmation.
+- **Do not optimize by:** adding reminders/nudges, pressure tactics, or social shaming.
+- **Do not optimize by:** auto-sending messages or taking payment actions “to improve conversion”.
+- **Do not hide uncertainty:** if data is missing/conflicting, the product must show “needs review,” not fake certainty.
+- **Do not trade trust for speed:** a slightly slower but correct/transparent flow is better than fast but wrong settlement.
+""")
