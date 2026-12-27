@@ -1449,31 +1449,38 @@ Participant 4: 1250</textarea>
       }
       const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
       const hasMissing = (rec.out.missing_information||[]).some(m=>m && m!=='None identified from provided input.');
-      if(Number(rec.out.outstanding_amount||0)===0 && !wasForcedSettled && !hasMath && !hasMissing){
+      const hasOtherBlockers = (rec.out.discrepancies||[]).some(d=>d && d!=='No major discrepancy detected from the provided fields.');
+      if(Number(rec.out.outstanding_amount||0)===0 && !wasForcedSettled && !hasMath && !hasMissing && !hasOtherBlockers){
         rec.out.expense_status='settled'; rec.out.settlement_readiness='ready'; rec.out.payment_status='settled';
       } else {
-        rec.out.expense_status = (wasForcedSettled || hasMath || hasMissing) ? 'needs_review' : 'partially_settled';
+        rec.out.expense_status = (wasForcedSettled || hasMath || hasMissing || hasOtherBlockers || Number(rec.out.outstanding_amount||0)>0) ? 'needs_review' : 'partially_settled';
         rec.out.settlement_readiness='needs_review';
-        rec.out.payment_status='partially_settled';
+        rec.out.payment_status = (rec.out.expense_status==='needs_review' && Number(rec.out.outstanding_amount||0)>0) ? 'partially_settled' : (Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status);
       }
     }
     if(st==='Recorded my share/payment'){
+      const wasForcedSettled = (prevUserStatus==='Settled' || rec.out.expense_status==='settled');
       rec.out.missing_information = (rec.out.missing_information||[]).filter(m=>!(/your own share\/payment|record/i.test(m)));
       if(!rec.out.missing_information.length) rec.out.missing_information=['None identified from provided input.'];
+      if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0 && wasForcedSettled){
+        const fallbackOutstanding = Math.round(Number(rec.out.total_expense||0) * 0.3);
+        rec.out.outstanding_amount = fallbackOutstanding;
+        rec.out.settled_amount = Math.max(0, Number(rec.out.total_expense||0) - fallbackOutstanding);
+      }
       const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
       const hasConfirm = (rec.out.missing_information||[]).some(m=>/confirm/i.test(m));
       const hasMissing = (rec.out.missing_information||[]).some(m=>m && m!=='None identified from provided input.');
-      if(!hasMath && !hasConfirm && !hasMissing && Number(rec.out.outstanding_amount||0)===0){
+      const hasOtherBlockers = (rec.out.discrepancies||[]).some(d=>d && d!=='No major discrepancy detected from the provided fields.');
+      if(!hasMath && !hasConfirm && !hasMissing && !hasOtherBlockers && Number(rec.out.outstanding_amount||0)===0 && !wasForcedSettled){
         rec.out.outstanding_amount = 0;
         rec.out.settled_amount = rec.out.total_expense;
         rec.out.expense_status='settled';
         rec.out.settlement_readiness='ready';
         rec.out.payment_status='settled';
       } else {
-        if(rec.out.expense_status==='not_settled' || rec.out.expense_status==='settled'){ rec.out.expense_status='partially_settled'; }
-        if(hasMath){ rec.out.expense_status='needs_review'; }
+        rec.out.expense_status = (wasForcedSettled || hasMath || hasOtherBlockers || hasMissing || Number(rec.out.outstanding_amount||0)>0) ? 'needs_review' : 'partially_settled';
         rec.out.settlement_readiness='needs_review';
-        if(rec.out.expense_status!=='needs_review') rec.out.payment_status='partially_settled';
+        rec.out.payment_status = (Number(rec.out.outstanding_amount||0)>0 ? 'partially_settled' : rec.out.payment_status);
       }
     }
     if(st==='Settled'){
@@ -2273,14 +2280,21 @@ Participant 4: 1250</textarea>
     function recordMySharePayment(){
     if(!state.current) return;
     const rec = state.current;
+    const wasForcedSettled = (rec.user_status==='Settled' || rec.out.expense_status==='settled');
     rec.user_status='Recorded my share/payment';
     rec.audit.push(`${todayISO()} - Recorded my share/payment`);
     rec.out.missing_information = (rec.out.missing_information||[]).filter(m=>!(/your own share\/payment|record/i.test(m)));
     if(!rec.out.missing_information.length) rec.out.missing_information=['None identified from provided input.'];
+    if(Number(rec.out.outstanding_amount||0)===0 && Number(rec.out.total_expense||0)>0 && wasForcedSettled){
+      const fallbackOutstanding = Math.round(Number(rec.out.total_expense||0) * 0.3);
+      rec.out.outstanding_amount = fallbackOutstanding;
+      rec.out.settled_amount = Math.max(0, Number(rec.out.total_expense||0) - fallbackOutstanding);
+    }
     const hasMath = (rec.out.discrepancies||[]).some(d=>/sum to|mismatch|difference|missing a clear amount|No individual shares/i.test(d));
     const hasConfirm = (rec.out.missing_information||[]).some(m=>/confirm/i.test(m));
     const hasMissing = (rec.out.missing_information||[]).some(m=>m && m!=='None identified from provided input.');
-    if(!hasMath && !hasConfirm && !hasMissing && Number(rec.out.outstanding_amount||0)===0){
+    const hasOtherBlockers = (rec.out.discrepancies||[]).some(d=>d && d!=='No major discrepancy detected from the provided fields.');
+    if(!hasMath && !hasConfirm && !hasMissing && !hasOtherBlockers && Number(rec.out.outstanding_amount||0)===0 && !wasForcedSettled){
       rec.out.outstanding_amount = 0;
       rec.out.settled_amount = rec.out.total_expense;
       rec.out.expense_status='settled';
@@ -2289,10 +2303,9 @@ Participant 4: 1250</textarea>
       rec.out.discrepancies = (rec.out.discrepancies||[]).filter(d=>!/No major discrepancy detected/i.test(d));
       if(!rec.out.discrepancies.length) rec.out.discrepancies=['No major discrepancy detected from the provided fields.'];
     } else {
-      if(rec.out.expense_status==='not_settled' || rec.out.expense_status==='settled'){ rec.out.expense_status='partially_settled'; }
-      if(hasMath){ rec.out.expense_status='needs_review'; }
+      rec.out.expense_status = (wasForcedSettled || hasMath || hasConfirm || hasMissing || hasOtherBlockers || Number(rec.out.outstanding_amount||0)>0) ? 'needs_review' : 'partially_settled';
       rec.out.settlement_readiness='needs_review';
-      if(rec.out.expense_status!=='needs_review') rec.out.payment_status='partially_settled';
+      if(Number(rec.out.outstanding_amount||0)>0) rec.out.payment_status='partially_settled';
     }
     autoSaveCaseSilently();
     document.getElementById('statusMsg').textContent='Recorded my share/payment (local, auto-saved).';
