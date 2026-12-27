@@ -62,6 +62,13 @@ components.html("""
           el.style.setProperty('border','1px solid #1CC29F','important');
           el.style.setProperty('border-radius','8px','important');
           el.style.setProperty('background','#FFFFFF','important');
+          if(!el.dataset.ssInit){
+            el.dataset.ssInit = '1';
+            el.querySelectorAll('li[role="option"], div[role="option"]').forEach(o=>{
+              o.style.setProperty('background-color','#FFFFFF','important');
+              o.style.setProperty('color','#1CC29F','important');
+            });
+          }
         });
         ['Who paid initially','Expense description','Participants (role labels)','Total amount (Rs.)'].forEach(label=>{
           const inp = doc.querySelector(`input[aria-label="${label}"]`);
