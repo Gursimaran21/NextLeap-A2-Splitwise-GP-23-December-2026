@@ -75,10 +75,13 @@ components.html("""
           if(!ta) return;
           const area = ta.closest('[data-testid="stTextArea"]') || ta.parentElement;
           if(area){
-            area.querySelectorAll('div[data-baseweb="textarea"], div[data-baseweb="base-input"], div[data-baseweb="textarea"] > div').forEach(w=>{
-              w.style.setProperty('border','none','important');
-              w.style.setProperty('box-shadow','none','important');
-              w.style.setProperty('background','transparent','important');
+            area.querySelectorAll('div').forEach(w=>{
+              if (w.tagName.toLowerCase()==='div') {
+                w.style.setProperty('border','none','important');
+                w.style.setProperty('box-shadow','none','important');
+                w.style.setProperty('outline','none','important');
+                w.style.setProperty('background','transparent','important');
+              }
             });
           }
           ta.style.setProperty('border','1px solid #1CC29F','important');
@@ -286,17 +289,20 @@ else:
       box-shadow:none !important;
     }
     /* Textareas: simple like prototype "Paste expense note / voice-transcript text" box (no double border) */
+    div[data-testid="stForm"] div[data-testid="stTextArea"] div:not(:has(textarea)),
     div[data-testid="stForm"] div[data-testid="stTextArea"] div[data-baseweb="textarea"],
     div[data-testid="stForm"] div[data-testid="stTextArea"] div[data-baseweb="base-input"],
     div[data-testid="stForm"] div[data-testid="stTextArea"] div[data-baseweb="textarea"] > div {
       border:none !important;
       box-shadow:none !important;
+      outline:none !important;
       background:transparent !important;
     }
     div[data-testid="stForm"] div[data-testid="stTextArea"] textarea {
       border:1px solid #1CC29F !important;
       border-radius:8px !important;
       box-shadow:none !important;
+      outline:none !important;
       background:#FFFFFF !important;
       background-color:#FFFFFF !important;
       color:#1CC29F !important;
