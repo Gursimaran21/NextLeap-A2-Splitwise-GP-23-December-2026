@@ -63,7 +63,7 @@ components.html("""
           el.style.setProperty('border-radius','8px','important');
           el.style.setProperty('background','#FFFFFF','important');
         });
-        ['Who paid initially','Expense description','Participants (role labels)'].forEach(label=>{
+        ['Who paid initially','Expense description','Participants (role labels)','Total amount (Rs.)'].forEach(label=>{
           const inp = doc.querySelector(`input[aria-label="${label}"]`);
           if (inp) {
             const box = inp.closest('[data-baseweb="input"]') || inp.parentElement;
@@ -406,7 +406,16 @@ else:
               box-shadow:none !important;
             }
             </style>""", unsafe_allow_html=True)
-            total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0, help="Total bill amount for this shared expense.")
+            total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0, help="Total bill amount for this shared expense.", key="total_amount_input")
+            st.markdown("""<style>
+            .st-key-total_amount_input div[data-baseweb="input"] > div,
+            .st-key-total_amount_input div[data-baseweb="base-input"],
+            div[data-testid="stNumberInput"]:has(input[aria-label="Total amount (Rs.)"]) div[data-baseweb="input"] > div {
+              border:1px solid #1CC29F !important;
+              border-radius:8px !important;
+              box-shadow:none !important;
+            }
+            </style>""", unsafe_allow_html=True)
         with c2:
             who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.", key="who_paid_input")
             st.markdown("""<style>
