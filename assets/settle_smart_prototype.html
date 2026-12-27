@@ -658,33 +658,39 @@
             <div style="font-size:12px;font-weight:700;color:#127a63;" id="lblQuickDemo">Quick demo actions</div>
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="small" style="color:#5F7C78;">Language / भाषा</span>
-              <select id="uiLang" onchange="applyUiLang(this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid #1CC29F;color:#1CC29F;background:#fff;font:inherit;font-size:12px;">
-                <option value="en">English</option>
-                <option value="hi">Hindi (हिंदी)</option>
-                <option value="hinglish">Hinglish</option>
-                <option value="mr">Marathi (phase-wise)</option>
-                <option value="bn">Bengali (phase-wise)</option>
-                <option value="ta">Tamil (phase-wise)</option>
-                <option value="te">Telugu (phase-wise)</option>
-                <option value="kn">Kannada (phase-wise)</option>
-                <option value="ml">Malayalam (phase-wise)</option>
-                <option value="gu">Gujarati (phase-wise)</option>
-                <option value="pa">Punjabi (phase-wise)</option>
-                <option value="or">Odia (phase-wise)</option>
-                <option value="as">Assamese (phase-wise)</option>
-                <option value="ur">Urdu (phase-wise)</option>
-                <option value="kok">Konkani (phase-wise)</option>
-                <option value="mni">Manipuri/Meitei (phase-wise)</option>
-                <option value="ne">Nepali (phase-wise)</option>
-                <option value="sa">Sanskrit (phase-wise)</option>
-                <option value="sd">Sindhi (phase-wise)</option>
-                <option value="ks">Kashmiri (phase-wise)</option>
-                <option value="doi">Dogri (phase-wise)</option>
-                <option value="mai">Maithili (phase-wise)</option>
-                <option value="sat">Santali (phase-wise)</option>
-                <option value="brx">Bodo (phase-wise)</option>
-                <option value="other">Other Indian languages (phase-wise)</option>
-              </select>
+              <div class="custom-select" id="uiLangWrap" style="display:inline-block;width:220px;max-width:100%;vertical-align:middle;">
+                <input type="hidden" id="uiLang" value="en">
+                <button type="button" class="custom-select-btn" id="uiLangBtn" onclick="toggleUiLangMenu()" style="padding:6px 10px;font-size:12px;">English <span style="float:right;color:#1CC29F;">&#9662;</span></button>
+                <div class="custom-select-menu" id="uiLangMenu" style="overflow:hidden;">
+                  <div style="max-height:260px;overflow-y:auto;overflow-x:hidden;border-radius:8px;">
+                    <div class="custom-select-option selected" data-value="en" onclick="pickUiLang('en','English')">English</div>
+                    <div class="custom-select-option" data-value="hi" onclick="pickUiLang('hi','Hindi (हिंदी)')">Hindi (हिंदी)</div>
+                    <div class="custom-select-option" data-value="hinglish" onclick="pickUiLang('hinglish','Hinglish')">Hinglish</div>
+                    <div class="custom-select-option" data-value="mr" onclick="pickUiLang('mr','Marathi (phase-wise)')">Marathi (phase-wise)</div>
+                    <div class="custom-select-option" data-value="bn" onclick="pickUiLang('bn','Bengali (phase-wise)')">Bengali (phase-wise)</div>
+                    <div class="custom-select-option" data-value="ta" onclick="pickUiLang('ta','Tamil (phase-wise)')">Tamil (phase-wise)</div>
+                    <div class="custom-select-option" data-value="te" onclick="pickUiLang('te','Telugu (phase-wise)')">Telugu (phase-wise)</div>
+                    <div class="custom-select-option" data-value="kn" onclick="pickUiLang('kn','Kannada (phase-wise)')">Kannada (phase-wise)</div>
+                    <div class="custom-select-option" data-value="ml" onclick="pickUiLang('ml','Malayalam (phase-wise)')">Malayalam (phase-wise)</div>
+                    <div class="custom-select-option" data-value="gu" onclick="pickUiLang('gu','Gujarati (phase-wise)')">Gujarati (phase-wise)</div>
+                    <div class="custom-select-option" data-value="pa" onclick="pickUiLang('pa','Punjabi (phase-wise)')">Punjabi (phase-wise)</div>
+                    <div class="custom-select-option" data-value="or" onclick="pickUiLang('or','Odia (phase-wise)')">Odia (phase-wise)</div>
+                    <div class="custom-select-option" data-value="as" onclick="pickUiLang('as','Assamese (phase-wise)')">Assamese (phase-wise)</div>
+                    <div class="custom-select-option" data-value="ur" onclick="pickUiLang('ur','Urdu (phase-wise)')">Urdu (phase-wise)</div>
+                    <div class="custom-select-option" data-value="kok" onclick="pickUiLang('kok','Konkani (phase-wise)')">Konkani (phase-wise)</div>
+                    <div class="custom-select-option" data-value="mni" onclick="pickUiLang('mni','Manipuri/Meitei (phase-wise)')">Manipuri/Meitei (phase-wise)</div>
+                    <div class="custom-select-option" data-value="ne" onclick="pickUiLang('ne','Nepali (phase-wise)')">Nepali (phase-wise)</div>
+                    <div class="custom-select-option" data-value="sa" onclick="pickUiLang('sa','Sanskrit (phase-wise)')">Sanskrit (phase-wise)</div>
+                    <div class="custom-select-option" data-value="sd" onclick="pickUiLang('sd','Sindhi (phase-wise)')">Sindhi (phase-wise)</div>
+                    <div class="custom-select-option" data-value="ks" onclick="pickUiLang('ks','Kashmiri (phase-wise)')">Kashmiri (phase-wise)</div>
+                    <div class="custom-select-option" data-value="doi" onclick="pickUiLang('doi','Dogri (phase-wise)')">Dogri (phase-wise)</div>
+                    <div class="custom-select-option" data-value="mai" onclick="pickUiLang('mai','Maithili (phase-wise)')">Maithili (phase-wise)</div>
+                    <div class="custom-select-option" data-value="sat" onclick="pickUiLang('sat','Santali (phase-wise)')">Santali (phase-wise)</div>
+                    <div class="custom-select-option" data-value="brx" onclick="pickUiLang('brx','Bodo (phase-wise)')">Bodo (phase-wise)</div>
+                    <div class="custom-select-option" data-value="other" onclick="pickUiLang('other','Other Indian languages (phase-wise)')">Other Indian languages (phase-wise)</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <button class="btn" onclick="loadDemo()">▶ Run demo case (10-sec mentor view)</button>
@@ -1185,6 +1191,14 @@ Participant 4: 1250</textarea>
     const m=document.getElementById(menuId); if(m) m.classList.remove('open');
     if(typeof after==='function') after();
     else if(typeof after==='string' && typeof window[after]==='function') window[after]();
+  }
+  function toggleUiLangMenu(){ toggleMenuById('uiLangMenu'); }
+  function pickUiLang(value,label){
+    const sel=document.getElementById('uiLang'); if(sel){ sel.value=value; }
+    const btn=document.getElementById('uiLangBtn'); if(btn) btn.innerHTML = label + ' <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#uiLangMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value===String(value)));
+    const m=document.getElementById('uiLangMenu'); if(m) m.classList.remove('open');
+    if(typeof applyUiLang==='function') applyUiLang(value);
   }
   function toggleScenarioPresetMenu(){ toggleMenuById('scenarioPresetMenu'); }
   function pickScenarioPreset(value,label){

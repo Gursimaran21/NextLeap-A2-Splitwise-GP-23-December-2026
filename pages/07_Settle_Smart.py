@@ -191,7 +191,12 @@ _LANG = {
 L = _LANG.get(lang, _LANG["English"])
 st.caption(f"Key terms: **{L['needs_review']}** · **{L['settled']}** · **{L['not_ready']}** · **{L['ready']}**")
 if lang not in ["English", "Hindi (हिंदी)", "Hinglish"]:
-    st.info(f"{lang} selected (phase-wise). Demo currently applies full key-term localization for English/Hindi/Hinglish; AI output can still be requested in this language.")
+    st.markdown(
+        f"""<div style="background:#E8F8F2;color:#1CC29F;border:1px solid #BFE8DB;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.6;">
+        {lang} selected (phase-wise). Demo currently applies full key-term localization for English/Hindi/Hinglish; AI output can still be requested in this language.
+        </div>""",
+        unsafe_allow_html=True,
+    )
 
 st.markdown("""
 <div style="background:linear-gradient(135deg,#F4FBF8 0%,#FFFFFF 100%);border:1px solid #D9EEE7;border-radius:16px;padding:16px 18px;margin:8px 0 14px 0;">
