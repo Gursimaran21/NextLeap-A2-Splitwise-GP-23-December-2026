@@ -66,7 +66,27 @@ components.html("""
           }
         });
       }
+      function syncCaseBasics(){
+        try{
+          const g = doc.querySelector('#cb_group_type');
+          const t = doc.querySelector('#cb_total_amount');
+          const p = doc.querySelector('#cb_participants');
+          const groupInp = doc.querySelector('input[aria-label="Group type"]');
+          if(g && groupInp && groupInp.value) g.textContent = groupInp.value;
+          const totalInp = doc.querySelector('input[aria-label="Total amount (Rs.)"]');
+          if(t && totalInp && totalInp.value !== ''){
+            const n = Number(String(totalInp.value).replace(/,/g,''));
+            t.textContent = isFinite(n) ? ('Rs. ' + n.toLocaleString('en-IN')) : ('Rs. ' + totalInp.value);
+          }
+          const partInp = doc.querySelector('input[aria-label="Participants (role labels)"]');
+          if(p && partInp){
+            const parts = partInp.value.split(',').map(x=>x.trim()).filter(Boolean);
+            p.textContent = parts.length ? String(parts.length) : '0';
+          }
+        }catch(e){}
+      }
       function paint(){
+        syncCaseBasics();
         doc.querySelectorAll('ul[role="listbox"], div[role="listbox"], div[data-baseweb="menu"]').forEach(el=>{
           el.style.setProperty('border','1px solid #1CC29F','important');
           el.style.setProperty('border-radius','8px','important');
@@ -120,6 +140,8 @@ components.html("""
       new MutationObserver(()=>{ paint(); }).observe(doc.body,{childList:true,subtree:true});
       doc.addEventListener('mouseover', markHover, true);
       doc.addEventListener('click', ()=>{ setTimeout(paint,60); setTimeout(clearDefaultOptionBg,80); setTimeout(clearDefaultOptionBg,180); }, true);
+      doc.addEventListener('input', syncCaseBasics, true);
+      doc.addEventListener('change', syncCaseBasics, true);
     }catch(e){}
   }
   run(document);
@@ -418,22 +440,22 @@ else:
           <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
             <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
               <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Group type</div>
-              <div style="font-size:20px;font-weight:800;color:#1CC29F;">Trip</div>
+              <div id="cb_group_type" style="font-size:20px;font-weight:800;color:#1CC29F;">Trip</div>
             </div>
             <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
               <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Total amount</div>
-              <div style="font-size:20px;font-weight:800;color:#1CC29F;">Rs. 12,000</div>
+              <div id="cb_total_amount" style="font-size:20px;font-weight:800;color:#1CC29F;">Rs. 12,000</div>
             </div>
             <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
               <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Participants</div>
-              <div style="font-size:20px;font-weight:800;color:#1CC29F;">4</div>
+              <div id="cb_participants" style="font-size:20px;font-weight:800;color:#1CC29F;">4</div>
             </div>
             <div style="background:#E8F8F2;border:1px solid #1CC29F;border-radius:12px;padding:10px 12px;">
               <div style="font-size:12px;color:#5F7C78;margin-bottom:4px;">Current status</div>
-              <div style="font-size:18px;font-weight:800;color:#1CC29F;">Needs review</div>
+              <div id="cb_status" style="font-size:18px;font-weight:800;color:#1CC29F;">Needs review</div>
             </div>
           </div>
-          <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-top:10px;">Edit the case details below (prefilled mentor test task).</div>
+          <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-top:10px;">Edit the case details below (prefilled mentor test task). Case basics update live as you edit.</div>
         </div>
         ''', unsafe_allow_html=True)
         c1, c2 = st.columns(2)
