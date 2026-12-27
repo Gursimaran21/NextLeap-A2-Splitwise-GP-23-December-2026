@@ -416,9 +416,14 @@ else:
               box-shadow:none !important;
             }
             .st-key-total_amount_input button,
+            .st-key-total_amount_input button:hover,
+            .st-key-total_amount_input button:active,
             .st-key-total_amount_input button svg,
+            .st-key-total_amount_input button:hover svg,
             .st-key-total_amount_input [data-testid="stNumberInputStepDown"] svg,
-            .st-key-total_amount_input [data-testid="stNumberInputStepUp"] svg {
+            .st-key-total_amount_input [data-testid="stNumberInputStepUp"] svg,
+            .st-key-total_amount_input [data-testid="stNumberInputStepDown"]:hover svg,
+            .st-key-total_amount_input [data-testid="stNumberInputStepUp"]:hover svg {
               color:#1CC29F !important;
               fill:#1CC29F !important;
             }
