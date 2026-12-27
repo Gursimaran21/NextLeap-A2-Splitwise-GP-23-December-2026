@@ -63,11 +63,13 @@ components.html("""
           el.style.setProperty('border-radius','8px','important');
           el.style.setProperty('background','#FFFFFF','important');
         });
-        const who = doc.querySelector('input[aria-label="Who paid initially"]');
-        if (who) {
-          const box = who.closest('[data-baseweb="input"]') || who.parentElement;
-          if (box) { box.style.setProperty('border','1px solid #1CC29F','important'); box.style.setProperty('border-radius','8px','important'); }
-        }
+        ['Who paid initially','Expense description'].forEach(label=>{
+          const inp = doc.querySelector(`input[aria-label="${label}"]`);
+          if (inp) {
+            const box = inp.closest('[data-baseweb="input"]') || inp.parentElement;
+            if (box) { box.style.setProperty('border','1px solid #1CC29F','important'); box.style.setProperty('border-radius','8px','important'); box.style.setProperty('box-shadow','none','important'); }
+          }
+        });
         ['Individual shares (one per line)','Messy notes / what happened (role labels only)'].forEach(label=>{
           const ta = doc.querySelector(`textarea[aria-label="${label}"]`);
           if(!ta) return;
@@ -394,7 +396,16 @@ else:
                 color:#1CC29F !important;
             }
             </style>""", unsafe_allow_html=True)
-            description = st.text_input("Expense description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner")
+            description = st.text_input("Expense description", value=DEMO_CASE["description"], placeholder="e.g., Trip cab + dinner", key="expense_description_input")
+            st.markdown("""<style>
+            .st-key-expense_description_input div[data-baseweb="input"] > div,
+            .st-key-expense_description_input div[data-baseweb="base-input"],
+            div[data-testid="stTextInput"]:has(input[aria-label="Expense description"]) div[data-baseweb="input"] > div {
+              border:1px solid #1CC29F !important;
+              border-radius:8px !important;
+              box-shadow:none !important;
+            }
+            </style>""", unsafe_allow_html=True)
             total_amount = st.number_input("Total amount (Rs.)", min_value=0.0, value=float(DEMO_CASE["total_amount"]), step=100.0, help="Total bill amount for this shared expense.")
         with c2:
             who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.", key="who_paid_input")
