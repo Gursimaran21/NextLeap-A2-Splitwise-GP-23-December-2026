@@ -63,7 +63,7 @@ components.html("""
           el.style.setProperty('border-radius','8px','important');
           el.style.setProperty('background','#FFFFFF','important');
         });
-        ['Who paid initially','Expense description'].forEach(label=>{
+        ['Who paid initially','Expense description','Participants (role labels)'].forEach(label=>{
           const inp = doc.querySelector(`input[aria-label="${label}"]`);
           if (inp) {
             const box = inp.closest('[data-baseweb="input"]') || inp.parentElement;
@@ -420,7 +420,16 @@ else:
               box-shadow:none !important;
             }
             </style>""", unsafe_allow_html=True)
-            participants = st.text_input("Participants (role labels)", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B")
+            participants = st.text_input("Participants (role labels)", value=DEMO_CASE["participants"], placeholder="Me, Friend A, Friend B", key="participants_input")
+            st.markdown("""<style>
+            .st-key-participants_input div[data-baseweb="input"] > div,
+            .st-key-participants_input div[data-baseweb="base-input"],
+            div[data-testid="stTextInput"]:has(input[aria-label="Participants (role labels)"]) div[data-baseweb="input"] > div {
+              border:1px solid #1CC29F !important;
+              border-radius:8px !important;
+              box-shadow:none !important;
+            }
+            </style>""", unsafe_allow_html=True)
             external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0, help="Payment outside the app (e.g., cash/UPI) may need record confirmation.")
 
         st.markdown('''
