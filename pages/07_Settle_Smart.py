@@ -161,11 +161,22 @@ else:
       font-weight:600 !important;
     }
     div[data-testid="stForm"] [data-baseweb="input"] > div,
-    div[data-testid="stForm"] [data-baseweb="select"] > div,
     div[data-testid="stForm"] textarea{
       background:#FFFFFF !important;
       border-color:#CFEADF !important;
       border-radius:12px !important;
+    }
+    /* Select dropdowns (match Priority queue style) */
+    div[data-testid="stForm"] [data-baseweb="select"] > div{
+      background:#FFFFFF !important;
+      border:1px solid #1CC29F !important;
+      border-radius:8px !important;
+    }
+    div[data-testid="stForm"] [data-baseweb="select"] *{
+      color:#1CC29F !important;
+    }
+    div[data-testid="stForm"] [data-baseweb="select"] svg{
+      fill:#1CC29F !important;
     }
     div[data-testid="stForm"] button[kind="primaryFormSubmit"],
     div[data-testid="stForm"] button[data-testid="stBaseButton-primaryFormSubmit"]{
