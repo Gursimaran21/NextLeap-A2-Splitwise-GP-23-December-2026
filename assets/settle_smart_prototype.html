@@ -1990,7 +1990,20 @@ Participant 4: 1250</textarea>
     document.getElementById('topMsg').textContent = ' Math-mismatch sample loaded.';
   }
   function resetAll(){
-    const mc=document.getElementById('mentorChecklist'); if(mc) mc.style.display='none'; state.expenses=[]; state.current=null; renderAll(); document.getElementById('topMsg').textContent=' Demo data reset.'; document.getElementById('analysisBanner').innerHTML='No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.'; }
+    const mc=document.getElementById('mentorChecklist'); if(mc) mc.style.display='none';
+    state.expenses=[]; state.current=null;
+    const df=document.getElementById('dashFilter'); if(df) df.value='all';
+    const dfBtn=document.getElementById('dashFilterBtn'); if(dfBtn) dfBtn.innerHTML = 'All (urgent first) <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#dashFilterMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value==='all'));
+    const dm=document.getElementById('dashFilterMenu'); if(dm) dm.classList.remove('open');
+    const ms=document.getElementById('manageStatus'); if(ms) ms.value='Not reviewed';
+    const msBtn=document.getElementById('manageStatusBtn'); if(msBtn) msBtn.innerHTML = 'Not reviewed <span style="float:right;color:#1CC29F;">&#9662;</span>';
+    document.querySelectorAll('#manageStatusMenu .custom-select-option').forEach(o=>o.classList.toggle('selected', o.dataset.value==='Not reviewed'));
+    renderAll();
+    document.getElementById('topMsg').textContent=' Demo data reset.';
+    document.getElementById('analysisBanner').innerHTML='No analysis yet. Click <strong>Run demo case</strong> or analyze an expense.';
+    const sm=document.getElementById('statusMsg'); if(sm) sm.textContent='';
+  }
 
   function runSimulation(){
     const cur = state.current; if(!cur){ const el=document.getElementById('simResult'); if(el) el.textContent='Run analysis to simulate.'; return; }
