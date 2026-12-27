@@ -472,6 +472,12 @@ else:
               color:#1CC29F !important;
               fill:#1CC29F !important;
             }
+            .st-key-total_amount_input button,
+            .st-key-total_amount_input [data-testid="stNumberInputStepDown"],
+            .st-key-total_amount_input [data-testid="stNumberInputStepUp"] {
+              background-color:#FFFFFF !important;
+              background:#FFFFFF !important;
+            }
             .st-key-total_amount_input button:hover,
             .st-key-total_amount_input button:active,
             .st-key-total_amount_input [data-testid="stNumberInputStepDown"]:hover,
