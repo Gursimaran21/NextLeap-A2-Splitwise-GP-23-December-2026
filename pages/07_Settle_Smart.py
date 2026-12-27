@@ -380,7 +380,8 @@ else:
             who_paid = st.text_input("Who paid initially", value=DEMO_CASE["who_paid"], placeholder="Me / Friend A / etc.", key="who_paid_input")
             st.markdown("""<style>
             .st-key-who_paid_input div[data-baseweb="input"] > div,
-            .st-key-who_paid_input div[data-baseweb="base-input"]{
+            .st-key-who_paid_input div[data-baseweb="base-input"],
+            div[data-testid="stTextInput"]:has(input[aria-label="Who paid initially"]) div[data-baseweb="input"] > div {
               border:1px solid #1CC29F !important;
               border-radius:8px !important;
             }
