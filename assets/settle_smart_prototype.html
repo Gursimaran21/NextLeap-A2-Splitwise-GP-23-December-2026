@@ -1267,7 +1267,7 @@ Participant 4: 1250</textarea>
       if(f==='all') return true;
       if(f==='unresolved') return unsettled;
       if(f==='needs_review') return e.out.settlement_readiness==='needs_review';
-      if(f==='due') return e.inp.days_left_to_day7<=2 && e.inp.days_left_to_day7>=0 && unsettled;
+      if(f==='due') return e.inp.days_left_to_day7<=7 && e.inp.days_left_to_day7>=0 && unsettled;
       if(f==='overdue') return e.inp.days_left_to_day7 < 0 && unsettled;
       if(f==='settled') return !unsettled;
       return true;
@@ -1698,9 +1698,10 @@ Participant 4: 1250</textarea>
     const unsettled = exps.filter(e=>e.user_status!=='Settled' && e.out.expense_status!=='settled');
     const settledCount = exps.length - unsettled.length;
     const outstanding = unsettled.reduce((a,e)=>a+Number(e.out.outstanding_amount||0),0);
+    const dueWithin7 = unsettled.filter(e=>Number(e.inp.days_left_to_day7)>=0 && Number(e.inp.days_left_to_day7)<=7);
     document.getElementById('mOutstanding').textContent = money(outstanding);
     document.getElementById('mSettled').textContent = settledCount;
-    document.getElementById('mUnresolved').textContent = unsettled.length;
+    document.getElementById('mUnresolved').textContent = dueWithin7.length;
     const within7 = exps.filter(e=>e.inp.days_since_added<=7);
     const settled7 = within7.filter(e=>e.user_status==='Settled' || e.out.expense_status==='settled').length;
     document.getElementById('mPct7').textContent = (within7.length?Math.round(settled7/within7.length*100):0) + '%';
