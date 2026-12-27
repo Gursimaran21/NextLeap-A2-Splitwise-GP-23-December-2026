@@ -828,3 +828,148 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+st.markdown('<h2 style="color:#1CC29F;margin:20px 0 6px 0;">Settle Smart FAQ</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;margin-bottom:14px;line-height:1.7;">Quick answers about what Settle Smart does, what it does not do, and how to use the demo safely. Expand a question to view the answer.</div>', unsafe_allow_html=True)
+
+faqs = [
+    ("What does Settle Smart actually do?", "It turns messy expense details into a structured summary, flags blockers/missing confirmations, shows a 7-day checklist, and prepares copy-ready draft text for the user."),
+    ("Does Settle Smart send messages or contact anyone?", "No. It does not send reminders, nudges, or messages. Drafts are only for you to copy and send manually."),
+    ("Does it move money or handle UPI/payments?", "No. It does not move money, hold payment credentials, change UPI/payment flows, or collect UPI IDs/bank details/payment screenshots."),
+    ("Can it mark an expense settled automatically?", "No. It suggests status/readiness, but you review the evidence and confirm or update the status manually."),
+    ("Is Live AI analysis (Gemini) required?", "No. The prototype demo works without it. Live Gemini analysis is optional and falls back to a cached sample plan when the key is missing or a live call fails."),
+    ("What inputs does it need?", "Only user-provided expense details (e.g., amount, people/shares, notes, payment context). It works from the info you enter in the demo form."),
+    ("What do statuses like “needs review” / “partially settled” / “settled” mean?", "They indicate settlement readiness based on the entered details: <strong>needs review</strong> means blockers/ambiguity remain, <strong>partially settled</strong> means some amount/progress is recorded but not fully resolved, and <strong>settled</strong> means no pending amount/blocker in that case context."),
+    ("Does it store my data on a server?", "The prototype demo stores case state locally in your browser (<code>localStorage</code>) for demo use. There is no backend sync/multi-device history/server audit log in this prototype."),
+    ("Can it handle messy notes or unclear splits?", "Yes, for demo cases. It can flag ambiguity (math mismatch, missing confirmation, dispute, unclear amount/split) and ask you to review before settling."),
+    ("Is this a production-ready Splitwise feature?", "No. This is a demo MVP/prototype for the NextLeap PMF case study, built to test clarity, trust, and settlement-readiness workflows safely."),
+    ("Who is Settle Smart for?", "It’s mainly for the person managing a shared expense (the “who paid / coordinator”) who wants to understand what’s blocking settlement and what to do next."),
+    ("Does it use my real Splitwise account data?", "No. The demo works on user-provided/anonymized inputs you enter manually. It does not connect to your Splitwise account or pull private group data."),
+    ("What happens if details are missing or disputed?", "Settle Smart flags the issue (for example: missing confirmation, disputed split, unclear amount) and keeps the case in a review state instead of pretending it’s settled."),
+    ("Can it detect math mismatches in splits?", "Yes. If shares don’t add up to the total (or amounts look inconsistent), it flags a math/blocker and asks you to fix or confirm the split before settling."),
+    ("Why does it show “needs review”?", "“Needs review” means there is still ambiguity or missing confirmation (e.g., disputed split, unrecorded payment, math issue, or unclear details) that should be checked before marking settled."),
+    ("Can I save, reopen, or export a case?", "Yes (demo level). You can save/reopen cases locally in the prototype and export/copy outputs (e.g., summary/JSON/CSV/XLSX depending on the view) for review."),
+    ("Does it support Hindi or Hinglish?", "The demo includes a localization preview for key terms/labels (English/Hindi/Hinglish). It is not a full end-to-end translation of every screen yet."),
+    ("What should I do after Settle Smart gives a plan?", "Review the blockers/checklist, confirm missing details yourself, update the status manually, and (if needed) copy the draft message to send manually outside the app."),
+    ("Is my data sent to Gemini?", "Only if you use the optional <strong>Live AI analysis (Gemini)</strong> feature and a key is configured. The embedded prototype demo can be used without Gemini. Avoid entering sensitive personal/payment data."),
+    ("What is the “mentor test task”?", "It’s a prefilled demo scenario used to quickly verify behavior: ambiguity detection, trust checks, user-only next actions, and a copy-ready draft message."),
+    ("Does Settle Smart send reminders or notifications to group members?", "No. There are no reminders, nudges, push notifications, or auto-messages to people who owe money."),
+    ("What if someone paid by UPI/cash but it’s not recorded?", "Settle Smart can flag it as an unrecorded/outside payment and ask you to confirm the record yourself. It will not mark it settled automatically."),
+    ("Can it handle “paid in chat/WhatsApp” cases?", "Yes, as a review case. You can enter that context, and the app will prompt you to verify/record it manually instead of assuming settlement."),
+    ("Does it change Splitwise balances or group records automatically?", "No. It’s a separate demo workflow and does not write back to Splitwise balances or change group records automatically."),
+    ("Can I edit the expense after analysis?", "Yes. You can change the inputs and rerun analysis. This is useful when amounts, shares, or payment confirmations are updated."),
+    ("Why does it block or discourage marking something as settled?", "When there’s a blocker (math mismatch, missing confirmation, dispute, or unclear amount), marking settled could be misleading. Settle Smart asks you to review first."),
+    ("What does the AI do vs. simple rules?", "Rules/checks handle clear validations (like totals and required confirmations). The AI helps structure messy input into a readable plan/summary. It should not guess missing facts."),
+    ("Can I test multiple scenarios/cases?", "Yes. The demo includes preset scenarios (e.g., math mismatch, disputed split, missing receipt) and lets you load/save/reopen cases locally during testing."),
+    ("Can mentors/reviewers test it without setup?", "Yes. They can use the embedded prototype demo and preset cases without a Gemini API key. Live Gemini analysis is optional for deeper testing."),
+    ("What evidence does Settle Smart show for its decisions?", "It shows visible status, blockers, missing-info prompts, checklist/next actions, and case details used for the decision. In the Gemini section, it can also show structured JSON output."),
+    ("What if the total amount or receipt is missing?", "You can still enter what you know, but Settle Smart should flag missing/unclear amount details and keep the case in review until the key info is confirmed."),
+    ("What if someone was excluded from one item (like a cab)?", "Add that context in the case details. The app can flag the exclusion as a split issue to review so the final shares are adjusted before settlement."),
+    ("Can I use it for trips, flatmates, dinners, or other group expenses?", "Yes. The demo is designed around common shared-expense cases like trips, dinners, rent/flat expenses, and mixed group spends."),
+    ("What is the 7-day checklist?", "It’s a short, user-facing checklist of next steps to help close the expense within 7 days (review blockers, confirm records, and complete pending actions) — without auto-reminders."),
+    ("Does “Settled” in the demo mean money was actually received?", "No. “Settled” in the demo reflects the case state you marked/reviewed based on available info. You should confirm real-world payment/records yourself."),
+    ("How is this different from a calculator?", "A calculator only computes numbers. Settle Smart also highlights missing confirmations, disputes, unclear context, and next actions needed before settlement."),
+    ("How is this different from Splitwise chat/comments?", "Chat/comments store conversation, but they don’t structure the case into a clear readiness status, blockers, checklist, and copy-ready next-step draft."),
+    ("Can I clear demo data and start over?", "Yes. Use <strong>Reset demo data</strong> in the prototype to clear the current demo state and start fresh."),
+    ("What if Gemini gives an unclear or wrong suggestion?", "Treat it as a draft aid, not truth. Review the output, verify against the actual case details, and use the manual status/checklist controls before taking action."),
+    ("Can I share the output with someone?", "Yes. You can copy the summary/draft or export available case outputs and share them manually. The app itself does not auto-send anything."),
+    ("Why are the prototype and Live Gemini form separate?", "The prototype is the main interactive demo flow. The Gemini section is an optional live-analysis aid. They are kept separate for simplicity and to avoid auto-syncing AI output into case state."),
+    ("What are the S1–S10 scenario presets?", "They are simulated demo scenarios (like math mismatch, disputed split, missing receipt) used for testing and mentor walkthroughs. They are not real user-verified case evidence."),
+    ("Does Settle Smart guess missing facts?", "It shouldn’t. When details are missing or unclear, it should flag them and ask for confirmation instead of inventing amounts, people, or payment proof."),
+    ("What data should I avoid entering?", "Avoid sensitive personal/payment data such as UPI IDs, bank details, phone numbers, payment screenshots, or real names. Use anonymized/demo details."),
+    ("How do I demo Settle Smart in 60 seconds?", "Open Settle Smart, load the mentor test task or a preset, review the dashboard status/blockers, open analysis/summary, then show the checklist and copy-ready draft."),
+    ("What should a mentor/reviewer verify?", "Check that ambiguity is flagged, trust checks are visible, next actions are user-only, no money/messages are sent automatically, and the draft is copy-ready."),
+    ("What counts as a successful demo outcome?", "The case becomes structured, blockers are explainable, the next action is clear, and the user can move toward settlement without unsafe auto-actions."),
+    ("Can I download or export the result?", "Yes, in the prototype you can copy summary/draft text and export available outputs (such as JSON/CSV/XLSX depending on the flow) for demo/review purposes."),
+    ("Does Settle Smart work on mobile?", "The Streamlit page and prototype can be opened on mobile, but the experience is primarily designed/demoed for desktop browser review."),
+    ("What happens if the Gemini API key is missing?", "The app shows that live Gemini is unavailable and uses a cached sample plan fallback. The embedded prototype demo still works."),
+    ("What happens if the Gemini call fails or times out?", "The app can fall back to the cached sample plan and show an error context. You can retry later or continue using the prototype demo."),
+    ("Which AI model does it use?", "The live analysis uses the configured Gemini model (via app settings/environment). The exact model can vary by configuration."),
+    ("Is the Gemini output guaranteed to be correct?", "No. AI output is assistive and should be reviewed. The app uses structured output and checks, but final judgment stays with the user."),
+    ("Can Settle Smart handle partial repayments?", "Yes. It can represent partial settlement situations and keep the remaining amount/status visible so you know what is still pending."),
+    ("Can it help when the bill was edited after someone paid?", "It can flag the case as needing review because the old payment may no longer match the updated amount. You should recheck records before settling."),
+    ("Does it support multiple people in one expense?", "Yes. The demo supports multi-person split scenarios and can show who/what needs review based on the information entered."),
+    ("Can I use this instead of talking to my group?", "No. It helps you prepare a clear, fair next step, but real confirmation may still require a human conversation outside the app."),
+    ("Does Settle Smart provide legal/financial advice?", "No. It provides settlement-readiness guidance and workflow support for shared-expense tracking, not legal or financial advice."),
+    ("Why is there no “send reminder” button?", "By design. The product constraint avoids nudges/reminders and auto-contact. It focuses on clarity and user-controlled next actions."),
+    ("What’s the main metric this feature is trying to improve?", "The north-star metric is: <strong>increase % of shared expenses fully settled within 7 days of being added</strong>."),
+    ("Can I use Settle Smart without internet?", "The embedded prototype UI can load in a browser context where the app is available, but optional <strong>Live AI analysis (Gemini)</strong> needs internet and a configured API key. The prototype demo itself does not require Gemini."),
+    ("What happens when I refresh the page?", "Prototype demo state saved in browser <code>localStorage</code> may remain available on the same browser/device. Streamlit page state and unsaved form inputs may reset depending on the flow."),
+    ("Does it support expenses with more than 4 people?", "Yes, for demo purposes you can enter different participant counts and splits. The UI is optimized for common small-group cases, but the logic can handle basic multi-person scenarios."),
+    ("What if two people paid parts of the same bill?", "You can capture that in the notes/split details and review the case as partially settled/needs review. The demo helps flag what’s confirmed vs pending; it does not process payments."),
+    ("What if the same person paid multiple times?", "Record the details in the case notes/amount breakdown and rerun analysis. Use the checklist/status to track what is still outstanding or needs confirmation."),
+    ("Can it handle discounts, taxes, or tips?", "Yes, if you include them in the total and explain the split context. For unclear cases, Settle Smart should flag missing details so you can confirm the final amount before settling."),
+    ("Does Settle Smart show an audit trail?", "The prototype includes a basic local activity/status history for demo actions (user-only). It is not a backend audit log."),
+    ("Can I undo a status change?", "You can change the status again manually using the status controls. Since this is a demo workflow, changes are local and should be reviewed before final use."),
+    ("What is “settlement readiness”?", "Settlement readiness means the expense has enough clarity to be considered settled: amounts match, confirmations are clear, and no major blocker/dispute is pending."),
+    ("What does “blocked” mean in practice?", "It means something prevents safe settlement right now — for example a math mismatch, missing confirmation, disputed split, or unclear payment record."),
+    ("Does Settle Smart replace Splitwise?", "No. It’s a companion demo concept focused on settlement clarity and follow-through. Splitwise remains the system for tracking shared expenses and balances."),
+    ("Is Settle Smart only for India?", "The case study is designed for Splitwise India context, but the settlement-clarity workflow can apply to shared expenses in other places too."),
+    ("Does it support currencies other than INR?", "The demo is primarily INR-focused for the India case study. The workflow concept can be adapted, but multi-currency support is not a full product feature in this prototype."),
+    ("How does it help improve the 7-day settlement metric?", "It reduces confusion by surfacing blockers early, giving a clear next action/checklist, and making it easier for the user to close pending confirmations within 7 days."),
+    ("Can I test it with my own expense?", "Yes. You can replace demo data with your own anonymized expense details and run the same flow. Avoid entering sensitive personal/payment information."),
+    ("What happens if I enter incomplete information?", "The app should mark the case as needing review and show what’s missing. This is intentional to prevent false “settled” outcomes."),
+    ("Can I print or save the summary for reference?", "You can copy/export available outputs and save or print them manually using your browser/device tools. There is no automatic sharing or sending."),
+    ("Does the prototype work on desktop and mobile browsers?", "It can work on both, but desktop is recommended for the smoothest demo/review experience. Some layouts may feel tighter on small screens."),
+    ("Can I use this for roommate or office team expenses?", "Yes. Any shared-expense scenario where people need clarity on splits and settlement status can fit the demo flow (trip, flat, dinner, team outing, etc.)."),
+    ("What should I do before marking a case as settled?", "Confirm the totals/shares, verify any outside payments, resolve disputes/missing info, and make sure outstanding amount is actually zero in real life."),
+    ("Can I delete a saved case?", "The prototype supports saving/reopening demo cases locally. If you need to remove saved demo data, you can clear/reset demo data in the prototype or clear browser storage for that site."),
+    ("Does Settle Smart support receipt or screenshot uploads?", "No. The current demo does not support receipt/image uploads. Enter anonymized details manually and avoid uploading or sharing payment screenshots."),
+    ("What happens if browser localStorage is cleared?", "Saved demo cases and local prototype state may be lost for that browser/device. This is expected because the prototype uses local browser storage only."),
+    ("What does “simulated demo preset” mean?", "It means the scenario is a prefilled example for testing the workflow (not a real user case). It helps reviewers quickly see how the app handles common issues."),
+    ("Why don’t prototype results and Gemini live results sync automatically?", "They are intentionally separate. The prototype is the interactive case workflow, while Gemini live analysis is an optional generated plan. Keeping them separate avoids accidental overwrites."),
+    ("Can multiple people edit the same case together?", "Not in this prototype. There is no shared backend, real-time collaboration, or multi-device sync. Each browser/device keeps its own local demo state."),
+    ("How can I run Settle Smart locally?", "Run the Streamlit app from the project folder (`streamlit run app.py`) and open the Settle Smart page. Live Gemini analysis is optional and needs a configured API key."),
+    ("How is it deployed for demo use?", "The app is designed to run as a Streamlit multipage app (locally or on Streamlit Community Cloud). The prototype itself runs inside the app as an embedded HTML demo."),
+    ("What should I do if the app shows an unexpected result?", "Recheck the entered inputs, rerun the analysis, and use the manual review/status controls. For live Gemini output, treat it as assistive and verify before acting."),
+    ("Does Settle Smart collect analytics or track users?", "The prototype/demo does not include a custom user-tracking or analytics system. It focuses on local case workflow; avoid entering sensitive personal/payment information."),
+]
+
+def render_faq_item(i, q, a, open=False):
+    open_attr = ' open' if open else ''
+    return f'''<details class="ss-faq-item"{open_attr}>
+  <summary class="ss-faq-summary">
+    <span class="ss-faq-badge">Q{i}</span>
+    <span class="ss-faq-question">{q}</span>
+    <span class="ss-faq-chevron">▾</span>
+  </summary>
+  <div class="ss-faq-a"><strong>A:</strong> {a}</div>
+</details>'''
+
+top_n = 12
+top_items = "\n".join([render_faq_item(i+1, q, a, open=(i==0)) for i, (q, a) in enumerate(faqs[:top_n])])
+more_items = "\n".join([render_faq_item(i+1, q, a, open=False) for i, (q, a) in enumerate(faqs[top_n:], start=top_n)])
+
+faq_html = f'''
+<style>
+.ss-faq-wrap{{display:grid;gap:10px;margin-bottom:12px;}}
+.ss-faq-item{{background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;box-shadow:0 1px 2px rgba(17,24,39,.03);overflow:hidden;}}
+.ss-faq-item[open]{{border-color:#BFE8DB;background:#FBFFFD;}}
+.ss-faq-summary{{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;}}
+.ss-faq-summary::-webkit-details-marker{{display:none;}}
+.ss-faq-badge{{min-width:30px;height:30px;border-radius:999px;background:#E8F8F2;color:#127A63;border:1px solid #CFEFE5;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 auto;}}
+.ss-faq-question{{color:#127A63;font-size:14px;font-weight:700;line-height:1.6;flex:1;}}
+.ss-faq-chevron{{color:#1CC29F;font-size:14px;line-height:1.6;flex:0 0 auto;margin-left:8px;transition:transform .15s ease;}}
+.ss-faq-item[open] .ss-faq-chevron{{transform:rotate(180deg);}}
+.ss-faq-a{{color:#2F5E57;font-size:13px;line-height:1.75;padding:0 16px 14px 56px;}}
+.ss-faq-a strong{{color:#127A63;}}
+.ss-faq-more{{background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;}}
+.ss-faq-more > summary{{list-style:none;cursor:pointer;padding:14px 16px;color:#127A63;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;}}
+.ss-faq-more > summary::-webkit-details-marker{{display:none;}}
+.ss-faq-more-inner{{padding:0 12px 12px 12px;display:grid;gap:10px;}}
+.ss-faq-note{{background:#FFFDF3;border:1px solid #F1E7B8;border-radius:12px;padding:12px 14px;color:#6A5A1F;font-size:13px;line-height:1.7;margin-top:4px;}}
+.ss-faq-count{{font-size:12px;color:#2F5E57;font-weight:600;background:#E8F8F2;border:1px solid #CFEFE5;padding:4px 10px;border-radius:999px;}}
+</style>
+<div class="ss-faq-wrap">
+  {top_items}
+  <details class="ss-faq-more">
+    <summary><span>Show more FAQs</span><span class="ss-faq-count">{len(faqs)-top_n} more</span></summary>
+    <div class="ss-faq-more-inner">
+      {more_items}
+    </div>
+  </details>
+</div>
+<div class="ss-faq-note"><strong>Safety note:</strong> Settle Smart is guidance-only. No automatic actions, no messages sent, no money moved, no reminders/nudges, and no UPI/payment changes.</div>
+'''
+
+st.markdown(faq_html, unsafe_allow_html=True)
+
