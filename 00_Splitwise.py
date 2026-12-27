@@ -855,7 +855,7 @@ proof_html += '''<div style="margin:0 0 10px 0;padding:14px 16px;background:#F7F
   <div style="background:#FFFFFF;border:1px solid #E6F3EE;border-radius:10px;padding:10px 12px;color:#2F5E57;font-size:12.5px;line-height:1.6;"><b style="color:#127A63;">Trust in balances</b><br>Users value clear tracking of who owes what.</div>
 </div></div>'''
 proof_html += '''<div style="margin:0 0 10px 0;padding:14px 16px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;">
-<div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">How to use this proof in the project (safely)</div>
+<div style="font-weight:800;color:#127A63;font-size:14px;margin-bottom:8px;">How to use this proof in the Settle Smart (safely)</div>
 <div style="color:#2F5E57;font-size:12.5px;line-height:1.75;">
 • Use only public homepage excerpts/mentions and keep source attribution.<br>
 • Treat social proof as context, not as user research evidence.<br>
