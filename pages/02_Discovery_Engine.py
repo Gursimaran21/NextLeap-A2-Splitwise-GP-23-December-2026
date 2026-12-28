@@ -202,6 +202,19 @@ div[data-testid="stNumberInput"] [data-testid="stNumberInputStepUp"]:hover svg {
   color: #FFFFFF !important;
   fill: #FFFFFF !important;
 }
+/* Primary action buttons */
+div.stButton > button[kind="primary"],
+div.stButton > button[data-testid="stBaseButton-primary"] {
+  background-color: #1CC29F !important;
+  border-color: #1CC29F !important;
+  color: #FFFFFF !important;
+}
+div.stButton > button[kind="primary"]:hover,
+div.stButton > button[data-testid="stBaseButton-primary"]:hover {
+  background-color: #18B391 !important;
+  border-color: #18B391 !important;
+  color: #FFFFFF !important;
+}
 /* Selectbox (match Group type dropdown UI) */
 div[data-baseweb="select"] > div {
   background: #FFFFFF !important;
