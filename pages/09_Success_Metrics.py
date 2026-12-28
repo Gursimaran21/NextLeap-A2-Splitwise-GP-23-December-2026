@@ -19,17 +19,63 @@ if _icon.exists():
 else:
     st.markdown('<h1 style="color:#1CC29F;">Success Metrics</h1>', unsafe_allow_html=True)
 
-st.subheader("Business / product metrics")
-metrics = pd.DataFrame([
-    {"type":"North Star","metric":"% shared expenses fully settled within 7 days of being added","definition":"Settled = every participant's share paid or recorded as paid (in-app/outside) within 7 days of expense creation","measurement":"App event data (if available) / user-reported survey for MVP test","rationale":"Directly matches company goal"},
-    {"type":"Leading","metric":"% users who view balance and take a user-side action within 24h","definition":"User views expense and records payment/checks split/copies plan","measurement":"Product events / MVP usage logs (anonymized)","rationale":"Early signal of movement toward settlement"},
-    {"type":"Leading","metric":"% expenses with ambiguity flags resolved before day 3","definition":"User confirms/corrects split or missing info","measurement":"MVP structured output + follow-up self-report","rationale":"Reduces trust blockers"},
-    {"type":"Leading","metric":"% outside-app payments recorded within 24h","definition":"Payment happened outside but marked recorded in app","measurement":"Event/log or self-report","rationale":"Closes recording gap"},
-    {"type":"Guardrail","metric":"Wrong-split/dispute complaints","definition":"User reports incorrect split or unfair amount after using flow","measurement":"Support tickets/survey","rationale":"AI must not create new group problems"},
-    {"type":"Guardrail","metric":"User trust score in plan","definition":"'I trust this summary/plan' 1-5","measurement":"Post-task survey","rationale":"Trust is required for action"},
-    {"type":"Guardrail","metric":"% outputs with missing/unsafe assumptions","definition":"Human review flags invented facts or unsafe advice","measurement":"Golden-set/manual review","rationale":"Structured output correctness/safety"},
-])
-st.dataframe(metrics, use_container_width=True)
+st.markdown('<h2 style="color:#1CC29F;margin-bottom:6px;">Business / product metrics</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:14px;">A focused metric set: one north-star outcome, leading indicators for movement, and guardrails to protect trust and safety.</div>', unsafe_allow_html=True)
+
+metrics = [
+    {"type":"North Star","metric":"% shared expenses fully settled within 7 days of being added","definition":"Settled = every participant's share paid or recorded as paid (in-app/outside) within 7 days of expense creation.","measurement":"App event data (if available) / user-reported survey for MVP test.","rationale":"Directly matches company goal."},
+    {"type":"Leading","metric":"% users who view balance and take a user-side action within 24h","definition":"User views expense and records payment/checks split/copies plan.","measurement":"Product events / MVP usage logs (anonymized).","rationale":"Early signal of movement toward settlement."},
+    {"type":"Leading","metric":"% expenses with ambiguity flags resolved before day 3","definition":"User confirms/corrects split or missing info.","measurement":"MVP structured output + follow-up self-report.","rationale":"Reduces trust blockers."},
+    {"type":"Leading","metric":"% outside-app payments recorded within 24h","definition":"Payment happened outside but marked recorded in app.","measurement":"Event/log or self-report.","rationale":"Closes recording gap."},
+    {"type":"Guardrail","metric":"Wrong-split/dispute complaints","definition":"User reports incorrect split or unfair amount after using flow.","measurement":"Support tickets/survey.","rationale":"AI must not create new group problems."},
+    {"type":"Guardrail","metric":"User trust score in plan","definition":"'I trust this summary/plan' (1–5).","measurement":"Post-task survey.","rationale":"Trust is required for action."},
+    {"type":"Guardrail","metric":"% outputs with missing/unsafe assumptions","definition":"Human review flags invented facts or unsafe advice.","measurement":"Golden-set/manual review.","rationale":"Structured output correctness/safety."},
+]
+
+def _badge(t):
+    styles = {
+        "North Star": ("#E8F8F2", "#127A63", "#BFE8DB"),
+        "Leading": ("#F2F8FF", "#2F5C8A", "#D8E8F7"),
+        "Guardrail": ("#FFF8F1", "#8A5A2F", "#F2DFC9"),
+    }
+    bg, fg, bd = styles.get(t, ("#F7F7F7", "#555", "#DDD"))
+    return f'<span style="display:inline-block;padding:5px 10px;border-radius:999px;background:{bg};color:{fg};border:1px solid {bd};font-size:12px;font-weight:700;white-space:nowrap;">{t}</span>'
+
+rows = ""
+for m in metrics:
+    rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;">{_badge(m["type"])}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:14px;line-height:1.6;">{m["metric"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{m["definition"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{m["measurement"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{m["rationale"]}</td>
+</tr>'''
+
+st.markdown(f'''
+<style>
+.ss-metrics-wrap{{background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(17,24,39,.03);margin-bottom:8px;}}
+.ss-metrics-table{{width:100%;border-collapse:collapse;}}
+.ss-metrics-table th{{text-align:left;padding:12px 12px;background:#F7FCFA;color:#127A63;font-size:12px;letter-spacing:.02em;border-bottom:1px solid #D7EFE7;}}
+@media (max-width: 900px){{.ss-metrics-wrap{{overflow-x:auto;}} .ss-metrics-table{{min-width:900px;}}}}
+</style>
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead>
+    <tr>
+      <th style="width:110px;">Type</th>
+      <th style="width:260px;">Metric</th>
+      <th>Definition</th>
+      <th style="width:220px;">How measured</th>
+      <th style="width:220px;">Why it matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows}
+  </tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("How to measure structured output correctness")
 st.markdown("""
