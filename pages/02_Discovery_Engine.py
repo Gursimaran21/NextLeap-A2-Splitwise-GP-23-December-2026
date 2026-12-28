@@ -27,9 +27,22 @@ else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">AI Discovery Engine</h1>', unsafe_allow_html=True)
 st.caption("Analyze public user feedback at scale to find why shared expenses settle (or don't) within 7 days.")
 
-st.info(
-    "**Limits:** Uses only public/user-provided data you supply (CSV). No logged-in scraping, no app scraping, no PII. "
-    "Public posts over-represent complaints; quietly settled expenses leave little trace - validate with the Evidence Log and primary research."
+st.markdown(
+    """
+<div style="background:linear-gradient(180deg,#F6FFFB 0%,#FFFFFF 100%);border:1px solid #CFEDE2;border-left:6px solid #1CC29F;border-radius:14px;padding:14px 16px;margin:6px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;align-items:flex-start;gap:12px;">
+    <div style="width:34px;height:34px;border-radius:10px;background:#EAF9F3;border:1px solid #CFEDE2;display:flex;align-items:center;justify-content:center;color:#127A63;font-weight:800;font-size:16px;flex:0 0 34px;">!</div>
+    <div>
+      <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:4px;letter-spacing:0.2px;">Limits & data safety</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">
+        Uses only <strong>public/user-provided data you supply (CSV)</strong>. <strong>No logged-in scraping, no app scraping, no PII.</strong><br>
+        Public posts over-represent complaints; quietly settled expenses leave little trace - validate with the <strong>AI Evidence Log</strong> and primary research.
+      </div>
+    </div>
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
 )
 
 with st.expander("How it works (1-slide summary)"):
@@ -50,10 +63,12 @@ except Exception:
     st.caption("Open the AI Evidence Log page from the top navigation.")
 
 DATA_PATH = Path("data/sample_feedback.csv")
+TEMPLATE_PATH = Path("data/discovery_feedback_template.csv")
 SAMPLE_TEMPLATE = pd.DataFrame([
     {"id":"1","source":"reddit","date":"2026-04-01","group_type":"trip","text":"Example public feedback text (anonymized).","url_or_note":"https://www.reddit.com/r/splitwise/"},
 ])
-st.download_button("Download CSV template", data=SAMPLE_TEMPLATE.to_csv(index=False), file_name="discovery_feedback_template.csv", mime="text/csv")
+template_bytes = TEMPLATE_PATH.read_bytes() if TEMPLATE_PATH.exists() else SAMPLE_TEMPLATE.to_csv(index=False).encode("utf-8")
+st.download_button("Download CSV template", data=template_bytes, file_name="discovery_feedback_template.csv", mime="text/csv")
 
 uploaded = st.file_uploader("Upload feedback CSV (columns: source,text,date,group_type,url_or_note; id optional)", type=["csv"])
 try:
