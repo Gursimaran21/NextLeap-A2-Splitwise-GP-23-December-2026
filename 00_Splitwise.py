@@ -502,7 +502,7 @@ flow_html += '<div style="margin:4px 0 14px 0;padding:12px 14px;background:#F7FC
 st.markdown(flow_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:6px 0 6px 0;">Split Types Deep-Dive</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Different bills need different split logic — here’s how the common Splitwise split types work.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Different bills need different split logic - here’s how the common Splitwise split types work.</div>', unsafe_allow_html=True)
 
 split_rows = [
     ("Equal split", "Total is divided evenly among selected people.", "Dinner bill of Rs 1,200 split among 4 people = Rs 300 each.", "Most common", "#E8F8F2", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><circle cx='7' cy='7' r='2' stroke='#127A63' stroke-width='1.6'/><circle cx='17' cy='7' r='2' stroke='#127A63' stroke-width='1.6'/><circle cx='7' cy='17' r='2' stroke='#127A63' stroke-width='1.6'/><circle cx='17' cy='17' r='2' stroke='#127A63' stroke-width='1.6'/><path d='M9 7h6M7 9v6M17 9v6M9 17h6' stroke='#1CC29F' stroke-width='1.4'/></svg>"),
