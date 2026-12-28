@@ -164,12 +164,41 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 6px 16px;margin:8px 0 6px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-  <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:8px;">
+<style>
+[data-testid="stFileUploader"] { margin-top: 10px; }
+[data-testid="stFileUploaderDropzone"] {
+  background: linear-gradient(180deg, #F7FCFA 0%, #FFFFFF 100%);
+  border: 1.5px dashed #8FD7C0;
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+[data-testid="stFileUploaderDropzone"] * { color: #2F5E57; }
+[data-testid="stFileUploaderDropzone"] small { color: #5F7C76 !important; font-size: 12px !important; }
+[data-testid="stFileUploaderDropzone"] button {
+  background: #1CC29F !important;
+  color: #FFFFFF !important;
+  border: 1px solid #17B08F !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+  padding: 0.45rem 0.9rem !important;
+}
+[data-testid="stFileUploaderDropzone"] button:hover {
+  background: #18B391 !important;
+  color: #FFFFFF !important;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 13px !important; }
+</style>
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 10px 16px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;align-items:flex-start;gap:12px;">
     <div style="width:36px;height:36px;border-radius:10px;background:#EAF9F3;border:1px solid #CFEDE2;display:flex;align-items:center;justify-content:center;color:#127A63;font-size:16px;flex:0 0 36px;">&#8679;</div>
     <div>
       <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:4px;">Upload feedback CSV</div>
-      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Upload a public/user-provided feedback CSV. Required: <code>source</code>, <code>text</code>. Optional: <code>date</code>, <code>group_type</code>, <code>url_or_note</code>, <code>id</code>.</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Drag and drop your file or browse. Required: <code>source</code>, <code>text</code>. Optional: <code>date</code>, <code>group_type</code>, <code>url_or_note</code>, <code>id</code>.</div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:#F3FBF8;color:#4F6F69;border:1px solid #DCEFEB;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600;">CSV only</span>
+        <span style="background:#F3FBF8;color:#4F6F69;border:1px solid #DCEFEB;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600;">Public/user-provided data</span>
+        <span style="background:#F3FBF8;color:#4F6F69;border:1px solid #DCEFEB;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600;">No PII</span>
+      </div>
     </div>
   </div>
 </div>
