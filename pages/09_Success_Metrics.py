@@ -684,29 +684,57 @@ with r2:
 <li>Segment by trip/flat/dinner and group size before making rollout decisions.</li>
 </ul></div>''', unsafe_allow_html=True)
 
-st.subheader("Experiment design (pre/post or A/B setup)")
-st.markdown("""
-**Option A — Pre/Post (MVP-friendly):**
-- **Pre period:** 2 weeks baseline (no Settle Smart)
-- **Post period:** 2–4 weeks with Settle Smart available
-- **Compare:** same metric definitions and similar expense mix
-- **Pros:** simple for hackathon/MVP
-- **Cons:** seasonality/mix changes can bias results
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Experiment design (pre/post or A/B setup)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Choose the simplest design that gives a credible signal. Start with pre/post for MVP, then use A/B for production decisions.</div>', unsafe_allow_html=True)
 
-**Option B — A/B test (productized):**
-- **Control:** existing Splitwise flow
-- **Treatment:** existing flow + Settle Smart entry point
-- **Randomization unit:** user (preferred) or expense cohort (if feature entry is expense-level)
-- **Primary metric:** % expenses fully settled within 7 days
-- **Guardrails:** dispute complaints, trust score, critical error rate
-- **Success rule:** statistically/directionally positive lift on north star with no guardrail regression
-""")
+e1,e2 = st.columns(2)
+with e1:
+    st.markdown('''<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:280px;">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><span style="display:inline-block;padding:5px 10px;border-radius:999px;background:#E8F8F2;color:#127A63;border:1px solid #BFE8DB;font-size:12px;font-weight:700;">Option A</span><div style="font-weight:700;color:#127A63;">Pre/Post (MVP-friendly)</div></div>
+<ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+<li><strong>Pre period:</strong> 2 weeks baseline (no Settle Smart).</li>
+<li><strong>Post period:</strong> 2–4 weeks with Settle Smart available.</li>
+<li><strong>Primary metric:</strong> % expenses fully settled within 7 days.</li>
+<li><strong>Compare:</strong> same metric definitions and similar expense mix.</li>
+<li><strong>Pros:</strong> fast, simple, good for hackathon/MVP.</li>
+<li><strong>Cons:</strong> seasonality/mix changes can bias results.</li>
+</ul></div>''', unsafe_allow_html=True)
+with e2:
+    st.markdown('''<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:280px;">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><span style="display:inline-block;padding:5px 10px;border-radius:999px;background:#F2F8FF;color:#2F5C8A;border:1px solid #D8E8F7;font-size:12px;font-weight:700;">Option B</span><div style="font-weight:700;color:#127A63;">A/B test (productized)</div></div>
+<ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+<li><strong>Control:</strong> existing Splitwise flow.</li>
+<li><strong>Treatment:</strong> existing flow + Settle Smart entry point.</li>
+<li><strong>Randomization:</strong> user-level (preferred) to avoid contamination.</li>
+<li><strong>Primary metric:</strong> 7-day settlement rate.</li>
+<li><strong>Guardrails:</strong> disputes, trust score, critical errors.</li>
+<li><strong>Success rule:</strong> positive lift on north star with no guardrail regression.</li>
+</ul></div>''', unsafe_allow_html=True)
 
-exp_design = pd.DataFrame([
-    {"design":"Pre/Post","when_to_use":"MVP demo / early pilot","sample_size_directional":"30–50+ analyzed expenses","main_risk":"Confounding (time/mix)","mitigation":"Compare similar expense types + track guardrails"},
-    {"design":"A/B Test","when_to_use":"Production rollout","sample_size_directional":"Power-based (depends on baseline & MDE)","main_risk":"Exposure contamination","mitigation":"User-level assignment + consistent logging"},
-])
-st.dataframe(exp_design, use_container_width=True)
+exp_design = [
+    {"design":"Pre/Post","when":"MVP demo / early pilot","sample":"30–50+ analyzed expenses (directional)","risk":"Confounding (time/mix)","mitigation":"Compare similar expense types + track guardrails"},
+    {"design":"A/B Test","when":"Production rollout","sample":"Power-based (depends on baseline & MDE)","risk":"Exposure contamination","mitigation":"User-level assignment + consistent logging"},
+]
+rows=""
+for r in exp_design:
+    rows += f'''<tr>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;">{r["design"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["when"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["sample"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["risk"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["mitigation"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap" style="margin-top:12px;">
+<table class="ss-metrics-table">
+  <thead><tr><th>Design</th><th>When to use</th><th>Sample (directional)</th><th>Main risk</th><th>Mitigation</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:12px;padding:12px 14px;color:#6A5A1F;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Decision checklist:</strong> define primary metric before launch, lock event definitions, monitor guardrails daily/weekly, and do not claim causal impact from a small pre/post MVP test.
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("Segmentation (to avoid hiding important patterns)")
 seg = pd.DataFrame([
