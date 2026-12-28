@@ -576,13 +576,46 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("Decision rules (what to do with the metrics)")
-st.markdown("""
-- **Proceed / invest more:** 7-day settlement improves and guardrails stay stable (no rise in disputes/critical errors).
-- **Iterate:** users view but don’t act (improve CTA/copy), or ambiguity flags are high but unresolved (improve prompts/checklist).
-- **Pause / redesign:** trust score is low, dispute complaints rise, or outputs contain critical errors (invented facts/unsafe actions).
-- **Guardrail override:** any critical safety issue (unsafe advice, auto-action behavior, wrong money guidance) blocks rollout.
-""")
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Decision rules (what to do with the metrics)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Use metric combinations (not a single number) to decide. Guardrails always override growth or engagement wins.</div>', unsafe_allow_html=True)
+
+rules = [
+    {"decision":"Proceed / invest more","signal":"7-day settlement rate improves vs baseline; leading indicators trend up.","guardrails":"No rise in disputes, no critical errors, trust score stable/improving.","action":"Expand pilot scope, improve UX polish, prepare production instrumentation."},
+    {"decision":"Iterate on activation","signal":"Users open Settle Smart but don’t complete analysis.","guardrails":"No safety issues.","action":"Simplify input form, improve CTA/copy, prefill examples, reduce friction."},
+    {"decision":"Iterate on actionability","signal":"Analysis completed but 24h action rate is low.","guardrails":"No trust/safety regression.","action":"Make next action clearer, improve checklist/draft, surface blocker priority."},
+    {"decision":"Iterate on resolution","signal":"Ambiguities detected but not resolved before day 3.","guardrails":"No false-certainty outputs.","action":"Improve missing-info prompts, split guidance, and confirmation workflows."},
+    {"decision":"Pause / redesign","signal":"Trust score drops, dispute complaints rise, or users abandon after needs-review.","guardrails":"Any safety/quality concern.","action":"Run root-cause review, fix prompts/rules/UI, retest on golden set before relaunch."},
+    {"decision":"Block rollout (guardrail override)","signal":"Any critical safety issue appears (invented facts, unsafe advice, auto-action, wrong money guidance).","guardrails":"Triggered regardless of north-star gain.","action":"Stop rollout, patch immediately, add regression test case, revalidate."},
+]
+badge = {
+    "Proceed / invest more":("#E8F8F2","#127A63","#BFE8DB"),
+    "Iterate on activation":("#F2F8FF","#2F5C8A","#D8E8F7"),
+    "Iterate on actionability":("#F2F8FF","#2F5C8A","#D8E8F7"),
+    "Iterate on resolution":("#F2F8FF","#2F5C8A","#D8E8F7"),
+    "Pause / redesign":("#FFF8F1","#8A5A2F","#F2DFC9"),
+    "Block rollout (guardrail override)":("#FFF5F5","#A94442","#F2D7D5"),
+}
+rows=""
+for r in rules:
+    bg,fg,bd = badge.get(r["decision"],("#F7F7F7","#555","#DDD"))
+    rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;"><span style="display:inline-block;padding:5px 10px;border-radius:999px;background:{bg};color:{fg};border:1px solid {bd};font-size:12px;font-weight:700;">{r["decision"]}</span></td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["signal"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["guardrails"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["action"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:18%;">Decision</th><th style="width:28%;">Signal</th><th style="width:24%;">Guardrail check</th><th>Action</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+<div style="background:#FFF5F5;border:1px solid #F2D7D5;border-radius:12px;padding:12px 14px;color:#A94442;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Guardrail override:</strong> any critical safety issue (unsafe advice, auto-action, wrong money guidance, invented facts) blocks rollout — even if the north-star metric improves.
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("Sample weekly readout / dashboard (mock numbers)")
 st.caption("Illustrative example only (not real product data).")
