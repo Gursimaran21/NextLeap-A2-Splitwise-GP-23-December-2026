@@ -491,16 +491,50 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("Suggested targets (MVP directional)")
-targets = pd.DataFrame([
-    {"metric":"7-day settlement rate","target":"Improvement vs baseline (directional)","why":"North-star; even +5–10 pp is meaningful for MVP signal"},
-    {"metric":"24h user-side action rate","target":">= 40%","why":"Shows users act after seeing clarity"},
-    {"metric":"Ambiguity resolved before day 3","target":">= 50% of flagged cases","why":"Reduces delay from confusion"},
-    {"metric":"Schema pass rate","target":">= 98% after retry","why":"Structured output reliability"},
-    {"metric":"Critical error rate","target":"0","why":"No invented facts/unsafe actions"},
-    {"metric":"Trust score","target":">= 4.0 / 5","why":"Users must trust plan before acting"},
-])
-st.dataframe(targets, use_container_width=True)
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Suggested targets (MVP directional)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Directional MVP targets to judge early signal. Final thresholds should be recalibrated after baseline data.</div>', unsafe_allow_html=True)
+
+targets = [
+    {"metric":"7-day settlement rate (North Star)","target":"+5–10 pp vs baseline","type":"Outcome","why":"Meaningful early improvement in settlement completion."},
+    {"metric":"24h user-side action rate","target":">= 40%","type":"Leading","why":"Shows users act after seeing clarity."},
+    {"metric":"Ambiguity resolved before day 3","target":">= 50% of flagged cases","type":"Leading","why":"Reduces delay caused by confusion/trust blockers."},
+    {"metric":"Outside payment recorded within 24h","target":">= 40%","type":"Leading","why":"Closes the paid-but-not-recorded gap."},
+    {"metric":"Median time to first user-side action","target":"< 24 hours","type":"Leading","why":"Faster movement from awareness to action."},
+    {"metric":"Draft/checklist use rate","target":">= 30%","type":"Adoption","why":"Indicates output is practical and usable."},
+    {"metric":"Schema pass rate","target":">= 98% (after retry)","type":"Quality","why":"Structured output reliability."},
+    {"metric":"Critical error rate","target":"0","type":"Guardrail","why":"No invented facts, wrong math, or unsafe actions."},
+    {"metric":"Trust score","target":">= 4.0 / 5","type":"Guardrail","why":"Users must trust the plan before acting."},
+    {"metric":"Dispute complaint rate","target":"No increase vs baseline","type":"Guardrail","why":"Solution should not create new group problems."},
+]
+
+type_style = {
+    "Outcome": ("#E8F8F2","#127A63","#BFE8DB"),
+    "Leading": ("#F2F8FF","#2F5C8A","#D8E8F7"),
+    "Adoption": ("#F3F1FF","#5B4FA3","#DDD7FA"),
+    "Quality": ("#F7F7FB","#5C6470","#E2E5EA"),
+    "Guardrail": ("#FFF8F1","#8A5A2F","#F2DFC9"),
+}
+rows=""
+for t in targets:
+    bg,fg,bd = type_style.get(t["type"], ("#F7F7F7","#555","#DDD"))
+    rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:14px;line-height:1.6;">{t["metric"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;"><span style="display:inline-block;padding:5px 10px;border-radius:999px;background:#F7FCFA;color:#127A63;border:1px solid #D7EFE7;font-size:12px;font-weight:700;">{t["target"]}</span></td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;"><span style="display:inline-block;padding:5px 10px;border-radius:999px;background:{bg};color:{fg};border:1px solid {bd};font-size:12px;font-weight:700;">{t["type"]}</span></td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{t["why"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:28%;">Metric</th><th style="width:20%;">MVP target</th><th style="width:12%;">Type</th><th>Why it matters</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:12px;padding:12px 14px;color:#6A5A1F;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Note:</strong> These are <em>directional MVP targets</em> for demo/pilot decisions, not production SLAs. Guardrails (safety, trust, disputes) override growth/outcome targets.
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("Instrumentation / events to log (when productized)")
 events = pd.DataFrame([
