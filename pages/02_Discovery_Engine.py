@@ -425,13 +425,26 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 st.divider()
-st.subheader("Run analysis")
+st.markdown("""
+<div style="margin:6px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">ANALYSIS</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.1rem;">Run analysis</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">Choose how many rows to analyze (cost/quota control), then run AI labeling and synthesis.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:4px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Rows to analyze (cost control / batch cap)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:0;">Start small on free-tier Gemini (e.g. 5-10 rows) to avoid rate limits.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 max_rows_cap = max(1, min(50, len(df_work)))
 if max_rows_cap == 1:
     max_rows = 1
     st.caption("Rows to analyze: 1 (only 1 row available)")
 else:
-    max_rows = st.slider("Rows to analyze (cost control / batch cap)", 1, max_rows_cap, min(20, max_rows_cap))
+    max_rows = st.slider("Rows to analyze", 1, max_rows_cap, min(20, max_rows_cap), label_visibility="collapsed")
 c_model, c_delay = st.columns([2,1])
 with c_model:
     model_name = st.text_input("Gemini model", value=default_discovery_model())
