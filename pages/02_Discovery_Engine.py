@@ -156,6 +156,22 @@ st.markdown(f"""
 st.markdown("""
 <style>
 [data-testid="stFileUploader"] { margin-top: 10px; }
+/* Plotly modebar (chart controls) */
+.js-plotly-plot .plotly .modebar { top: 6px !important; right: 8px !important; }
+.js-plotly-plot .plotly .modebar-group {
+  background: #FFFFFF !important;
+  border: 1px solid #D7EFE7 !important;
+  border-radius: 10px !important;
+  padding: 4px 6px !important;
+  margin-left: 6px !important;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+}
+.js-plotly-plot .plotly .modebar-btn { color: #127A63 !important; opacity: 1 !important; }
+.js-plotly-plot .plotly .modebar-btn svg path { fill: #127A63 !important; stroke: #127A63 !important; }
+.js-plotly-plot .plotly .modebar-btn svg { width: 16px !important; height: 16px !important; }
+.js-plotly-plot .plotly .modebar-btn:hover { background: #EAF9F3 !important; border-radius: 6px; }
+.js-plotly-plot .plotly .modebar-btn:hover svg path { fill: #0F6B58 !important; stroke: #0F6B58 !important; }
+.js-plotly-plot .plotly .modebar-btn.active svg path { fill: #1CC29F !important; stroke: #1CC29F !important; }
 [data-testid="stFileUploaderDropzone"] {
   background: linear-gradient(180deg, #F7FCFA 0%, #FFFFFF 100%);
   border: 1.5px dashed #8FD7C0;
@@ -351,6 +367,13 @@ m1.markdown(_sumcard("Rows ready", len(df_work), "&#9634;"), unsafe_allow_html=T
 m2.markdown(_sumcard("Sources", df_work["source"].nunique(), "&#9673;"), unsafe_allow_html=True)
 m3.markdown(_sumcard("Group types", df_work["group_type"].replace("", "unknown").nunique(), "&#9707;"), unsafe_allow_html=True)
 
+chart_config = {
+    "displaylogo": False,
+    "displayModeBar": True,
+    "responsive": True,
+    "modeBarButtonsToRemove": ["lasso2d", "select2d"],
+    "toImageButtonOptions": {"format": "png", "filename": "splitwise_discovery_chart", "height": 500, "width": 900, "scale": 2},
+}
 col_a, col_b = st.columns(2)
 with col_a:
     st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
@@ -366,7 +389,8 @@ with col_a:
     fig.update_traces(marker_line_color="#17B08F", marker_line_width=1, textposition="outside", cliponaxis=False)
     fig.update_xaxes(title_text="", tickfont=dict(color="#5F7C76"))
     fig.update_yaxes(title_text="Count", tickfont=dict(color="#5F7C76"), gridcolor="#E8F3EF", range=[0, ymax * 1.25])
-    st.plotly_chart(fig, use_container_width=True)
+    chart_config["toImageButtonOptions"]["filename"] = "source_breakdown"
+    st.plotly_chart(fig, use_container_width=True, config=chart_config)
 with col_b:
     st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
 <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Group type breakdown</div>
@@ -381,7 +405,8 @@ with col_b:
     fig2.update_traces(marker_line_color="#4FC7A8", marker_line_width=1, textposition="outside", cliponaxis=False)
     fig2.update_xaxes(title_text="", tickfont=dict(color="#5F7C76"))
     fig2.update_yaxes(title_text="Count", tickfont=dict(color="#5F7C76"), gridcolor="#E8F3EF", range=[0, ymax2 * 1.25])
-    st.plotly_chart(fig2, use_container_width=True)
+    chart_config["toImageButtonOptions"]["filename"] = "group_type_breakdown"
+    st.plotly_chart(fig2, use_container_width=True, config=chart_config)
 
 st.dataframe(df_work, use_container_width=True)
 
