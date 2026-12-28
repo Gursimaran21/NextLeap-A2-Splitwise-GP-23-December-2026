@@ -371,6 +371,8 @@ chart_config = {
     "displaylogo": False,
     "displayModeBar": True,
     "responsive": True,
+    "scrollZoom": True,
+    "doubleClick": "reset+autosize",
     "modeBarButtonsToRemove": ["lasso2d", "select2d"],
     "toImageButtonOptions": {"format": "png", "filename": "splitwise_discovery_chart", "height": 500, "width": 900, "scale": 2},
 }
@@ -385,7 +387,7 @@ with col_a:
     src_df.columns = ["source", "count"]
     fig = px.bar(src_df, x="source", y="count", text="count", color_discrete_sequence=["#1CC29F"])
     ymax = max(1, int(src_df["count"].max())) if not src_df.empty else 1
-    fig.update_layout(margin=dict(l=10,r=10,t=30,b=10), height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    fig.update_layout(margin=dict(l=10,r=10,t=30,b=10), height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", dragmode="zoom")
     fig.update_traces(marker_line_color="#17B08F", marker_line_width=1, textposition="outside", cliponaxis=False)
     fig.update_xaxes(title_text="", tickfont=dict(color="#5F7C76"))
     fig.update_yaxes(title_text="Count", tickfont=dict(color="#5F7C76"), gridcolor="#E8F3EF", range=[0, ymax * 1.25])
@@ -401,7 +403,7 @@ with col_b:
     gt.columns = ["group_type", "count"]
     fig2 = px.bar(gt, x="group_type", y="count", text="count", color_discrete_sequence=["#7AD9C3"])
     ymax2 = max(1, int(gt["count"].max())) if not gt.empty else 1
-    fig2.update_layout(margin=dict(l=10,r=10,t=30,b=10), height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    fig2.update_layout(margin=dict(l=10,r=10,t=30,b=10), height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", dragmode="zoom")
     fig2.update_traces(marker_line_color="#4FC7A8", marker_line_width=1, textposition="outside", cliponaxis=False)
     fig2.update_xaxes(title_text="", tickfont=dict(color="#5F7C76"))
     fig2.update_yaxes(title_text="Count", tickfont=dict(color="#5F7C76"), gridcolor="#E8F3EF", range=[0, ymax2 * 1.25])
