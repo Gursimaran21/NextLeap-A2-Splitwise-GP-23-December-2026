@@ -130,7 +130,12 @@ st.dataframe(df_work, use_container_width=True)
 
 st.divider()
 st.subheader("Run analysis")
-max_rows = st.slider("Rows to analyze (cost control / batch cap)", 1, max(1, min(50, len(df_work))), min(20, len(df_work)))
+max_rows_cap = max(1, min(50, len(df_work)))
+if max_rows_cap == 1:
+    max_rows = 1
+    st.caption("Rows to analyze: 1 (only 1 row available)")
+else:
+    max_rows = st.slider("Rows to analyze (cost control / batch cap)", 1, max_rows_cap, min(20, max_rows_cap))
 model_name = st.text_input("Gemini model", value=default_discovery_model())
 run = st.button("Analyze sample/batch", type="primary")
 
