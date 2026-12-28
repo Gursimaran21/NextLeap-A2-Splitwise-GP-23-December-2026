@@ -18,7 +18,7 @@ if _icon.exists():
     )
 else:
     st.markdown("<h1 style='color:#1CC29F;margin-bottom:0.2rem;'>Splitwise Competitors</h1>", unsafe_allow_html=True)
-st.caption("Competitive landscape in India — context for the 7-day settlement metric and MVP positioning")
+st.caption("Competitive landscape in India - context for the 7-day settlement metric and MVP positioning")
 
 st.markdown("""
 <div style="background:linear-gradient(135deg,#F3FBF8 0%,#F7FCFA 100%);border:1px solid #CFEADF;border-left:6px solid #1CC29F;border-radius:14px;padding:16px 18px;margin:8px 0 14px 0;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
@@ -263,7 +263,7 @@ st.markdown('''
   </div>
   <div style="background:#F7FAFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
     <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Competitive pressure</div>
-    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competition is shifting from “who can split bills” to “who reduces settlement friction” — especially in UPI-heavy India.</div>
+    <div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competition is shifting from “who can split bills” to “who reduces settlement friction” - especially in UPI-heavy India.</div>
   </div>
   <div style="background:#F7FFFC;border:1px solid #D7EFE7;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
     <div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;letter-spacing:0.35px;margin-bottom:6px;">Opportunity signal for this project</div>
@@ -277,7 +277,7 @@ st.markdown('''
 ''', unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Competitive Landscape (Splitwise)</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Who Splitwise competes with in practice — from direct split apps to payment apps and informal workarounds.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:12px;">Who Splitwise competes with in practice - from direct split apps to payment apps and informal workarounds.</div>', unsafe_allow_html=True)
 
 st.markdown('''
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:6px 0 14px 0;">
@@ -367,7 +367,7 @@ st.markdown('''
     <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Limitations vs Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Weaker long-term habit/network in some friend circles<br>• Less “default” for ongoing household ledgers<br>• Not India-UPI-native in the same way as payment apps<br>• May not be the first choice for complex recurring group finance habits</div></div>
     <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Why users choose it over Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">When the group wants speed and minimal setup more than a long-term ledger, Tricount can feel easier to start.</div></div>
     <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Pressure on Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competes on convenience and fast group setup, especially for temporary groups and travel.</div></div>
-    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Can reduce setup friction, but does not fully solve ambiguity, trust, missing confirmations, or “who should do what next” — the gaps that can still delay settlement beyond 7 days.</div></div>
+    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Can reduce setup friction, but does not fully solve ambiguity, trust, missing confirmations, or “who should do what next” - the gaps that can still delay settlement beyond 7 days.</div></div>
   </div>
 
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
@@ -384,7 +384,7 @@ st.markdown('''
     <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Limitations vs Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">• Split tracking may feel secondary to payments<br>• Less rich cross-context expense ledger experience<br>• Group history/expense organization depth can be weaker for complex cases<br>• Not optimized as a long-term shared-ledger system for every group type</div></div>
     <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Why users choose it over Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">When the main goal is to collect/pay quickly through UPI, users may prefer the app where money already moves.</div></div>
     <div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#127A63;text-transform:uppercase;margin-bottom:4px;">Pressure on Splitwise</div><div style="color:#2F5E57;font-size:13px;line-height:1.75;">Competes on UPI-native convenience: users can request/settle closer to the moment of payment.</div></div>
-    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Improves payment convenience, but still may not resolve unclear splits, missing confirmations, or “already paid but not recorded” confusion — which can keep expenses unresolved in practice.</div></div>
+    <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;padding:12px;"><div style="font-size:11px;font-weight:800;color:#6A5A1F;text-transform:uppercase;margin-bottom:4px;">Relevance to 7-day settlement metric</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">Improves payment convenience, but still may not resolve unclear splits, missing confirmations, or “already paid but not recorded” confusion - which can keep expenses unresolved in practice.</div></div>
   </div>
 </div>''', unsafe_allow_html=True)
 
@@ -616,14 +616,14 @@ st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>5) Why users still c
 st.markdown("<div style='color:#5F7C76;font-size:13px;margin-bottom:12px;'>Even with UPI apps and local alternatives, Splitwise keeps a strong “default ledger” position for many groups.</div>", unsafe_allow_html=True)
 reasons = [
     ("Familiarity & network effect", "Groups already exist on Splitwise; switching means moving everyone and rebuilding habits.", "High switching cost"),
-    ("Cross-platform habit", "Works across iPhone, Android, and web — useful when groups use mixed devices.", "Works for mixed groups"),
+    ("Cross-platform habit", "Works across iPhone, Android, and web - useful when groups use mixed devices.", "Works for mixed groups"),
     ("Strong split logic", "Handles equal/unequal, shares/percent, and practical edge cases better than chat/manual methods.", "Trust in the math"),
     ("Readable history", "Balances and expense history are easier to audit than chat threads or screenshots.", "Shared source of truth"),
     ("Travel/group use case fit", "Especially useful for trips and recurring shared households where costs accumulate over time.", "Built for ongoing groups"),
     ("Neutral group ledger", "Feels like a shared record rather than one person’s payment app or personal note.", "Less awkward"),
     ("Low mental load", "Running balances reduce repeated calculations and “who owes who” confusion.", "Less manual work"),
     ("Good-enough settle-up workflow", "Even if payment happens outside, recording settlement keeps the ledger clear.", "Closure visibility"),
-    ("Works for messy real-life groups", "People join late, expenses change, and different members pay at different times — Splitwise handles this better than ad-hoc chat.", "Real-world flexibility"),
+    ("Works for messy real-life groups", "People join late, expenses change, and different members pay at different times - Splitwise handles this better than ad-hoc chat.", "Real-world flexibility"),
     ("Trust built over time", "Users trust the app because it has stored past group history and settlements across many events/trips.", "History = confidence"),
 ]
 cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:8px 0 16px 0;">'
@@ -639,7 +639,7 @@ cards += '</div>'
 st.markdown(cards, unsafe_allow_html=True)
 
 st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>6) Where competitors are stronger (India context)</h2>", unsafe_allow_html=True)
-st.markdown("<div style='color:#5F7C76;font-size:13px;margin-bottom:12px;'>In India, alternatives often win on payment proximity, price/free limits, and local convenience — not necessarily on better ledger clarity.</div>", unsafe_allow_html=True)
+st.markdown("<div style='color:#5F7C76;font-size:13px;margin-bottom:12px;'>In India, alternatives often win on payment proximity, price/free limits, and local convenience - not necessarily on better ledger clarity.</div>", unsafe_allow_html=True)
 strengths = [
     ("UPI-native settlement flow", "Payment apps reduce \"track here, pay there\" friction by keeping split + pay closer together.", "Settlement speed", "#FFFDF3"),
     ("Free/unlimited positioning", "Some India-first apps market no caps as a key advantage for frequent users.", "Price/value", "#E8F8F2"),
