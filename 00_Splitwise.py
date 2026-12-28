@@ -594,7 +594,7 @@ su_html = """
 st.markdown(su_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Group Roles / Use Patterns</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Splitwise is used differently across group types — and each pattern creates different settlement friction.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Splitwise is used differently across group types - and each pattern creates different settlement friction.</div>', unsafe_allow_html=True)
 
 patterns = [
     ("Flatmates", "Recurring rent, utilities, and groceries; balances accumulate over time and need regular cleanup.", "Watch for: stale monthly balances", "#E8F8F2", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M3 10.5 12 3l9 7.5' stroke='#1CC29F' stroke-width='1.8' stroke-linecap='round'/><path d='M5 9.5V21h14V9.5' stroke='#127A63' stroke-width='1.7' stroke-linecap='round'/></svg>"),
