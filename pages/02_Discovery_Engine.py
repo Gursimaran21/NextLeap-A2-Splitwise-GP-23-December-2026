@@ -1,5 +1,6 @@
 import base64
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from src.discovery import analyze_item, dedupe_feedback, default_discovery_model, df_to_items, load_feedback_csv, scan_pii, synthesize
+from src.discovery import analyze_item, dedupe_feedback, default_discovery_model, df_to_items, load_feedback_csv, scan_pii, synthesize, validate_url_or_note
 from src.llm import has_api_key
 
 _icon = Path(__file__).resolve().parents[1] / "assets" / "Discovery Engine Insights Badge.png"
@@ -41,6 +42,12 @@ with st.expander("How it works (1-slide summary)"):
 **Opportunity ranking** -> impact on 7-day settlement x evidence strength x confidence.
 """
     )
+
+st.info("After running discovery, validate outputs in the **AI Evidence Log** (golden set, agreement %, failures, rejected/corrected AI outputs).")
+try:
+    st.page_link("pages/11_AI_Evidence_Log.py", label="Go to AI Evidence Log", icon="📋")
+except Exception:
+    st.caption("Open the AI Evidence Log page from the top navigation.")
 
 DATA_PATH = Path("data/sample_feedback.csv")
 SAMPLE_TEMPLATE = pd.DataFrame([
@@ -80,19 +87,33 @@ with st.expander("Data quality checks (recommended before running AI)", expanded
     dup_count = int(df.duplicated(subset=["source", "text"]).sum())
     missing_url = int((df["url_or_note"] == "").sum())
     short_text = int((df["text"].str.len() < 20).sum())
-    q1,q2,q3,q4 = st.columns(4)
+    url_issues = []
+    for _, row in df.iterrows():
+        issues = validate_url_or_note(row.get("url_or_note", ""))
+        bad = [i for i in issues if i not in ("note_not_url",)]
+        if bad:
+            url_issues.append({"id": str(row.get("id","")), "source": str(row.get("source","")), "url_or_note": str(row.get("url_or_note",""))[:120], "issue": ", ".join(bad)})
+    url_issue_df = pd.DataFrame(url_issues)
+    q1,q2,q3,q4,q5 = st.columns(5)
     q1.metric("Possible PII rows", len(pii_df))
     q2.metric("Duplicate rows", dup_count)
     q3.metric("Missing URL/note", missing_url)
-    q4.metric("Very short text (<20 chars)", short_text)
+    q4.metric("URL/note issues", len(url_issue_df))
+    q5.metric("Very short text (<20 chars)", short_text)
     if not pii_df.empty:
-        st.error("Possible PII detected. Remove/anonymize these rows before analysis (do not collect UPI IDs, bank details, phone numbers, names, emails, social handles).")
+        st.error("Possible PII detected. Remove/anonymize these rows before analysis (do not collect UPI IDs, bank details, phone numbers, names, emails, social handles, Aadhaar/PAN/card/account numbers).")
         st.dataframe(pii_df, use_container_width=True)
+        st.caption("Redaction guidance: replace names/handles with [person], phone/UPI/email with [redacted], and keep only the feedback meaning.")
     if dup_count > 0:
         st.warning("Duplicates found (same source+text). You can dedupe before analysis.")
-    if missing_url > 0:
+    if not url_issue_df.empty:
+        st.warning("Some URL/note values look missing/invalid. Use a public https:// URL when possible, or a clear source note.")
+        st.dataframe(url_issue_df, use_container_width=True)
+    if missing_url > 0 and url_issue_df.empty:
         st.warning("Some rows are missing URL/note. Add public source URL or a clear note for evidence traceability.")
-    st.caption("PII detection is best-effort regex screening, not a guarantee. Review manually.")
+    if short_text > 0:
+        st.info("Some rows are very short; they may produce low-confidence labels.")
+    st.caption("PII/URL checks are best-effort screening, not a guarantee. Review manually before running AI.")
 
 opt1, opt2 = st.columns(2)
 with opt1:
@@ -136,7 +157,11 @@ if max_rows_cap == 1:
     st.caption("Rows to analyze: 1 (only 1 row available)")
 else:
     max_rows = st.slider("Rows to analyze (cost control / batch cap)", 1, max_rows_cap, min(20, max_rows_cap))
-model_name = st.text_input("Gemini model", value=default_discovery_model())
+c_model, c_delay = st.columns([2,1])
+with c_model:
+    model_name = st.text_input("Gemini model", value=default_discovery_model())
+with c_delay:
+    delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=30.0, value=4.0, step=0.5, help="Helps avoid free-tier RPM limits (e.g., 15 req/min).")
 run = st.button("Analyze sample/batch", type="primary")
 
 if run:
@@ -161,10 +186,14 @@ if run:
                     st.warning("Rate/quota limit hit. Stopping batch early to avoid repeated failures. Wait a minute and retry with fewer rows.")
                     break
             prog.progress(i / len(items))
+            if delay_seconds > 0 and i < len(items):
+                time.sleep(delay_seconds)
         if not analyses:
             st.error("No items were analyzed successfully. Check data/API errors or quota limits.")
         else:
             status.write("Synthesizing themes and opportunities...")
+            if delay_seconds > 0 and len(analyses) > 1:
+                time.sleep(min(delay_seconds, 10))
             try:
                 synthesis, synthesis_raw = synthesize(analyses, model_name=model_name)
                 result = {
@@ -204,6 +233,28 @@ if run:
                     st.error("Gemini quota/rate limit hit during synthesis. Partial per-item analyses were saved. Wait ~1 minute and retry with fewer rows (or use demo mode).")
                 else:
                     st.error(f"Synthesis failed: {err}")
+
+# Saved run management
+with st.expander("Saved runs (load/download previous runs)"):
+    run_files = sorted(Path("data").glob("discovery_run*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+    last = Path("data/last_discovery_run.json")
+    if last.exists() and last not in run_files:
+        run_files = [last] + run_files
+    if not run_files:
+        st.caption("No saved runs yet.")
+    else:
+        labels = [f.name for f in run_files[:20]]
+        sel = st.selectbox("Select a saved run", labels, index=0)
+        sel_path = Path("data") / sel
+        if sel_path.exists():
+            run_bytes = sel_path.read_bytes()
+            st.download_button("Download selected run JSON", data=run_bytes, file_name=sel, mime="application/json")
+            if st.button("Load selected run into view"):
+                try:
+                    st.session_state["discovery_result"] = json.loads(run_bytes.decode("utf-8"))
+                    st.success(f"Loaded {sel}")
+                except Exception as e:
+                    st.error(f"Could not load run: {e}")
 
 # Demo/sample result for no-key mode
 if "discovery_result" not in st.session_state:
@@ -265,15 +316,24 @@ if result:
     odf = pd.DataFrame(syn.get("opportunity_areas", []))
     if not odf.empty:
         odf = odf.copy()
-        # Simple transparent ranking: evidence strength x confidence (impact proxy reviewed by PM)
+        # Transparent proxy ranking (not causal impact): evidence x confidence.
         odf["evidence_count"] = pd.to_numeric(odf.get("evidence_count", 0), errors="coerce").fillna(0)
         odf["confidence_0_1"] = pd.to_numeric(odf.get("confidence_0_1", 0), errors="coerce").fillna(0)
-        odf["rank_score"] = odf["evidence_count"] * odf["confidence_0_1"]
-        odf = odf.sort_values(["rank_score", "evidence_count", "confidence_0_1"], ascending=False)
+        odf["impact_proxy_score"] = (odf["evidence_count"] * odf["confidence_0_1"]).round(2)
+        max_score = float(odf["impact_proxy_score"].max()) if len(odf) else 0.0
+        def _priority(score):
+            if max_score <= 0: return "Low"
+            ratio = score / max_score
+            if ratio >= 0.67: return "High"
+            if ratio >= 0.34: return "Medium"
+            return "Low"
+        odf["7_day_priority"] = odf["impact_proxy_score"].apply(_priority)
+        odf = odf.sort_values(["impact_proxy_score", "evidence_count", "confidence_0_1"], ascending=False)
         st.markdown("### Opportunity areas (ranked)")
-        st.caption("Ranking score = evidence_count x confidence (proxy). Validate impact on 7-day settlement with research / Evidence Log.")
-        st.dataframe(odf, use_container_width=True)
-        fig = px.bar(odf, x="name", y="rank_score", color="confidence_0_1", hover_data=["evidence_count", "affected_metric_step"], title="Opportunity ranking (evidence x confidence)")
+        st.caption("7-day impact proxy (transparent): impact_proxy_score = evidence_count x confidence_0_1. Priority band is relative (High/Medium/Low). Validate with real 7-day settlement data / Evidence Log before claiming impact.")
+        show_cols = [c for c in ["name","affected_metric_step","evidence_count","confidence_0_1","impact_proxy_score","7_day_priority","why_it_matters","sample_quotes"] if c in odf.columns]
+        st.dataframe(odf[show_cols], use_container_width=True)
+        fig = px.bar(odf, x="name", y="impact_proxy_score", color="7_day_priority", hover_data=["evidence_count", "confidence_0_1", "affected_metric_step"], title="Opportunity ranking (7-day impact proxy = evidence x confidence)")
         st.plotly_chart(fig, use_container_width=True)
 
         st.markdown("### Evidence quotes")
