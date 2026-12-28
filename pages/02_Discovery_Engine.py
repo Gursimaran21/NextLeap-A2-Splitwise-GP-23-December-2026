@@ -202,6 +202,50 @@ div[data-testid="stNumberInput"] [data-testid="stNumberInputStepUp"]:hover svg {
   color: #FFFFFF !important;
   fill: #FFFFFF !important;
 }
+/* Selectbox (match Group type dropdown UI) */
+div[data-baseweb="select"] > div {
+  background: #FFFFFF !important;
+  border: 1px solid #1CC29F !important;
+  border-radius: 8px !important;
+  min-height: 44px !important;
+  box-shadow: none !important;
+}
+div[data-baseweb="select"] *,
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] input,
+div[data-baseweb="select"] [class*="singleValue"],
+div[data-baseweb="select"] [class*="placeholder"] {
+  color: #1CC29F !important;
+  -webkit-text-fill-color: #1CC29F !important;
+  font-weight: 600 !important;
+}
+div[data-baseweb="select"] svg,
+div[data-baseweb="select"] svg path {
+  fill: #1CC29F !important;
+  color: #1CC29F !important;
+  stroke: #1CC29F !important;
+}
+div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
+ul[role="listbox"] {
+  border: 1px solid #1CC29F !important;
+  border-radius: 8px !important;
+}
+div[data-baseweb="popover"] li[role="option"],
+div[data-baseweb="popover"] li[role="option"] *,
+div[data-baseweb="popover"] li[role="option"] span,
+ul[role="listbox"] li,
+ul[role="listbox"] li *,
+ul[role="listbox"] li span,
+li[role="option"],
+li[role="option"] * {
+  color: #1CC29F !important;
+  -webkit-text-fill-color: #1CC29F !important;
+}
+div[data-baseweb="popover"] li[role="option"]:hover,
+li[role="option"]:hover { background: #EAF9F3 !important; }
+div[data-baseweb="popover"] li[aria-selected="true"],
+li[role="option"][aria-selected="true"] { background: #DFF5ED !important; }
 .js-plotly-plot .plotly .modebar-btn.active svg path { fill: #1CC29F !important; stroke: #1CC29F !important; }
 [data-testid="stFileUploaderDropzone"] {
   background: linear-gradient(180deg, #F7FCFA 0%, #FFFFFF 100%);
@@ -599,7 +643,36 @@ else:
 </div>""", unsafe_allow_html=True)
     st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
     labels = [f.name for f in run_files[:20]]
-    sel = st.selectbox("Select a saved run", labels, index=0, label_visibility="collapsed")
+    st.markdown("""<style>
+    .st-key-saved_run_select [data-baseweb="select"] > div{
+        border:1px solid #1CC29F !important;
+        background:#FFFFFF !important;
+        box-shadow:none !important;
+    }
+    .st-key-saved_run_select [data-baseweb="select"] *,
+    .st-key-saved_run_select [data-baseweb="select"] span,
+    .st-key-saved_run_select [data-baseweb="select"] input,
+    .st-key-saved_run_select [data-baseweb="select"] [class*="singleValue"],
+    .st-key-saved_run_select [data-baseweb="select"] [class*="placeholder"],
+    .st-key-saved_run_select input,
+    .st-key-saved_run_select div {
+        color:#1CC29F !important;
+        -webkit-text-fill-color:#1CC29F !important;
+    }
+    .st-key-saved_run_select [data-baseweb="select"] svg {
+        fill:#1CC29F !important;
+        color:#1CC29F !important;
+    }
+    div[data-baseweb="popover"] > div,
+    div[data-baseweb="menu"] {
+        border:1px solid #1CC29F !important;
+    }
+    div[data-baseweb="popover"] svg {
+        fill:#1CC29F !important;
+        color:#1CC29F !important;
+    }
+    </style>""", unsafe_allow_html=True)
+    sel = st.selectbox("Select a saved run", labels, index=0, label_visibility="collapsed", key="saved_run_select")
     sel_path = Path("data") / sel
     if sel_path.exists():
         run_bytes = sel_path.read_bytes()
