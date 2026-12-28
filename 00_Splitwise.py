@@ -642,7 +642,7 @@ for title, desc, icon, bg in india_points:
         "</div>"
     )
 india_html += '</div>'
-india_html += '<div style="margin:0 0 14px 0;padding:12px 14px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;color:#5A4F1F;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#6A5A1F;">Why this matters:</span> These patterns create delays and ambiguity before an expense is fully settled — directly affecting the 7-day settlement metric.</div>'
+india_html += '<div style="margin:0 0 14px 0;padding:12px 14px;background:#FFFDF3;border:1px solid #EFE7C8;border-radius:12px;color:#5A4F1F;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#6A5A1F;">Why this matters:</span> These patterns create delays and ambiguity before an expense is fully settled - directly affecting the 7-day settlement metric.</div>'
 st.markdown(india_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Common Friction Moments Before Settlement</h2>', unsafe_allow_html=True)
