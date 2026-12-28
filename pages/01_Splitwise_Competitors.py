@@ -32,7 +32,7 @@ st.markdown("""
         Direct bill-splitting apps, payment-app-embedded split features, and informal workarounds.
       </div>
       <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:10px;padding:10px 12px;color:#6A5A1F;font-size:12px;line-height:1.65;">
-        <b>Note:</b> Market claims are directional (based on 2026 public comparisons, many published by competing apps) — verify on Play Store/App Store before citing in the final deck.
+        <b>Note:</b> Market claims are directional (based on 2026 public comparisons, many published by competing apps) - verify on Play Store/App Store before citing in the final deck.
       </div>
     </div>
   </div>
@@ -194,7 +194,7 @@ with sw_tabs[8]:
       <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">What does Pro add?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Convenience features like receipt scanning, itemization, charts/graphs, search, and currency conversion (per public Pro page).</div></div>
       <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Why include this on a competitors page?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">It sets the baseline Splitwise experience before comparing alternatives and the 7-day settlement gap.</div></div>
       <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Does Splitwise move money?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Splitwise is primarily for tracking and balancing shared expenses; actual payments happen outside in the user’s chosen method.</div></div>
-      <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Can I use it on web and mobile?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Yes — Splitwise is available on web, iPhone, and Android (per public pages), which helps groups stay in sync.</div></div>
+      <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Can I use it on web and mobile?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Yes - Splitwise is available on web, iPhone, and Android (per public pages), which helps groups stay in sync.</div></div>
       <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Does it support uneven splits?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Yes. Public feature messaging highlights equal/unequal splits, including percentages/shares and other split options.</div></div>
       <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">What if someone paid outside the app?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">They can record the payment/settle-up in Splitwise so the balance reflects what happened in real life.</div></div>
       <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Is Pro required to use Splitwise?</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">No. The core experience is free; Pro adds convenience features for heavier or more detailed use cases.</div></div>
@@ -209,7 +209,7 @@ with sw_tabs[9]:
       <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Protect trust, not just tracking</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Users settle faster when they trust the numbers, the split, and the record status.</div></div>
       <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Make the next step obvious</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">A clear user-only next action reduces delay more than a vague balance reminder.</div></div>
       <div style="background:#FFFDF3;border:1px solid #EFE7C8;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#6A5A1F;font-size:13px;margin-bottom:6px;">Measure closure, not just activity</div><div style="color:#5A4F1F;font-size:12.5px;line-height:1.7;">The key outcome is expenses fully settled within 7 days, not just expenses added.</div></div>
-      <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Design for messy real inputs</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Real cases include partial payments, missing context, and edits — the UX must handle ambiguity gracefully.</div></div>
+      <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Design for messy real inputs</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">Real cases include partial payments, missing context, and edits - the UX must handle ambiguity gracefully.</div></div>
       <div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Stay within hard constraints</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">The solution must avoid money movement, nudges, incentives, and contacting others on the user’s behalf.</div></div>
       <div style="background:#F7FFFC;border:1px solid #D7EFE7;border-radius:14px;padding:14px;"><div style="font-weight:800;color:#127A63;font-size:13px;margin-bottom:6px;">Complement the core product</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;">The best wedge is a clarity layer that improves settlement confidence while Splitwise remains the ledger.</div></div>
     </div>''', unsafe_allow_html=True)
@@ -299,7 +299,7 @@ st.markdown('''
   <div style="background:#F7FAFF;border:1px solid #D7EFE7;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><div style="font-weight:800;color:#127A63;font-size:14px;">4. Informal workarounds</div><span style="font-size:10px;font-weight:800;color:#5F7C76;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:999px;padding:4px 8px;">Default</span></div>
     <div style="color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:8px;">WhatsApp chats, UPI screenshots, mental math, cash, spreadsheets.</div>
-    <div style="color:#5F7C76;font-size:12px;line-height:1.7;"><b>Compete on:</b> zero setup and familiar habits — “good enough” for many groups.</div>
+    <div style="color:#5F7C76;font-size:12px;line-height:1.7;"><b>Compete on:</b> zero setup and familiar habits - “good enough” for many groups.</div>
   </div>
 </div>
 
@@ -525,13 +525,13 @@ st.markdown(icards, unsafe_allow_html=True)
 st.markdown("<h2 style='color:#1CC29F;margin:10px 0 6px 0;'>Splitwise position vs competitors</h2>", unsafe_allow_html=True)
 rows = [
     ("Core strength", "Mature ledger, split types (equal/exact/shares/itemized), group history, brand", "UPI deep-links, free unlimited tiers, AI receipt scanning, guest access"),
-    ("Money movement", "<b>Does not move money</b> — user pays in their own UPI/bank app", "Many provide UPI deep-links or collect inside the payment app"),
+    ("Money movement", "<b>Does not move money</b> - user pays in their own UPI/bank app", "Many provide UPI deep-links or collect inside the payment app"),
     ("Free tier", "Capped free plan; Pro for ads/OCR", "Often free and unlimited"),
     ("Onboarding & group setup", "Strong for ongoing groups; may feel heavier for one-off quick splits", "Often faster for one-off/UPI-first groups (guest links, no-signup, in-app flows)"),
     ("Group history / audit trail", "Strong shared history and balances across time", "Varies; some are lighter and less ledger-oriented"),
     ("Best fit use case", "Recurring groups, trips, flatmates, mixed-platform groups needing a clear ledger", "Quick India UPI settlements, casual one-off splits, local-language/simple flows"),
     ("Trust/clarity for messy cases", "Good structure, but users may still manually interpret messy details", "Usually focused on capture/payment speed, not ambiguity explanation"),
-    ("Where our MVP fits", "<b>Not competing on payments</b> (constraint). Competes at the <i>pre-settlement trust & clarity moment</i>: explaining messy input, flagging ambiguity, and giving the current user a personal next action — without nudging others or incentives.", "Mostly compete on settlement convenience / free limits, not trust/clarity/closure support"),
+    ("Where our MVP fits", "<b>Not competing on payments</b> (constraint). Competes at the <i>pre-settlement trust & clarity moment</i>: explaining messy input, flagging ambiguity, and giving the current user a personal next action - without nudging others or incentives.", "Mostly compete on settlement convenience / free limits, not trust/clarity/closure support"),
 ]
 cards = '<div style="display:grid;gap:10px;margin:8px 0 16px 0;">'
 for dim, sw, comp in rows:
