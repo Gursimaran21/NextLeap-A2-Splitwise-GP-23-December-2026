@@ -1,3 +1,4 @@
+import base64
 import json
 from pathlib import Path
 
@@ -8,7 +9,20 @@ import streamlit as st
 from src.discovery import analyze_item, df_to_items, load_feedback_csv, synthesize
 from src.llm import has_api_key
 
-st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">AI Discovery Engine</h1>', unsafe_allow_html=True)
+_icon = Path(__file__).resolve().parents[1] / "assets" / "Discovery Engine Insights Badge.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 0.25rem 0;">
+  <img src="data:image/png;base64,{_b64}" alt="AI Discovery Engine icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">AI Discovery Engine</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">AI Discovery Engine</h1>', unsafe_allow_html=True)
 st.caption("Analyze public user feedback at scale to find why shared expenses settle (or don't) within 7 days.")
 
 st.info(
