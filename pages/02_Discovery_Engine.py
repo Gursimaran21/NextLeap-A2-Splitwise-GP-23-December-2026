@@ -338,10 +338,18 @@ if df_work.empty:
     st.stop()
 
 st.success(f"Loaded {len(df)} rows ({len(df_work)} ready for analysis) from {source_label}.")
-c1, c2, c3 = st.columns(3)
-c1.metric("Rows ready", len(df_work))
-c2.metric("Sources", df_work["source"].nunique())
-c3.metric("Group types", df_work["group_type"].replace("", "unknown").nunique())
+m1, m2, m3 = st.columns(3)
+def _sumcard(label, value, icon="&#9679;"):
+    return f"""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);min-height:92px;">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+  <span style="width:24px;height:24px;border-radius:8px;background:#EAF9F3;border:1px solid #CFEDE2;color:#127A63;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">{icon}</span>
+  <span style="color:#5F7C76;font-size:12px;font-weight:700;">{label}</span>
+</div>
+<div style="color:#127A63;font-size:30px;font-weight:800;line-height:1;">{value}</div>
+</div>"""
+m1.markdown(_sumcard("Rows ready", len(df_work), "&#9634;"), unsafe_allow_html=True)
+m2.markdown(_sumcard("Sources", df_work["source"].nunique(), "&#9673;"), unsafe_allow_html=True)
+m3.markdown(_sumcard("Group types", df_work["group_type"].replace("", "unknown").nunique(), "&#9707;"), unsafe_allow_html=True)
 
 col_a, col_b = st.columns(2)
 with col_a:
