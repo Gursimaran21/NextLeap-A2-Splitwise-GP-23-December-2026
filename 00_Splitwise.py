@@ -556,7 +556,7 @@ su_html = """
     </div>
     <div style="background:#FFF8F2;border:1px solid #F3DFC9;border-radius:12px;padding:10px 12px;">
       <div style="font-size:11px;font-weight:800;color:#A35A1F;margin-bottom:4px;">Common confusion</div>
-      <div style="color:#6A4A2F;font-size:12px;line-height:1.65;">“We settled on UPI” — but nobody recorded it in Splitwise, so the app still shows an open balance.</div>
+      <div style="color:#6A4A2F;font-size:12px;line-height:1.65;">“We settled on UPI” - but nobody recorded it in Splitwise, so the app still shows an open balance.</div>
     </div>
   </div>
 
