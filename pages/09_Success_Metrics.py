@@ -434,15 +434,62 @@ st.markdown('''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("Measurement plan (MVP / pilot)")
-st.markdown("""
-- **Baseline window:** Measure current 7-day settlement rate for a comparable expense cohort before pilot (or use self-reported baseline).
-- **Pilot window:** 2–4 weeks (or minimum 30–50 analyzed expenses for directional read).
-- **Unit of analysis:** Expense-level (primary) + user-level (secondary).
-- **Comparison:** Before vs after (or exposed vs not exposed) for similar expense types.
-- **Data sources:** prototype/demo usage logs (anonymized), structured outputs, manual review sheet, short post-task survey.
-- **Caveat:** This MVP demo uses simulated/local data; production measurement needs instrumented product events.
-""")
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Measurement plan (MVP / pilot)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:14px;">A practical plan to test whether Settle Smart improves 7-day settlement without increasing trust/safety risks.</div>', unsafe_allow_html=True)
+
+p1, p2, p3 = st.columns(3)
+with p1:
+    st.markdown('''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:210px;">
+  <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Baseline & pilot window</div>
+  <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+    <li><strong>Baseline:</strong> 2 weeks (or self-reported baseline) for comparable expense cohort.</li>
+    <li><strong>Pilot:</strong> 2–4 weeks with Settle Smart available.</li>
+    <li><strong>Minimum sample (directional):</strong> 30–50 analyzed expenses.</li>
+    <li><strong>Primary comparison:</strong> pre/post (MVP) or exposed vs control (later).</li>
+  </ul>
+</div>''', unsafe_allow_html=True)
+with p2:
+    st.markdown('''
+<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:210px;">
+  <div style="font-weight:700;color:#127A63;margin-bottom:10px;">What to measure</div>
+  <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+    <li><strong>Primary:</strong> % expenses fully settled within 7 days.</li>
+    <li><strong>Leading:</strong> 24h action rate, day-3 ambiguity resolution, outside-payment recording.</li>
+    <li><strong>Guardrails:</strong> dispute complaints, trust score, critical error rate.</li>
+    <li><strong>Unit:</strong> expense-level (primary), user-level (secondary).</li>
+  </ul>
+</div>''', unsafe_allow_html=True)
+with p3:
+    st.markdown('''
+<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:14px;padding:16px;min-height:210px;">
+  <div style="font-weight:700;color:#6A5A1F;margin-bottom:10px;">Decision rule (MVP)</div>
+  <ul style="margin:0 0 0 18px;padding:0;color:#6A5A1F;font-size:13px;line-height:1.8;">
+    <li><strong>Promising:</strong> 7-day settlement improves and guardrails stay stable.</li>
+    <li><strong>Needs iteration:</strong> usage happens but action/settlement doesn’t improve.</li>
+    <li><strong>Stop/redesign:</strong> trust drops, disputes rise, or critical errors appear.</li>
+    <li><strong>Note:</strong> MVP results are directional, not causal proof.</li>
+  </ul>
+</div>''', unsafe_allow_html=True)
+
+plan_rows = [
+    {"area":"Data sources","details":"Prototype usage logs (anonymized), structured outputs, manual review sheet, post-task survey, AI Evidence Log."},
+    {"area":"Collection method","details":"Track key events (open, analyze, action, resolve, settle) and pair with short survey + manual output review."},
+    {"area":"Analysis method","details":"Compare baseline vs pilot cohorts; segment by expense type/group size/blocker type; review guardrails first."},
+    {"area":"Success signal","details":"North-star up vs baseline, leading indicators move in right direction, no guardrail regression."},
+    {"area":"Caveats","details":"Small sample, demo/local data, and pre/post confounders; use as directional evidence for next iteration."},
+]
+rows = ""
+for r in plan_rows:
+    rows += f'''<tr><td style="padding:12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;">{r["area"]}</td><td style="padding:12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["details"]}</td></tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap" style="margin-top:12px;">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:220px;">Plan area</th><th>Details</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("Suggested targets (MVP directional)")
 targets = pd.DataFrame([
