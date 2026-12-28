@@ -769,14 +769,35 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("Reporting cadence / owners (weekly)")
-cadence = pd.DataFrame([
-    {"cadence":"Daily (light)","owner":"PM / builder","what_to_review":"Critical errors, broken flows, obvious drop-offs","output":"Quick fixes / bug list"},
-    {"cadence":"Weekly","owner":"PM + Eng + Design","what_to_review":"North star, funnel, guardrails, top blocker types","output":"Weekly readout + next experiments"},
-    {"cadence":"Bi-weekly","owner":"PM + Support/QA","what_to_review":"Dispute complaints, trust feedback, golden-set review","output":"Prompt/UX updates + quality actions"},
-    {"cadence":"Monthly","owner":"PM + stakeholders","what_to_review":"Trend, rollout decision, segment performance","output":"Proceed / iterate / pause decision"},
-])
-st.dataframe(cadence, use_container_width=True)
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Reporting cadence / owners (weekly)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Lightweight operating rhythm to catch safety issues early and make weekly product decisions based on the same metric definitions.</div>', unsafe_allow_html=True)
+
+cadence = [
+    {"cadence":"Daily (light)","owner":"PM / Builder","review":"Critical errors, broken flows, obvious drop-offs, Gemini/API failures.","output":"Bug list + quick fixes.","escalation":"Escalate same day if any critical safety issue appears."},
+    {"cadence":"Weekly","owner":"PM + Eng + Design","review":"North star, funnel, leading indicators, guardrails, top blocker types.","output":"Weekly readout + 1–3 next experiments.","escalation":"If north-star drops or guardrail regresses, open root-cause review."},
+    {"cadence":"Bi-weekly","owner":"PM + Support/QA","review":"Dispute complaints, trust feedback, golden-set review, prompt/schema drift.","output":"Prompt/UX/rule updates + quality action log.","escalation":"If wrong-settlement or unsafe output found, block release."},
+    {"cadence":"Monthly","owner":"PM + Stakeholders","review":"Trend, segment performance, rollout readiness, resource needs.","output":"Proceed / iterate / pause decision.","escalation":"If guardrails fail repeatedly, pause rollout and redesign."},
+]
+rows=""
+for r in cadence:
+    rows += f'''<tr>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;">{r["cadence"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["owner"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["review"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["output"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#7A4A44;font-size:13px;line-height:1.7;">{r["escalation"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:12%;">Cadence</th><th style="width:14%;">Owner</th><th style="width:28%;">What to review</th><th style="width:20%;">Output</th><th>Escalation rule</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;color:#2F5E57;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Weekly readout minimum:</strong> north-star, 3 leading indicators, 3 guardrails, top 2 blocker types, 1 decision (proceed/iterate/pause), and next 3 actions.
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("What not to optimize (vanity metrics / unsafe shortcuts)")
 st.markdown("""
