@@ -230,38 +230,60 @@ if df.empty:
     st.stop()
 
 # Data quality checks / safety
-with st.expander("Data quality checks (recommended before running AI)", expanded=True):
-    pii_df = scan_pii(df)
-    dup_count = int(df.duplicated(subset=["source", "text"]).sum())
-    missing_url = int((df["url_or_note"] == "").sum())
-    short_text = int((df["text"].str.len() < 20).sum())
-    url_issues = []
-    for _, row in df.iterrows():
-        issues = validate_url_or_note(row.get("url_or_note", ""))
-        bad = [i for i in issues if i not in ("note_not_url",)]
-        if bad:
-            url_issues.append({"id": str(row.get("id","")), "source": str(row.get("source","")), "url_or_note": str(row.get("url_or_note",""))[:120], "issue": ", ".join(bad)})
-    url_issue_df = pd.DataFrame(url_issues)
-    q1,q2,q3,q4,q5 = st.columns(5)
-    q1.metric("Possible PII rows", len(pii_df))
-    q2.metric("Duplicate rows", dup_count)
-    q3.metric("Missing URL/note", missing_url)
-    q4.metric("URL/note issues", len(url_issue_df))
-    q5.metric("Very short text (<20 chars)", short_text)
-    if not pii_df.empty:
-        st.error("Possible PII detected. Remove/anonymize these rows before analysis (do not collect UPI IDs, bank details, phone numbers, names, emails, social handles, Aadhaar/PAN/card/account numbers).")
-        st.dataframe(pii_df, use_container_width=True)
-        st.caption("Redaction guidance: replace names/handles with [person], phone/UPI/email with [redacted], and keep only the feedback meaning.")
-    if dup_count > 0:
-        st.warning("Duplicates found (same source+text). You can dedupe before analysis.")
-    if not url_issue_df.empty:
-        st.warning("Some URL/note values look missing/invalid. Use a public https:// URL when possible, or a clear source note.")
-        st.dataframe(url_issue_df, use_container_width=True)
-    if missing_url > 0 and url_issue_df.empty:
-        st.warning("Some rows are missing URL/note. Add public source URL or a clear note for evidence traceability.")
-    if short_text > 0:
-        st.info("Some rows are very short; they may produce low-confidence labels.")
-    st.caption("PII/URL checks are best-effort screening, not a guarantee. Review manually before running AI.")
+st.markdown("""
+<div style="margin:14px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">DATA SAFETY</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.1rem;">Data quality checks</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">Recommended before running AI. Review PII, duplicates, source traceability, and low-signal rows.</div>
+</div>
+""", unsafe_allow_html=True)
+pii_df = scan_pii(df)
+dup_count = int(df.duplicated(subset=["source", "text"]).sum())
+missing_url = int((df["url_or_note"] == "").sum())
+short_text = int((df["text"].str.len() < 20).sum())
+url_issues = []
+for _, row in df.iterrows():
+    issues = validate_url_or_note(row.get("url_or_note", ""))
+    bad = [i for i in issues if i not in ("note_not_url",)]
+    if bad:
+        url_issues.append({"id": str(row.get("id","")), "source": str(row.get("source","")), "url_or_note": str(row.get("url_or_note",""))[:120], "issue": ", ".join(bad)})
+url_issue_df = pd.DataFrame(url_issues)
+
+def _qcard(label, value, tone="ok"):
+    colors = {
+        "ok": ("#F7FCFA", "#D7EFE7", "#127A63"),
+        "warn": ("#FFF9F2", "#F2DFC9", "#B26A00"),
+        "bad": ("#FFF6F6", "#F2D7D7", "#C0392B"),
+    }
+    bg, bd, fg = colors.get(tone, colors["ok"])
+    return f'''<div style="background:{bg};border:1px solid {bd};border-radius:12px;padding:12px 14px;min-height:84px;">
+<div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:6px;">{label}</div>
+<div style="color:{fg};font-size:28px;font-weight:800;line-height:1;">{value}</div>
+</div>'''
+q1,q2,q3,q4,q5 = st.columns(5)
+q1.markdown(_qcard("Possible PII rows", len(pii_df), "bad" if len(pii_df)>0 else "ok"), unsafe_allow_html=True)
+q2.markdown(_qcard("Duplicate rows", dup_count, "warn" if dup_count>0 else "ok"), unsafe_allow_html=True)
+q3.markdown(_qcard("Missing URL/note", missing_url, "warn" if missing_url>0 else "ok"), unsafe_allow_html=True)
+q4.markdown(_qcard("URL/note issues", len(url_issue_df), "warn" if len(url_issue_df)>0 else "ok"), unsafe_allow_html=True)
+q5.markdown(_qcard("Very short text (<20 chars)", short_text, "warn" if short_text>0 else "ok"), unsafe_allow_html=True)
+
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+if not pii_df.empty:
+    st.error("Possible PII detected. Remove/anonymize these rows before analysis (do not collect UPI IDs, bank details, phone numbers, names, emails, social handles, Aadhaar/PAN/card/account numbers).")
+    st.dataframe(pii_df, use_container_width=True)
+    st.caption("Redaction guidance: replace names/handles with [person], phone/UPI/email with [redacted], and keep only the feedback meaning.")
+if dup_count > 0:
+    st.warning("Duplicates found (same source+text). You can dedupe before analysis.")
+if not url_issue_df.empty:
+    st.warning("Some URL/note values look missing/invalid. Use a public https:// URL when possible, or a clear source note.")
+    st.dataframe(url_issue_df, use_container_width=True)
+if missing_url > 0 and url_issue_df.empty:
+    st.warning("Some rows are missing URL/note. Add public source URL or a clear note for evidence traceability.")
+if short_text > 0:
+    st.info("Some rows are very short; they may produce low-confidence labels.")
+st.caption("PII/URL checks are best-effort screening, not a guarantee. Review manually before running AI.")
 
 opt1, opt2 = st.columns(2)
 with opt1:
