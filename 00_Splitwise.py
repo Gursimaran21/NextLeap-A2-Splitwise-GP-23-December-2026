@@ -583,7 +583,7 @@ su_html = """
     </div>
     <div style="background:#FFF8F2;border:1px solid #F3DFC9;border-radius:12px;padding:10px 12px;">
       <div style="font-size:11px;font-weight:800;color:#A35A1F;margin-bottom:4px;">Common confusion</div>
-      <div style="color:#6A4A2F;font-size:12px;line-height:1.65;">Payment was recorded, but amount/sender/receiver details were wrong — so the balance still looks off.</div>
+      <div style="color:#6A4A2F;font-size:12px;line-height:1.65;">Payment was recorded, but amount/sender/receiver details were wrong - so the balance still looks off.</div>
     </div>
   </div>
 </div>
