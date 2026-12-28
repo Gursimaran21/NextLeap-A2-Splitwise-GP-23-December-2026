@@ -139,11 +139,8 @@ TEMPLATE_PATH = Path("data/discovery_feedback_template.csv")
 SAMPLE_TEMPLATE = pd.DataFrame([
     {"id":"1","source":"reddit","date":"2026-04-01","group_type":"trip","text":"Example public feedback text (anonymized).","url_or_note":"https://www.reddit.com/r/splitwise/"},
 ])
-TEMPLATE_XLSX_PATH = Path("data/discovery_feedback_template.xlsx")
 template_bytes = TEMPLATE_PATH.read_bytes() if TEMPLATE_PATH.exists() else SAMPLE_TEMPLATE.to_csv(index=False).encode("utf-8")
 template_b64 = base64.b64encode(template_bytes).decode()
-xlsx_bytes = TEMPLATE_XLSX_PATH.read_bytes() if TEMPLATE_XLSX_PATH.exists() else b""
-xlsx_b64 = base64.b64encode(xlsx_bytes).decode() if xlsx_bytes else ""
 st.markdown(f"""
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 10px 0;">
   <a download="discovery_feedback_template.csv" href="data:text/csv;base64,{template_b64}" style="text-decoration:none;">
@@ -151,13 +148,6 @@ st.markdown(f"""
       <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
       <span>Download CSV template</span>
       <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
-    </div>
-  </a>
-  <a download="discovery_feedback_template.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,{xlsx_b64}" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
-      <span>Download XLSX template</span>
-      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.xlsx)</span>
     </div>
   </a>
 </div>
@@ -269,21 +259,67 @@ q3.markdown(_qcard("Missing URL/note", missing_url, "warn" if missing_url>0 else
 q4.markdown(_qcard("URL/note issues", len(url_issue_df), "warn" if len(url_issue_df)>0 else "ok"), unsafe_allow_html=True)
 q5.markdown(_qcard("Very short text (<20 chars)", short_text, "warn" if short_text>0 else "ok"), unsafe_allow_html=True)
 
+def _styled_table(df, title=None):
+    if df is None or df.empty:
+        return
+    if title:
+        st.markdown(f"<div style='color:#127A63;font-size:13px;font-weight:800;margin:6px 0 8px 0;'>{title}</div>", unsafe_allow_html=True)
+    cols = list(df.columns)
+    thead = "".join([f"<th style='padding:10px 12px;text-align:left;border:1px solid #CFEDE2;background:#E8F8F2;color:#1CC29F;font-size:12px;font-weight:800;'>{c}</th>" for c in cols])
+    rows = []
+    for _, r in df.iterrows():
+        tds = []
+        for c in cols:
+            val = str(r.get(c, ""))
+            val = val.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+            weight = "700" if c == "id" else "500"
+            tds.append(f"<td style='padding:10px 12px;border:1px solid #D7EFE7;background:#E8F8F2;color:#1CC29F;font-size:12px;font-weight:{weight};vertical-align:top;line-height:1.6;'>{val}</td>")
+        rows.append("<tr>" + "".join(tds) + "</tr>")
+    st.markdown(f"""
+<div style="overflow:auto;border:1px solid #D7EFE7;border-radius:12px;margin:6px 0 10px 0;">
+  <table style="width:100%;border-collapse:collapse;min-width:720px;">
+    <thead><tr>{thead}</tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table>
+</div>
+""", unsafe_allow_html=True)
+
 st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 if not pii_df.empty:
     st.error("Possible PII detected. Remove/anonymize these rows before analysis (do not collect UPI IDs, bank details, phone numbers, names, emails, social handles, Aadhaar/PAN/card/account numbers).")
-    st.dataframe(pii_df, use_container_width=True)
+    _styled_table(pii_df, title="Flagged PII rows (review/redact)")
     st.caption("Redaction guidance: replace names/handles with [person], phone/UPI/email with [redacted], and keep only the feedback meaning.")
 if dup_count > 0:
     st.warning("Duplicates found (same source+text). You can dedupe before analysis.")
 if not url_issue_df.empty:
     st.warning("Some URL/note values look missing/invalid. Use a public https:// URL when possible, or a clear source note.")
-    st.dataframe(url_issue_df, use_container_width=True)
+    _styled_table(url_issue_df, title="URL/note issues")
 if missing_url > 0 and url_issue_df.empty:
     st.warning("Some rows are missing URL/note. Add public source URL or a clear note for evidence traceability.")
 if short_text > 0:
     st.info("Some rows are very short; they may produce low-confidence labels.")
 st.caption("PII/URL checks are best-effort screening, not a guarantee. Review manually before running AI.")
+
+checks_df = pd.DataFrame([
+    {"id": 1, "check": "Possible PII rows", "value": len(pii_df), "status": "Review/redact" if len(pii_df)>0 else "OK"},
+    {"id": 2, "check": "Duplicate rows", "value": dup_count, "status": "Can dedupe" if dup_count>0 else "OK"},
+    {"id": 3, "check": "Missing URL/note", "value": missing_url, "status": "Add URL/note" if missing_url>0 else "OK"},
+    {"id": 4, "check": "URL/note issues", "value": len(url_issue_df), "status": "Fix URL/note" if len(url_issue_df)>0 else "OK"},
+    {"id": 5, "check": "Very short text (<20 chars)", "value": short_text, "status": "Review quality" if short_text>0 else "OK"},
+])
+
+checks_csv_b64 = base64.b64encode(checks_df.to_csv(index=False).encode("utf-8")).decode()
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px 0;">
+  <a download="data_quality_checks.csv" href="data:text/csv;base64,{checks_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Data quality checks CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
 opt1, opt2 = st.columns(2)
 with opt1:
