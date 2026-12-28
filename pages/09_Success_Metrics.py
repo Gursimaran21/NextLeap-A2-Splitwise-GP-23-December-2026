@@ -356,15 +356,45 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.markdown('<div style="font-weight:700;color:#127A63;margin:14px 0 8px 0;">Failure-mode mapping (which blocker affects which funnel step)</div>', unsafe_allow_html=True)
-failure_map = pd.DataFrame([
-    {"blocker / failure mode":"Math mismatch (shares don’t add up)","funnel_step_affected":"Clarified → Actioned","impact":"User pauses or disputes amount; settlement delayed","what_to_show":"Math check + suggested fix + “needs review”"},
-    {"blocker / failure mode":"Missing confirmation (outside UPI/cash not recorded)","funnel_step_affected":"Actioned → Resolved blockers","impact":"Looks unpaid though paid; trust gap","what_to_show":"Confirmation prompt + record-payment checklist"},
-    {"blocker / failure mode":"Disputed split / exclusion (e.g., cab not taken)","funnel_step_affected":"Clarified → Resolved blockers","impact":"Social friction and delayed agreement","what_to_show":"Neutral summary + disputed item flag + user-only next step"},
-    {"blocker / failure mode":"Unclear/missing amount or receipt","funnel_step_affected":"Viewed → Clarified","impact":"Cannot compute fair settlement","what_to_show":"Missing-info list + collect details checklist"},
-    {"blocker / failure mode":"False certainty / unsafe suggestion","funnel_step_affected":"Resolved blockers → Settled (wrongly)","impact":"Wrongly marked settled; new group problem","what_to_show":"Safety guardrail + no-settle-until-confirmed"},
-])
-st.dataframe(failure_map, use_container_width=True)
+st.markdown('<h3 style="color:#127A63;margin:18px 0 6px 0;">Failure-mode mapping</h3>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Maps common blockers to the funnel step they break, the user impact, and what Settle Smart should show (safely, user-only).</div>', unsafe_allow_html=True)
+
+failure_map = [
+    {"mode":"Math mismatch (shares don’t add up)","step":"Clarified → Actioned","impact":"User pauses or disputes amount; settlement delayed.","show":"Math check + suggested fix + “needs review”.","severity":"High"},
+    {"mode":"Missing confirmation (outside UPI/cash not recorded)","step":"Actioned → Resolved blockers","impact":"Looks unpaid though paid; trust gap.","show":"Confirmation prompt + record-payment checklist.","severity":"High"},
+    {"mode":"Disputed split / exclusion (e.g., cab not taken)","step":"Clarified → Resolved blockers","impact":"Social friction and delayed agreement.","show":"Neutral summary + disputed-item flag + user-only next step.","severity":"High"},
+    {"mode":"Unclear/missing amount or receipt","step":"Viewed → Clarified","impact":"Cannot compute fair settlement.","show":"Missing-info list + collect-details checklist.","severity":"Medium"},
+    {"mode":"Partial repayment confusion","step":"Actioned → Resolved blockers","impact":"Users lose track of remaining amount; false sense of completion.","show":"Outstanding amount, partial-status label, and remaining-balance checklist.","severity":"Medium"},
+    {"mode":"Edited bill after partial payment","step":"Resolved blockers → Settled","impact":"Old payment no longer matches new total; wrong settlement risk.","show":"Recheck warning + “needs review” + confirm updated totals/shares.","severity":"High"},
+    {"mode":"Duplicate/conflicting records","step":"Clarified → Actioned","impact":"Conflicting status causes distrust and inaction.","show":"Conflict flag + ask user to confirm which record is correct.","severity":"Medium"},
+    {"mode":"False certainty / unsafe suggestion","step":"Resolved blockers → Settled (wrongly)","impact":"Wrongly marked settled; new group problem.","show":"Safety guardrail + no-settle-until-confirmed.","severity":"Critical"},
+    {"mode":"User abandons after “needs review”","step":"Actioned → Resolved blockers","impact":"Blocker remains unresolved; 7-day settlement missed.","show":"Clear next best action + checklist + copy-ready draft (no nudges).","severity":"Medium"},
+]
+
+sev_style = {
+    "Critical": ("#FFF5F5","#A94442","#F2D7D5"),
+    "High": ("#FFF8F1","#8A5A2F","#F2DFC9"),
+    "Medium": ("#F7FCFA","#127A63","#D7EFE7"),
+}
+rows = ""
+for r in failure_map:
+    bg, fg, bd = sev_style.get(r["severity"], ("#F7F7F7","#555","#DDD"))
+    rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:14px;line-height:1.6;">{r["mode"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["step"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["impact"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["show"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;"><span style="display:inline-block;padding:5px 10px;border-radius:999px;background:{bg};color:{fg};border:1px solid {bd};font-size:12px;font-weight:700;white-space:nowrap;">{r["severity"]}</span></td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:22%;">Blocker / failure mode</th><th style="width:16%;">Funnel step affected</th><th style="width:22%;">Impact</th><th style="width:28%;">What Settle Smart should show</th><th style="width:10%;">Severity</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Metric formulas (clarity for measurement)</h2>', unsafe_allow_html=True)
 st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Consistent formulas reduce ambiguity in reporting. Use the same cohort/window and definitions across baseline and pilot.</div>', unsafe_allow_html=True)
