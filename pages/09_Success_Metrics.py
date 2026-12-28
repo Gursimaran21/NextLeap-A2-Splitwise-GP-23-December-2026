@@ -17,7 +17,11 @@ if _icon.exists():
         unsafe_allow_html=True,
     )
 else:
-    st.markdown('<h1 style="color:#1CC29F;">Success Metrics</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Success Metrics</h1>', unsafe_allow_html=True)
+st.markdown(
+    "<div style='color:#5f6b7a;font-size:0.9rem;margin-top:-2px;margin-bottom:0.25rem;'>Measures whether Settle Smart helps more shared expenses get fully settled within 7 days — safely, with no nudges, no money movement, and no auto-contact.</div>",
+    unsafe_allow_html=True,
+)
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:6px;">Business / product metrics</h2>', unsafe_allow_html=True)
 st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:14px;">A focused metric set: one north-star outcome, leading indicators for movement, and guardrails to protect trust and safety.</div>', unsafe_allow_html=True)
