@@ -251,32 +251,51 @@ with g2:
   </ul>
 </div>''', unsafe_allow_html=True)
 
-st.subheader("North-star metric decomposition")
-st.markdown("""
-**North star:** % shared expenses fully settled within 7 days of being added.
+st.markdown('<h2 style="color:#1CC29F;margin-bottom:6px;">North-star metric decomposition</h2>', unsafe_allow_html=True)
+st.markdown('''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:18px;margin-bottom:14px;">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;">
+    <div style="flex:2;min-width:260px;background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;">
+      <div style="font-size:12px;font-weight:700;color:#127A63;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">North star</div>
+      <div style="color:#127A63;font-size:20px;font-weight:800;line-height:1.4;">% shared expenses fully settled within 7 days of being added</div>
+    </div>
+    <div style="flex:3;min-width:280px;background:#FFFDF3;border:1px solid #F1E7B8;border-radius:14px;padding:16px;">
+      <div style="font-size:12px;font-weight:700;color:#6A5A1F;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Formula</div>
+      <div style="color:#6A5A1F;font-size:15px;line-height:1.8;">
+        <strong>(</strong>Expenses fully settled within 7 days <strong>/</strong> Total shared expenses created in the same period<strong>) × 100</strong>
+      </div>
+    </div>
+  </div>
+</div>
+''', unsafe_allow_html=True)
 
-**Formula:**  
-`(Number of shared expenses fully settled within 7 days / Total shared expenses created in the same period) × 100`
-
-**Practical decomposition (funnel):**
-1. Expense created
-2. User opens/views the expense or balance
-3. User understands what is pending (clarity)
-4. User takes a user-side action (checks split, confirms record, copies draft, records payment)
-5. Missing info/ambiguity resolved
-6. All shares marked/recorded as paid
-7. Fully settled within 7 days
-""")
-
-funnel = pd.DataFrame([
-    {"stage":"Created","metric":"# shared expenses created","why_it_matters":"Denominator / baseline volume"},
-    {"stage":"Viewed","metric":"% expenses viewed within 24h","why_it_matters":"Awareness / entry into workflow"},
-    {"stage":"Clarified","metric":"% expenses with blocker/ambiguity identified","why_it_matters":"Settle Smart detects the issue"},
-    {"stage":"Actioned","metric":"% viewed expenses with user-side action within 24h","why_it_matters":"Leading indicator of progress"},
-    {"stage":"Resolved blockers","metric":"% flagged expenses with ambiguity resolved before day 3","why_it_matters":"Removes trust/math/confirmation blockers"},
-    {"stage":"Settled","metric":"% expenses fully settled within 7 days","why_it_matters":"North-star outcome"},
-])
-st.dataframe(funnel, use_container_width=True)
+funnel = [
+    {"stage":"1. Created","metric":"# shared expenses created","why":"Denominator / baseline volume","color":"#E8F8F2"},
+    {"stage":"2. Viewed","metric":"% expenses viewed within 24h","why":"Awareness / entry into workflow","color":"#EDF9F6"},
+    {"stage":"3. Clarified","metric":"% expenses with blocker/ambiguity identified","why":"Settle Smart detects the issue","color":"#F4FBF9"},
+    {"stage":"4. Actioned","metric":"% viewed expenses with user-side action within 24h","why":"Leading indicator of progress","color":"#F7FCFA"},
+    {"stage":"5. Blockers resolved","metric":"% flagged expenses resolved before day 3","why":"Removes trust/math/confirmation blockers","color":"#F9FDFB"},
+    {"stage":"6. Recorded/paid","metric":"All shares paid or recorded as paid","why":"Settlement completion signal","color":"#FCFEFD"},
+    {"stage":"7. Settled in 7 days","metric":"% expenses fully settled within 7 days","why":"North-star outcome","color":"#E8F8F2"},
+]
+funnel_html = ""
+for f in funnel:
+    highlight = "border:1px solid #1CC29F;" if f["stage"].startswith("7") else "border:1px solid #D7EFE7;"
+    title_color = "#127A63"
+    funnel_html += f'''
+<div style="background:{f["color"]};{highlight}border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+  <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+    <div style="min-width:180px;font-weight:800;color:{title_color};font-size:14px;">{f["stage"]}</div>
+    <div style="flex:1;min-width:220px;color:#2F5E57;font-size:13px;line-height:1.7;"><strong style="color:#127A63;">Metric:</strong> {f["metric"]}</div>
+    <div style="flex:1;min-width:220px;color:#2F5E57;font-size:13px;line-height:1.7;"><strong style="color:#127A63;">Why it matters:</strong> {f["why"]}</div>
+  </div>
+</div>'''
+st.markdown(f'''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px;margin-bottom:8px;">
+  <div style="font-weight:700;color:#127A63;margin-bottom:12px;">Practical decomposition (funnel)</div>
+  {funnel_html}
+</div>
+''', unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">North-star metric: worked example and decision context</h2>', unsafe_allow_html=True)
 
