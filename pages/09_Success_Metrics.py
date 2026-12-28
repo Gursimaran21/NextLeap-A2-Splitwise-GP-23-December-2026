@@ -617,19 +617,72 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("Sample weekly readout / dashboard (mock numbers)")
-st.caption("Illustrative example only (not real product data).")
-weekly = pd.DataFrame([
-    {"week":"Week 1 (baseline)","expenses_created":120,"settled_within_7d_%":42,"viewed_within_24h_%":58,"user_action_24h_%":21,"ambiguity_resolved_by_day3_%":18,"outside_payment_recorded_24h_%":24,"dispute_complaints":"3","trust_score_avg":"3.6","critical_errors":"0"},
-    {"week":"Week 2 (pilot)","expenses_created":128,"settled_within_7d_%":47,"viewed_within_24h_%":64,"user_action_24h_%":33,"ambiguity_resolved_by_day3_%":36,"outside_payment_recorded_24h_%":39,"dispute_complaints":"2","trust_score_avg":"4.0","critical_errors":"0"},
-    {"week":"Week 3 (pilot)","expenses_created":135,"settled_within_7d_%":51,"viewed_within_24h_%":67,"user_action_24h_%":39,"ambiguity_resolved_by_day3_%":44,"outside_payment_recorded_24h_%":45,"dispute_complaints":"2","trust_score_avg":"4.2","critical_errors":"0"},
-    {"week":"Week 4 (pilot)","expenses_created":132,"settled_within_7d_%":54,"viewed_within_24h_%":69,"user_action_24h_%":43,"ambiguity_resolved_by_day3_%":49,"outside_payment_recorded_24h_%":48,"dispute_complaints":"1","trust_score_avg":"4.3","critical_errors":"0"},
-])
-st.dataframe(weekly, use_container_width=True)
-st.markdown("""
-**How to read this mock:** north-star improves (42% → 54%) while guardrails stay stable (complaints do not rise, critical errors remain 0).  
-If action rate rises but settlement does not, investigate blocker types and post-action friction.
-""")
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Sample weekly readout / dashboard (mock numbers)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Illustrative example only (not real product data). Shows how to read north-star movement alongside leading indicators and guardrails.</div>', unsafe_allow_html=True)
+
+k1,k2,k3,k4 = st.columns(4)
+cards = [
+    ("North star (Week 4)", "54%", "+12 pp vs baseline", "#E8F8F2", "#127A63"),
+    ("24h action rate", "43%", "+22 pp vs baseline", "#F2F8FF", "#2F5C8A"),
+    ("Trust score", "4.3 / 5", "Up from 3.6", "#FFFDF3", "#6A5A1F"),
+    ("Critical errors", "0", "Guardrail stable", "#F7FCFA", "#127A63"),
+]
+for col,(label,val,delta,bg,fg) in zip([k1,k2,k3,k4], cards):
+    with col:
+        st.markdown(f'''<div style="background:{bg};border:1px solid #D7EFE7;border-radius:14px;padding:14px;min-height:110px;">
+<div style="font-size:12px;color:#5f6b7a;font-weight:700;margin-bottom:6px;">{label}</div>
+<div style="font-size:28px;font-weight:800;color:{fg};line-height:1.1;">{val}</div>
+<div style="font-size:12px;color:{fg};margin-top:8px;font-weight:600;">{delta}</div>
+</div>''', unsafe_allow_html=True)
+
+weekly = [
+    {"week":"Week 1 (baseline)","created":120,"settled_7d":"42%","view_24h":"58%","action_24h":"21%","ambiguity_day3":"18%","outside_record_24h":"24%","disputes":"3","trust":"3.6","critical":"0"},
+    {"week":"Week 2 (pilot)","created":128,"settled_7d":"47%","view_24h":"64%","action_24h":"33%","ambiguity_day3":"36%","outside_record_24h":"39%","disputes":"2","trust":"4.0","critical":"0"},
+    {"week":"Week 3 (pilot)","created":135,"settled_7d":"51%","view_24h":"67%","action_24h":"39%","ambiguity_day3":"44%","outside_record_24h":"45%","disputes":"2","trust":"4.2","critical":"0"},
+    {"week":"Week 4 (pilot)","created":132,"settled_7d":"54%","view_24h":"69%","action_24h":"43%","ambiguity_day3":"49%","outside_record_24h":"48%","disputes":"1","trust":"4.3","critical":"0"},
+]
+rows=""
+for r in weekly:
+    rows += f'''<tr>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;">{r["week"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;">{r["created"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;">{r["settled_7d"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;">{r["view_24h"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;">{r["action_24h"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;">{r["ambiguity_day3"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;">{r["outside_record_24h"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;">{r["disputes"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;">{r["trust"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;">{r["critical"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap" style="margin-top:12px;">
+<table class="ss-metrics-table">
+  <thead><tr>
+    <th>Week</th><th>Expenses created</th><th>Settled ≤7d</th><th>Viewed ≤24h</th><th>User action ≤24h</th><th>Ambiguity resolved by day 3</th><th>Outside payment recorded ≤24h</th><th>Dispute complaints</th><th>Trust avg</th><th>Critical errors</th>
+  </tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
+
+r1,r2 = st.columns(2)
+with r1:
+    st.markdown('''<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:150px;">
+<div style="font-weight:700;color:#127A63;margin-bottom:10px;">How to read this mock</div>
+<ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+<li>North star improves (42% → 54%) while guardrails stay stable.</li>
+<li>Leading indicators improve before/with north-star movement (action + ambiguity resolution).</li>
+<li>Trust rises, dispute complaints fall, and critical errors remain 0.</li>
+</ul></div>''', unsafe_allow_html=True)
+with r2:
+    st.markdown('''<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:14px;padding:16px;min-height:150px;">
+<div style="font-weight:700;color:#6A5A1F;margin-bottom:10px;">What to investigate next</div>
+<ul style="margin:0 0 0 18px;padding:0;color:#6A5A1F;font-size:13px;line-height:1.8;">
+<li>If action rises but settlement doesn’t, inspect post-action friction/blocker types.</li>
+<li>If trust drops, review output tone, false certainty, and math/confirmation errors.</li>
+<li>Segment by trip/flat/dinner and group size before making rollout decisions.</li>
+</ul></div>''', unsafe_allow_html=True)
 
 st.subheader("Experiment design (pre/post or A/B setup)")
 st.markdown("""
