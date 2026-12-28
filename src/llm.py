@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from typing import Any, Tuple, Type
 
 import streamlit as st
@@ -67,12 +68,33 @@ def generate_structured(
     )
 
     def _call(p: str, temp: float) -> str:
-        resp = model_client.generate_content(
-            p,
-            generation_config={"temperature": temp, "response_mime_type": "application/json"},
-            request_options={"timeout": 60},
-        )
-        return (resp.text or "").strip()
+        last_err = None
+        for attempt in range(3):
+            try:
+                resp = model_client.generate_content(
+                    p,
+                    generation_config={"temperature": temp, "response_mime_type": "application/json"},
+                    request_options={"timeout": 60},
+                )
+                return (resp.text or "").strip()
+            except Exception as e:
+                last_err = e
+                msg = str(e).lower()
+                is_rate = "429" in msg or "resourceexhausted" in msg or "quota" in msg or "rate limit" in msg
+                if not is_rate or attempt == 2:
+                    raise
+                # Respect short retry delays when possible; cap wait to keep UI responsive.
+                wait = 15 * (attempt + 1)
+                if "retry in" in msg:
+                    import re as _re
+                    m = _re.search(r"retry in\s*([0-9]+(?:\.[0-9]+)?)s", msg)
+                    if m:
+                        try:
+                            wait = min(45, max(5, int(float(m.group(1))) + 1))
+                        except Exception:
+                            pass
+                time.sleep(wait)
+        raise last_err  # pragma: no cover
 
     raw = _call(full_prompt, temperature)
     try:

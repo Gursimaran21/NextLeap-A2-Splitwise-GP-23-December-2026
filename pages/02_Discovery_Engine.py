@@ -156,29 +156,54 @@ if run:
                 raw_items.append({"id": item.id, "raw": raw, "parsed": analysis.model_dump()})
             except Exception as e:
                 raw_items.append({"id": item.id, "error": str(e)})
+                msg = str(e).lower()
+                if "429" in msg or "resourceexhausted" in msg or "quota" in msg or "rate limit" in msg:
+                    st.warning("Rate/quota limit hit. Stopping batch early to avoid repeated failures. Wait a minute and retry with fewer rows.")
+                    break
             prog.progress(i / len(items))
         if not analyses:
-            st.error("No items were analyzed successfully. Check data/API errors.")
+            st.error("No items were analyzed successfully. Check data/API errors or quota limits.")
         else:
             status.write("Synthesizing themes and opportunities...")
-            synthesis, synthesis_raw = synthesize(analyses, model_name=model_name)
-            result = {
-                "run_at_utc": datetime.now(timezone.utc).isoformat(),
-                "model": model_name,
-                "source": source_label,
-                "rows_loaded": len(df),
-                "rows_ready": len(df_work),
-                "rows_analyzed": len(analyses),
-                "analyses": [a.model_dump() for a in analyses],
-                "synthesis": synthesis.model_dump(),
-                "synthesis_raw": synthesis_raw,
-                "item_raw": raw_items,
-            }
-            st.session_state["discovery_result"] = result
-            Path("data/last_discovery_run.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-            ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-            Path(f"data/discovery_run_{ts}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-            st.success("Analysis complete. Saved to session, data/last_discovery_run.json, and a timestamped run JSON.")
+            try:
+                synthesis, synthesis_raw = synthesize(analyses, model_name=model_name)
+                result = {
+                    "run_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "model": model_name,
+                    "source": source_label,
+                    "rows_loaded": len(df),
+                    "rows_ready": len(df_work),
+                    "rows_analyzed": len(analyses),
+                    "analyses": [a.model_dump() for a in analyses],
+                    "synthesis": synthesis.model_dump(),
+                    "synthesis_raw": synthesis_raw,
+                    "item_raw": raw_items,
+                }
+                st.session_state["discovery_result"] = result
+                Path("data/last_discovery_run.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+                ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+                Path(f"data/discovery_run_{ts}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+                st.success("Analysis complete. Saved to session, data/last_discovery_run.json, and a timestamped run JSON.")
+            except Exception as e:
+                err = str(e)
+                partial = {
+                    "run_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "model": model_name,
+                    "source": source_label,
+                    "rows_loaded": len(df),
+                    "rows_ready": len(df_work),
+                    "rows_analyzed": len(analyses),
+                    "analyses": [a.model_dump() for a in analyses],
+                    "synthesis": {"themes": [], "opportunity_areas": [], "segments": [], "unknowns_and_biases": ["Synthesis failed; partial item analyses only."], "recommended_focus": ""},
+                    "synthesis_error": err,
+                    "item_raw": raw_items,
+                }
+                st.session_state["discovery_result"] = partial
+                Path("data/last_discovery_run_partial.json").write_text(json.dumps(partial, ensure_ascii=False, indent=2), encoding="utf-8")
+                if "429" in err.lower() or "quota" in err.lower() or "rate limit" in err.lower() or "resourceexhausted" in err.lower():
+                    st.error("Gemini quota/rate limit hit during synthesis. Partial per-item analyses were saved. Wait ~1 minute and retry with fewer rows (or use demo mode).")
+                else:
+                    st.error(f"Synthesis failed: {err}")
 
 # Demo/sample result for no-key mode
 if "discovery_result" not in st.session_state:
@@ -218,6 +243,8 @@ result = st.session_state.get("discovery_result")
 if result:
     st.divider()
     st.subheader("Synthesis")
+    if result.get("synthesis_error"):
+        st.warning("Showing partial results (per-item analyses). Synthesis failed due to an API/quota error; retry later or use demo mode.")
     meta_cols = st.columns(4)
     meta_cols[0].metric("Rows analyzed", result.get("rows_analyzed", 0))
     meta_cols[1].metric("Model", str(result.get("model", "n/a")))
