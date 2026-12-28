@@ -37,6 +37,8 @@ def _badge(t):
         "North Star": ("#E8F8F2", "#127A63", "#BFE8DB"),
         "Leading": ("#F2F8FF", "#2F5C8A", "#D8E8F7"),
         "Guardrail": ("#FFF8F1", "#8A5A2F", "#F2DFC9"),
+        "Activation": ("#F3F1FF", "#5B4FA3", "#DDD7FA"),
+        "Quality": ("#F7F7FB", "#5C6470", "#E2E5EA"),
     }
     bg, fg, bd = styles.get(t, ("#F7F7F7", "#555", "#DDD"))
     return f'<span style="display:inline-block;padding:5px 10px;border-radius:999px;background:{bg};color:{fg};border:1px solid {bd};font-size:12px;font-weight:700;white-space:nowrap;">{t}</span>'
@@ -72,6 +74,48 @@ st.markdown(f'''
   </thead>
   <tbody>
     {rows}
+  </tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
+
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Additional high-value metrics (optional)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:14px;">Extra non-repetitive metrics to deepen product insight (activation, speed, usefulness, and safety) without changing the north-star focus.</div>', unsafe_allow_html=True)
+
+extra_metrics = [
+    {"type":"Activation","metric":"% of users who complete a Settle Smart analysis after opening it","definition":"User opens Settle Smart and completes an analysis (inputs submitted + result shown).","measurement":"Funnel events: settle_smart_opened → analysis_generated.","rationale":"Shows whether users engage beyond entry."},
+    {"type":"Leading","metric":"Median time from expense view to first user-side action","definition":"Time between viewing expense and first action (copy draft/check split/record/mark reviewed).","measurement":"Event timestamps (viewed_at, first_action_at).","rationale":"Measures speed to clarity/action."},
+    {"type":"Quality","metric":"% of flagged cases where user confirms the suggested blocker was correct/helpful","definition":"User feedback indicates blocker/flag matched the real issue.","measurement":"Post-task feedback / thumbs up-down on blocker.","rationale":"Validates resolution quality, not just detection."},
+    {"type":"Leading","metric":"% of users who copy/use the draft/checklist (manual action proxy)","definition":"User copies draft/checklist or marks checklist step done.","measurement":"UI events (copy_draft_clicked/checklist_used).","rationale":"Indicates practical usefulness of output."},
+    {"type":"Guardrail","metric":"Hallucination/unsupported-claim rate in Gemini outputs","definition":"Outputs containing invented facts, unsupported claims, or missing-evidence assertions.","measurement":"Manual review + golden-set rubric (separate from schema pass).","rationale":"Protects trust and safety beyond schema validity."},
+    {"type":"Guardrail","metric":"% of users who exit after seeing “needs review” without taking any action","definition":"User sees needs-review state and leaves without any user-side action.","measurement":"Funnel drop-off events (needs_review_shown → no_action_exit).","rationale":"Detects abandonment/confusion at critical moment."},
+]
+
+extra_rows = ""
+for m in extra_metrics:
+    extra_rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;">{_badge(m["type"])}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:14px;line-height:1.6;">{m["metric"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{m["definition"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{m["measurement"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{m["rationale"]}</td>
+</tr>'''
+
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead>
+    <tr>
+      <th style="width:110px;">Type</th>
+      <th style="width:260px;">Metric</th>
+      <th>Definition</th>
+      <th style="width:220px;">How measured</th>
+      <th style="width:220px;">Why it matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    {extra_rows}
   </tbody>
 </table>
 </div>
