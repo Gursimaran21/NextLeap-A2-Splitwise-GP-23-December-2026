@@ -326,15 +326,31 @@ with w2:
   </ul>
 </div>''', unsafe_allow_html=True)
 
-st.markdown('<div style="font-weight:700;color:#127A63;margin:14px 0 8px 0;">Input vs output metrics map (which levers influence the north star)</div>', unsafe_allow_html=True)
-io_map = pd.DataFrame([
-    {"lever (input/action)":"Clear status + blocker visibility","leading_metric":"% expenses viewed within 24h; 24h action rate","north_star_impact":"More users understand what’s pending and act sooner"},
-    {"lever (input/action)":"Ambiguity detection (math/missing confirmation/dispute)","leading_metric":"% ambiguity resolved before day 3","north_star_impact":"Removes delays caused by confusion/trust gaps"},
-    {"lever (input/action)":"Manual next-step checklist + copy-ready draft","leading_metric":"Draft/checklist use rate; time-to-action","north_star_impact":"Faster user follow-through (without nudges)"},
-    {"lever (input/action)":"Outside-payment recording clarity","leading_metric":"Outside payment recorded within 24h","north_star_impact":"Closes “paid but not recorded” gap"},
-    {"lever (input/action)":"Safety/quality guardrails","leading_metric":"Critical error rate; trust score","north_star_impact":"Prevents wrong settlements and protects adoption"},
-])
-st.dataframe(io_map, use_container_width=True)
+st.markdown('<h3 style="color:#127A63;margin:18px 0 6px 0;">Input vs output metrics map</h3>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Which product levers influence leading signals, and how they connect to the north-star outcome.</div>', unsafe_allow_html=True)
+io_map = [
+    {"lever":"Clear status + blocker visibility","leading":"% expenses viewed within 24h; 24h action rate","impact":"More users understand what’s pending and act sooner"},
+    {"lever":"Ambiguity detection (math/missing confirmation/dispute)","leading":"% ambiguity resolved before day 3","impact":"Removes delays caused by confusion/trust gaps"},
+    {"lever":"Manual next-step checklist + copy-ready draft","leading":"Draft/checklist use rate; time-to-action","impact":"Faster user follow-through (without nudges)"},
+    {"lever":"Outside-payment recording clarity","leading":"Outside payment recorded within 24h","impact":"Closes “paid but not recorded” gap"},
+    {"lever":"Safety/quality guardrails","leading":"Critical error rate; trust score","impact":"Prevents wrong settlements and protects adoption"},
+]
+rows = ""
+for r in io_map:
+    rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:14px;line-height:1.6;">{r["lever"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["leading"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;"><span style="color:#127A63;font-weight:700;">→</span> {r["impact"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:30%;">Lever (input/action)</th><th style="width:30%;">Leading metric(s)</th><th>North-star impact</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
 
 st.markdown('<div style="font-weight:700;color:#127A63;margin:14px 0 8px 0;">Failure-mode mapping (which blocker affects which funnel step)</div>', unsafe_allow_html=True)
 failure_map = pd.DataFrame([
