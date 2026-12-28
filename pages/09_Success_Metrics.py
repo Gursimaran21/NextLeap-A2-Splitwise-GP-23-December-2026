@@ -306,7 +306,7 @@ st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">North-star metric: w
 w1, w2 = st.columns(2)
 with w1:
     st.markdown('''
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:190px;">
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:260px;height:260px;overflow:auto;">
   <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Worked example (sample numbers)</div>
   <div style="color:#2F5E57;font-size:13px;line-height:1.8;">
     <div><strong>Period:</strong> 1 week</div>
@@ -320,7 +320,7 @@ with w1:
 </div>''', unsafe_allow_html=True)
 with w2:
     st.markdown('''
-<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:190px;">
+<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:260px;height:260px;overflow:auto;">
   <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Why “7 days” (rationale / tradeoff)</div>
   <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
     <li><strong>Why 7 days:</strong> long enough for real-life delays (UPI later, confirmation, coordination), short enough to reflect true settlement behavior.</li>
