@@ -202,6 +202,30 @@ div[data-testid="stNumberInput"] [data-testid="stNumberInputStepUp"]:hover svg {
   color: #FFFFFF !important;
   fill: #FFFFFF !important;
 }
+/* Slider (scoped to actual Streamlit DOM) */
+div[data-testid="stSlider"] {
+  margin-top: 8px !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+div[data-testid="stSlider"] div[data-orientation="horizontal"] {
+  min-height: 18px !important;
+  height: 18px !important;
+}
+div[data-testid="stSlider"] div[data-orientation="horizontal"] > div:first-child {
+  background: #1CC29F !important;
+  height: 2px !important;
+  min-height: 2px !important;
+  max-height: 2px !important;
+  border-radius: 999px !important;
+}
+div[data-testid="stSlider"] div[data-testid="stThumbValue"],
+div[data-testid="stSlider"] div[data-testid="stThumbValue"] * {
+  color: #1CC29F !important;
+}
+div[data-testid="stSlider"] div[data-testid="stSliderTickBar"] p {
+  color: #5F7C76 !important;
+}
 /* Primary action buttons */
 div.stButton > button[kind="primary"],
 div.stButton > button[data-testid="stBaseButton-primary"] {
@@ -526,13 +550,14 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Rows to analyze (cost control / batch cap)</div>
 <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:0;">Start small on free-tier Gemini (e.g. 5-10 rows) to avoid rate limits.</div>
 </div>""", unsafe_allow_html=True)
-st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 max_rows_cap = max(1, min(50, len(df_work)))
 if max_rows_cap == 1:
     max_rows = 1
     st.caption("Rows to analyze: 1 (only 1 row available)")
 else:
     max_rows = st.slider("Rows to analyze", 1, max_rows_cap, min(20, max_rows_cap), label_visibility="collapsed")
+st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:8px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
   <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
