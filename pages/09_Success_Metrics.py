@@ -191,13 +191,65 @@ with c3:
   </ul>
 </div>''', unsafe_allow_html=True)
 
-st.subheader("How to know solution isn't creating new group problems")
-st.markdown("""
-- Monitor dispute/complaint rate and "split was wrong" feedback.
-- Track whether users report increased awkwardness/conflict (should not increase).
-- Ensure drafts are neutral and labeled manual-copy only.
-- Check for false certainty: outputs must show ambiguity flags/missing questions when input is incomplete.
-""")
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">How to know solution isn\'t creating new group problems</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:14px;">The solution should reduce confusion, not add pressure or conflict. Track social/quality guardrails alongside the north-star metric.</div>', unsafe_allow_html=True)
+
+problem_signals = [
+    {"signal":"Wrong-split / unfairness complaints","what_to_watch":"Users report incorrect split, wrong amount, or unfair suggestion after using Settle Smart.","how_to_measure":"Support tickets, in-app feedback, post-task survey.","action_if_rises":"Pause rollout, review failing cases, tighten math/confirmation checks."},
+    {"signal":"Increased awkwardness or conflict","what_to_watch":"Users say the flow made conversations more tense or caused group friction.","how_to_measure":"Survey question (1–5) + qualitative feedback tags.","action_if_rises":"Rewrite drafts to neutral tone, remove blame language, add context prompts."},
+    {"signal":"False certainty / unsafe confidence","what_to_watch":"Output sounds certain when info is missing/conflicting (e.g., marks settled too early).","how_to_measure":"Manual review rubric + golden-set checks.","action_if_rises":"Force “needs review” state, add missing-info questions, block settle suggestions."},
+    {"signal":"Pressure/nudge perception","what_to_watch":"Users feel reminded/chased/pressured by the product.","how_to_measure":"Feedback tags: “pressuring”, “awkward”, “too pushy”.","action_if_rises":"Remove pushy copy, keep user-only actions, no reminders/nudges."},
+    {"signal":"Trust drop in plan/output","what_to_watch":"Users stop using/copying plans because they don’t trust them.","how_to_measure":"Trust score, copy rate, abandonment after analysis.","action_if_rises":"Improve explanations, show evidence, simplify output."},
+]
+rows = ""
+for r in problem_signals:
+    rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:14px;line-height:1.6;">{r["signal"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["what_to_watch"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["how_to_measure"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#7A4A44;font-size:13px;line-height:1.7;">{r["action_if_rises"]}</td>
+</tr>'''
+
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead>
+    <tr>
+      <th style="width:220px;">Risk signal</th>
+      <th>What to watch</th>
+      <th style="width:240px;">How to measure</th>
+      <th style="width:240px;">Action if it rises</th>
+    </tr>
+  </thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
+
+g1, g2 = st.columns(2)
+with g1:
+    st.markdown('''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:180px;">
+  <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Product safeguards (must stay true)</div>
+  <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+    <li>No reminders/nudges, no auto-messages, no social pressure.</li>
+    <li>No money movement, no UPI/payment actions, no payment-data collection.</li>
+    <li>Drafts are neutral, factual, and clearly labeled <strong>manual copy only</strong>.</li>
+    <li>When info is missing/conflicting, show <strong>needs review</strong> + missing questions.</li>
+  </ul>
+</div>''', unsafe_allow_html=True)
+with g2:
+    st.markdown('''
+<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:180px;">
+  <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Qualitative checks (weekly)</div>
+  <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+    <li>Review sample outputs for tone: neutral, non-blaming, non-pressuring.</li>
+    <li>Check whether users felt “helped to understand” vs “pushed to settle”.</li>
+    <li>Audit edge cases (disputed split, partial payment, edited bill, missing receipt).</li>
+    <li>Log confusing outputs and update prompt/schema/rules.</li>
+  </ul>
+</div>''', unsafe_allow_html=True)
 
 st.subheader("North-star metric decomposition")
 st.markdown("""
