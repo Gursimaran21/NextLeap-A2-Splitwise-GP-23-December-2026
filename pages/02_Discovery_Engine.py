@@ -410,7 +410,7 @@ with col_b:
     chart_config["toImageButtonOptions"]["filename"] = "group_type_breakdown"
     st.plotly_chart(fig2, use_container_width=True, config=chart_config)
 
-st.dataframe(df_work, use_container_width=True)
+_styled_table(df_work, title="Sample feedback (ready for analysis)")
 
 st.divider()
 st.subheader("Run analysis")
