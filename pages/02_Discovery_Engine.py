@@ -496,7 +496,15 @@ with c_model:
     model_name = st.text_input("Gemini model", value=default_discovery_model(), label_visibility="collapsed")
 with c_delay:
     delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=30.0, value=4.0, step=0.5, help="Helps avoid free-tier RPM limits (e.g., 15 req/min).", label_visibility="collapsed")
-run = st.button("Analyze sample/batch", type="primary")
+b1, b2, b3 = st.columns([1.2, 1.2, 2.6])
+with b1:
+    run = st.button("Analyze sample/batch", type="primary", use_container_width=True)
+with b2:
+    clear_run = st.button("Clear Analyze sample/batch", type="primary", use_container_width=True)
+
+if clear_run:
+    st.session_state.pop("discovery_result", None)
+    st.rerun()
 
 if run:
     if not has_api_key():
