@@ -110,9 +110,21 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.info("After running discovery, validate outputs in the **AI Evidence Log** (golden set, agreement %, failures, rejected/corrected AI outputs).")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;margin:8px 0 6px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:flex-start;gap:12px;">
+      <div style="width:36px;height:36px;border-radius:10px;background:#EAF9F3;border:1px solid #CFEDE2;display:flex;align-items:center;justify-content:center;color:#127A63;font-size:16px;flex:0 0 36px;">&#10003;</div>
+      <div>
+        <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:4px;">Next step: validate in AI Evidence Log</div>
+        <div style="color:#2F5E57;font-size:13px;line-height:1.7;">After running discovery, review outputs in <strong>AI Evidence Log</strong> (golden set, agreement %, failures, rejected/corrected AI outputs) before using insights for product decisions.</div>
+      </div>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 try:
-    st.page_link("pages/11_AI_Evidence_Log.py", label="Go to AI Evidence Log", icon="📋")
+    st.page_link("pages/11_AI_Evidence_Log.py", label="Open AI Evidence Log", icon="📋")
 except Exception:
     st.caption("Open the AI Evidence Log page from the top navigation.")
 
