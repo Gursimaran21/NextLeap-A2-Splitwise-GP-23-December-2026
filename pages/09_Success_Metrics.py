@@ -366,16 +366,43 @@ failure_map = pd.DataFrame([
 ])
 st.dataframe(failure_map, use_container_width=True)
 
-st.subheader("Metric formulas (clarity for measurement)")
-formulas = pd.DataFrame([
-    {"metric":"7-day settlement rate (North Star)","numerator":"Expenses fully settled within 7 days","denominator":"Expenses created","notes":"Use same cohort window"},
-    {"metric":"24h user-side action rate","numerator":"Expenses where user took a user-side action within 24h of view","denominator":"Expenses viewed","notes":"Action = record/check/copy plan/confirm"},
-    {"metric":"Ambiguity resolved before day 3","numerator":"Flagged expenses with blocker resolved before day 3","denominator":"Flagged expenses","notes":"Only for expenses with ambiguity flags"},
-    {"metric":"Outside payment recorded within 24h","numerator":"Outside payments recorded within 24h","denominator":"Outside payments reported/identified","notes":"Tracks recording gap closure"},
-    {"metric":"Dispute complaint rate (guardrail)","numerator":"Expenses with wrong-split/dispute complaint","denominator":"Expenses where Settle Smart flow used","notes":"Should not increase"},
-    {"metric":"Trust score (guardrail)","numerator":"Avg rating (1-5)","denominator":"Survey responses","notes":"Track by scenario type"},
-])
-st.dataframe(formulas, use_container_width=True)
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Metric formulas (clarity for measurement)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Consistent formulas reduce ambiguity in reporting. Use the same cohort/window and definitions across baseline and pilot.</div>', unsafe_allow_html=True)
+
+formulas = [
+    {"metric":"7-day settlement rate (North Star)","formula":"(Expenses fully settled within 7 days ÷ Expenses created in same period) × 100","notes":"Primary outcome. Use same cohort window."},
+    {"metric":"24h user-side action rate","formula":"(Expenses with a user-side action within 24h of view ÷ Expenses viewed) × 100","notes":"Action = record/check/copy plan/confirm/review."},
+    {"metric":"Ambiguity resolved before day 3","formula":"(Flagged expenses with blocker resolved before day 3 ÷ Flagged expenses) × 100","notes":"Only for expenses with ambiguity flags."},
+    {"metric":"Outside payment recorded within 24h","formula":"(Outside payments recorded within 24h ÷ Outside payments reported/identified) × 100","notes":"Tracks recording-gap closure."},
+    {"metric":"Dispute complaint rate (guardrail)","formula":"(Expenses with wrong-split/dispute complaint ÷ Expenses where Settle Smart flow used) × 100","notes":"Should not increase after rollout."},
+    {"metric":"Trust score (guardrail)","formula":"Sum of trust ratings ÷ Number of survey responses","notes":"1–5 scale. Track by scenario type."},
+    {"metric":"Schema pass rate","formula":"(LLM responses passing schema validation ÷ Total LLM responses) × 100","notes":"Count after retry logic if used."},
+    {"metric":"Critical error rate","formula":"(Outputs with critical errors ÷ Total reviewed outputs) × 100","notes":"Critical = invented fact, wrong math, unsafe action. Target 0."},
+    {"metric":"Time-to-first-action (median)","formula":"Median(first user-side action timestamp − expense viewed timestamp)","notes":"Use median to reduce outlier impact."},
+    {"metric":"Abandonment after needs-review","formula":"(Needs-review sessions with no user action ÷ Needs-review sessions shown) × 100","notes":"Indicates confusion/friction at decision point."},
+]
+rows = ""
+for f in formulas:
+    rows += f'''
+<tr>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:14px;line-height:1.6;">{f["metric"]}</td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.75;"><code style="color:#127A63;background:#F7FCFA;padding:2px 4px;border-radius:4px;">{f["formula"]}</code></td>
+  <td style="padding:14px 12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{f["notes"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:24%;">Metric</th><th style="width:46%;">Formula</th><th>Notes</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+''', unsafe_allow_html=True)
+
+st.markdown('''
+<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:12px;padding:12px 14px;color:#6A5A1F;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Measurement notes:</strong> Use the same time window for numerator and denominator, exclude test/internal events where possible, and segment by expense type/group size when sample is large enough. For MVP demo data, label results as <em>directional</em>, not statistically conclusive.
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("Measurement plan (MVP / pilot)")
 st.markdown("""
