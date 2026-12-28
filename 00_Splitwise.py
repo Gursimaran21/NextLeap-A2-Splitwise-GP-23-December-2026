@@ -498,7 +498,7 @@ for i, card in enumerate(cards):
     if i < len(cards) - 1:
         flow_html += arrow
 flow_html += '</div>'
-flow_html += '<div style="margin:4px 0 14px 0;padding:12px 14px;background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:12px;color:#4F6F69;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#127A63;">Key idea:</span> Splitwise makes tracking and splitting easy — but settlement can still stall when details are unclear, payments happen outside the app, or confirmations are missing.</div>'
+flow_html += '<div style="margin:4px 0 14px 0;padding:12px 14px;background:#F7FCFA;border:1px dashed #BFE8D8;border-radius:12px;color:#4F6F69;font-size:12px;line-height:1.7;"><span style="font-weight:700;color:#127A63;">Key idea:</span> Splitwise makes tracking and splitting easy - but settlement can still stall when details are unclear, payments happen outside the app, or confirmations are missing.</div>'
 st.markdown(flow_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:6px 0 6px 0;">Split Types Deep-Dive</h2>', unsafe_allow_html=True)
