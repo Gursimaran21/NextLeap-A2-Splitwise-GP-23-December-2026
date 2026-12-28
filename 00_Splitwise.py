@@ -467,7 +467,7 @@ for i in range(0, len(cats), 3):
 
 # --- More Splitwise content (expanded) ---
 st.markdown('<h2 style="color:#1CC29F;margin:14px 0 6px 0;">How a Typical Splitwise Flow Works</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">From creating a group to closing the loop on balances — the typical Splitwise journey.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">From creating a group to closing the loop on balances - the typical Splitwise journey.</div>', unsafe_allow_html=True)
 
 flow_steps = [
     ("01", "Create group", "Make a group for a trip, flat, couple, or event and add people.", "#E8F8F2", "<svg width='22' height='22' viewBox='0 0 24 24' fill='none'><path d='M16 11a2 2 0 1 0-2-2 2 2 0 0 0 2 2ZM8 11a2 2 0 1 0-2-2 2 2 0 0 0 2 2Z' stroke='#127A63' stroke-width='1.7'/><path d='M3 19c0-2.2 1.8-4 4-4h2c2.2 0 4 1.8 4 4M13 15h2c2.2 0 4 1.8 4 4' stroke='#1CC29F' stroke-width='1.7' stroke-linecap='round'/></svg>"),
