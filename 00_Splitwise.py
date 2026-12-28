@@ -787,9 +787,9 @@ st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">Publi
 
 feature_notes = [
     ("Splitwise Pro (overview)", "Receipt scanning, itemization, charts/graphs, currency conversion, expense search, default splits, and ad-free experience.", "https://www.splitwise.com/pro", "Pro page", "#E8F8F2"),
-    ("Receipts & itemization", "Pro helps turn receipt photos into itemized splits — useful for restaurants/groceries and complex bills.", "https://www.splitwise.com/pro", "Pro page", "#F3FBF8"),
+    ("Receipts & itemization", "Pro helps turn receipt photos into itemized splits - useful for restaurants/groceries and complex bills.", "https://www.splitwise.com/pro", "Pro page", "#F3FBF8"),
     ("Charts, search & controls", "Pro includes charts/graphs, expense search, and default split settings for better visibility and control.", "https://www.splitwise.com/pro", "Pro page", "#F7FAFF"),
-    ("Currency conversion", "Pro supports currency conversion using current rates — helpful for trips across countries/currencies.", "https://www.splitwise.com/pro", "Pro page", "#FFFDF3"),
+    ("Currency conversion", "Pro supports currency conversion using current rates - helpful for trips across countries/currencies.", "https://www.splitwise.com/pro", "Pro page", "#FFFDF3"),
     ("Splitwise About (mission)", "Splitwise’s mission focuses on reducing stress around shared finances and helping people stay fair with each other.", "https://www.splitwise.com/about", "About page", "#FFFFFF"),
     ("Fairness calculators", "The About page highlights fairness calculators for situations where a simple equal split is not enough.", "https://www.splitwise.com/about", "About page", "#F7FCFA"),
     ("Splitwise Home (product positioning)", "Homepage messaging positions Splitwise for trips, housemates, couples, and everyday shared expenses.", "https://www.splitwise.com/", "Home page", "#F3FBF8"),
@@ -1197,7 +1197,7 @@ st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">What 
 ann = [
     ("Groups tab", "Shows group balances at a glance so users can spot what is still owed.", "Overview"),
     ("Group details", "Shows expense history and running balances inside a specific group.", "Context"),
-    ("Add expense", "Captures amount, payer, and split details — the source of most clarity issues.", "Input"),
+    ("Add expense", "Captures amount, payer, and split details - the source of most clarity issues.", "Input"),
     ("Record payment", "Used to mark a payment as settled/recorded so balances update.", "Closure"),
     ("Friends tab", "Shows person-to-person balances outside a single group context.", "Balances"),
 ]
@@ -1254,7 +1254,7 @@ for col, (title, bg, accent, items) in zip(cols, privacy_groups):
 </div>""", unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">Metrics Boundary Note</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">What this MVP is optimizing for — and what it intentionally does not do.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">What this MVP is optimizing for - and what it intentionally does not do.</div>', unsafe_allow_html=True)
 
 boundary_html = """
 <div style="background:linear-gradient(135deg,#EAF9F4 0%,#F6FFFC 100%);border:1px solid #BFE8D8;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
