@@ -536,17 +536,45 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("Instrumentation / events to log (when productized)")
-events = pd.DataFrame([
-    {"event":"expense_created","properties":"expense_id, created_at, group_type, amount_bucket","used_for":"North-star denominator"},
-    {"event":"settle_smart_opened","properties":"expense_id, timestamp, source","used_for":"Funnel entry"},
-    {"event":"analysis_generated","properties":"expense_id, status, blockers_count, has_math_mismatch","used_for":"AI usage + blocker detection"},
-    {"event":"user_action_taken","properties":"expense_id, action_type (copy_draft/mark_reviewed/record_payment/check_split), timestamp","used_for":"24h action rate"},
-    {"event":"ambiguity_resolved","properties":"expense_id, blocker_type, resolved_at","used_for":"Day-3 resolution"},
-    {"event":"expense_settled","properties":"expense_id, settled_at, days_to_settle","used_for":"North-star numerator"},
-    {"event":"feedback_submitted","properties":"expense_id, trust_score, complaint_type, comment","used_for":"Guardrails"},
-])
-st.dataframe(events, use_container_width=True)
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Instrumentation / events to log (when productized)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Minimal event instrumentation needed to measure the funnel, north star, and guardrails. Use anonymized IDs and avoid sensitive payment/personal data.</div>', unsafe_allow_html=True)
+
+events = [
+    {"event":"expense_created","props":"expense_id, created_at, group_type, amount_bucket, participant_count_bucket","used_for":"North-star denominator / cohorting","priority":"P0"},
+    {"event":"settle_smart_opened","props":"expense_id, user_role, source, timestamp","used_for":"Funnel entry / adoption","priority":"P0"},
+    {"event":"analysis_requested","props":"expense_id, input_mode (form/preset), timestamp","used_for":"Activation intent","priority":"P1"},
+    {"event":"analysis_generated","props":"expense_id, status, readiness, blockers_count, blocker_types, model_version","used_for":"AI usage + blocker detection","priority":"P0"},
+    {"event":"needs_review_shown","props":"expense_id, blocker_types, timestamp","used_for":"Abandonment after needs-review","priority":"P1"},
+    {"event":"user_action_taken","props":"expense_id, action_type (copy_draft/check_split/record_payment/mark_reviewed), timestamp","used_for":"24h action rate / time-to-action","priority":"P0"},
+    {"event":"draft_copied","props":"expense_id, draft_type, timestamp","used_for":"Draft/checklist usefulness proxy","priority":"P1"},
+    {"event":"ambiguity_resolved","props":"expense_id, blocker_type, resolved_at, days_since_created","used_for":"Day-3 resolution metric","priority":"P0"},
+    {"event":"outside_payment_recorded","props":"expense_id, recorded_at, source_type (upi/cash/other - no IDs)","used_for":"Outside-payment recording gap","priority":"P1"},
+    {"event":"expense_settled","props":"expense_id, settled_at, days_to_settle, settlement_path","used_for":"North-star numerator","priority":"P0"},
+    {"event":"feedback_submitted","props":"expense_id, trust_score, complaint_type, comment_tag","used_for":"Guardrails (trust/disputes)","priority":"P0"},
+    {"event":"ai_output_error","props":"expense_id, error_type, schema_failed, retry_count, model_version","used_for":"Reliability / schema pass diagnostics","priority":"P1"},
+]
+prio = {"P0":("#E8F8F2","#127A63","#BFE8DB"), "P1":("#F2F8FF","#2F5C8A","#D8E8F7")}
+rows=""
+for e in events:
+    bg,fg,bd = prio.get(e["priority"],("#F7F7F7","#555","#DDD"))
+    rows += f'''
+<tr>
+  <td style="padding:12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;"><code style="color:#127A63;background:#F7FCFA;padding:2px 4px;border-radius:4px;">{e["event"]}</code></td>
+  <td style="padding:12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{e["props"]}</td>
+  <td style="padding:12px;vertical-align:top;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{e["used_for"]}</td>
+  <td style="padding:12px;vertical-align:top;border-bottom:1px solid #E7F2EE;"><span style="display:inline-block;padding:4px 10px;border-radius:999px;background:{bg};color:{fg};border:1px solid {bd};font-size:12px;font-weight:700;">{e["priority"]}</span></td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:20%;">Event</th><th style="width:38%;">Key properties</th><th style="width:30%;">Used for</th><th style="width:8%;">Priority</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:12px;padding:12px 14px;color:#6A5A1F;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Instrumentation rules:</strong> no PII/UPI/bank details, no message contents to contacts, no payment credentials. Use hashed/anonymized IDs and event timestamps in a consistent timezone.
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("Decision rules (what to do with the metrics)")
 st.markdown("""
