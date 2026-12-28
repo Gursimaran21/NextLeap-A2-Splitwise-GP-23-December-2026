@@ -736,16 +736,38 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("Segmentation (to avoid hiding important patterns)")
-seg = pd.DataFrame([
-    {"segment":"Expense type","examples":"Trip, flat/roommates, dinner/outing, office/team","why_segment":"Different urgency, split complexity, and social dynamics"},
-    {"segment":"Group size","examples":"Small (2–4), medium (5–8), large (9+)","why_segment":"Larger groups increase ambiguity and confirmation overhead"},
-    {"segment":"Amount bucket","examples":"Low / medium / high (relative)","why_segment":"Higher amounts may need more trust/confirmation"},
-    {"segment":"Payment mode","examples":"In-app recorded, outside-app UPI/cash, mixed","why_segment":"Outside payments create recording gaps"},
-    {"segment":"Blocker type","examples":"Math mismatch, missing confirmation, disputed split, unclear amount","why_segment":"Shows which problem Settle Smart solves best"},
-    {"segment":"User role","examples":"Payer/coordinator, participant who owes","why_segment":"Needs and actions differ by role"},
-])
-st.dataframe(seg, use_container_width=True)
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">Segmentation (to avoid hiding important patterns)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Segment results before deciding. A flat average can hide where Settle Smart works well vs where friction remains.</div>', unsafe_allow_html=True)
+
+seg = [
+    {"segment":"Expense type","examples":"Trip, flat/roommates, dinner/outing, office/team","why":"Different urgency, split complexity, and social dynamics.","watch":"7-day settlement rate by type"},
+    {"segment":"Group size","examples":"Small (2–4), medium (5–8), large (9+)","why":"Larger groups increase ambiguity and confirmation overhead.","watch":"Action rate + blocker count"},
+    {"segment":"Amount bucket","examples":"Low / medium / high (relative)","why":"Higher amounts may need more trust/confirmation.","watch":"Trust score + dispute rate"},
+    {"segment":"Payment mode","examples":"In-app recorded, outside-app UPI/cash, mixed","why":"Outside payments create recording gaps.","watch":"Outside-payment recorded within 24h"},
+    {"segment":"Blocker type","examples":"Math mismatch, missing confirmation, disputed split, unclear amount","why":"Shows which problem Settle Smart solves best.","watch":"Resolution-before-day-3 rate"},
+    {"segment":"User role","examples":"Payer/coordinator, participant who owes","why":"Needs and actions differ by role.","watch":"Action type distribution"},
+    {"segment":"Expense age / urgency","examples":"0–2 days, 3–5 days, 6–7 days, overdue","why":"Interventions may work differently near the 7-day window.","watch":"Settled-within-7d conversion"},
+    {"segment":"New vs repeat user","examples":"First-time Settle Smart user vs repeat user","why":"Adoption friction vs retained usefulness.","watch":"Completion rate + time-to-action"},
+]
+rows=""
+for r in seg:
+    rows += f'''<tr>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#127A63;font-weight:700;font-size:13px;">{r["segment"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["examples"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["why"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;"><span style="color:#127A63;font-weight:700;">Watch:</span> {r["watch"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:16%;">Segment</th><th style="width:24%;">Examples</th><th style="width:34%;">Why segment</th><th>What to watch</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+<div style="background:#FFFDF3;border:1px solid #F1E7B8;border-radius:12px;padding:12px 14px;color:#6A5A1F;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Rule:</strong> don’t declare success from overall average alone. Check at least expense type, group size, and blocker type before rollout decisions.
+</div>
+''', unsafe_allow_html=True)
 
 st.subheader("Reporting cadence / owners (weekly)")
 cadence = pd.DataFrame([
