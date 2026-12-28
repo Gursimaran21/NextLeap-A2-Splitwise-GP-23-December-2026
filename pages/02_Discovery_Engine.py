@@ -411,6 +411,18 @@ with col_b:
     st.plotly_chart(fig2, use_container_width=True, config=chart_config)
 
 _styled_table(df_work, title="Sample feedback (ready for analysis)")
+sample_csv_b64 = base64.b64encode(df_work.to_csv(index=False).encode("utf-8")).decode()
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px 0;">
+  <a download="sample_feedback_ready.csv" href="data:text/csv;base64,{sample_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Sample feedback CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
 st.divider()
 st.subheader("Run analysis")
