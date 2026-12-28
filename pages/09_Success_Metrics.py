@@ -19,7 +19,7 @@ if _icon.exists():
 else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Success Metrics</h1>', unsafe_allow_html=True)
 st.markdown(
-    "<div style='color:#5f6b7a;font-size:0.9rem;margin-top:-2px;margin-bottom:0.25rem;'>Measures whether Settle Smart helps more shared expenses get fully settled within 7 days — safely, with no nudges, no money movement, and no auto-contact.</div>",
+    "<div style='color:#5f6b7a;font-size:0.9rem;margin-top:-2px;margin-bottom:0.25rem;'>Measures whether Settle Smart helps more shared expenses get fully settled within 7 days - safely, with no nudges, no money movement, and no auto-contact.</div>",
     unsafe_allow_html=True,
 )
 
@@ -613,7 +613,7 @@ st.markdown(f'''
 </table>
 </div>
 <div style="background:#FFF5F5;border:1px solid #F2D7D5;border-radius:12px;padding:12px 14px;color:#A94442;font-size:13px;line-height:1.7;margin-top:8px;">
-<strong>Guardrail override:</strong> any critical safety issue (unsafe advice, auto-action, wrong money guidance, invented facts) blocks rollout — even if the north-star metric improves.
+<strong>Guardrail override:</strong> any critical safety issue (unsafe advice, auto-action, wrong money guidance, invented facts) blocks rollout - even if the north-star metric improves.
 </div>
 ''', unsafe_allow_html=True)
 
