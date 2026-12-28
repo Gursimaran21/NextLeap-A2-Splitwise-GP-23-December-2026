@@ -445,11 +445,26 @@ if max_rows_cap == 1:
     st.caption("Rows to analyze: 1 (only 1 row available)")
 else:
     max_rows = st.slider("Rows to analyze", 1, max_rows_cap, min(20, max_rows_cap), label_visibility="collapsed")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:8px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+    <div>
+      <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Gemini model</div>
+      <div style="color:#5F7C76;font-size:12px;line-height:1.6;">Use the configured model (or override for testing).</div>
+    </div>
+    <div>
+      <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Delay between item calls (sec)</div>
+      <div style="color:#5F7C76;font-size:12px;line-height:1.6;">Throttle requests to reduce free-tier rate limits.</div>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 c_model, c_delay = st.columns([2,1])
 with c_model:
-    model_name = st.text_input("Gemini model", value=default_discovery_model())
+    model_name = st.text_input("Gemini model", value=default_discovery_model(), label_visibility="collapsed")
 with c_delay:
-    delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=30.0, value=4.0, step=0.5, help="Helps avoid free-tier RPM limits (e.g., 15 req/min).")
+    delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=30.0, value=4.0, step=0.5, help="Helps avoid free-tier RPM limits (e.g., 15 req/min).", label_visibility="collapsed")
 run = st.button("Analyze sample/batch", type="primary")
 
 if run:
