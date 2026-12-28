@@ -278,6 +278,55 @@ funnel = pd.DataFrame([
 ])
 st.dataframe(funnel, use_container_width=True)
 
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">North-star metric: worked example and decision context</h2>', unsafe_allow_html=True)
+
+w1, w2 = st.columns(2)
+with w1:
+    st.markdown('''
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:190px;">
+  <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Worked example (sample numbers)</div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.8;">
+    <div><strong>Period:</strong> 1 week</div>
+    <div><strong>Shared expenses created:</strong> 120</div>
+    <div><strong>Fully settled within 7 days:</strong> 54</div>
+    <div style="margin-top:8px;padding:10px 12px;background:#F7FCFA;border:1px solid #D7EFE7;border-radius:10px;">
+      <strong>North-star rate</strong> = (54 / 120) × 100 = <strong style="color:#127A63;">45%</strong>
+    </div>
+    <div style="margin-top:8px;">If next week 66/120 settle within 7 days, rate = <strong>55%</strong> (+10 pp).</div>
+  </div>
+</div>''', unsafe_allow_html=True)
+with w2:
+    st.markdown('''
+<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-radius:14px;padding:16px;min-height:190px;">
+  <div style="font-weight:700;color:#127A63;margin-bottom:10px;">Why “7 days” (rationale / tradeoff)</div>
+  <ul style="margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:13px;line-height:1.8;">
+    <li><strong>Why 7 days:</strong> long enough for real-life delays (UPI later, confirmation, coordination), short enough to reflect true settlement behavior.</li>
+    <li><strong>Aligns with user context:</strong> many shared expenses are weekly/social/trip-related; 7 days is an intuitive window.</li>
+    <li><strong>Tradeoff:</strong> too short (24–48h) can look falsely bad; too long (30 days) hides friction and delays learning.</li>
+    <li><strong>Use with guardrails:</strong> don’t “win” by forcing premature “settled” states.</li>
+  </ul>
+</div>''', unsafe_allow_html=True)
+
+st.markdown('<div style="font-weight:700;color:#127A63;margin:14px 0 8px 0;">Input vs output metrics map (which levers influence the north star)</div>', unsafe_allow_html=True)
+io_map = pd.DataFrame([
+    {"lever (input/action)":"Clear status + blocker visibility","leading_metric":"% expenses viewed within 24h; 24h action rate","north_star_impact":"More users understand what’s pending and act sooner"},
+    {"lever (input/action)":"Ambiguity detection (math/missing confirmation/dispute)","leading_metric":"% ambiguity resolved before day 3","north_star_impact":"Removes delays caused by confusion/trust gaps"},
+    {"lever (input/action)":"Manual next-step checklist + copy-ready draft","leading_metric":"Draft/checklist use rate; time-to-action","north_star_impact":"Faster user follow-through (without nudges)"},
+    {"lever (input/action)":"Outside-payment recording clarity","leading_metric":"Outside payment recorded within 24h","north_star_impact":"Closes “paid but not recorded” gap"},
+    {"lever (input/action)":"Safety/quality guardrails","leading_metric":"Critical error rate; trust score","north_star_impact":"Prevents wrong settlements and protects adoption"},
+])
+st.dataframe(io_map, use_container_width=True)
+
+st.markdown('<div style="font-weight:700;color:#127A63;margin:14px 0 8px 0;">Failure-mode mapping (which blocker affects which funnel step)</div>', unsafe_allow_html=True)
+failure_map = pd.DataFrame([
+    {"blocker / failure mode":"Math mismatch (shares don’t add up)","funnel_step_affected":"Clarified → Actioned","impact":"User pauses or disputes amount; settlement delayed","what_to_show":"Math check + suggested fix + “needs review”"},
+    {"blocker / failure mode":"Missing confirmation (outside UPI/cash not recorded)","funnel_step_affected":"Actioned → Resolved blockers","impact":"Looks unpaid though paid; trust gap","what_to_show":"Confirmation prompt + record-payment checklist"},
+    {"blocker / failure mode":"Disputed split / exclusion (e.g., cab not taken)","funnel_step_affected":"Clarified → Resolved blockers","impact":"Social friction and delayed agreement","what_to_show":"Neutral summary + disputed item flag + user-only next step"},
+    {"blocker / failure mode":"Unclear/missing amount or receipt","funnel_step_affected":"Viewed → Clarified","impact":"Cannot compute fair settlement","what_to_show":"Missing-info list + collect details checklist"},
+    {"blocker / failure mode":"False certainty / unsafe suggestion","funnel_step_affected":"Resolved blockers → Settled (wrongly)","impact":"Wrongly marked settled; new group problem","what_to_show":"Safety guardrail + no-settle-until-confirmed"},
+])
+st.dataframe(failure_map, use_container_width=True)
+
 st.subheader("Metric formulas (clarity for measurement)")
 formulas = pd.DataFrame([
     {"metric":"7-day settlement rate (North Star)","numerator":"Expenses fully settled within 7 days","denominator":"Expenses created","notes":"Use same cohort window"},
