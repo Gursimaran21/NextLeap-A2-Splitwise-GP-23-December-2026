@@ -163,7 +163,18 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-uploaded = st.file_uploader("Upload feedback CSV (columns: source,text,date,group_type,url_or_note; id optional)", type=["csv"])
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 6px 16px;margin:8px 0 6px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:8px;">
+    <div style="width:36px;height:36px;border-radius:10px;background:#EAF9F3;border:1px solid #CFEDE2;display:flex;align-items:center;justify-content:center;color:#127A63;font-size:16px;flex:0 0 36px;">&#8679;</div>
+    <div>
+      <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:4px;">Upload feedback CSV</div>
+      <div style="color:#2F5E57;font-size:13px;line-height:1.7;">Upload a public/user-provided feedback CSV. Required: <code>source</code>, <code>text</code>. Optional: <code>date</code>, <code>group_type</code>, <code>url_or_note</code>, <code>id</code>.</div>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+uploaded = st.file_uploader("Upload feedback CSV", type=["csv"], label_visibility="collapsed")
 try:
     if uploaded:
         df = load_feedback_csv(uploaded)
