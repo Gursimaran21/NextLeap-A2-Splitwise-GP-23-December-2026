@@ -843,7 +843,7 @@ for source_name, quote, kind, link in proof_items:
         f"<a href='{link}' target='_blank' style='color:#127A63;font-size:11px;font-weight:700;text-decoration:none;'>Source</a>"
         "</div>"
         f"<div style='color:#2F5E57;font-size:13px;line-height:1.75;margin-bottom:12px;'>{quote}</div>"
-        f"<div style='font-weight:700;color:#127A63;font-size:12px;'>— {source_name}</div>"
+        f"<div style='font-weight:700;color:#127A63;font-size:12px;'>- {source_name}</div>"
         "</div>"
     )
 proof_html += '</div>'
