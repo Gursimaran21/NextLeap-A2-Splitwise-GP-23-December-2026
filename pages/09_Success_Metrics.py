@@ -799,12 +799,33 @@ st.markdown(f'''
 </div>
 ''', unsafe_allow_html=True)
 
-st.subheader("What not to optimize (vanity metrics / unsafe shortcuts)")
-st.markdown("""
-- **Do not optimize only for:** number of AI plans generated, clicks on “Generate”, or time spent in the feature (can go up even when confusion remains).
-- **Do not optimize by:** pushing users to mark settled quickly without confirmation.
-- **Do not optimize by:** adding reminders/nudges, pressure tactics, or social shaming.
-- **Do not optimize by:** auto-sending messages or taking payment actions “to improve conversion”.
-- **Do not hide uncertainty:** if data is missing/conflicting, the product must show “needs review,” not fake certainty.
-- **Do not trade trust for speed:** a slightly slower but correct/transparent flow is better than fast but wrong settlement.
-""")
+st.markdown('<h2 style="color:#1CC29F;margin:18px 0 6px 0;">What not to optimize (vanity metrics / unsafe shortcuts)</h2>', unsafe_allow_html=True)
+st.markdown('<div style="color:#2F5E57;font-size:14px;line-height:1.7;margin-bottom:12px;">Avoid metrics and shortcuts that look good on a dashboard but hurt trust, safety, or real settlement outcomes.</div>', unsafe_allow_html=True)
+
+avoid = [
+    {"item":"AI plans generated / Generate clicks","why_tempting":"Easy to grow and report.","why_bad":"Can rise even when users are still confused or take no action.","use_instead":"24h user-side action rate + 7-day settlement rate."},
+    {"item":"Time spent in feature","why_tempting":"Looks like engagement.","why_bad":"More time may mean confusion, not clarity.","use_instead":"Time-to-first-action (lower is better) + resolution rate."},
+    {"item":"“Settled” clicks without confirmation","why_tempting":"Improves outcome metric quickly.","why_bad":"Creates false settlement and new group disputes.","use_instead":"Verified settlement rate + dispute complaint guardrail."},
+    {"item":"Reminders/nudges/pressure tactics","why_tempting":"May increase short-term responses.","why_bad":"Violates product constraints and can increase awkwardness/conflict.","use_instead":"Clear blockers, checklist, and user-only next actions."},
+    {"item":"Auto-sending messages or taking payment actions","why_tempting":"Feels like faster conversion.","why_bad":"Unsafe, breaks trust, and violates scope/consent.","use_instead":"Copy-ready draft (manual send) + confirmation checklist."},
+    {"item":"Hiding uncertainty / fake certainty","why_tempting":"Makes output look confident.","why_bad":"Leads to wrong decisions when data is missing/conflicting.","use_instead":"“Needs review” state + missing-info prompts + evidence."},
+]
+rows=""
+for r in avoid:
+    rows += f'''<tr>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#A94442;font-weight:700;font-size:13px;line-height:1.6;">{r["item"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["why_tempting"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#2F5E57;font-size:13px;line-height:1.7;">{r["why_bad"]}</td>
+<td style="padding:12px;border-bottom:1px solid #E7F2EE;color:#127A63;font-size:13px;line-height:1.7;"><strong>Use instead:</strong> {r["use_instead"]}</td>
+</tr>'''
+st.markdown(f'''
+<div class="ss-metrics-wrap">
+<table class="ss-metrics-table">
+  <thead><tr><th style="width:22%;">Don’t optimize for</th><th style="width:18%;">Why it’s tempting</th><th style="width:30%;">Why it’s bad</th><th>Use instead</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+</div>
+<div style="background:#FFF5F5;border:1px solid #F2D7D5;border-radius:12px;padding:12px 14px;color:#A94442;font-size:13px;line-height:1.7;margin-top:8px;">
+<strong>Rule:</strong> never trade trust/safety for metric growth. No nudges, no auto-contact, no money movement, and no “settled” without confirmation.
+</div>
+''', unsafe_allow_html=True)
