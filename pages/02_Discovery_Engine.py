@@ -48,11 +48,115 @@ st.markdown(
 with st.expander("How it works (1-slide summary)"):
     st.markdown(
         """
-**Input** -> public feedback CSV (reviews/Reddit/YouTube/blog/social).  
-**Per-item labeling** -> structured JSON (theme, journey stage, role, group type, fast/slow signal, pain point, quote).  
-**Synthesis** -> themes + quantified opportunity areas ranked for 7-day settlement impact.  
-**Human validation** -> golden set, agreement %, failures, rejected/corrected AI outputs.  
-**Opportunity ranking** -> impact on 7-day settlement x evidence strength x confidence.
+**Goal:** Turn public/user-provided feedback into evidence-backed opportunities to improve **7-day settlement** (without nudges, incentives, or payment-flow changes).
+
+**1) Input (public data only)**
+- Upload a CSV with: `source`, `text`, `date`, `group_type`, `url_or_note` (`id` optional).
+- Use public sources only (Play Store/App Store reviews, Reddit, YouTube comments, blogs/social posts) or user-provided feedback.
+- No logged-in scraping, no app scraping, no PII (no UPI IDs, bank details, phone numbers, names).
+
+**2) Data quality & safety checks (before AI)**
+- Screen for possible PII, duplicates, missing URL/note, and very short/low-signal rows.
+- Dedupe repeated rows and exclude flagged PII rows before analysis.
+- Keep a source URL/note for traceability.
+
+**3) Per-item AI labeling (structured JSON)**
+- For each feedback item, Gemini extracts: theme(s), journey stage, role, group type, settlement signal (fast/slow/unclear), pain point, quote, and suggested opportunity.
+- Output is structured JSON so it can be reviewed, counted, and compared.
+
+**4) Synthesis (themes + opportunities)**
+- AI groups item-level labels into themes and opportunity areas.
+- Each opportunity includes evidence count, confidence, affected metric step, and sample quotes.
+- Ranking is transparent: **7-day impact proxy = evidence_count x confidence** (relative High/Medium/Low), then validated with research.
+
+**5) Human validation (required)**
+- Review a golden set (human-labeled sample) in **AI Evidence Log**.
+- Measure agreement %, inspect failures/mismatches, and record rejected/corrected AI outputs.
+- Use this to decide what to trust, fix prompts/rules, or collect better data.
+
+**6) Decision output**
+- Use the ranked opportunities to pick the next product focus for the 7-day settlement metric.
+- Validate with primary research before making product claims.
+
+**What the AI extracts (per row)**
+- `themes` (why settlement is delayed/blocked)
+- `journey_stage` (add expense / check balance / settle / confirm / other)
+- `role` and `group_type` (payer/ower, trip/flatmates/couple/etc.)
+- `settles_fast_signal` (fast / slow / unclear)
+- `pain_point`, `quote`, `suggested_opportunity`, `confidence_0_1`
+
+**How to read the ranking**
+- **Evidence count** = how many feedback items support the opportunity.
+- **Confidence** = model confidence in the label/synthesis (needs human review).
+- **7-day impact proxy** = `evidence_count x confidence` (relative High/Medium/Low).
+- This is a prioritization aid, not proof of causality.
+
+**Runs, downloads, and traceability**
+- You can cap rows per run and add delay between item calls (helps with Gemini free-tier rate limits).
+- Results can be downloaded as JSON/CSV and saved as timestamped run files for review.
+- Saved runs can be reloaded from the UI for comparison/demo.
+
+**Limits / bias to keep in mind**
+- Public feedback is biased toward complaints and loud edge cases.
+- Quietly successful settlements are underrepresented.
+- AI can mislabel sarcasm, mixed contexts, or ambiguous posts - use AI Evidence Log validation before final decisions.
+
+**Example input -> output (1 sample CSV row and resulting JSON/labels)**
+- Input CSV row:
+  - `source=reddit`, `group_type=trip`, `url_or_note=https://www.reddit.com/r/splitwise/`
+  - `text="After a trip, I paid for the cab but the split looked wrong, so nobody settled for a week."`
+- Output (example JSON/labels):
+```json
+{
+  "themes": ["split math confusion", "trust/confusion about split"],
+  "journey_stage": "check_balance",
+  "role": "payer",
+  "group_type": "trip",
+  "settles_fast_signal": "slow",
+  "pain_point": "Wrong split reduced trust and delayed settlement.",
+  "quote": "the split looked wrong, so nobody settled for a week",
+  "suggested_opportunity": "Show a pre-settlement split check before payment",
+  "confidence_0_1": 0.84
+}
+```
+
+**Good vs bad input examples**
+- **Good (use):** anonymized public feedback + public URL/note (e.g., Reddit/App Store review link, clear source note).
+- **Bad (do not use):** PII (names, phone numbers, UPI IDs, emails, bank details), screenshots with personal info, vague note with no source/context, logged-in/app-scraped private data.
+
+**Privacy checklist (before upload)**
+- Remove names/usernames/handles (or replace with `[person]`).
+- Remove UPI IDs, phone numbers, emails, bank/account/card details.
+- Remove screenshots or text containing personal/payment info.
+- Keep only the feedback meaning + a public URL/source note.
+
+**Failure handling (quota/rate-limit / errors)**
+- If Gemini quota/rate limit hits (429), the app retries with backoff and may stop the batch early to avoid repeated failures.
+- If synthesis fails after item analysis, partial per-item results are saved (`last_discovery_run_partial.json`) and shown in UI.
+- Retry with fewer rows, increase delay between item calls, wait ~1 minute, or use **Load demo result** for demo mode.
+
+**Decision rubric (when to act)**
+- **Act now:** high evidence count + high confidence + clear link to 7-day settlement delay.
+- **Investigate:** high evidence but low confidence, or mixed/unclear settlement signal.
+- **Collect more data:** low evidence, missing source notes, or possible bias/PII issues.
+- Always confirm with AI Evidence Log (agreement/failures/rejected-corrected outputs) before final product decisions.
+
+**How this maps to the metric (“% of shared expenses fully settled within 7 days”)**
+- **Denominator:** shared expenses created.
+- **Numerator:** expenses fully settled within 7 days (all participants settled/recorded as settled).
+- Themes that reduce numerator: split confusion, trust issues, missing confirmation, outside-app payment not recorded, awkwardness/forgetfulness.
+- Discovery Engine output helps prioritize which blocker to fix first; the MVP/experiments should measure change in 7-day settlement rate.
+
+**Owner + cadence**
+- **Owner:** PM (with Eng/Design support as needed). **Cadence:** weekly review; rerun when new feedback batch is added, after major prompt/schema changes, or before a product decision.
+
+**Definition of done (for a run)**
+- [ ] CSV cleaned (no PII, duplicates handled, URLs/notes added)
+- [ ] Run saved (JSON/CSV downloaded or timestamped run stored)
+- [ ] Evidence Log reviewed (golden set/agreement, failures, rejected/corrected outputs noted)
+
+**Sample size caution**
+- Don’t overfit to 10-20 noisy posts; treat small batches as directional signals and validate with larger samples + primary research.
 """
     )
 
