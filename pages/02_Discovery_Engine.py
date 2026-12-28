@@ -353,13 +353,35 @@ m3.markdown(_sumcard("Group types", df_work["group_type"].replace("", "unknown")
 
 col_a, col_b = st.columns(2)
 with col_a:
-    st.subheader("Source breakdown")
-    st.plotly_chart(px.bar(df_work["source"].value_counts().reset_index(), x="source", y="count"), use_container_width=True)
+    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Source breakdown</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Where the feedback came from (public/user-provided sources).</div>
+</div>""", unsafe_allow_html=True)
+    st.markdown("<div style='height:32px'></div>", unsafe_allow_html=True)
+    src_df = df_work["source"].value_counts().reset_index()
+    src_df.columns = ["source", "count"]
+    fig = px.bar(src_df, x="source", y="count", text="count", color_discrete_sequence=["#1CC29F"])
+    ymax = max(1, int(src_df["count"].max())) if not src_df.empty else 1
+    fig.update_layout(margin=dict(l=10,r=10,t=30,b=10), height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    fig.update_traces(marker_line_color="#17B08F", marker_line_width=1, textposition="outside", cliponaxis=False)
+    fig.update_xaxes(title_text="", tickfont=dict(color="#5F7C76"))
+    fig.update_yaxes(title_text="Count", tickfont=dict(color="#5F7C76"), gridcolor="#E8F3EF", range=[0, ymax * 1.25])
+    st.plotly_chart(fig, use_container_width=True)
 with col_b:
-    st.subheader("Group type breakdown")
+    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Group type breakdown</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Which group contexts appear in the feedback sample.</div>
+</div>""", unsafe_allow_html=True)
+    st.markdown("<div style='height:32px'></div>", unsafe_allow_html=True)
     gt = df_work["group_type"].replace("", "unknown").value_counts().reset_index()
     gt.columns = ["group_type", "count"]
-    st.plotly_chart(px.bar(gt, x="group_type", y="count"), use_container_width=True)
+    fig2 = px.bar(gt, x="group_type", y="count", text="count", color_discrete_sequence=["#7AD9C3"])
+    ymax2 = max(1, int(gt["count"].max())) if not gt.empty else 1
+    fig2.update_layout(margin=dict(l=10,r=10,t=30,b=10), height=320, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    fig2.update_traces(marker_line_color="#4FC7A8", marker_line_width=1, textposition="outside", cliponaxis=False)
+    fig2.update_xaxes(title_text="", tickfont=dict(color="#5F7C76"))
+    fig2.update_yaxes(title_text="Count", tickfont=dict(color="#5F7C76"), gridcolor="#E8F3EF", range=[0, ymax2 * 1.25])
+    st.plotly_chart(fig2, use_container_width=True)
 
 st.dataframe(df_work, use_container_width=True)
 
