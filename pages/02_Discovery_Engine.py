@@ -1,12 +1,13 @@
 import base64
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from src.discovery import analyze_item, df_to_items, load_feedback_csv, synthesize
+from src.discovery import analyze_item, dedupe_feedback, default_discovery_model, df_to_items, load_feedback_csv, scan_pii, synthesize
 from src.llm import has_api_key
 
 _icon = Path(__file__).resolve().parents[1] / "assets" / "Discovery Engine Insights Badge.png"
@@ -27,21 +28,26 @@ st.caption("Analyze public user feedback at scale to find why shared expenses se
 
 st.info(
     "**Limits:** Uses only public/user-provided data you supply (CSV). No logged-in scraping, no app scraping, no PII. "
-    "Public posts over-represent complaints; quietly settled expenses leave little trace — validate with the Evidence Log and primary research."
+    "Public posts over-represent complaints; quietly settled expenses leave little trace - validate with the Evidence Log and primary research."
 )
 
 with st.expander("How it works (1-slide summary)"):
     st.markdown(
         """
-**Input** → public feedback CSV (reviews/Reddit/YouTube/blog/social).  
-**Per-item labeling** → structured JSON (theme, journey stage, role, group type, fast/slow signal, pain point, quote).  
-**Synthesis** → themes + quantified opportunity areas ranked for 7-day settlement impact.  
-**Human validation** → golden set, agreement %, failures, rejected/corrected AI outputs.  
-**Opportunity ranking** → impact on 7-day settlement × evidence strength × confidence.
+**Input** -> public feedback CSV (reviews/Reddit/YouTube/blog/social).  
+**Per-item labeling** -> structured JSON (theme, journey stage, role, group type, fast/slow signal, pain point, quote).  
+**Synthesis** -> themes + quantified opportunity areas ranked for 7-day settlement impact.  
+**Human validation** -> golden set, agreement %, failures, rejected/corrected AI outputs.  
+**Opportunity ranking** -> impact on 7-day settlement x evidence strength x confidence.
 """
     )
 
 DATA_PATH = Path("data/sample_feedback.csv")
+SAMPLE_TEMPLATE = pd.DataFrame([
+    {"id":"1","source":"reddit","date":"2026-04-01","group_type":"trip","text":"Example public feedback text (anonymized).","url_or_note":"https://www.reddit.com/r/splitwise/"},
+])
+st.download_button("Download CSV template", data=SAMPLE_TEMPLATE.to_csv(index=False), file_name="discovery_feedback_template.csv", mime="text/csv")
+
 uploaded = st.file_uploader("Upload feedback CSV (columns: source,text,date,group_type,url_or_note; id optional)", type=["csv"])
 try:
     if uploaded:
@@ -57,43 +63,82 @@ except Exception as e:
 # Handle empty/messy rows safely
 if "id" not in df.columns:
     df["id"] = [str(i + 1) for i in range(len(df))]
-df["text"] = df["text"].astype(str).str.strip()
+for col in ["date", "group_type", "url_or_note", "source", "text"]:
+    if col not in df.columns:
+        df[col] = ""
+    df[col] = df[col].astype(str).fillna("").str.strip()
 df = df[df["text"] != ""].copy()
-df["source"] = df["source"].astype(str).str.strip().replace("", "other")
-df["group_type"] = df["group_type"].astype(str).str.strip()
+df["source"] = df["source"].replace("", "other")
+df["group_type"] = df["group_type"].replace("", "unknown")
 if df.empty:
     st.error("No valid rows found. Ensure CSV has non-empty 'text' and 'source' columns.")
     st.stop()
 
-st.success(f"Loaded {len(df)} rows from {source_label}.")
+# Data quality checks / safety
+with st.expander("Data quality checks (recommended before running AI)", expanded=True):
+    pii_df = scan_pii(df)
+    dup_count = int(df.duplicated(subset=["source", "text"]).sum())
+    missing_url = int((df["url_or_note"] == "").sum())
+    short_text = int((df["text"].str.len() < 20).sum())
+    q1,q2,q3,q4 = st.columns(4)
+    q1.metric("Possible PII rows", len(pii_df))
+    q2.metric("Duplicate rows", dup_count)
+    q3.metric("Missing URL/note", missing_url)
+    q4.metric("Very short text (<20 chars)", short_text)
+    if not pii_df.empty:
+        st.error("Possible PII detected. Remove/anonymize these rows before analysis (do not collect UPI IDs, bank details, phone numbers, names, emails, social handles).")
+        st.dataframe(pii_df, use_container_width=True)
+    if dup_count > 0:
+        st.warning("Duplicates found (same source+text). You can dedupe before analysis.")
+    if missing_url > 0:
+        st.warning("Some rows are missing URL/note. Add public source URL or a clear note for evidence traceability.")
+    st.caption("PII detection is best-effort regex screening, not a guarantee. Review manually.")
+
+opt1, opt2 = st.columns(2)
+with opt1:
+    dedupe = st.checkbox("Dedupe identical source+text rows", value=True)
+with opt2:
+    exclude_pii = st.checkbox("Exclude rows flagged as possible PII", value=True)
+
+df_work = dedupe_feedback(df) if dedupe else df.copy()
+if exclude_pii:
+    pii_ids = set(scan_pii(df_work)["id"].astype(str)) if not scan_pii(df_work).empty else set()
+    if pii_ids:
+        df_work = df_work[~df_work["id"].astype(str).isin(pii_ids)].copy()
+
+if df_work.empty:
+    st.error("No rows left after quality filters. Re-enable rows or fix the CSV.")
+    st.stop()
+
+st.success(f"Loaded {len(df)} rows ({len(df_work)} ready for analysis) from {source_label}.")
 c1, c2, c3 = st.columns(3)
-c1.metric("Rows", len(df))
-c2.metric("Sources", df["source"].nunique())
-c3.metric("Group types", df["group_type"].replace("", "unknown").nunique())
+c1.metric("Rows ready", len(df_work))
+c2.metric("Sources", df_work["source"].nunique())
+c3.metric("Group types", df_work["group_type"].replace("", "unknown").nunique())
 
 col_a, col_b = st.columns(2)
 with col_a:
     st.subheader("Source breakdown")
-    st.plotly_chart(px.bar(df["source"].value_counts().reset_index(), x="source", y="count"), use_container_width=True)
+    st.plotly_chart(px.bar(df_work["source"].value_counts().reset_index(), x="source", y="count"), use_container_width=True)
 with col_b:
     st.subheader("Group type breakdown")
-    gt = df["group_type"].replace("", "unknown").value_counts().reset_index()
+    gt = df_work["group_type"].replace("", "unknown").value_counts().reset_index()
     gt.columns = ["group_type", "count"]
     st.plotly_chart(px.bar(gt, x="group_type", y="count"), use_container_width=True)
 
-st.dataframe(df, use_container_width=True)
+st.dataframe(df_work, use_container_width=True)
 
 st.divider()
 st.subheader("Run analysis")
-max_rows = st.slider("Rows to analyze (cost control / batch cap)", 1, max(1, min(50, len(df))), min(20, len(df)))
-model_name = st.text_input("Gemini model", value="gemini-1.5-pro")
+max_rows = st.slider("Rows to analyze (cost control / batch cap)", 1, max(1, min(50, len(df_work))), min(20, len(df_work)))
+model_name = st.text_input("Gemini model", value=default_discovery_model())
 run = st.button("Analyze sample/batch", type="primary")
 
 if run:
     if not has_api_key():
         st.error("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml or use the sample run below.")
     else:
-        items = df_to_items(df.head(max_rows))
+        items = df_to_items(df_work.head(max_rows))
         analyses = []
         raw_items = []
         prog = st.progress(0)
@@ -113,7 +158,11 @@ if run:
             status.write("Synthesizing themes and opportunities...")
             synthesis, synthesis_raw = synthesize(analyses, model_name=model_name)
             result = {
+                "run_at_utc": datetime.now(timezone.utc).isoformat(),
+                "model": model_name,
                 "source": source_label,
+                "rows_loaded": len(df),
+                "rows_ready": len(df_work),
                 "rows_analyzed": len(analyses),
                 "analyses": [a.model_dump() for a in analyses],
                 "synthesis": synthesis.model_dump(),
@@ -122,15 +171,26 @@ if run:
             }
             st.session_state["discovery_result"] = result
             Path("data/last_discovery_run.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-            st.success("Analysis complete. Saved to session and data/last_discovery_run.json")
+            ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+            Path(f"data/discovery_run_{ts}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+            st.success("Analysis complete. Saved to session, data/last_discovery_run.json, and a timestamped run JSON.")
 
 # Demo/sample result for no-key mode
 if "discovery_result" not in st.session_state:
-    st.info("No live run yet. You can load a sample synthesized view for demo mode.")
-    if st.button("Load demo synthesis"):
+    st.info("No live run yet. You can load a demo result (includes per-item analyses + synthesis) for demo mode.")
+    if st.button("Load demo result"):
         st.session_state["discovery_result"] = {
-            "rows_analyzed": 20,
-            "analyses": [],
+            "run_at_utc": "demo",
+            "model": "demo",
+            "source": "demo",
+            "rows_analyzed": 5,
+            "analyses": [
+                {"item_id":"1","themes":["outside-app settlement not recorded"],"journey_stage":"confirm","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Paid outside app but not recorded; balance looks open.","quote":"two people still haven't settled after 3 weeks","suggested_opportunity":"Personal checklist to confirm payment record","confidence_0_1":0.86},
+                {"item_id":"2","themes":["trust/confusion about split"],"journey_stage":"check_balance","role":"payer","group_type":"flatmates","settles_fast_signal":"slow","pain_point":"Settlement status is unclear because people mark settled in chat but not in app.","quote":"mark things as settled in chat and forget to actually pay","suggested_opportunity":"Clarify what 'settled' means and show missing record","confidence_0_1":0.83},
+                {"item_id":"4","themes":["split math confusion"],"journey_stage":"add_expense","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Wrong split blocked payment until fixed.","quote":"split looked wrong because someone was added twice","suggested_opportunity":"Pre-settlement split verification","confidence_0_1":0.88},
+                {"item_id":"7","themes":["social awkwardness","reminder hesitation"],"journey_stage":"settle","role":"ower","group_type":"friends","settles_fast_signal":"slow","pain_point":"User delays settling due to awkwardness and forgetfulness.","quote":"I'll GPay later and then it stays open forever","suggested_opportunity":"User-side next-step plan (no nudges)","confidence_0_1":0.8},
+                {"item_id":"9","themes":["pending settlement visibility"],"journey_stage":"check_balance","role":"ower","group_type":"trip","settles_fast_signal":"unclear","pain_point":"Pending settlements make balance hard to trust.","quote":"I can't tell if it's pending or actually done","suggested_opportunity":"Pending-vs-recorded status clarity","confidence_0_1":0.79},
+            ],
             "synthesis": {
                 "themes": [
                     {"theme_id":"T1","theme_name":"Trust/confusion about split","description":"Users delay paying when splits or inclusion look wrong.","journey_stage":"check_balance","sentiment":"negative","settlement_impact_hypothesis":"Low trust delays settlement beyond 7 days.","confidence_0_1":0.82},
@@ -153,6 +213,11 @@ result = st.session_state.get("discovery_result")
 if result:
     st.divider()
     st.subheader("Synthesis")
+    meta_cols = st.columns(4)
+    meta_cols[0].metric("Rows analyzed", result.get("rows_analyzed", 0))
+    meta_cols[1].metric("Model", str(result.get("model", "n/a")))
+    meta_cols[2].metric("Source", str(result.get("source", "n/a"))[:24])
+    meta_cols[3].metric("Run (UTC)", str(result.get("run_at_utc", "n/a"))[:19])
     syn = result["synthesis"]
     st.markdown(f"**Recommended focus:** {syn.get('recommended_focus','')}")
 
@@ -169,12 +234,14 @@ if result:
     if not odf.empty:
         odf = odf.copy()
         # Simple transparent ranking: evidence strength x confidence (impact proxy reviewed by PM)
-        odf["rank_score"] = odf.get("evidence_count", 0).fillna(0) * odf.get("confidence_0_1", 0).fillna(0)
+        odf["evidence_count"] = pd.to_numeric(odf.get("evidence_count", 0), errors="coerce").fillna(0)
+        odf["confidence_0_1"] = pd.to_numeric(odf.get("confidence_0_1", 0), errors="coerce").fillna(0)
+        odf["rank_score"] = odf["evidence_count"] * odf["confidence_0_1"]
         odf = odf.sort_values(["rank_score", "evidence_count", "confidence_0_1"], ascending=False)
         st.markdown("### Opportunity areas (ranked)")
-        st.caption("Ranking score = evidence_count × confidence (proxy). Validate impact on 7-day settlement with research.")
+        st.caption("Ranking score = evidence_count x confidence (proxy). Validate impact on 7-day settlement with research / Evidence Log.")
         st.dataframe(odf, use_container_width=True)
-        fig = px.bar(odf, x="name", y="rank_score", color="confidence_0_1", hover_data=["evidence_count", "affected_metric_step"], title="Opportunity ranking (evidence × confidence)")
+        fig = px.bar(odf, x="name", y="rank_score", color="confidence_0_1", hover_data=["evidence_count", "affected_metric_step"], title="Opportunity ranking (evidence x confidence)")
         st.plotly_chart(fig, use_container_width=True)
 
         st.markdown("### Evidence quotes")

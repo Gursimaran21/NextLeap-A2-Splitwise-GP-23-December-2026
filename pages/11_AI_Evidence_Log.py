@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from src.discovery import analyze_item
+from src.discovery import analyze_item, default_discovery_model
 from src.llm import has_api_key
 from src.schemas import FeedbackItem
 
@@ -49,7 +49,7 @@ with col2:
 # 3) Agreement check
 st.subheader("3) Agreement check")
 st.write("Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
-model_name = st.text_input("Gemini model for evaluation", value="gemini-1.5-pro")
+model_name = st.text_input("Gemini model for evaluation", value=default_discovery_model())
 if st.button("Run agreement check"):
     if not has_api_key():
         st.error("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml.")
