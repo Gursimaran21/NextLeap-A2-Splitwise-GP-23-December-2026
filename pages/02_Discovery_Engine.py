@@ -45,69 +45,48 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-with st.expander("How it works (1-slide summary)"):
-    st.markdown(
-        """
-**Goal:** Turn public/user-provided feedback into evidence-backed opportunities to improve **7-day settlement** (without nudges, incentives, or payment-flow changes).
-
-**1) Input (public data only)**
-- Upload a CSV with: `source`, `text`, `date`, `group_type`, `url_or_note` (`id` optional).
-- Use public sources only (Play Store/App Store reviews, Reddit, YouTube comments, blogs/social posts) or user-provided feedback.
-- No logged-in scraping, no app scraping, no PII (no UPI IDs, bank details, phone numbers, names).
-
-**2) Data quality & safety checks (before AI)**
-- Screen for possible PII, duplicates, missing URL/note, and very short/low-signal rows.
-- Dedupe repeated rows and exclude flagged PII rows before analysis.
-- Keep a source URL/note for traceability.
-
-**3) Per-item AI labeling (structured JSON)**
-- For each feedback item, Gemini extracts: theme(s), journey stage, role, group type, settlement signal (fast/slow/unclear), pain point, quote, and suggested opportunity.
-- Output is structured JSON so it can be reviewed, counted, and compared.
-
-**4) Synthesis (themes + opportunities)**
-- AI groups item-level labels into themes and opportunity areas.
-- Each opportunity includes evidence count, confidence, affected metric step, and sample quotes.
-- Ranking is transparent: **7-day impact proxy = evidence_count x confidence** (relative High/Medium/Low), then validated with research.
-
-**5) Human validation (required)**
-- Review a golden set (human-labeled sample) in **AI Evidence Log**.
-- Measure agreement %, inspect failures/mismatches, and record rejected/corrected AI outputs.
-- Use this to decide what to trust, fix prompts/rules, or collect better data.
-
-**6) Decision output**
-- Use the ranked opportunities to pick the next product focus for the 7-day settlement metric.
-- Validate with primary research before making product claims.
-
-**What the AI extracts (per row)**
-- `themes` (why settlement is delayed/blocked)
-- `journey_stage` (add expense / check balance / settle / confirm / other)
-- `role` and `group_type` (payer/ower, trip/flatmates/couple/etc.)
-- `settles_fast_signal` (fast / slow / unclear)
-- `pain_point`, `quote`, `suggested_opportunity`, `confidence_0_1`
-
-**How to read the ranking**
-- **Evidence count** = how many feedback items support the opportunity.
-- **Confidence** = model confidence in the label/synthesis (needs human review).
-- **7-day impact proxy** = `evidence_count x confidence` (relative High/Medium/Low).
-- This is a prioritization aid, not proof of causality.
-
-**Runs, downloads, and traceability**
-- You can cap rows per run and add delay between item calls (helps with Gemini free-tier rate limits).
-- Results can be downloaded as JSON/CSV and saved as timestamped run files for review.
-- Saved runs can be reloaded from the UI for comparison/demo.
-
-**Limits / bias to keep in mind**
-- Public feedback is biased toward complaints and loud edge cases.
-- Quietly successful settlements are underrepresented.
-- AI can mislabel sarcasm, mixed contexts, or ambiguous posts - use AI Evidence Log validation before final decisions.
-
-**Example input -> output (1 sample CSV row and resulting JSON/labels)**
-- Input CSV row:
-  - `source=reddit`, `group_type=trip`, `url_or_note=https://www.reddit.com/r/splitwise/`
-  - `text="After a trip, I paid for the cab but the split looked wrong, so nobody settled for a week."`
-- Output (example JSON/labels):
-```json
-{
+st.markdown("""
+<div style="margin:10px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">WORKFLOW OVERVIEW</div>
+    <h2 style="margin:0;color:#1CC29F;font-size:1.35rem;">How it works</h2>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("""
+<style>
+.hiw-wrap{background:#FCFFFD;border:1px solid #DCEFEB;border-radius:16px;padding:16px 16px 10px 16px;}
+.hiw-goal{background:linear-gradient(180deg,#F2FBF8 0%,#FFFFFF 100%);border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;margin-bottom:14px;color:#2F5E57;font-size:13px;line-height:1.7;}
+.hiw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;}
+.hiw-card{background:#FFFFFF;border:1px solid #E3EFEC;border-radius:12px;padding:12px 14px;}
+.hiw-step{display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;margin-bottom:8px;}
+.hiw-title{color:#1F5C56;font-size:14px;font-weight:800;margin-bottom:6px;line-height:1.3;}
+.hiw-card ul{margin:0 0 0 18px;padding:0;color:#2F5E57;font-size:12.5px;line-height:1.7;}
+.hiw-card li{margin-bottom:4px;}
+.hiw-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0;}
+.hiw-mini .hiw-card{background:#F9FDFC;}
+.hiw-code{background:#F7FAF9;border:1px solid #E3EFEC;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;color:#2F5E57;overflow:auto;white-space:pre-wrap;margin:8px 0 0 0;}
+.hiw-bad{color:#A94442;font-weight:700;}
+.hiw-good{color:#127A63;font-weight:700;}
+@media (max-width: 900px){.hiw-grid,.hiw-mini{grid-template-columns:1fr;}}
+</style>
+<div class="hiw-wrap">
+  <div class="hiw-goal"><strong style="color:#127A63;">Goal:</strong> Turn public/user-provided feedback into evidence-backed opportunities to improve <strong>7-day settlement</strong> (without nudges, incentives, or payment-flow changes).</div>
+  <div class="hiw-grid">
+    <div class="hiw-card"><div class="hiw-step">Step 1</div><div class="hiw-title">Input (public data only)</div><ul><li>Upload CSV: <code>source, text, date, group_type, url_or_note</code> (<code>id</code> optional).</li><li>Use public/user-provided feedback only (Play Store/App Store, Reddit, YouTube, blogs/social).</li><li>No logged-in scraping, no app scraping, no PII (UPI IDs, bank details, phone numbers, names).</li></ul></div>
+    <div class="hiw-card"><div class="hiw-step">Step 2</div><div class="hiw-title">Data quality & safety checks</div><ul><li>Screen for possible PII, duplicates, missing URL/note, and very short/low-signal rows.</li><li>Dedupe repeated rows and exclude flagged PII rows before analysis.</li><li>Keep a source URL/note for traceability.</li></ul></div>
+    <div class="hiw-card"><div class="hiw-step">Step 3</div><div class="hiw-title">Per-item AI labeling (structured JSON)</div><ul><li>Gemini extracts: themes, journey stage, role, group type, settlement signal, pain point, quote, suggested opportunity.</li><li>Structured JSON makes outputs reviewable, countable, and comparable.</li></ul></div>
+    <div class="hiw-card"><div class="hiw-step">Step 4</div><div class="hiw-title">Synthesis (themes + opportunities)</div><ul><li>Groups item-level labels into themes and opportunity areas.</li><li>Each opportunity includes evidence count, confidence, affected metric step, and sample quotes.</li><li>Ranking is transparent: <strong>7-day impact proxy = evidence_count x confidence</strong> (High/Medium/Low).</li></ul></div>
+    <div class="hiw-card"><div class="hiw-step">Step 5</div><div class="hiw-title">Human validation (required)</div><ul><li>Review golden set (human-labeled sample) in <strong>AI Evidence Log</strong>.</li><li>Measure agreement %, inspect failures/mismatches, and record rejected/corrected AI outputs.</li><li>Use results to trust/fix prompts/rules or collect better data.</li></ul></div>
+    <div class="hiw-card"><div class="hiw-step">Step 6</div><div class="hiw-title">Decision output</div><ul><li>Pick the next product focus for the 7-day settlement metric.</li><li>Validate with primary research before making product claims.</li><li>Use MVP/experiments to measure change in 7-day settlement rate.</li></ul></div>
+  </div>
+  <div class="hiw-mini">
+    <div class="hiw-card"><div class="hiw-title">What AI extracts (per row)</div><ul><li><code>themes</code>, <code>journey_stage</code>, <code>role</code>, <code>group_type</code></li><li><code>settles_fast_signal</code> (fast/slow/unclear)</li><li><code>pain_point</code>, <code>quote</code>, <code>suggested_opportunity</code>, <code>confidence_0_1</code></li></ul></div>
+    <div class="hiw-card"><div class="hiw-title">How to read ranking</div><ul><li><strong>Evidence count:</strong> how many items support it.</li><li><strong>Confidence:</strong> model confidence (needs review).</li><li><strong>7-day impact proxy:</strong> evidence x confidence (relative priority).</li><li>Prioritization aid, not proof of causality.</li></ul></div>
+    <div class="hiw-card"><div class="hiw-title">Runs, downloads & traceability</div><ul><li>Cap rows per run; add delay between calls (free-tier quota).</li><li>Download JSON/CSV; timestamped runs saved for review.</li><li>Reload saved runs from UI for comparison/demo.</li></ul></div>
+  </div>
+  <div class="hiw-grid">
+    <div class="hiw-card"><div class="hiw-title">Example input -> output</div><div style="color:#2F5E57;font-size:12.5px;line-height:1.7;"><strong>Input row:</strong> <code>source=reddit</code>, <code>group_type=trip</code>, <code>url_or_note=https://www.reddit.com/r/splitwise/</code><br><span style="color:#5F7C76;">"After a trip, I paid for the cab but the split looked wrong, so nobody settled for a week."</span></div><div class="hiw-code">{
   "themes": ["split math confusion", "trust/confusion about split"],
   "journey_stage": "check_balance",
   "role": "payer",
@@ -117,48 +96,19 @@ with st.expander("How it works (1-slide summary)"):
   "quote": "the split looked wrong, so nobody settled for a week",
   "suggested_opportunity": "Show a pre-settlement split check before payment",
   "confidence_0_1": 0.84
-}
-```
-
-**Good vs bad input examples**
-- **Good (use):** anonymized public feedback + public URL/note (e.g., Reddit/App Store review link, clear source note).
-- **Bad (do not use):** PII (names, phone numbers, UPI IDs, emails, bank details), screenshots with personal info, vague note with no source/context, logged-in/app-scraped private data.
-
-**Privacy checklist (before upload)**
-- Remove names/usernames/handles (or replace with `[person]`).
-- Remove UPI IDs, phone numbers, emails, bank/account/card details.
-- Remove screenshots or text containing personal/payment info.
-- Keep only the feedback meaning + a public URL/source note.
-
-**Failure handling (quota/rate-limit / errors)**
-- If Gemini quota/rate limit hits (429), the app retries with backoff and may stop the batch early to avoid repeated failures.
-- If synthesis fails after item analysis, partial per-item results are saved (`last_discovery_run_partial.json`) and shown in UI.
-- Retry with fewer rows, increase delay between item calls, wait ~1 minute, or use **Load demo result** for demo mode.
-
-**Decision rubric (when to act)**
-- **Act now:** high evidence count + high confidence + clear link to 7-day settlement delay.
-- **Investigate:** high evidence but low confidence, or mixed/unclear settlement signal.
-- **Collect more data:** low evidence, missing source notes, or possible bias/PII issues.
-- Always confirm with AI Evidence Log (agreement/failures/rejected-corrected outputs) before final product decisions.
-
-**How this maps to the metric (“% of shared expenses fully settled within 7 days”)**
-- **Denominator:** shared expenses created.
-- **Numerator:** expenses fully settled within 7 days (all participants settled/recorded as settled).
-- Themes that reduce numerator: split confusion, trust issues, missing confirmation, outside-app payment not recorded, awkwardness/forgetfulness.
-- Discovery Engine output helps prioritize which blocker to fix first; the MVP/experiments should measure change in 7-day settlement rate.
-
-**Owner + cadence**
-- **Owner:** PM (with Eng/Design support as needed). **Cadence:** weekly review; rerun when new feedback batch is added, after major prompt/schema changes, or before a product decision.
-
-**Definition of done (for a run)**
-- [ ] CSV cleaned (no PII, duplicates handled, URLs/notes added)
-- [ ] Run saved (JSON/CSV downloaded or timestamped run stored)
-- [ ] Evidence Log reviewed (golden set/agreement, failures, rejected/corrected outputs noted)
-
-**Sample size caution**
-- Don’t overfit to 10-20 noisy posts; treat small batches as directional signals and validate with larger samples + primary research.
-"""
-    )
+}</div></div>
+    <div class="hiw-card"><div class="hiw-title">Good vs bad input</div><ul><li><span class="hiw-good">Good:</span> anonymized public feedback + public URL/note (Reddit/App Store/blog link or clear source note).</li><li><span class="hiw-bad">Bad:</span> PII (names, phone numbers, UPI IDs, emails, bank details), screenshots with personal info, vague notes, logged-in/app-scraped private data.</li></ul><div class="hiw-title" style="margin-top:10px;">Privacy checklist (before upload)</div><ul><li>Remove names/usernames/handles (or use <code>[person]</code>).</li><li>Remove UPI IDs, phone numbers, emails, bank/account/card details.</li><li>Keep only feedback meaning + public URL/source note.</li></ul></div>
+  </div>
+  <div class="hiw-grid">
+    <div class="hiw-card"><div class="hiw-title">Failure handling</div><ul><li>If Gemini quota/rate limit hits (429), app retries/backoffs and may stop batch early.</li><li>If synthesis fails, partial per-item results are saved (<code>last_discovery_run_partial.json</code>) and shown in UI.</li><li>Retry with fewer rows, increase delay, wait ~1 minute, or use <strong>Load demo result</strong>.</li></ul></div>
+    <div class="hiw-card"><div class="hiw-title">Decision rubric (when to act)</div><ul><li><strong>Act now:</strong> high evidence + high confidence + clear 7-day settlement link.</li><li><strong>Investigate:</strong> high evidence but low confidence, or mixed/unclear signal.</li><li><strong>Collect more data:</strong> low evidence, missing source notes, or PII/bias issues.</li><li>Confirm with AI Evidence Log before final product decisions.</li></ul></div>
+  </div>
+  <div class="hiw-grid">
+    <div class="hiw-card"><div class="hiw-title">How this maps to the metric</div><ul><li><strong>Metric:</strong> % of shared expenses fully settled within 7 days.</li><li><strong>Denominator:</strong> shared expenses created. <strong>Numerator:</strong> settled within 7 days.</li><li>Themes reducing numerator: split confusion, trust issues, missing confirmation, outside-app payment not recorded, awkwardness/forgetfulness.</li><li>Use output to pick MVP focus; measure change with experiments.</li></ul></div>
+    <div class="hiw-card"><div class="hiw-title">Owner + cadence / Definition of done</div><ul><li><strong>Owner:</strong> PM (with Eng/Design support). <strong>Cadence:</strong> weekly review; rerun on new feedback batch, prompt/schema change, or before a product decision.</li><li><strong>Definition of done:</strong> CSV cleaned (no PII, deduped, URLs/notes) + run saved (JSON/CSV/timestamped) + Evidence Log reviewed (agreement/failures/rejected-corrected).</li><li><strong>Sample size caution:</strong> don’t overfit to 10-20 noisy posts; treat as directional and validate with larger samples + primary research.</li></ul></div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 st.info("After running discovery, validate outputs in the **AI Evidence Log** (golden set, agreement %, failures, rejected/corrected AI outputs).")
 try:
