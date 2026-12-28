@@ -617,7 +617,7 @@ pat_html += '</div>'
 st.markdown(pat_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">India Settlement Reality</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">How shared expenses actually get settled in India — and why balances often stay “open” longer than they should.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">How shared expenses actually get settled in India - and why balances often stay “open” longer than they should.</div>', unsafe_allow_html=True)
 
 india_points = [
     ("Paid outside, record lags", "UPI/cash/bank transfer often happens outside Splitwise, so the app balance can stay stale until someone records it.", "<svg width='20' height='20' viewBox='0 0 24 24' fill='none'><path d='M7 7h10v10H7z' stroke='#1CC29F' stroke-width='1.7'/><path d='M9 12h6M12 9v6' stroke='#127A63' stroke-width='1.6' stroke-linecap='round'/></svg>", "#F7FCFA"),
