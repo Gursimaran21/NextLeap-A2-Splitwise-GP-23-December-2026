@@ -171,6 +171,37 @@ st.markdown("""
 .js-plotly-plot .plotly .modebar-btn svg { width: 16px !important; height: 16px !important; }
 .js-plotly-plot .plotly .modebar-btn:hover { background: #EAF9F3 !important; border-radius: 6px; }
 .js-plotly-plot .plotly .modebar-btn:hover svg path { fill: #0F6B58 !important; stroke: #0F6B58 !important; }
+/* Text/number inputs */
+div[data-testid="stTextInput"] input, div[data-testid="stNumberInput"] input {
+  background: #F7FCFA !important;
+  color: #1F5C56 !important;
+  border: 1px solid #BFE3D5 !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  min-height: 44px !important;
+}
+div[data-testid="stTextInput"] input:focus, div[data-testid="stNumberInput"] input:focus {
+  border-color: #1CC29F !important;
+  box-shadow: 0 0 0 2px rgba(28,194,159,0.12) !important;
+}
+div[data-testid="stNumberInput"] button {
+  background: #EAF9F3 !important;
+  color: #127A63 !important;
+  border: 1px solid #BFE3D5 !important;
+}
+div[data-testid="stNumberInput"] button:hover,
+div[data-testid="stNumberInput"] [data-testid="stNumberInputStepDown"]:hover,
+div[data-testid="stNumberInput"] [data-testid="stNumberInputStepUp"]:hover {
+  background-color: #1CC29F !important;
+  color: #FFFFFF !important;
+  border-color: #1CC29F !important;
+}
+div[data-testid="stNumberInput"] button:hover svg,
+div[data-testid="stNumberInput"] [data-testid="stNumberInputStepDown"]:hover svg,
+div[data-testid="stNumberInput"] [data-testid="stNumberInputStepUp"]:hover svg {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+}
 .js-plotly-plot .plotly .modebar-btn.active svg path { fill: #1CC29F !important; stroke: #1CC29F !important; }
 [data-testid="stFileUploaderDropzone"] {
   background: linear-gradient(180deg, #F7FCFA 0%, #FFFFFF 100%);
