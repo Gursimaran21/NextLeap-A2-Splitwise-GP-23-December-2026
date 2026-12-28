@@ -123,18 +123,45 @@ st.markdown("""
   </div>
 </div>
 """, unsafe_allow_html=True)
-try:
-    st.page_link("pages/11_AI_Evidence_Log.py", label="Open AI Evidence Log", icon="📋")
-except Exception:
-    st.caption("Open the AI Evidence Log page from the top navigation.")
+st.markdown("""
+<a href="/AI_Evidence_Log" target="_self" style="text-decoration:none;">
+  <div style="display:inline-flex;align-items:center;gap:10px;background:#1CC29F;color:#FFFFFF;border:1px solid #17B08F;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.08);margin:2px 0 8px 0;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,0.18);font-size:12px;">&#128203;</span>
+    <span>Open AI Evidence Log</span>
+    <span style="font-size:12px;opacity:0.95;">&#8594;</span>
+  </div>
+</a>
+""", unsafe_allow_html=True)
+st.caption("If the button doesn't open, use the top navigation: AI Evidence Log.")
 
 DATA_PATH = Path("data/sample_feedback.csv")
 TEMPLATE_PATH = Path("data/discovery_feedback_template.csv")
 SAMPLE_TEMPLATE = pd.DataFrame([
     {"id":"1","source":"reddit","date":"2026-04-01","group_type":"trip","text":"Example public feedback text (anonymized).","url_or_note":"https://www.reddit.com/r/splitwise/"},
 ])
+TEMPLATE_XLSX_PATH = Path("data/discovery_feedback_template.xlsx")
 template_bytes = TEMPLATE_PATH.read_bytes() if TEMPLATE_PATH.exists() else SAMPLE_TEMPLATE.to_csv(index=False).encode("utf-8")
-st.download_button("Download CSV template", data=template_bytes, file_name="discovery_feedback_template.csv", mime="text/csv")
+template_b64 = base64.b64encode(template_bytes).decode()
+xlsx_bytes = TEMPLATE_XLSX_PATH.read_bytes() if TEMPLATE_XLSX_PATH.exists() else b""
+xlsx_b64 = base64.b64encode(xlsx_bytes).decode() if xlsx_bytes else ""
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 10px 0;">
+  <a download="discovery_feedback_template.csv" href="data:text/csv;base64,{template_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download CSV template</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="discovery_feedback_template.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,{xlsx_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download XLSX template</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.xlsx)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
 uploaded = st.file_uploader("Upload feedback CSV (columns: source,text,date,group_type,url_or_note; id optional)", type=["csv"])
 try:
