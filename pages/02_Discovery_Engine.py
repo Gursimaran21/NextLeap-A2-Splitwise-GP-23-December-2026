@@ -577,21 +577,44 @@ if run:
                     st.error(f"Synthesis failed: {err}")
 
 # Saved run management
-with st.expander("Saved runs (load/download previous runs)"):
-    run_files = sorted(Path("data").glob("discovery_run*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-    last = Path("data/last_discovery_run.json")
-    if last.exists() and last not in run_files:
-        run_files = [last] + run_files
-    if not run_files:
-        st.caption("No saved runs yet.")
-    else:
-        labels = [f.name for f in run_files[:20]]
-        sel = st.selectbox("Select a saved run", labels, index=0)
-        sel_path = Path("data") / sel
-        if sel_path.exists():
-            run_bytes = sel_path.read_bytes()
-            st.download_button("Download selected run JSON", data=run_bytes, file_name=sel, mime="application/json")
-            if st.button("Load selected run into view"):
+st.markdown("""
+<div style="margin:14px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">RUN HISTORY</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.1rem;">Saved runs</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">Load or download previous discovery runs (timestamped JSON files).</div>
+</div>
+""", unsafe_allow_html=True)
+run_files = sorted(Path("data").glob("discovery_run*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+last = Path("data/last_discovery_run.json")
+if last.exists() and last not in run_files:
+    run_files = [last] + run_files
+if not run_files:
+    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;color:#5F7C76;font-size:13px;">No saved runs yet.</div>""", unsafe_allow_html=True)
+else:
+    st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:4px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Select a saved run</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;">Choose a previous run JSON to download or load into the view.</div>
+</div>""", unsafe_allow_html=True)
+    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+    labels = [f.name for f in run_files[:20]]
+    sel = st.selectbox("Select a saved run", labels, index=0, label_visibility="collapsed")
+    sel_path = Path("data") / sel
+    if sel_path.exists():
+        run_bytes = sel_path.read_bytes()
+        d1, d2 = st.columns([1.2, 1.2])
+        with d1:
+            run_b64 = base64.b64encode(run_bytes).decode()
+            st.markdown(f"""
+<a download="{sel}" href="data:application/json;base64,{run_b64}" style="text-decoration:none;">
+  <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+    <span>Download selected run JSON</span>
+  </div>
+</a>""", unsafe_allow_html=True)
+        with d2:
+            if st.button("Load selected run into view", type="primary", use_container_width=True):
                 try:
                     st.session_state["discovery_result"] = json.loads(run_bytes.decode("utf-8"))
                     st.success(f"Loaded {sel}")
