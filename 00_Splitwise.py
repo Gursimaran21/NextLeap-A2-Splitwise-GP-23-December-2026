@@ -701,7 +701,7 @@ fr_html += '</div>'
 st.markdown(fr_html, unsafe_allow_html=True)
 
 st.markdown('<h2 style="color:#1CC29F;margin:10px 0 6px 0;">7-Day Settlement Lens</h2>', unsafe_allow_html=True)
-st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">A practical lens for measuring whether shared expenses actually reach closure — not just whether they were added.</div>', unsafe_allow_html=True)
+st.markdown('<div style="color:#5F7C76;font-size:13px;margin-bottom:14px;">A practical lens for measuring whether shared expenses actually reach closure - not just whether they were added.</div>', unsafe_allow_html=True)
 
 lens_html = """
 <div style="background:linear-gradient(135deg,#EAF9F4 0%,#F6FFFC 100%);border:1px solid #BFE8D8;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
