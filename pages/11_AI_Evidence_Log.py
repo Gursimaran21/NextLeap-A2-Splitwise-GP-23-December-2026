@@ -427,13 +427,18 @@ if run_files:
         try:
             payload = json.loads((AGREEMENT_RUNS_DIR / pick).read_text(encoding="utf-8"))
             rows = payload.get("rows", [])
-            c_load1, c_load2 = st.columns(2)
+            c_load1, c_load2, c_load3, _ = st.columns([0.9,0.9,0.6,0.6])
             with c_load1:
                 if rows and st.button("Load selected agreement run into view", key="load_agreement_run", type="primary", use_container_width=True):
                     st.session_state["agreement_results"] = pd.DataFrame(rows)
                     _save_json_df(AGREEMENT_PATH, st.session_state["agreement_results"])
                     st.success(f"Loaded {pick}")
             with c_load2:
+                if st.button("Clear Load selected agreement run into view", key="clear_loaded_agreement_run", type="primary", use_container_width=True):
+                    st.session_state["agreement_results"] = pd.DataFrame()
+                    st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
+                    st.rerun()
+            with c_load3:
                 st.download_button("Download selected run JSON", data=json.dumps(payload, ensure_ascii=False, indent=2), file_name=pick, mime="application/json")
         except Exception as e:
             st.warning(f"Could not read selected run: {e}")
