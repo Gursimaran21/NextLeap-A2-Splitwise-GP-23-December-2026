@@ -68,9 +68,9 @@ def _status_chip(ok: bool, label: str) -> str:
 default_sources = pd.DataFrame([
     {"source": "Google Play Store reviews (Splitwise)", "number_of_items": 4, "collection_method": "Public page/manual review (anonymized)", "date_range": "2024-2026 (public reviews sampled Dec 2026)", "access_note": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile (publicly accessible; no logged-in scraping)"},
     {"source": "Apple App Store reviews (Splitwise)", "number_of_items": 3, "collection_method": "Public page/manual review (anonymized)", "date_range": "2024-2026 (public reviews sampled Dec 2026)", "access_note": "https://apps.apple.com/us/app/splitwise/id458023433 (publicly accessible; no logged-in scraping)"},
-    {"source": "Reddit (r/india, r/personalfinanceindia, travel/flatmate threads)", "number_of_items": 10, "collection_method": "Public threads/manual copy (anonymized)", "date_range": "2023-2026 (public threads sampled Dec 2026)", "access_note": "https://www.reddit.com/r/india/ and https://www.reddit.com/r/personalfinanceindia/ (public threads only; anonymize usernames; no logged-in scraping)"},
+    {"source": "Reddit (r/india, r/personalfinanceindia, travel/flatmate threads)", "number_of_items": 10, "collection_method": "Public threads/manual copy (anonymized)", "date_range": "2023-2026 (public threads sampled Dec 2026)", "access_note": "https://www.reddit.com/r/india/ (public threads only; anonymize usernames; no logged-in scraping)"},
     {"source": "YouTube comments (travel/flatmate money videos)", "number_of_items": 2, "collection_method": "Public comments/manual sample (anonymized)", "date_range": "2024-2026 (public comments sampled Dec 2026)", "access_note": "https://www.youtube.com/results?search_query=splitwise+india+trip+expenses (publicly accessible; no logged-in scraping)"},
-    {"source": "Blogs/articles about splitting expenses in India", "number_of_items": 1, "collection_method": "Public article/manual notes", "date_range": "2023-2026 (public articles sampled Dec 2026)", "access_note": "https://www.splitwise.com/ and public blog/article pages reviewed manually (publicly accessible; no logged-in scraping)"},
+    {"source": "Blogs/articles about splitting expenses in India", "number_of_items": 1, "collection_method": "Public article/manual notes", "date_range": "2023-2026 (public articles sampled Dec 2026)", "access_note": "https://blog.splitwise.com/ (publicly accessible; no logged-in scraping)"},
 ])
 default_corrections = pd.DataFrame([
     {"date": "2026-12-23", "context": "Discovery item #13", "ai_output_summary": "AI labeled as 'payment rail issue'", "why_rejected_corrected": "User doubted the split/trust, not UPI failure; corrected to trust_in_balance", "final_decision": "Use trust/clarity theme"},
@@ -88,6 +88,19 @@ try:
         _dates = _es.get('date_range', pd.Series(['']*len(_es))).fillna('').astype(str).str.strip()
         if (_counts <= 0).all() and (_dates == '').all():
             st.session_state["evidence_sources"] = default_sources.copy()
+        else:
+            # refresh known-bad/old default links
+            replacements = {
+                "https://apps.apple.com/us/app/splitwise/id458023433": "https://apps.apple.com/in/app/splitwise/id458023433",
+                "https://www.reddit.com/r/india/ and https://www.reddit.com/r/personalfinanceindia/": "https://www.reddit.com/r/personalfinanceindia/",
+                "https://www.splitwise.com/ and public blog/article pages reviewed manually (publicly accessible; no logged-in scraping)": "https://blog.splitwise.com/ (publicly accessible; no logged-in scraping)",
+            }
+            notes = _es.get('access_note', pd.Series(['']*len(_es))).fillna('').astype(str)
+            new_notes = notes.replace(replacements)
+            if not new_notes.equals(notes):
+                _es = _es.copy()
+                _es['access_note'] = new_notes
+                st.session_state['evidence_sources'] = _es
 except Exception:
     pass
 if "corrections" not in st.session_state:
