@@ -1022,12 +1022,18 @@ else:
   </div>
 </a>""", unsafe_allow_html=True)
         with d2:
-            if st.button("Load selected run into view", type="primary", use_container_width=True):
-                try:
-                    st.session_state["discovery_result"] = json.loads(run_bytes.decode("utf-8"))
-                    st.success(f"Loaded {sel}")
-                except Exception as e:
-                    st.error(f"Could not load run: {e}")
+            b_load, b_clear = st.columns(2)
+            with b_load:
+                if st.button("Load selected run into view", type="primary", use_container_width=True):
+                    try:
+                        st.session_state["discovery_result"] = json.loads(run_bytes.decode("utf-8"))
+                        st.success(f"Loaded {sel}")
+                    except Exception as e:
+                        st.error(f"Could not load run: {e}")
+            with b_clear:
+                if st.button("Clear Load selected run into view", type="primary", use_container_width=True):
+                    st.session_state.pop("discovery_result", None)
+                    st.rerun()
 
 # Demo/sample result for no-key mode
 if "discovery_result" not in st.session_state:
