@@ -458,7 +458,13 @@ if run_files:
             st.dataframe(pd.DataFrame(trend_rows), use_container_width=True)
         else:
             st.caption("No valid saved run summaries yet.")
-model_name = st.text_input("Gemini model for evaluation", value=default_discovery_model())
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px 2px 14px;margin:6px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Gemini model for evaluation</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.6;margin-bottom:2px;">Choose the Gemini model used to score the golden set and calculate agreement.</div>
+</div>
+""", unsafe_allow_html=True)
+model_name = st.text_input("Gemini model for evaluation", value=default_discovery_model(), label_visibility="collapsed")
 if st.button("Run agreement check", type="primary"):
     if not has_api_key():
         st.error("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml.")
