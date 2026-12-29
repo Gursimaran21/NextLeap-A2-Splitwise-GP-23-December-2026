@@ -984,8 +984,12 @@ else:
         box-shadow:0 0 0 1px #1CC29F !important;
     }
     div[data-baseweb="popover"] > div,
-    div[data-baseweb="menu"] {
+    div[data-baseweb="menu"],
+    [role="listbox"],
+    div[data-baseweb="popover"] [role="listbox"],
+    div[data-baseweb="popover"] ul {
         border:1px solid #1CC29F !important;
+        border-radius:10px !important;
     }
     div[data-baseweb="popover"] svg {
         fill:#1CC29F !important;
