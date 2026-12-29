@@ -998,14 +998,34 @@ else:
     </style>""", unsafe_allow_html=True)
     st.markdown("""<style>
     /* saved run listbox options (broad fallback) */
+    [role="listbox"],
+    div[data-baseweb="popover"] ul,
+    div[data-baseweb="menu"],
+    div[data-baseweb="menu"] ul {
+      background-color: #FFFFFF !important;
+    }
     [role="listbox"] [role="option"],
     [role="listbox"] li,
+    [role="listbox"] li > *,
     div[data-baseweb="popover"] [role="option"],
-    div[data-baseweb="popover"] li {
+    div[data-baseweb="popover"] li,
+    div[data-baseweb="popover"] li > * {
       color:#1CC29F !important;
       -webkit-text-fill-color:#1CC29F !important;
       background-color: transparent !important;
+      background: transparent !important;
       background-image: none !important;
+    }
+    [role="listbox"] [role="option"]:not(:hover):not([data-highlighted="true"]),
+    [role="listbox"] li:not(:hover):not([data-highlighted="true"]),
+    div[data-baseweb="popover"] [role="option"]:not(:hover):not([data-highlighted="true"]),
+    div[data-baseweb="popover"] li:not(:hover):not([data-highlighted="true"]),
+    [role="listbox"] [role="option"]:not(:hover):not([data-highlighted="true"]) *,
+    [role="listbox"] li:not(:hover):not([data-highlighted="true"]) *,
+    div[data-baseweb="popover"] [role="option"]:not(:hover):not([data-highlighted="true"]) *,
+    div[data-baseweb="popover"] li:not(:hover):not([data-highlighted="true"]) * {
+      background-color: transparent !important;
+      background: transparent !important;
     }
     [role="listbox"] [role="option"]:hover,
     [role="listbox"] li:hover,
