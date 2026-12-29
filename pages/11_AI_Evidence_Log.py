@@ -1,11 +1,23 @@
 import base64
 import json
+import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 from src.discovery import analyze_item, default_discovery_model
+from src.evidence_log import (
+    looks_like_pii as _looks_like_pii,
+    is_http_url as _is_http_url,
+    url_or_note_ok as _url_or_note_ok,
+    dup_ids as _dup_ids,
+    now_iso as _now_iso,
+    load_json_df as _load_json_df,
+    save_json_df as _save_json_df,
+    agreement_summary as _agreement_summary,
+)
 from src.llm import has_api_key
 from src.schemas import FeedbackItem
 
@@ -26,10 +38,33 @@ else:
 st.caption("Sources, golden set, agreement, failures, and rejected/corrected AI outputs. Share with view access.")
 
 GOLDEN_PATH = Path("data/golden_set.csv")
+SOURCES_PATH = Path("data/evidence_sources.json")
+CORRECTIONS_PATH = Path("data/evidence_corrections.json")
+FAILURE_REVIEWS_PATH = Path("data/evidence_failure_reviews.json")
+AGREEMENT_PATH = Path("data/evidence_agreement_results.json")
+META_PATH = Path("data/evidence_meta.json")
+AGREEMENT_RUNS_DIR = Path("data/evidence_runs")
+AGREEMENT_RUNS_DIR.mkdir(parents=True, exist_ok=True)
 
-# 1) Sources & volume
-st.subheader("1) Sources & volume")
-st.write("Document only publicly accessible sources. No logged-in scraping.")
+def _styled_section(label: str, title: str, desc: str):
+    st.markdown(f"""
+<div style="margin:14px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">{label}</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.05rem;">{title}</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">{desc}</div>
+</div>
+""", unsafe_allow_html=True)
+
+def _status_chip(ok: bool, label: str) -> str:
+    bg = "#EAF9F3" if ok else "#FFF8E8"
+    fg = "#127A63" if ok else "#8A6508"
+    bd = "#CFEDE2" if ok else "#F3E2A8"
+    icon = "OK" if ok else "PENDING"
+    return f"<span style='display:inline-block;margin:4px 6px 0 0;background:{bg};color:{fg};border:1px solid {bd};border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;'>{icon}: {label}</span>"
+
+
 default_sources = pd.DataFrame([
     {"source": "Google Play Store reviews (Splitwise)", "number_of_items": 0, "collection_method": "Public pages/manual export", "date_range": "", "access_note": "Publicly accessible only; no logged-in scraping"},
     {"source": "Apple App Store reviews (Splitwise)", "number_of_items": 0, "collection_method": "Public pages/manual export", "date_range": "", "access_note": "Publicly accessible only; no logged-in scraping"},
@@ -37,34 +72,198 @@ default_sources = pd.DataFrame([
     {"source": "YouTube comments (travel/flatmate money videos)", "number_of_items": 0, "collection_method": "Public comments/manual sample", "date_range": "", "access_note": "Publicly accessible only; no logged-in scraping"},
     {"source": "Blogs/articles about splitting expenses in India", "number_of_items": 0, "collection_method": "Public articles/manual notes", "date_range": "", "access_note": "Publicly accessible only; cite URL/note"},
 ])
+default_corrections = pd.DataFrame([
+    {"date": "2026-12-23", "context": "Discovery item #13", "ai_output_summary": "AI labeled as 'payment rail issue'", "why_rejected_corrected": "User doubted the split/trust, not UPI failure; corrected to trust_in_balance", "final_decision": "Use trust/clarity theme"},
+    {"date": "2026-12-23", "context": "MVP test messy input", "ai_output_summary": "AI assumed Friend A paid full amount", "why_rejected_corrected": "Input only said 'paid by UPI'; amount/date unconfirmed", "final_decision": "Add ambiguity flag and missing-info question"},
+    {"date": "2026-12-23", "context": "Synthesis", "ai_output_summary": "AI suggested automated reminders", "why_rejected_corrected": "Violates constraint (no nudges/reminders to owers)", "final_decision": "Rejected; replaced with user-side clarity/plan"},
+])
+
 if "evidence_sources" not in st.session_state:
-    st.session_state["evidence_sources"] = default_sources
+    st.session_state["evidence_sources"] = _load_json_df(SOURCES_PATH, default_sources)
+if "corrections" not in st.session_state:
+    st.session_state["corrections"] = _load_json_df(CORRECTIONS_PATH, default_corrections)
+if "failure_reviews" not in st.session_state:
+    st.session_state["failure_reviews"] = _load_json_df(FAILURE_REVIEWS_PATH, pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"]))
+if "agreement_results" not in st.session_state:
+    st.session_state["agreement_results"] = _load_json_df(AGREEMENT_PATH, pd.DataFrame())
+if "evidence_meta" not in st.session_state:
+    default_meta = {"share_url": "", "reviewer": "", "last_updated_utc": ""}
+    # env/secrets default for share URL
+    env_url = os.environ.get('EVIDENCE_LOG_SHARE_URL', '')
+    if not env_url:
+        try:
+            env_url = str(st.secrets.get('EVIDENCE_LOG_SHARE_URL', ''))
+        except Exception:
+            env_url = ''
+    if env_url:
+        default_meta['share_url'] = env_url
+    if META_PATH.exists():
+        try:
+            m = json.loads(META_PATH.read_text(encoding="utf-8"))
+            if isinstance(m, dict):
+                default_meta.update({k: str(m.get(k, "")) for k in default_meta.keys()})
+        except Exception:
+            pass
+    st.session_state["evidence_meta"] = default_meta
+
+# 1) Sources & volume
+_styled_section("STEP 1", "Sources & volume", "Document only publicly accessible sources. No logged-in scraping.")
+st.markdown("<div style='color:#5F7C76;font-size:12px;margin-bottom:8px;'>Tip: include public URL/note in access_note where possible. Do not collect PII or scrape logged-in content.</div>", unsafe_allow_html=True)
 sources_edit = st.data_editor(st.session_state["evidence_sources"], num_rows="dynamic", use_container_width=True, key="sources_editor")
 st.session_state["evidence_sources"] = sources_edit
+# validation
+src_issues = []
+if isinstance(sources_edit, pd.DataFrame) and not sources_edit.empty:
+    dup_sources = _dup_ids(sources_edit.rename(columns={'source':'id'}), 'id') if 'source' in sources_edit.columns else []
+    if dup_sources:
+        src_issues.append(f"Duplicate source names: {', '.join(dup_sources[:5])}")
+    for i, r in sources_edit.fillna("").iterrows():
+        if not str(r.get("source","")).strip():
+            src_issues.append(f"Row {i+1}: missing source name")
+        if pd.to_numeric(pd.Series([r.get("number_of_items",0)]), errors="coerce").fillna(0).iloc[0] <= 0:
+            src_issues.append(f"Row {i+1}: number_of_items is 0")
+        if not str(r.get("date_range","")).strip():
+            src_issues.append(f"Row {i+1}: missing date_range")
+        note = str(r.get("access_note",""))
+        if not _url_or_note_ok(note):
+            src_issues.append(f"Row {i+1}: access_note should include a public URL or clear note")
+        if note.strip().lower().startswith('http://'):
+            src_issues.append(f"Row {i+1}: use https URL (not http)")
+        if _looks_like_pii(note) or _looks_like_pii(str(r.get("source",""))):
+            src_issues.append(f"Row {i+1}: possible PII detected (remove/anonymize)")
+if src_issues:
+    st.warning("Source validation checks:\n- " + "\n- ".join(src_issues[:12]))
+else:
+    st.success("Source validation checks passed (basic).")
+s1, s2, s3 = st.columns(3)
+with s1:
+    if st.button("Save sources", type="primary"):
+        _save_json_df(SOURCES_PATH, sources_edit)
+        st.success(f"Saved to {SOURCES_PATH.as_posix()}")
+with s2:
+    st.download_button("Download sources JSON", data=json.dumps(sources_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_sources.json", mime="application/json")
+with s3:
+    st.download_button("Download sources CSV", data=sources_edit.fillna("").to_csv(index=False), file_name="evidence_sources.csv", mime="text/csv")
+
+with st.expander("Import source candidates from saved discovery runs (optional)"):
+    run_candidates = sorted(Path('data').glob('discovery_run_*.json'), reverse=True)
+    if not run_candidates:
+        st.caption("No discovery_run_*.json files found in data/.")
+    else:
+        pick_run = st.selectbox("Discovery run file", [p.name for p in run_candidates[:30]], key="import_discovery_run")
+        if st.button("Import run metadata as source row"):
+            try:
+                payload = json.loads((Path('data')/pick_run).read_text(encoding='utf-8'))
+                row = {
+                    "source": f"Discovery run: {pick_run}",
+                    "number_of_items": int(payload.get('rows_analyzed') or payload.get('items_count') or 0),
+                    "collection_method": "Imported from saved Discovery Engine run (public-source inputs only)",
+                    "date_range": str(payload.get('run_at_utc',''))[:10],
+                    "access_note": f"Local artifact {pick_run}; verify original sources are public/anonymized",
+                }
+                st.session_state["evidence_sources"] = pd.concat([st.session_state["evidence_sources"].fillna(''), pd.DataFrame([row])], ignore_index=True)
+                _save_json_df(SOURCES_PATH, st.session_state["evidence_sources"])
+                st.success(f"Imported and saved source row from {pick_run}. Reloading...")
+                st.rerun()
+            except Exception as e:
+                st.error(f"Could not import run: {e}")
 
 # 2) Golden set
-st.subheader("2) Golden set (20 items, labeled by hand)")
-st.write("Load/edit the golden set. Labels are your human ground truth for evaluating the engine.")
+_styled_section("STEP 2", "Golden set (20 items, labeled by hand)", "Load/edit the golden set. Labels are your human ground truth for evaluating the engine.")
 golden = pd.read_csv(GOLDEN_PATH).fillna("")
-expected_cols = ["id", "text", "source", "human_theme", "human_stage", "human_settlement_signal", "notes"]
+expected_cols = ["id", "text", "source", "evidence_url", "human_theme", "human_stage", "human_settlement_signal", "notes"]
 for col in expected_cols:
     if col not in golden.columns:
         golden[col] = ""
 golden = golden[expected_cols]
 golden_edit = st.data_editor(golden, num_rows="dynamic", use_container_width=True, key="golden_editor")
-col1, col2 = st.columns(2)
+# validation
+g_issues = []
+if isinstance(golden_edit, pd.DataFrame):
+    if len(golden_edit) < 20:
+        g_issues.append(f"Golden set has {len(golden_edit)} rows (target 20+).")
+    dup = _dup_ids(golden_edit, 'id')
+    if dup:
+        g_issues.append(f"Duplicate IDs: {', '.join(dup[:8])}")
+    missing_labels = golden_edit[golden_edit["human_theme"].fillna("").astype(str).str.strip() == ""] if "human_theme" in golden_edit.columns else pd.DataFrame()
+    if not missing_labels.empty:
+        g_issues.append(f"{len(missing_labels)} rows missing human_theme.")
+    missing_stage = golden_edit[golden_edit["human_stage"].fillna("").astype(str).str.strip() == ""] if "human_stage" in golden_edit.columns else pd.DataFrame()
+    if not missing_stage.empty:
+        g_issues.append(f"{len(missing_stage)} rows missing human_stage.")
+    missing_signal = golden_edit[golden_edit["human_settlement_signal"].fillna("").astype(str).str.strip() == ""] if "human_settlement_signal" in golden_edit.columns else pd.DataFrame()
+    if not missing_signal.empty:
+        g_issues.append(f"{len(missing_signal)} rows missing human_settlement_signal.")
+    for _, r in golden_edit.fillna("").iterrows():
+        url = str(r.get('evidence_url','')).strip()
+        if url and not _is_http_url(url):
+            g_issues.append(f"Row {r.get('id','?')}: evidence_url should start with https://")
+            break
+        if _looks_like_pii(str(r.get("text",""))) or _looks_like_pii(str(r.get("notes",""))) or _looks_like_pii(str(r.get('source',''))):
+            g_issues.append(f"Row {r.get('id','?')}: possible PII detected in text/notes/source.")
+            break
+if g_issues:
+    st.warning("Golden set checks:\n- " + "\n- ".join(g_issues[:10]))
+else:
+    st.success("Golden set checks passed (basic).")
+col1, col2, col3 = st.columns(3)
 with col1:
-    if st.button("Save golden set"):
+    if st.button("Save golden set", type="primary"):
         golden_edit.to_csv(GOLDEN_PATH, index=False)
         st.success("Saved to data/golden_set.csv")
 with col2:
     st.download_button("Download golden set CSV", data=golden_edit.to_csv(index=False), file_name="golden_set.csv", mime="text/csv")
+with col3:
+    st.download_button("Download golden set JSON", data=json.dumps(golden_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="golden_set.json", mime="application/json")
 
 # 3) Agreement check
-st.subheader("3) Agreement check")
-st.write("Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
+_styled_section("STEP 3", "Agreement check", "Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
+run_files = sorted(AGREEMENT_RUNS_DIR.glob("agreement_run_*.json"), reverse=True)
+if run_files:
+    pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick")
+    if pick != "(none)":
+        try:
+            payload = json.loads((AGREEMENT_RUNS_DIR / pick).read_text(encoding="utf-8"))
+            rows = payload.get("rows", [])
+            c_load1, c_load2 = st.columns(2)
+            with c_load1:
+                if rows and st.button("Load selected agreement run into view", key="load_agreement_run"):
+                    st.session_state["agreement_results"] = pd.DataFrame(rows)
+                    _save_json_df(AGREEMENT_PATH, st.session_state["agreement_results"])
+                    st.success(f"Loaded {pick}")
+            with c_load2:
+                st.download_button("Download selected run JSON", data=json.dumps(payload, ensure_ascii=False, indent=2), file_name=pick, mime="application/json")
+        except Exception as e:
+            st.warning(f"Could not read selected run: {e}")
+
+    with st.expander("Agreement trend across saved runs", expanded=False):
+        trend_rows = []
+        for fp in run_files[:20]:
+            try:
+                payload = json.loads(fp.read_text(encoding='utf-8'))
+                rows = pd.DataFrame(payload.get('rows', []))
+                if rows.empty: 
+                    continue
+                validr = rows[rows.get('error','').fillna('') == ''] if 'error' in rows.columns else rows
+                if validr.empty:
+                    continue
+                trend_rows.append({
+                    'run': fp.name,
+                    'run_at_utc': payload.get('run_at_utc',''),
+                    'model': payload.get('model',''),
+                    'theme_agreement_%': round(validr['theme_match'].mean()*100,1) if 'theme_match' in validr else None,
+                    'stage_agreement_%': round(validr['stage_match'].mean()*100,1) if 'stage_match' in validr else None,
+                    'signal_agreement_%': round(validr['signal_match'].mean()*100,1) if 'signal_match' in validr else None,
+                    'rows': len(validr),
+                })
+            except Exception:
+                continue
+        if trend_rows:
+            st.dataframe(pd.DataFrame(trend_rows), use_container_width=True)
+        else:
+            st.caption("No valid saved run summaries yet.")
 model_name = st.text_input("Gemini model for evaluation", value=default_discovery_model())
-if st.button("Run agreement check"):
+if st.button("Run agreement check", type="primary"):
     if not has_api_key():
         st.error("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml.")
     else:
@@ -99,7 +298,13 @@ if st.button("Run agreement check"):
             except Exception as e:
                 rows.append({"id": str(r["id"]), "error": str(e), "theme_match": False, "stage_match": False, "signal_match": False})
             prog.progress(i / max(total, 1))
-        st.session_state["agreement_results"] = pd.DataFrame(rows)
+        res_df = pd.DataFrame(rows)
+        st.session_state["agreement_results"] = res_df
+        _save_json_df(AGREEMENT_PATH, res_df)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        run_payload = {"run_at_utc": datetime.now(timezone.utc).isoformat(), "model": model_name, "rows": rows}
+        (AGREEMENT_RUNS_DIR / f"agreement_run_{ts}.json").write_text(json.dumps(run_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        st.success(f"Saved agreement results to {AGREEMENT_PATH.as_posix()} and evidence_runs/.")
 
 res = st.session_state.get("agreement_results")
 if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
@@ -111,44 +316,127 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
         c3.metric("Settlement-signal agreement", f"{valid['signal_match'].mean() * 100:.1f}%")
     st.dataframe(res, use_container_width=True)
 
+    with st.expander("Agreement analytics (breakdown)", expanded=False):
+        if not valid.empty:
+            b1, b2 = st.columns(2)
+            with b1:
+                st.caption("Theme agreement by human_theme")
+                if 'human_theme' in valid.columns:
+                    t = valid.copy()
+                    t['human_theme'] = t['human_theme'].fillna('').astype(str).str.strip().str.lower()
+                    g = t.groupby('human_theme')['theme_match'].mean().sort_values(ascending=False)
+                    st.dataframe(g.reset_index().rename(columns={'theme_match':'theme_agreement_rate'}), use_container_width=True)
+            with b2:
+                st.caption("Stage agreement by human_stage")
+                if 'human_stage' in valid.columns:
+                    t = valid.copy()
+                    t['human_stage'] = t['human_stage'].fillna('').astype(str).str.strip().str.lower()
+                    g = t.groupby('human_stage')['stage_match'].mean().sort_values(ascending=False)
+                    st.dataframe(g.reset_index().rename(columns={'stage_match':'stage_agreement_rate'}), use_container_width=True)
+            st.caption("Settlement signal confusion (human -> ai)")
+            if 'human_signal' in valid.columns and 'ai_signal' in valid.columns:
+                cm = pd.crosstab(valid['human_signal'].fillna('').astype(str), valid['ai_signal'].fillna('').astype(str))
+                st.dataframe(cm, use_container_width=True)
+        else:
+            st.info("No valid rows to analyze.")
+
+    # Export selected/current agreement run only
+    ar1, ar2 = st.columns(2)
+    with ar1:
+        st.download_button("Download agreement results JSON", data=json.dumps(res.fillna("").to_dict(orient='records'), ensure_ascii=False, indent=2), file_name="agreement_results.json", mime="application/json")
+    with ar2:
+        st.download_button("Download agreement results CSV", data=res.fillna("").to_csv(index=False), file_name="agreement_results.csv", mime="text/csv")
+
     # 4) Failures
-    st.subheader("4) Failures (where engine disagreed)")
+    _styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatches and mark accepted/rejected/corrected with reason.")
     mismatches = res[(res.get("theme_match") == False) | (res.get("stage_match") == False) | (res.get("signal_match") == False)].copy()
     if mismatches.empty:
         st.success("No mismatches found in this run.")
     else:
         mismatches["review_status"] = "needs_review"
         mismatches["reason"] = ""
-        if "failure_reviews" not in st.session_state:
+        if "failure_reviews" not in st.session_state or st.session_state["failure_reviews"].empty:
             st.session_state["failure_reviews"] = mismatches[["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"]]
-        st.session_state["failure_reviews"] = st.data_editor(
-            st.session_state["failure_reviews"], num_rows="dynamic", use_container_width=True, key="failure_editor",
+        fr_df = st.session_state["failure_reviews"].copy()
+        cA, cB, cC, cD = st.columns(4)
+        cA.metric("Mismatches", len(fr_df))
+        cB.metric("Needs review", int((fr_df.get("review_status","needs_review") == "needs_review").sum()) if not fr_df.empty else 0)
+        cC.metric("Corrected", int((fr_df.get("review_status","") == "corrected").sum()) if not fr_df.empty else 0)
+        cD.metric("Rejected", int((fr_df.get("review_status","") == "rejected").sum()) if not fr_df.empty else 0)
+        filter_status = st.selectbox("Filter failure rows", ["all","needs_review","accepted","rejected","corrected"], key="failure_filter")
+        bulk1, bulk2 = st.columns([2,1])
+        with bulk1:
+            bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)","needs_review","accepted","rejected","corrected"], key="bulk_failure_status")
+        with bulk2:
+            if st.button("Apply bulk status") and bulk_status != "(no change)":
+                if not fr_df.empty:
+                    mask = pd.Series([True]*len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status','') == filter_status)
+                    fr_df.loc[mask, 'review_status'] = bulk_status
+                    fr_df.loc[mask, 'reviewed_at_utc'] = _now_iso()
+                    st.session_state["failure_reviews"] = fr_df
+                    st.rerun()
+        view_df = fr_df if filter_status == "all" else fr_df[fr_df.get("review_status","") == filter_status]
+        edited = st.data_editor(
+            view_df, num_rows="dynamic", use_container_width=True, key="failure_editor",
             column_config={"review_status": st.column_config.SelectboxColumn("review_status", options=["needs_review", "accepted", "rejected", "corrected"])}
         )
+        # merge edits back by id when possible
+        if not fr_df.empty and "id" in fr_df.columns and "id" in edited.columns:
+            fr_df = fr_df.set_index("id")
+            for _, r in edited.iterrows():
+                rid = r.get("id")
+                if rid in fr_df.index:
+                    for col in edited.columns:
+                        fr_df.loc[rid, col] = r.get(col)
+            st.session_state["failure_reviews"] = fr_df.reset_index()
+        else:
+            st.session_state["failure_reviews"] = edited
+        fr1, fr2, fr3 = st.columns(3)
+        with fr1:
+            if st.button("Save failure reviews", type="primary"):
+                frs = st.session_state["failure_reviews"].copy()
+                if 'last_updated_utc' not in frs.columns:
+                    frs['last_updated_utc'] = _now_iso()
+                else:
+                    frs['last_updated_utc'] = frs['last_updated_utc'].replace('', _now_iso())
+                st.session_state["failure_reviews"] = frs
+                _save_json_df(FAILURE_REVIEWS_PATH, frs)
+                st.success(f"Saved to {FAILURE_REVIEWS_PATH.as_posix()}")
+        with fr2:
+            st.download_button("Download failure reviews JSON", data=json.dumps(st.session_state["failure_reviews"].fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_failure_reviews.json", mime="application/json")
+        with fr3:
+            st.download_button("Download failure reviews CSV", data=st.session_state["failure_reviews"].fillna("").to_csv(index=False), file_name="evidence_failure_reviews.csv", mime="text/csv")
 else:
     st.info("Run agreement check to see mismatches/failures.")
 
 # 5) Rejected/corrected AI outputs
-st.subheader("5) Rejected/corrected AI outputs (2-3+ examples)")
-st.write("Document where you rejected or corrected AI output and why.")
-default_corrections = pd.DataFrame([
-    {"date": "2026-12-23", "context": "Discovery item #13", "ai_output_summary": "AI labeled as 'payment rail issue'", "why_rejected_corrected": "User doubted the split/trust, not UPI failure; corrected to trust_in_balance", "final_decision": "Use trust/clarity theme"},
-    {"date": "2026-12-23", "context": "MVP test messy input", "ai_output_summary": "AI assumed Friend A paid full amount", "why_rejected_corrected": "Input only said 'paid by UPI'; amount/date unconfirmed", "final_decision": "Add ambiguity flag and missing-info question"},
-    {"date": "2026-12-23", "context": "Synthesis", "ai_output_summary": "AI suggested automated reminders", "why_rejected_corrected": "Violates constraint (no nudges/reminders to owers)", "final_decision": "Rejected; replaced with user-side clarity/plan"},
-])
-if "corrections" not in st.session_state:
-    st.session_state["corrections"] = default_corrections
+_styled_section("STEP 5", "Rejected/corrected AI outputs (2-3+ examples)", "Document where you rejected or corrected AI output and why.")
 corrections_edit = st.data_editor(st.session_state["corrections"], num_rows="dynamic", use_container_width=True, key="corrections_editor")
 st.session_state["corrections"] = corrections_edit
+c1, c2, c3 = st.columns(3)
+with c1:
+    if st.button("Save corrections", type="primary"):
+        ce = corrections_edit.copy()
+        if 'last_updated_utc' not in ce.columns:
+            ce['last_updated_utc'] = ''
+        ce['last_updated_utc'] = ce['last_updated_utc'].replace('', _now_iso())
+        _save_json_df(CORRECTIONS_PATH, ce)
+        st.session_state['corrections'] = ce
+        st.success(f"Saved to {CORRECTIONS_PATH.as_posix()}")
+with c2:
+    st.download_button("Download corrections JSON", data=json.dumps(corrections_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_corrections.json", mime="application/json")
+with c3:
+    st.download_button("Download corrections CSV", data=corrections_edit.fillna("").to_csv(index=False), file_name="evidence_corrections.csv", mime="text/csv")
 
 # Export
-st.subheader("Export evidence log")
+_styled_section("EXPORT", "Export evidence log", "Download JSON/Markdown for submission or sharing.")
 export = {
-    "sources": sources_edit.to_dict(orient="records"),
-    "golden_set": golden_edit.to_dict(orient="records"),
-    "agreement_results": res.to_dict(orient="records") if isinstance(res, pd.DataFrame) else [],
-    "failure_reviews": st.session_state.get("failure_reviews", pd.DataFrame()).to_dict(orient="records") if isinstance(st.session_state.get("failure_reviews"), pd.DataFrame) else [],
-    "corrections": corrections_edit.to_dict(orient="records"),
+    "meta": st.session_state.get("evidence_meta", {}),
+    "sources": sources_edit.fillna("").to_dict(orient="records"),
+    "golden_set": golden_edit.fillna("").to_dict(orient="records"),
+    "agreement_results": res.fillna("").to_dict(orient="records") if isinstance(res, pd.DataFrame) else [],
+    "failure_reviews": st.session_state.get("failure_reviews", pd.DataFrame()).fillna("").to_dict(orient="records") if isinstance(st.session_state.get("failure_reviews"), pd.DataFrame) else [],
+    "corrections": corrections_edit.fillna("").to_dict(orient="records"),
 }
 
 def df_to_md(df: pd.DataFrame) -> str:
@@ -161,7 +449,8 @@ def df_to_md(df: pd.DataFrame) -> str:
         lines.append("| " + " | ".join(vals) + " |")
     return "\n".join(lines)
 
-md_lines = ["# AI Evidence Log", "", "## 1) Sources & volume", df_to_md(sources_edit), "", "## 2) Golden set", df_to_md(golden_edit), "", "## 3) Agreement results"]
+meta = st.session_state.get("evidence_meta", {})
+md_lines = ["# AI Evidence Log", "", f"Share URL: {meta.get('share_url','')}", f"Reviewer: {meta.get('reviewer','')}", "", "## 1) Sources & volume", df_to_md(sources_edit), "", "## 2) Golden set", df_to_md(golden_edit), "", "## 3) Agreement results"]
 if isinstance(res, pd.DataFrame) and not res.empty:
     md_lines.append(df_to_md(res))
 md_lines += ["", "## 4) Failure reviews"]
@@ -171,5 +460,8 @@ if isinstance(fr, pd.DataFrame) and not fr.empty:
 md_lines += ["", "## 5) Rejected/corrected AI outputs", df_to_md(corrections_edit)]
 md_text = "\n".join(md_lines)
 
-st.download_button("Download evidence log JSON", data=json.dumps(export, ensure_ascii=False, indent=2), file_name="ai_evidence_log.json", mime="application/json")
-st.download_button("Download evidence log Markdown", data=md_text, file_name="ai_evidence_log.md", mime="text/markdown")
+e1, e2 = st.columns(2)
+with e1:
+    st.download_button("Download evidence log JSON", data=json.dumps(export, ensure_ascii=False, indent=2), file_name="ai_evidence_log.json", mime="application/json")
+with e2:
+    st.download_button("Download evidence log Markdown", data=md_text, file_name="ai_evidence_log.md", mime="text/markdown")
