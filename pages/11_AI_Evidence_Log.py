@@ -464,6 +464,11 @@ div[data-testid="stTextInputRootElement"]:has(input[aria-label="Gemini model for
   border: 1px solid #1CC29F !important;
   border-radius: 8px !important;
 }
+div[data-testid="stTextInputRootElement"]:has(input[aria-label="Gemini model for evaluation"]) input {
+  color: #1CC29F !important;
+  -webkit-text-fill-color: #1CC29F !important;
+  font-weight: 700 !important;
+}
 div[data-testid="stTextInputRootElement"]:has(input[aria-label="Gemini model for evaluation"]):focus-within {
   box-shadow: 0 0 0 1px #1CC29F !important;
 }
