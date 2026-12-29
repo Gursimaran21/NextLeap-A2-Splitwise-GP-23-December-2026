@@ -742,7 +742,70 @@ if last.exists() and last not in run_files:
     run_files = [last] + run_files
 if not run_files:
     st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;color:#5F7C76;font-size:13px;">No saved runs yet.</div>""", unsafe_allow_html=True)
+    if st.button("Load demo result", type="primary", key="load_demo_result_no_runs"):
+        st.session_state["discovery_result"] = {
+                        "run_at_utc": "demo",
+                        "model": "demo",
+                        "source": "demo",
+                        "rows_analyzed": 5,
+                        "analyses": [
+                            {"item_id":"1","themes":["outside-app settlement not recorded"],"journey_stage":"confirm","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Paid outside app but not recorded; balance looks open.","quote":"two people still haven't settled after 3 weeks","suggested_opportunity":"Personal checklist to confirm payment record","confidence_0_1":0.86},
+                            {"item_id":"2","themes":["trust/confusion about split"],"journey_stage":"check_balance","role":"payer","group_type":"flatmates","settles_fast_signal":"slow","pain_point":"Settlement status is unclear because people mark settled in chat but not in app.","quote":"mark things as settled in chat and forget to actually pay","suggested_opportunity":"Clarify what 'settled' means and show missing record","confidence_0_1":0.83},
+                            {"item_id":"4","themes":["split math confusion"],"journey_stage":"add_expense","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Wrong split blocked payment until fixed.","quote":"split looked wrong because someone was added twice","suggested_opportunity":"Pre-settlement split verification","confidence_0_1":0.88},
+                            {"item_id":"7","themes":["social awkwardness","reminder hesitation"],"journey_stage":"settle","role":"ower","group_type":"friends","settles_fast_signal":"slow","pain_point":"User delays settling due to awkwardness and forgetfulness.","quote":"I'll GPay later and then it stays open forever","suggested_opportunity":"User-side next-step plan (no nudges)","confidence_0_1":0.8},
+                            {"item_id":"9","themes":["pending settlement visibility"],"journey_stage":"check_balance","role":"ower","group_type":"trip","settles_fast_signal":"unclear","pain_point":"Pending settlements make balance hard to trust.","quote":"I can't tell if it's pending or actually done","suggested_opportunity":"Pending-vs-recorded status clarity","confidence_0_1":0.79},
+                        ],
+                        "synthesis": {
+                            "themes": [
+                                {"theme_id":"T1","theme_name":"Trust/confusion about split","description":"Users delay paying when splits or inclusion look wrong.","journey_stage":"check_balance","sentiment":"negative","settlement_impact_hypothesis":"Low trust delays settlement beyond 7 days.","confidence_0_1":0.82},
+                                {"theme_id":"T2","theme_name":"Social awkwardness","description":"Payers avoid asking; owers defer.","journey_stage":"other","sentiment":"negative","settlement_impact_hypothesis":"Awkwardness creates delay even when amount is known.","confidence_0_1":0.78},
+                                {"theme_id":"T3","theme_name":"Outside-app settlement not recorded","description":"UPI/cash paid but not marked in app, making balances look unsettled.","journey_stage":"confirm","sentiment":"mixed","settlement_impact_hypothesis":"Inflates open balances and obscures true settlement.","confidence_0_1":0.84},
+                                {"theme_id":"T4","theme_name":"Low urgency for small/unclear amounts","description":"Small or unclear amounts are deprioritized after trips/events.","journey_stage":"settle","sentiment":"neutral","settlement_impact_hypothesis":"Small ambiguous amounts remain open past 7 days.","confidence_0_1":0.7},
+                            ],
+                            "opportunity_areas": [
+                                {"name":"Pre-settlement clarity & trust check","affected_metric_step":"Participants see/understand and trust balance","evidence_count":9,"why_it_matters":"If users doubt the number, they wait to ask or verify before paying.","confidence_0_1":0.8,"sample_quotes":["I didn't trust the number...","split looked wrong because someone was added twice"]},
+                                {"name":"Post-payment recording friction","affected_metric_step":"Settlement recorded/confirmed","evidence_count":6,"why_it_matters":"Settlements happen outside but remain open in-app.","confidence_0_1":0.79,"sample_quotes":["paid by UPI directly they don't always record it","forgot to mark settled for 10 days"]},
+                                {"name":"User-side settlement planning (no nudges)","affected_metric_step":"Ower decides to settle now","evidence_count":7,"why_it_matters":"Users need a personal, non-socially-awkward way to decide and act on their own share.","confidence_0_1":0.72,"sample_quotes":["don't want to look cheap reminding friends","I'll GPay later and then it stays open forever"]},
+                            ],
+                            "segments":["Trip groups (high amount, post-event dropoff)","Flatmates (recurring, mixed norms)","Colleagues (small amounts)","Couples/family (netting/visibility issues)"],
+                            "unknowns_and_biases":["Public posts over-represent complaints; quietly settled expenses leave little trace.","Sample is small/synthetic; no in-app behavioral data.","No direct timing data for expenses settled within 7 days.","Self-reported group types may be ambiguous."],
+                            "recommended_focus":"Pre-settlement clarity & trust check for trip/flatmate expenses: help the current user verify what they owe and take a personal next action without nudging others."
+                        }
+                    }
+        st.rerun()
 else:
+    if st.button("Load demo result", type="primary", key="load_demo_result_saved_runs"):
+        st.session_state["discovery_result"] = {
+                        "run_at_utc": "demo",
+                        "model": "demo",
+                        "source": "demo",
+                        "rows_analyzed": 5,
+                        "analyses": [
+                            {"item_id":"1","themes":["outside-app settlement not recorded"],"journey_stage":"confirm","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Paid outside app but not recorded; balance looks open.","quote":"two people still haven't settled after 3 weeks","suggested_opportunity":"Personal checklist to confirm payment record","confidence_0_1":0.86},
+                            {"item_id":"2","themes":["trust/confusion about split"],"journey_stage":"check_balance","role":"payer","group_type":"flatmates","settles_fast_signal":"slow","pain_point":"Settlement status is unclear because people mark settled in chat but not in app.","quote":"mark things as settled in chat and forget to actually pay","suggested_opportunity":"Clarify what 'settled' means and show missing record","confidence_0_1":0.83},
+                            {"item_id":"4","themes":["split math confusion"],"journey_stage":"add_expense","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Wrong split blocked payment until fixed.","quote":"split looked wrong because someone was added twice","suggested_opportunity":"Pre-settlement split verification","confidence_0_1":0.88},
+                            {"item_id":"7","themes":["social awkwardness","reminder hesitation"],"journey_stage":"settle","role":"ower","group_type":"friends","settles_fast_signal":"slow","pain_point":"User delays settling due to awkwardness and forgetfulness.","quote":"I'll GPay later and then it stays open forever","suggested_opportunity":"User-side next-step plan (no nudges)","confidence_0_1":0.8},
+                            {"item_id":"9","themes":["pending settlement visibility"],"journey_stage":"check_balance","role":"ower","group_type":"trip","settles_fast_signal":"unclear","pain_point":"Pending settlements make balance hard to trust.","quote":"I can't tell if it's pending or actually done","suggested_opportunity":"Pending-vs-recorded status clarity","confidence_0_1":0.79},
+                        ],
+                        "synthesis": {
+                            "themes": [
+                                {"theme_id":"T1","theme_name":"Trust/confusion about split","description":"Users delay paying when splits or inclusion look wrong.","journey_stage":"check_balance","sentiment":"negative","settlement_impact_hypothesis":"Low trust delays settlement beyond 7 days.","confidence_0_1":0.82},
+                                {"theme_id":"T2","theme_name":"Social awkwardness","description":"Payers avoid asking; owers defer.","journey_stage":"other","sentiment":"negative","settlement_impact_hypothesis":"Awkwardness creates delay even when amount is known.","confidence_0_1":0.78},
+                                {"theme_id":"T3","theme_name":"Outside-app settlement not recorded","description":"UPI/cash paid but not marked in app, making balances look unsettled.","journey_stage":"confirm","sentiment":"mixed","settlement_impact_hypothesis":"Inflates open balances and obscures true settlement.","confidence_0_1":0.84},
+                                {"theme_id":"T4","theme_name":"Low urgency for small/unclear amounts","description":"Small or unclear amounts are deprioritized after trips/events.","journey_stage":"settle","sentiment":"neutral","settlement_impact_hypothesis":"Small ambiguous amounts remain open past 7 days.","confidence_0_1":0.7},
+                            ],
+                            "opportunity_areas": [
+                                {"name":"Pre-settlement clarity & trust check","affected_metric_step":"Participants see/understand and trust balance","evidence_count":9,"why_it_matters":"If users doubt the number, they wait to ask or verify before paying.","confidence_0_1":0.8,"sample_quotes":["I didn't trust the number...","split looked wrong because someone was added twice"]},
+                                {"name":"Post-payment recording friction","affected_metric_step":"Settlement recorded/confirmed","evidence_count":6,"why_it_matters":"Settlements happen outside but remain open in-app.","confidence_0_1":0.79,"sample_quotes":["paid by UPI directly they don't always record it","forgot to mark settled for 10 days"]},
+                                {"name":"User-side settlement planning (no nudges)","affected_metric_step":"Ower decides to settle now","evidence_count":7,"why_it_matters":"Users need a personal, non-socially-awkward way to decide and act on their own share.","confidence_0_1":0.72,"sample_quotes":["don't want to look cheap reminding friends","I'll GPay later and then it stays open forever"]},
+                            ],
+                            "segments":["Trip groups (high amount, post-event dropoff)","Flatmates (recurring, mixed norms)","Colleagues (small amounts)","Couples/family (netting/visibility issues)"],
+                            "unknowns_and_biases":["Public posts over-represent complaints; quietly settled expenses leave little trace.","Sample is small/synthetic; no in-app behavioral data.","No direct timing data for expenses settled within 7 days.","Self-reported group types may be ambiguous."],
+                            "recommended_focus":"Pre-settlement clarity & trust check for trip/flatmate expenses: help the current user verify what they owe and take a personal next action without nudging others."
+                        }
+                    }
+        st.rerun()
+    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
     st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:4px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
 <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Select a saved run</div>
 <div style="color:#5F7C76;font-size:12px;line-height:1.6;">Choose a previous run JSON to download or load into the view.</div>
@@ -803,36 +866,6 @@ else:
 # Demo/sample result for no-key mode
 if "discovery_result" not in st.session_state:
     st.info("No live run yet. You can load a demo result (includes per-item analyses + synthesis) for demo mode.")
-    if st.button("Load demo result"):
-        st.session_state["discovery_result"] = {
-            "run_at_utc": "demo",
-            "model": "demo",
-            "source": "demo",
-            "rows_analyzed": 5,
-            "analyses": [
-                {"item_id":"1","themes":["outside-app settlement not recorded"],"journey_stage":"confirm","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Paid outside app but not recorded; balance looks open.","quote":"two people still haven't settled after 3 weeks","suggested_opportunity":"Personal checklist to confirm payment record","confidence_0_1":0.86},
-                {"item_id":"2","themes":["trust/confusion about split"],"journey_stage":"check_balance","role":"payer","group_type":"flatmates","settles_fast_signal":"slow","pain_point":"Settlement status is unclear because people mark settled in chat but not in app.","quote":"mark things as settled in chat and forget to actually pay","suggested_opportunity":"Clarify what 'settled' means and show missing record","confidence_0_1":0.83},
-                {"item_id":"4","themes":["split math confusion"],"journey_stage":"add_expense","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Wrong split blocked payment until fixed.","quote":"split looked wrong because someone was added twice","suggested_opportunity":"Pre-settlement split verification","confidence_0_1":0.88},
-                {"item_id":"7","themes":["social awkwardness","reminder hesitation"],"journey_stage":"settle","role":"ower","group_type":"friends","settles_fast_signal":"slow","pain_point":"User delays settling due to awkwardness and forgetfulness.","quote":"I'll GPay later and then it stays open forever","suggested_opportunity":"User-side next-step plan (no nudges)","confidence_0_1":0.8},
-                {"item_id":"9","themes":["pending settlement visibility"],"journey_stage":"check_balance","role":"ower","group_type":"trip","settles_fast_signal":"unclear","pain_point":"Pending settlements make balance hard to trust.","quote":"I can't tell if it's pending or actually done","suggested_opportunity":"Pending-vs-recorded status clarity","confidence_0_1":0.79},
-            ],
-            "synthesis": {
-                "themes": [
-                    {"theme_id":"T1","theme_name":"Trust/confusion about split","description":"Users delay paying when splits or inclusion look wrong.","journey_stage":"check_balance","sentiment":"negative","settlement_impact_hypothesis":"Low trust delays settlement beyond 7 days.","confidence_0_1":0.82},
-                    {"theme_id":"T2","theme_name":"Social awkwardness","description":"Payers avoid asking; owers defer.","journey_stage":"other","sentiment":"negative","settlement_impact_hypothesis":"Awkwardness creates delay even when amount is known.","confidence_0_1":0.78},
-                    {"theme_id":"T3","theme_name":"Outside-app settlement not recorded","description":"UPI/cash paid but not marked in app, making balances look unsettled.","journey_stage":"confirm","sentiment":"mixed","settlement_impact_hypothesis":"Inflates open balances and obscures true settlement.","confidence_0_1":0.84},
-                    {"theme_id":"T4","theme_name":"Low urgency for small/unclear amounts","description":"Small or unclear amounts are deprioritized after trips/events.","journey_stage":"settle","sentiment":"neutral","settlement_impact_hypothesis":"Small ambiguous amounts remain open past 7 days.","confidence_0_1":0.7},
-                ],
-                "opportunity_areas": [
-                    {"name":"Pre-settlement clarity & trust check","affected_metric_step":"Participants see/understand and trust balance","evidence_count":9,"why_it_matters":"If users doubt the number, they wait to ask or verify before paying.","confidence_0_1":0.8,"sample_quotes":["I didn't trust the number...","split looked wrong because someone was added twice"]},
-                    {"name":"Post-payment recording friction","affected_metric_step":"Settlement recorded/confirmed","evidence_count":6,"why_it_matters":"Settlements happen outside but remain open in-app.","confidence_0_1":0.79,"sample_quotes":["paid by UPI directly they don't always record it","forgot to mark settled for 10 days"]},
-                    {"name":"User-side settlement planning (no nudges)","affected_metric_step":"Ower decides to settle now","evidence_count":7,"why_it_matters":"Users need a personal, non-socially-awkward way to decide and act on their own share.","confidence_0_1":0.72,"sample_quotes":["don't want to look cheap reminding friends","I'll GPay later and then it stays open forever"]},
-                ],
-                "segments":["Trip groups (high amount, post-event dropoff)","Flatmates (recurring, mixed norms)","Colleagues (small amounts)","Couples/family (netting/visibility issues)"],
-                "unknowns_and_biases":["Public posts over-represent complaints; quietly settled expenses leave little trace.","Sample is small/synthetic; no in-app behavioral data.","No direct timing data for expenses settled within 7 days.","Self-reported group types may be ambiguous."],
-                "recommended_focus":"Pre-settlement clarity & trust check for trip/flatmate expenses: help the current user verify what they owe and take a personal next action without nudging others."
-            }
-        }
 
 result = st.session_state.get("discovery_result")
 if result:
