@@ -297,28 +297,6 @@ div[data-testid="stButton"] > button:hover {
 </style>
 """, unsafe_allow_html=True)
 
-with st.expander("Import source candidates from saved discovery runs (optional)"):
-    run_candidates = sorted(Path('data').glob('discovery_run_*.json'), reverse=True)
-    if not run_candidates:
-        st.caption("No discovery_run_*.json files found in data/.")
-    else:
-        pick_run = st.selectbox("Discovery run file", [p.name for p in run_candidates[:30]], key="import_discovery_run")
-        if st.button("Import run metadata as source row"):
-            try:
-                payload = json.loads((Path('data')/pick_run).read_text(encoding='utf-8'))
-                row = {
-                    "source": f"Discovery run: {pick_run}",
-                    "number_of_items": int(payload.get('rows_analyzed') or payload.get('items_count') or 0),
-                    "collection_method": "Imported from saved Discovery Engine run (public-source inputs only)",
-                    "date_range": str(payload.get('run_at_utc',''))[:10],
-                    "access_note": f"Local artifact {pick_run}; verify original sources are public/anonymized",
-                }
-                st.session_state["evidence_sources"] = pd.concat([st.session_state["evidence_sources"].fillna(''), pd.DataFrame([row])], ignore_index=True)
-                _save_json_df(SOURCES_PATH, st.session_state["evidence_sources"])
-                st.success(f"Imported and saved source row from {pick_run}. Reloading...")
-                st.rerun()
-            except Exception as e:
-                st.error(f"Could not import run: {e}")
 
 # 2) Golden set
 _styled_section("STEP 2", "Golden set (20 items, labeled by hand)", "Load/edit the golden set. Labels are your human ground truth for evaluating the engine.")
