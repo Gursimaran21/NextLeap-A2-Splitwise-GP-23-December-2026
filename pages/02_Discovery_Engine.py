@@ -305,6 +305,22 @@ li[role="option"][aria-selected="true"] { background: #DFF5ED !important; }
   color: #FFFFFF !important;
 }
 [data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 13px !important; }
+/* Checkboxes */
+div[data-testid="stCheckbox"] label p,
+div[data-testid="stCheckbox"] label span,
+div[data-testid="stCheckbox"] [data-testid="stMarkdownContainer"] p {
+  color: #1CC29F !important;
+}
+div[data-testid="stCheckbox"] span[role="checkbox"][aria-checked="true"] {
+  background-color: #1CC29F !important;
+  border-color: #1CC29F !important;
+}
+div[data-testid="stCheckbox"] span[role="checkbox"] {
+  border-color: #1CC29F !important;
+}
+div[data-testid="stCheckbox"] svg {
+  fill: #FFFFFF !important;
+}
 </style>
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 10px 16px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
   <div style="display:flex;align-items:flex-start;gap:12px;">
