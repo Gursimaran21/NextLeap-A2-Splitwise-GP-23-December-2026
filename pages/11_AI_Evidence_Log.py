@@ -574,7 +574,11 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
         mismatches["review_status"] = "needs_review"
         mismatches["reason"] = ""
         if "failure_reviews" not in st.session_state or st.session_state["failure_reviews"].empty:
-            st.session_state["failure_reviews"] = mismatches[["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"]]
+            needed = ["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"]
+            for c in needed:
+                if c not in mismatches.columns:
+                    mismatches[c] = ""
+            st.session_state["failure_reviews"] = mismatches[needed].copy()
         fr_df = st.session_state["failure_reviews"].copy()
         cA, cB, cC, cD = st.columns(4)
         cA.metric("Mismatches", len(fr_df))
@@ -600,13 +604,13 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
         )
         # merge edits back by id when possible
         if not fr_df.empty and "id" in fr_df.columns and "id" in edited.columns:
-            fr_df = fr_df.set_index("id")
+            fr_df = fr_df.set_index("id", drop=False)
             for _, r in edited.iterrows():
                 rid = r.get("id")
                 if rid in fr_df.index:
                     for col in edited.columns:
                         fr_df.loc[rid, col] = r.get(col)
-            st.session_state["failure_reviews"] = fr_df.reset_index()
+            st.session_state["failure_reviews"] = fr_df.reset_index(drop=True)
         else:
             st.session_state["failure_reviews"] = edited
         fr1, fr2, fr3 = st.columns(3)
