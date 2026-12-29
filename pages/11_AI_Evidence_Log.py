@@ -118,29 +118,92 @@ if "evidence_meta" not in st.session_state:
 
 # 1) Sources & volume
 _styled_section("STEP 1", "Sources & volume", "Document only publicly accessible sources. No logged-in scraping.")
-st.markdown("<div style='color:#5F7C76;font-size:12px;margin-bottom:8px;'>Tip: include public URL/note in access_note where possible. Do not collect PII or scrape logged-in content.</div>", unsafe_allow_html=True)
-sources_edit = st.data_editor(st.session_state["evidence_sources"], num_rows="dynamic", use_container_width=True, key="sources_editor")
-st.session_state["evidence_sources"] = sources_edit
+st.markdown("<div style='color:#5F7C76;font-size:12px;margin-bottom:10px;'>Log where evidence came from, how much you reviewed, and when. Use public URLs/notes only and keep all entries anonymized.</div>", unsafe_allow_html=True)
+
+# Styled table view
+def _src_table_html(df: pd.DataFrame) -> str:
+    if df is None or df.empty:
+        return "<div style='color:#5F7C76;font-size:13px;'>No sources added yet.</div>"
+    headers = ["Source", "Items", "Collection method", "Date range", "Public URL / access note"]
+    cols = ["source", "number_of_items", "collection_method", "date_range", "access_note"]
+    rows_html = []
+    for _, r in df.fillna("").iterrows():
+        tds = []
+        for c in cols:
+            val = str(r.get(c, "")).strip()
+            if c == "access_note" and val.lower().startswith("https://"):
+                url = val.split()[0]
+                safe = val.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+                link = f"<a href='{url}' target='_blank' style='color:#127A63;text-decoration:none;font-weight:700;'>Open link</a>"
+                cell = f"<div style='min-width:220px'><div style='margin-bottom:4px;'>{link}</div><div style='color:#5F7C76;font-size:11px;line-height:1.5;'>{safe}</div></div>"
+            elif c == "number_of_items":
+                cell = f"<span style='display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;'>{val or '0'}</span>"
+            else:
+                safe = val.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+                cell = f"<span style='color:#163B33;font-size:12px;line-height:1.6;'>{safe}</span>"
+            tds.append(f"<td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'>{cell}</td>")
+        rows_html.append("<tr>" + "".join(tds) + "</tr>")
+    head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;'>{h}</th>" for h in headers])
+    return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Evidence sources table</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Public sources only. No logged-in scraping. No PII.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:900px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows_html)}</tbody>
+    </table>
+  </div>
+</div>
+"""
+
+st.markdown(_src_table_html(st.session_state["evidence_sources"]), unsafe_allow_html=True)
+
+with st.expander("Edit sources table (add/edit rows)", expanded=False):
+    sources_edit = st.data_editor(st.session_state["evidence_sources"], num_rows="dynamic", use_container_width=True, key="sources_editor")
+    st.session_state["evidence_sources"] = sources_edit
+sources_edit = st.session_state["evidence_sources"]
+
+
 # validation
 src_issues = []
+total_items = 0
+url_rows = 0
+dated_rows = 0
 if isinstance(sources_edit, pd.DataFrame) and not sources_edit.empty:
     dup_sources = _dup_ids(sources_edit.rename(columns={'source':'id'}), 'id') if 'source' in sources_edit.columns else []
     if dup_sources:
         src_issues.append(f"Duplicate source names: {', '.join(dup_sources[:5])}")
     for i, r in sources_edit.fillna("").iterrows():
+        n = pd.to_numeric(pd.Series([r.get("number_of_items",0)]), errors="coerce").fillna(0).iloc[0]
+        total_items += int(n)
+        note = str(r.get("access_note","")).strip()
+        dr = str(r.get("date_range","")).strip()
+        if dr:
+            dated_rows += 1
+        if _is_http_url(note) or "https://" in note.lower():
+            url_rows += 1
         if not str(r.get("source","")).strip():
             src_issues.append(f"Row {i+1}: missing source name")
-        if pd.to_numeric(pd.Series([r.get("number_of_items",0)]), errors="coerce").fillna(0).iloc[0] <= 0:
+        if n <= 0:
             src_issues.append(f"Row {i+1}: number_of_items is 0")
-        if not str(r.get("date_range","")).strip():
+        if not dr:
             src_issues.append(f"Row {i+1}: missing date_range")
-        note = str(r.get("access_note",""))
         if not _url_or_note_ok(note):
             src_issues.append(f"Row {i+1}: access_note should include a public URL or clear note")
-        if note.strip().lower().startswith('http://'):
+        if note.lower().startswith('http://'):
             src_issues.append(f"Row {i+1}: use https URL (not http)")
         if _looks_like_pii(note) or _looks_like_pii(str(r.get("source",""))):
             src_issues.append(f"Row {i+1}: possible PII detected (remove/anonymize)")
+
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("Sources", len(sources_edit) if isinstance(sources_edit, pd.DataFrame) else 0)
+m2.metric("Items logged", int(total_items))
+m3.metric("Rows with URL/note", f"{url_rows}/{len(sources_edit) if isinstance(sources_edit, pd.DataFrame) else 0}")
+m4.metric("Rows with date range", f"{dated_rows}/{len(sources_edit) if isinstance(sources_edit, pd.DataFrame) else 0}")
+
 if src_issues:
     pii_or_url = [x for x in src_issues if ("PII" in x or "https" in x)]
     msg = "Source checklist (needs completion):\n- " + "\n- ".join(src_issues[:12])
@@ -150,15 +213,34 @@ if src_issues:
         st.info(msg)
 else:
     st.success("Source checklist passed (basic).")
-s1, s2, s3 = st.columns(3)
-with s1:
+
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:6px;">How to fill this table</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">
+    - <b>source</b>: platform/community name<br/>
+    - <b>number_of_items</b>: how many posts/reviews/comments you reviewed<br/>
+    - <b>collection_method</b>: manual/public review (no logged-in scraping)<br/>
+    - <b>date_range</b>: when the evidence was posted/sampled<br/>
+    - <b>access_note</b>: public URL or clear public-access note (no PII)
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+a1, a2, a3, a4 = st.columns(4)
+with a1:
     if st.button("Save sources", type="primary"):
         _save_json_df(SOURCES_PATH, sources_edit)
         st.success(f"Saved to {SOURCES_PATH.as_posix()}")
-with s2:
+with a2:
     st.download_button("Download sources JSON", data=json.dumps(sources_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_sources.json", mime="application/json")
-with s3:
+with a3:
     st.download_button("Download sources CSV", data=sources_edit.fillna("").to_csv(index=False), file_name="evidence_sources.csv", mime="text/csv")
+with a4:
+    if st.button("Reset to default sources"):
+        st.session_state["evidence_sources"] = default_sources.copy()
+        _save_json_df(SOURCES_PATH, st.session_state["evidence_sources"])
+        st.rerun()
 
 with st.expander("Import source candidates from saved discovery runs (optional)"):
     run_candidates = sorted(Path('data').glob('discovery_run_*.json'), reverse=True)
