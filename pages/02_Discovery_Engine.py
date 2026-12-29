@@ -866,7 +866,15 @@ else:
 
 # Demo/sample result for no-key mode
 if "discovery_result" not in st.session_state:
-    st.info("No live run yet. You can load a demo result (includes per-item analyses + synthesis) for demo mode.")
+    st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:14px;padding:14px 16px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:0.3px;">DEMO MODE</div>
+    <div style="color:#127A63;font-size:14px;font-weight:800;">No live run yet</div>
+  </div>
+  <div style="color:#2F5E57;font-size:13px;line-height:1.7;">You can load a demo result (includes per-item analyses + synthesis) from the <b>Saved runs</b> section above.</div>
+</div>
+""", unsafe_allow_html=True)
 
 result = st.session_state.get("discovery_result")
 if result:
