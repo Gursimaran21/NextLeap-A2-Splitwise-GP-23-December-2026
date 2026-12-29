@@ -331,9 +331,15 @@ ul[role="listbox"] {
 div[data-baseweb="popover"] li[role="option"],
 div[data-baseweb="popover"] li[role="option"] *,
 div[data-baseweb="popover"] li[role="option"] span,
+div[data-baseweb="popover"] [role="option"],
+div[data-baseweb="popover"] [role="option"] *,
 ul[role="listbox"] li,
 ul[role="listbox"] li *,
 ul[role="listbox"] li span,
+ul[role="listbox"] [role="option"],
+ul[role="listbox"] [role="option"] *,
+[role="listbox"] [role="option"],
+[role="listbox"] [role="option"] *,
 li[role="option"],
 li[role="option"] * {
   color: #1CC29F !important;
