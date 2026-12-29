@@ -11,6 +11,36 @@ import streamlit as st
 from src.discovery import analyze_item, dedupe_feedback, default_discovery_model, df_to_items, load_feedback_csv, scan_pii, synthesize, validate_url_or_note
 from src.llm import has_api_key
 
+DEMO_DISCOVERY_RESULT = {
+    "run_at_utc": "demo",
+    "model": "demo",
+    "source": "demo",
+    "rows_analyzed": 5,
+    "analyses": [
+        {"item_id":"1","themes":["outside-app settlement not recorded"],"journey_stage":"confirm","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Paid outside app but not recorded; balance looks open.","quote":"two people still haven't settled after 3 weeks","suggested_opportunity":"Personal checklist to confirm payment record","confidence_0_1":0.86},
+        {"item_id":"2","themes":["trust/confusion about split"],"journey_stage":"check_balance","role":"payer","group_type":"flatmates","settles_fast_signal":"slow","pain_point":"Settlement status is unclear because people mark settled in chat but not in app.","quote":"mark things as settled in chat and forget to actually pay","suggested_opportunity":"Clarify what 'settled' means and show missing record","confidence_0_1":0.83},
+        {"item_id":"4","themes":["split math confusion"],"journey_stage":"add_expense","role":"payer","group_type":"trip","settles_fast_signal":"slow","pain_point":"Wrong split blocked payment until fixed.","quote":"split looked wrong because someone was added twice","suggested_opportunity":"Pre-settlement split verification","confidence_0_1":0.88},
+        {"item_id":"7","themes":["social awkwardness","reminder hesitation"],"journey_stage":"settle","role":"ower","group_type":"friends","settles_fast_signal":"slow","pain_point":"User delays settling due to awkwardness and forgetfulness.","quote":"I'll GPay later and then it stays open forever","suggested_opportunity":"User-side next-step plan (no nudges)","confidence_0_1":0.8},
+        {"item_id":"9","themes":["pending settlement visibility"],"journey_stage":"check_balance","role":"ower","group_type":"trip","settles_fast_signal":"unclear","pain_point":"Pending settlements make balance hard to trust.","quote":"I can't tell if it's pending or actually done","suggested_opportunity":"Pending-vs-recorded status clarity","confidence_0_1":0.79},
+    ],
+    "synthesis": {
+        "themes": [
+            {"theme_id":"T1","theme_name":"Trust/confusion about split","description":"Users delay paying when splits or inclusion look wrong.","journey_stage":"check_balance","sentiment":"negative","settlement_impact_hypothesis":"Low trust delays settlement beyond 7 days.","confidence_0_1":0.82},
+            {"theme_id":"T2","theme_name":"Social awkwardness","description":"Payers avoid asking; owers defer.","journey_stage":"other","sentiment":"negative","settlement_impact_hypothesis":"Awkwardness creates delay even when amount is known.","confidence_0_1":0.78},
+            {"theme_id":"T3","theme_name":"Outside-app settlement not recorded","description":"UPI/cash paid but not marked in app, making balances look unsettled.","journey_stage":"confirm","sentiment":"mixed","settlement_impact_hypothesis":"Inflates open balances and obscures true settlement.","confidence_0_1":0.84},
+            {"theme_id":"T4","theme_name":"Low urgency for small/unclear amounts","description":"Small or unclear amounts are deprioritized after trips/events.","journey_stage":"settle","sentiment":"neutral","settlement_impact_hypothesis":"Small ambiguous amounts remain open past 7 days.","confidence_0_1":0.7},
+        ],
+        "opportunity_areas": [
+            {"name":"Pre-settlement clarity & trust check","affected_metric_step":"Participants see/understand and trust balance","evidence_count":9,"why_it_matters":"If users doubt the number, they wait to ask or verify before paying.","confidence_0_1":0.8,"sample_quotes":["I didn't trust the number...","split looked wrong because someone was added twice"]},
+            {"name":"Post-payment recording friction","affected_metric_step":"Settlement recorded/confirmed","evidence_count":6,"why_it_matters":"Settlements happen outside but remain open in-app.","confidence_0_1":0.79,"sample_quotes":["paid by UPI directly they don't always record it","forgot to mark settled for 10 days"]},
+            {"name":"User-side settlement planning (no nudges)","affected_metric_step":"Ower decides to settle now","evidence_count":7,"why_it_matters":"Users need a personal, non-socially-awkward way to decide and act on their own share.","confidence_0_1":0.72,"sample_quotes":["don't want to look cheap reminding friends","I'll GPay later and then it stays open forever"]},
+        ],
+        "segments":["Trip groups (high amount, post-event dropoff)","Flatmates (recurring, mixed norms)","Colleagues (small amounts)","Couples/family (netting/visibility issues)"],
+        "unknowns_and_biases":["Public posts over-represent complaints; quietly settled expenses leave little trace.","Sample is small/synthetic; no in-app behavioral data.","No direct timing data for expenses settled within 7 days.","Self-reported group types may be ambiguous."],
+        "recommended_focus":"Pre-settlement clarity & trust check for trip/flatmate expenses: help the current user verify what they owe and take a personal next action without nudging others."
+    }
+}
+
 _icon = Path(__file__).resolve().parents[1] / "assets" / "Discovery Engine Insights Badge.png"
 if _icon.exists():
     _b64 = base64.b64encode(_icon.read_bytes()).decode()
@@ -599,7 +629,7 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 max_rows_cap = max(1, min(50, len(df_work)))
 if "rows_to_analyze_val" not in st.session_state:
-    st.session_state["rows_to_analyze_val"] = min(20, max_rows_cap)
+    st.session_state["rows_to_analyze_val"] = min(10, max_rows_cap)
 st.session_state["rows_to_analyze_val"] = max(1, min(max_rows_cap, int(st.session_state["rows_to_analyze_val"])))
 if max_rows_cap == 1:
     max_rows = 1
@@ -674,13 +704,26 @@ div[data-testid="stNumberInput"] button svg {
   fill: #1CC29F !important;
   color: #1CC29F !important;
 }
+/* Analyze progress/status */
+div[data-testid="stProgressBarTrack"] {
+  background-color: #D7EFE7 !important;
+}
+div[data-testid="stProgressBarTrack"] > div {
+  background-color: #1CC29F !important;
+}
+div[data-testid="stProgress"] > div > div > div > div {
+  background-color: #1CC29F !important;
+}
+div[data-testid="stProgress"] p {
+  color: #1CC29F !important;
+}
 </style>
 """, unsafe_allow_html=True)
 c_model, c_delay = st.columns([2,1])
 with c_model:
     model_name = st.text_input("Gemini model", value=default_discovery_model(), label_visibility="collapsed", key="gemini_model_input")
 with c_delay:
-    delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=30.0, value=4.0, step=0.5, help="Helps avoid free-tier RPM limits (e.g., 15 req/min).", label_visibility="collapsed", key="delay_seconds_input")
+    delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=60.0, value=8.0, step=0.5, help="Helps avoid free-tier RPM limits. For Gemini free tier, 8-15 sec is safer.", label_visibility="collapsed", key="delay_seconds_input")
 b1, b2, b3 = st.columns([1.2, 1.2, 2.6])
 with b1:
     run = st.button("Analyze sample/batch", type="primary", use_container_width=True)
@@ -700,25 +743,42 @@ if run:
         raw_items = []
         prog = st.progress(0)
         status = st.empty()
+        stop_batch = False
         for i, item in enumerate(items, start=1):
-            status.write(f"Analyzing {i}/{len(items)}: {item.id}")
-            try:
-                analysis, raw = analyze_item(item, model_name=model_name)
-                analyses.append(analysis)
-                raw_items.append({"id": item.id, "raw": raw, "parsed": analysis.model_dump()})
-            except Exception as e:
-                raw_items.append({"id": item.id, "error": str(e)})
-                msg = str(e).lower()
-                if "429" in msg or "resourceexhausted" in msg or "quota" in msg or "rate limit" in msg:
-                    st.warning("Rate/quota limit hit. Stopping batch early to avoid repeated failures. Wait a minute and retry with fewer rows.")
+            status.markdown(f"<div style='color:#1CC29F;font-weight:700;font-size:14px;'>Analyzing {i}/{len(items)}: {item.id}</div>", unsafe_allow_html=True)
+            attempts = 0
+            while True:
+                attempts += 1
+                try:
+                    analysis, raw = analyze_item(item, model_name=model_name)
+                    analyses.append(analysis)
+                    raw_items.append({"id": item.id, "raw": raw, "parsed": analysis.model_dump()})
                     break
+                except Exception as e:
+                    msg = str(e).lower()
+                    is_rate = "429" in msg or "resourceexhausted" in msg or "quota" in msg or "rate limit" in msg
+                    if is_rate and attempts < 3:
+                        wait_s = 35 if attempts == 1 else 60
+                        status.markdown(f"<div style='color:#1CC29F;font-weight:700;font-size:14px;'>Rate/quota limit hit for item {item.id}. Waiting {wait_s}s then retrying ({attempts}/2)...</div>", unsafe_allow_html=True)
+                        time.sleep(wait_s)
+                        continue
+                    raw_items.append({"id": item.id, "error": str(e)})
+                    if is_rate:
+                        st.warning(f"Rate/quota limit hit. Stopped batch early after retries. Wait ~1 minute, reduce rows (5-10), increase delay (8-15s), or use a model with available quota. Details: {e}")
+                        stop_batch = True
+                    else:
+                        st.warning(f"Item {item.id} failed: {e}")
+                    break
+            if stop_batch:
+                break
             prog.progress(i / len(items))
             if delay_seconds > 0 and i < len(items):
                 time.sleep(delay_seconds)
         if not analyses:
-            st.error("No items were analyzed successfully. Check data/API errors or quota limits.")
+            last_err = next((r.get("error") for r in reversed(raw_items) if r.get("error")), "")
+            st.error("No items were analyzed successfully (likely Gemini quota/rate limit or model access issue). Try: wait 1-2 minutes, set delay to 10-15s, reduce rows to 3-5, or use a Gemini model with available quota/API access." + (f" Last error: {last_err}" if last_err else ""))
         else:
-            status.write("Synthesizing themes and opportunities...")
+            status.markdown("<div style='color:#1CC29F;font-weight:700;font-size:14px;'>Synthesizing themes and opportunities...</div>", unsafe_allow_html=True)
             if delay_seconds > 0 and len(analyses) > 1:
                 time.sleep(min(delay_seconds, 10))
             try:
