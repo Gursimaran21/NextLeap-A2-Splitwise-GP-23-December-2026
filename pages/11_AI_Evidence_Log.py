@@ -174,9 +174,6 @@ def _src_table_html(df: pd.DataFrame) -> str:
 
 st.markdown(_src_table_html(st.session_state["evidence_sources"]), unsafe_allow_html=True)
 
-with st.expander("Edit sources table (add/edit rows)", expanded=False):
-    sources_edit = st.data_editor(st.session_state["evidence_sources"], num_rows="dynamic", use_container_width=True, key="sources_editor")
-    st.session_state["evidence_sources"] = sources_edit
 sources_edit = st.session_state["evidence_sources"]
 
 
