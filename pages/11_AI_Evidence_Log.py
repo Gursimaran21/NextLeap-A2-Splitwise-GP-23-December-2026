@@ -208,11 +208,22 @@ if isinstance(sources_edit, pd.DataFrame) and not sources_edit.empty:
         if _looks_like_pii(note) or _looks_like_pii(str(r.get("source",""))):
             src_issues.append(f"Row {i+1}: possible PII detected (remove/anonymize)")
 
-m1, m2, m3, m4 = st.columns(4)
-m1.metric("Sources", len(sources_edit) if isinstance(sources_edit, pd.DataFrame) else 0)
-m2.metric("Items logged", int(total_items))
-m3.metric("Rows with URL/note", f"{url_rows}/{len(sources_edit) if isinstance(sources_edit, pd.DataFrame) else 0}")
-m4.metric("Rows with date range", f"{dated_rows}/{len(sources_edit) if isinstance(sources_edit, pd.DataFrame) else 0}")
+src_count = len(sources_edit) if isinstance(sources_edit, pd.DataFrame) else 0
+cards = [
+    ("Sources", str(src_count), "Source categories tracked"),
+    ("Items logged", str(int(total_items)), "Public items reviewed"),
+    ("Rows with URL/note", f"{url_rows}/{src_count}", "Public access evidence"),
+    ("Rows with date range", f"{dated_rows}/{src_count}", "Time window documented"),
+]
+card_html = []
+for label, value, sub in cards:
+    card_html.append(f"""
+<div style="flex:1;min-width:160px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;padding:16px 16px 14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;color:#5F7C76;margin-bottom:8px;">{label}</div>
+  <div style="font-size:30px;line-height:1;font-weight:800;color:#1CC29F;margin-bottom:8px;">{value}</div>
+  <div style="font-size:12px;color:#6B7C78;line-height:1.5;">{sub}</div>
+</div>""")
+st.markdown(f"""<div style="display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px 0;">{''.join(card_html)}</div>""", unsafe_allow_html=True)
 
 if src_issues:
     pii_or_url = [x for x in src_issues if ("PII" in x or "https" in x)]
