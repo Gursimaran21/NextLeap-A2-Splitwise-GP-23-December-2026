@@ -886,7 +886,7 @@ if last.exists() and last not in run_files:
     run_files = [last] + run_files
 if not run_files:
     st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;color:#5F7C76;font-size:13px;">No saved runs yet.</div>""", unsafe_allow_html=True)
-    d_load, d_clear = st.columns(2)
+    d_load, d_clear, _ = st.columns([1.2, 1.2, 3.6])
     with d_load:
         if st.button("Load demo result", type="primary", key="load_demo_result_no_runs", use_container_width=True):
             st.session_state["discovery_result"] = DEMO_DISCOVERY_RESULT
@@ -896,7 +896,7 @@ if not run_files:
             st.session_state.pop("discovery_result", None)
             st.rerun()
 else:
-    d_load, d_clear = st.columns(2)
+    d_load, d_clear, _ = st.columns([1.2, 1.2, 3.6])
     with d_load:
         if st.button("Load demo result", type="primary", key="load_demo_result_saved_runs", use_container_width=True):
             st.session_state["discovery_result"] = DEMO_DISCOVERY_RESULT
