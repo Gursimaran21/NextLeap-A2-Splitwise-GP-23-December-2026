@@ -248,20 +248,75 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-a1, a2, a3, a4 = st.columns(4)
-with a1:
-    if st.button("Save sources", type="primary"):
-        _save_json_df(SOURCES_PATH, sources_edit)
-        st.success(f"Saved to {SOURCES_PATH.as_posix()}")
-with a2:
-    st.download_button("Download sources JSON", data=json.dumps(sources_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_sources.json", mime="application/json")
-with a3:
-    st.download_button("Download sources CSV", data=sources_edit.fillna("").to_csv(index=False), file_name="evidence_sources.csv", mime="text/csv")
-with a4:
-    if st.button("Reset to default sources"):
-        st.session_state["evidence_sources"] = default_sources.copy()
-        _save_json_df(SOURCES_PATH, st.session_state["evidence_sources"])
-        st.rerun()
+import base64 as _b64
+_sources_json = json.dumps(sources_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2).encode("utf-8")
+_sources_csv = sources_edit.fillna("").to_csv(index=False).encode("utf-8")
+_sources_json_b64 = _b64.b64encode(_sources_json).decode()
+_sources_csv_b64 = _b64.b64encode(_sources_csv).decode()
+
+# handle actions via query params so buttons can sit in same HTML row
+qp = st.query_params
+if qp.get("save_sources") == "1":
+    _save_json_df(SOURCES_PATH, sources_edit)
+    st.query_params.clear()
+    st.success(f"Saved to {SOURCES_PATH.as_posix()}")
+if qp.get("reset_sources") == "1":
+    st.session_state["evidence_sources"] = default_sources.copy()
+    _save_json_df(SOURCES_PATH, st.session_state["evidence_sources"])
+    st.query_params.clear()
+    st.rerun()
+
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:2px 0 10px 0;">
+  <a href="?save_sources=1" target="_self" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span>Save sources</span>
+    </div>
+  </a>
+  <a download="evidence_sources.json" href="data:application/json;base64,{_sources_json_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download sources JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+  <a download="evidence_sources.csv" href="data:text/csv;base64,{_sources_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download sources CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a href="?reset_sources=1" target="_self" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span>Reset to default sources</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+div[data-testid="stButton"] > button {
+  background:#FFFFFF !important;
+  color:#127A63 !important;
+  border:1px solid #BFE3D5 !important;
+  border-radius:10px !important;
+  padding:10px 14px !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+  box-shadow:0 1px 2px rgba(16,24,40,0.04) !important;
+  min-height:0px !important;
+  height:42px !important;
+  line-height:1 !important;
+}
+div[data-testid="stButton"] > button:hover {
+  background:#F3FBF8 !important;
+  border-color:#9FD7C3 !important;
+  color:#0F6A56 !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 with st.expander("Import source candidates from saved discovery runs (optional)"):
     run_candidates = sorted(Path('data').glob('discovery_run_*.json'), reverse=True)
