@@ -345,6 +345,13 @@ li[role="option"] * {
   color: #1CC29F !important;
   -webkit-text-fill-color: #1CC29F !important;
 }
+div[data-baseweb="popover"] [role="option"],
+ul[role="listbox"] [role="option"],
+[role="listbox"] [role="option"],
+li[role="option"] {
+  background-color: transparent !important;
+  background: transparent !important;
+}
 div[data-baseweb="popover"] [role="option"]:hover,
 div[data-baseweb="popover"] [role="option"][data-highlighted="true"],
 div[data-baseweb="popover"] [role="option"][data-focus-visible="true"],
@@ -983,6 +990,31 @@ else:
     div[data-baseweb="popover"] svg {
         fill:#1CC29F !important;
         color:#1CC29F !important;
+    }
+    </style>""", unsafe_allow_html=True)
+    st.markdown("""<style>
+    /* saved run listbox options (broad fallback) */
+    [role="listbox"] [role="option"],
+    [role="listbox"] li,
+    div[data-baseweb="popover"] [role="option"],
+    div[data-baseweb="popover"] li {
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+    [role="listbox"] [role="option"]:hover,
+    [role="listbox"] li:hover,
+    div[data-baseweb="popover"] [role="option"]:hover,
+    div[data-baseweb="popover"] li:hover,
+    [role="listbox"] [role="option"][data-highlighted="true"],
+    [role="listbox"] li[data-highlighted="true"],
+    div[data-baseweb="popover"] [role="option"][data-highlighted="true"],
+    div[data-baseweb="popover"] li[data-highlighted="true"] {
+      background-color: #E8F8F2 !important;
+      background: #E8F8F2 !important;
+      color:#1CC29F !important;
+      -webkit-text-fill-color:#1CC29F !important;
     }
     </style>""", unsafe_allow_html=True)
     sel = st.selectbox("Select a saved run", labels, index=0, label_visibility="collapsed", key="saved_run_select")
