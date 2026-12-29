@@ -641,11 +641,46 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<style>
+/* Gemini model + Delay inputs */
+div[data-testid="stTextInputRootElement"],
+div[data-testid="stNumberInputContainer"],
+div[data-testid="stNumberInput"] div[data-testid="stTextInputRootElement"],
+div[data-testid="stTextInput"] div[data-baseweb="input"],
+div[data-testid="stNumberInput"] div[data-baseweb="input"],
+div[data-testid="stTextInput"] div[data-baseweb="base-input"],
+div[data-testid="stNumberInput"] div[data-baseweb="base-input"] {
+  border: 1px solid #1CC29F !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+div[data-testid="stTextInputRootElement"]:focus-within,
+div[data-testid="stNumberInputContainer"]:focus-within,
+div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
+div[data-testid="stNumberInput"] div[data-baseweb="input"]:focus-within {
+  border-color: #1CC29F !important;
+  box-shadow: 0 0 0 1px #1CC29F !important;
+}
+input[data-testid="stTextInputField"][aria-label="Gemini model"],
+input[data-testid="stNumberInputField"][aria-label="Delay between item calls (sec)"],
+div[data-testid="stTextInput"] input,
+div[data-testid="stNumberInput"] input {
+  color: #1CC29F !important;
+  -webkit-text-fill-color: #1CC29F !important;
+  caret-color: #1CC29F !important;
+}
+div[data-testid="stNumberInput"] button svg {
+  fill: #1CC29F !important;
+  color: #1CC29F !important;
+}
+</style>
+""", unsafe_allow_html=True)
 c_model, c_delay = st.columns([2,1])
 with c_model:
-    model_name = st.text_input("Gemini model", value=default_discovery_model(), label_visibility="collapsed")
+    model_name = st.text_input("Gemini model", value=default_discovery_model(), label_visibility="collapsed", key="gemini_model_input")
 with c_delay:
-    delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=30.0, value=4.0, step=0.5, help="Helps avoid free-tier RPM limits (e.g., 15 req/min).", label_visibility="collapsed")
+    delay_seconds = st.number_input("Delay between item calls (sec)", min_value=0.0, max_value=30.0, value=4.0, step=0.5, help="Helps avoid free-tier RPM limits (e.g., 15 req/min).", label_visibility="collapsed", key="delay_seconds_input")
 b1, b2, b3 = st.columns([1.2, 1.2, 2.6])
 with b1:
     run = st.button("Analyze sample/batch", type="primary", use_container_width=True)
