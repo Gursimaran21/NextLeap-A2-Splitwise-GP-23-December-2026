@@ -254,46 +254,36 @@ _sources_csv = sources_edit.fillna("").to_csv(index=False).encode("utf-8")
 _sources_json_b64 = _b64.b64encode(_sources_json).decode()
 _sources_csv_b64 = _b64.b64encode(_sources_csv).decode()
 
-# handle actions via query params so buttons can sit in same HTML row
-qp = st.query_params
-if qp.get("save_sources") == "1":
-    _save_json_df(SOURCES_PATH, sources_edit)
-    st.query_params.clear()
-    st.success(f"Saved to {SOURCES_PATH.as_posix()}")
-if qp.get("reset_sources") == "1":
-    st.session_state["evidence_sources"] = default_sources.copy()
-    _save_json_df(SOURCES_PATH, st.session_state["evidence_sources"])
-    st.query_params.clear()
-    st.rerun()
-
-st.markdown(f"""
-<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:2px 0 10px 0;">
-  <a href="?save_sources=1" target="_self" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-      <span>Save sources</span>
-    </div>
-  </a>
-  <a download="evidence_sources.json" href="data:application/json;base64,{_sources_json_b64}" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
-      <span>Download sources JSON</span>
-      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
-    </div>
-  </a>
-  <a download="evidence_sources.csv" href="data:text/csv;base64,{_sources_csv_b64}" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
-      <span>Download sources CSV</span>
-      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
-    </div>
-  </a>
-  <a href="?reset_sources=1" target="_self" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-      <span>Reset to default sources</span>
-    </div>
-  </a>
-</div>
+c1, c2, c3, c4 = st.columns([0.45,0.95,0.95,0.8])
+with c1:
+    if st.button("Save sources", key="save_sources_btn", use_container_width=False):
+        _save_json_df(SOURCES_PATH, sources_edit)
+        st.success(f"Saved to {SOURCES_PATH.as_posix()}")
+with c2:
+    st.markdown(f"""
+<a download="evidence_sources.json" href="data:application/json;base64,{_sources_json_b64}" style="text-decoration:none;">
+  <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+    <span>Download sources JSON</span>
+    <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+  </div>
+</a>
 """, unsafe_allow_html=True)
+with c3:
+    st.markdown(f"""
+<a download="evidence_sources.csv" href="data:text/csv;base64,{_sources_csv_b64}" style="text-decoration:none;">
+  <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+    <span>Download sources CSV</span>
+    <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+  </div>
+</a>
+""", unsafe_allow_html=True)
+with c4:
+    if st.button("Reset to default sources", key="reset_sources_btn", use_container_width=False):
+        st.session_state["evidence_sources"] = default_sources.copy()
+        _save_json_df(SOURCES_PATH, st.session_state["evidence_sources"])
+        st.rerun()
 
 st.markdown("""
 <style>
