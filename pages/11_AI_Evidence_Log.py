@@ -427,7 +427,7 @@ if run_files:
         try:
             payload = json.loads((AGREEMENT_RUNS_DIR / pick).read_text(encoding="utf-8"))
             rows = payload.get("rows", [])
-            c_load1, c_load2, c_load3, _ = st.columns([0.9,0.9,0.6,0.6])
+            c_load1, c_load2, c_load3, _ = st.columns([0.85,0.95,0.75,0.45])
             with c_load1:
                 if rows and st.button("Load selected agreement run into view", key="load_agreement_run", type="primary", use_container_width=True):
                     st.session_state["agreement_results"] = pd.DataFrame(rows)
@@ -439,7 +439,17 @@ if run_files:
                     st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
                     st.rerun()
             with c_load3:
-                st.download_button("Download selected run JSON", data=json.dumps(payload, ensure_ascii=False, indent=2), file_name=pick, mime="application/json")
+                import base64 as _b64
+                _run_json = json.dumps(payload, ensure_ascii=False, indent=2).encode('utf-8')
+                st.markdown(f"""
+<a download="{pick}" href="data:application/json;base64,{_b64.b64encode(_run_json).decode()}" style="text-decoration:none;">
+  <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+    <span style="white-space:nowrap;">Download selected run JSON</span>
+    <span style="color:#5F7C76;font-size:11px;font-weight:600;white-space:nowrap;">(.json)</span>
+  </div>
+</a>
+""", unsafe_allow_html=True)
         except Exception as e:
             st.warning(f"Could not read selected run: {e}")
 
