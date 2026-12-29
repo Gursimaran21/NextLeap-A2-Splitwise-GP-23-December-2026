@@ -853,6 +853,7 @@ else:
   <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
     <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
     <span>Download selected run JSON</span>
+    <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
   </div>
 </a>""", unsafe_allow_html=True)
         with d2:
@@ -869,26 +870,91 @@ if "discovery_result" not in st.session_state:
 
 result = st.session_state.get("discovery_result")
 if result:
-    st.divider()
-    st.subheader("Synthesis")
+    st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
+    st.markdown("""
+<div style="margin:14px 0 10px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">RESULTS</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.1rem;">Synthesis</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">AI-generated summary of themes, opportunity areas, and evidence from the analyzed feedback rows.</div>
+</div>
+""", unsafe_allow_html=True)
     if result.get("synthesis_error"):
         st.warning("Showing partial results (per-item analyses). Synthesis failed due to an API/quota error; retry later or use demo mode.")
-    meta_cols = st.columns(4)
-    meta_cols[0].metric("Rows analyzed", result.get("rows_analyzed", 0))
-    meta_cols[1].metric("Model", str(result.get("model", "n/a")))
-    meta_cols[2].metric("Source", str(result.get("source", "n/a"))[:24])
-    meta_cols[3].metric("Run (UTC)", str(result.get("run_at_utc", "n/a"))[:19])
+    _m_rows = result.get("rows_analyzed", 0)
+    _m_model = str(result.get("model", "n/a"))
+    _m_source = str(result.get("source", "n/a"))
+    _m_run = str(result.get("run_at_utc", "n/a"))[:19]
+    st.markdown(f"""
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 10px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:6px;">Rows analyzed</div>
+    <div style="color:#1CC29F;font-size:28px;font-weight:800;line-height:1.1;">{_m_rows}</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:6px;">Model</div>
+    <div style="color:#1CC29F;font-size:18px;font-weight:800;line-height:1.25;word-break:break-word;">{_m_model}</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:6px;">Source</div>
+    <div style="color:#1CC29F;font-size:15px;font-weight:700;line-height:1.35;word-break:break-word;">{_m_source}</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:6px;">Run (UTC)</div>
+    <div style="color:#1CC29F;font-size:18px;font-weight:800;line-height:1.25;word-break:break-word;">{_m_run}</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
     syn = result["synthesis"]
-    st.markdown(f"**Recommended focus:** {syn.get('recommended_focus','')}")
+    def _esc(x):
+        return str(x).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+    _focus = _esc(syn.get('recommended_focus',''))
+    st.markdown(f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:14px;padding:16px 18px;margin:8px 0 12px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:0.3px;">RECOMMENDED FOCUS</div>
+  </div>
+  <div style="color:#2F5E57;font-size:14px;line-height:1.75;">{_focus}</div>
+</div>
+""", unsafe_allow_html=True)
 
-    st.markdown("### Unknowns / biases (required)")
-    for b in syn.get("unknowns_and_biases", []):
-        st.write(f"- {b}")
+    _biases = syn.get("unknowns_and_biases", []) or []
+    _bias_items = "".join([f"<li style='margin-bottom:8px;color:#2F5E57;line-height:1.7;'>{_esc(b)}</li>" for b in _biases])
+    st.markdown(f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px 18px;margin:0 0 12px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+    <div style="background:#FFF8E8;color:#8A6508;border:1px solid #F3E2A8;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:0.3px;">REQUIRED</div>
+    <div style="color:#127A63;font-size:14px;font-weight:800;">Unknowns / biases</div>
+  </div>
+  <ul style="margin:0;padding-left:18px;">{_bias_items}</ul>
+</div>
+""", unsafe_allow_html=True)
 
     tdf = pd.DataFrame(syn.get("themes", []))
     if not tdf.empty:
-        st.markdown("### Themes")
-        st.dataframe(tdf, use_container_width=True)
+        st.markdown("""
+<div style="margin:14px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">THEMES</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.05rem;">Themes</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">Key patterns from feedback, with journey stage, sentiment, and settlement impact hypothesis.</div>
+</div>
+""", unsafe_allow_html=True)
+        _styled_table(tdf, title=None)
+        themes_csv_b64 = base64.b64encode(tdf.to_csv(index=False).encode("utf-8")).decode()
+        st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px 0;">
+  <a download="discovery_themes.csv" href="data:text/csv;base64,{themes_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download themes CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
     odf = pd.DataFrame(syn.get("opportunity_areas", []))
     if not odf.empty:
@@ -906,27 +972,132 @@ if result:
             return "Low"
         odf["7_day_priority"] = odf["impact_proxy_score"].apply(_priority)
         odf = odf.sort_values(["impact_proxy_score", "evidence_count", "confidence_0_1"], ascending=False)
-        st.markdown("### Opportunity areas (ranked)")
-        st.caption("7-day impact proxy (transparent): impact_proxy_score = evidence_count x confidence_0_1. Priority band is relative (High/Medium/Low). Validate with real 7-day settlement data / Evidence Log before claiming impact.")
+        st.markdown("""
+<div style="margin:14px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">OPPORTUNITIES</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.05rem;">Opportunity areas (ranked)</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">7-day impact proxy (transparent): <b>impact_proxy_score = evidence_count x confidence_0_1</b>. Priority band is relative (High/Medium/Low). Validate with real 7-day settlement data / Evidence Log before claiming impact.</div>
+</div>
+""", unsafe_allow_html=True)
         show_cols = [c for c in ["name","affected_metric_step","evidence_count","confidence_0_1","impact_proxy_score","7_day_priority","why_it_matters","sample_quotes"] if c in odf.columns]
-        st.dataframe(odf[show_cols], use_container_width=True)
-        fig = px.bar(odf, x="name", y="impact_proxy_score", color="7_day_priority", hover_data=["evidence_count", "confidence_0_1", "affected_metric_step"], title="Opportunity ranking (7-day impact proxy = evidence x confidence)")
-        st.plotly_chart(fig, use_container_width=True)
+        opp_view = odf[show_cols].copy()
+        _styled_table(opp_view, title=None)
+        opp_csv_b64 = base64.b64encode(opp_view.to_csv(index=False).encode("utf-8")).decode()
+        st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px 0;">
+  <a download="discovery_opportunity_areas.csv" href="data:text/csv;base64,{opp_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Opportunity areas CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
+        st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Opportunity ranking</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">7-day impact proxy = evidence_count x confidence_0_1 (relative priority band).</div>
+</div>
+""", unsafe_allow_html=True)
+        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        fig = px.bar(
+            odf,
+            x="name",
+            y="impact_proxy_score",
+            color="7_day_priority",
+            text="impact_proxy_score",
+            hover_data=["evidence_count", "confidence_0_1", "affected_metric_step"],
+            color_discrete_map={"High": "#1CC29F", "Medium": "#7AD9C3", "Low": "#D7EFE7"},
+            category_orders={"7_day_priority": ["High", "Medium", "Low"]},
+        )
+        ymax_opp = max(1.0, float(pd.to_numeric(odf["impact_proxy_score"], errors="coerce").fillna(0).max())) if not odf.empty else 1.0
+        fig.update_layout(
+            margin=dict(l=10, r=10, t=20, b=10),
+            height=340,
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            dragmode="zoom",
+            legend_title_text="Priority",
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#5F7C76")),
+        )
+        fig.update_traces(marker_line_color="#17B08F", marker_line_width=1, textposition="outside", cliponaxis=False)
+        fig.update_xaxes(title_text="", tickfont=dict(color="#5F7C76"))
+        fig.update_yaxes(title_text="Impact proxy score", tickfont=dict(color="#5F7C76"), gridcolor="#E8F3EF", range=[0, ymax_opp * 1.25])
+        _chart_cfg = dict(chart_config) if "chart_config" in globals() or "chart_config" in locals() else {"displaylogo": False, "responsive": True}
+        _chart_cfg.setdefault("toImageButtonOptions", {})
+        _chart_cfg["toImageButtonOptions"]["filename"] = "opportunity_ranking_impact_proxy"
+        st.plotly_chart(fig, use_container_width=True, config=_chart_cfg)
 
-        st.markdown("### Evidence quotes")
+        st.markdown("""
+<div style="margin:14px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">EVIDENCE</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.05rem;">Evidence quotes</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">Sample quotes supporting each ranked opportunity area.</div>
+</div>
+""", unsafe_allow_html=True)
+        def _escq(x):
+            return str(x).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
         for _, row in odf.iterrows():
             quotes = row.get("sample_quotes", []) or []
+            if isinstance(quotes, str):
+                quotes = [quotes]
             if quotes:
-                st.markdown(f"**{row.get('name','')}**")
-                for q in quotes:
-                    st.write(f"- \"{q}\"")
+                name = _escq(row.get('name',''))
+                items = "".join([f"<div style='padding:10px 12px;border-left:3px solid #1CC29F;background:#F7FCFA;border-radius:8px;margin-top:8px;color:#2F5E57;font-size:13px;line-height:1.7;'>\"{_escq(q)}\"</div>" for q in quotes if str(q).strip()])
+                st.markdown(f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;margin:0 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="color:#127A63;font-size:14px;font-weight:800;">{name}</div>
+  {items}
+</div>
+""", unsafe_allow_html=True)
 
     adf = pd.DataFrame(result.get("analyses", []))
     if not adf.empty:
-        st.markdown("### Per-item analysis")
-        st.dataframe(adf, use_container_width=True)
-        st.download_button("Download item analyses CSV", data=adf.to_csv(index=False), file_name="discovery_item_analyses.csv", mime="text/csv")
-
-    st.download_button("Download discovery JSON", data=json.dumps(result, ensure_ascii=False, indent=2), file_name="discovery_result.json", mime="application/json")
-    if not tdf.empty:
-        st.download_button("Download themes CSV", data=tdf.to_csv(index=False), file_name="discovery_themes.csv", mime="text/csv")
+        st.markdown("""
+<div style="margin:14px 0 8px 0;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+    <div style="background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:0.3px;">ITEM ANALYSIS</div>
+    <h3 style="margin:0;color:#1CC29F;font-size:1.05rem;">Per-item analysis</h3>
+  </div>
+  <div style="color:#5F7C76;font-size:13px;line-height:1.7;">Row-level AI analysis outputs used to build the synthesis.</div>
+</div>
+""", unsafe_allow_html=True)
+        _styled_table(adf, title=None)
+        item_csv_b64 = base64.b64encode(adf.to_csv(index=False).encode("utf-8")).decode()
+        discovery_json_b64 = base64.b64encode(json.dumps(result, ensure_ascii=False, indent=2).encode("utf-8")).decode()
+        st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px 0;">
+  <a download="discovery_item_analyses.csv" href="data:text/csv;base64,{item_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download item analyses CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="discovery_result.json" href="data:application/json;base64,{discovery_json_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download discovery JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
+    else:
+        discovery_json_b64 = base64.b64encode(json.dumps(result, ensure_ascii=False, indent=2).encode("utf-8")).decode()
+        st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px 0;">
+  <a download="discovery_result.json" href="data:application/json;base64,{discovery_json_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download discovery JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
