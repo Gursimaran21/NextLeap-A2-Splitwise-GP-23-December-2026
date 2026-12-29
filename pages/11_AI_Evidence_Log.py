@@ -429,7 +429,7 @@ if run_files:
             rows = payload.get("rows", [])
             c_load1, c_load2 = st.columns(2)
             with c_load1:
-                if rows and st.button("Load selected agreement run into view", key="load_agreement_run"):
+                if rows and st.button("Load selected agreement run into view", key="load_agreement_run", type="primary", use_container_width=True):
                     st.session_state["agreement_results"] = pd.DataFrame(rows)
                     _save_json_df(AGREEMENT_PATH, st.session_state["agreement_results"])
                     st.success(f"Loaded {pick}")
