@@ -339,10 +339,46 @@ li[role="option"] * {
   color: #1CC29F !important;
   -webkit-text-fill-color: #1CC29F !important;
 }
-div[data-baseweb="popover"] li[role="option"]:hover,
-li[role="option"]:hover { background: #EAF9F3 !important; }
-div[data-baseweb="popover"] li[aria-selected="true"],
-li[role="option"][aria-selected="true"] { background: #DFF5ED !important; }
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"][data-highlighted="true"],
+div[data-baseweb="popover"] [role="option"][data-focus-visible="true"],
+ul[role="listbox"] [role="option"]:hover,
+ul[role="listbox"] [role="option"][data-highlighted="true"],
+[role="listbox"] [role="option"]:hover,
+[role="listbox"] [role="option"][data-highlighted="true"],
+div[data-baseweb="menu"] li:hover {
+  background-color: #E8F8F2 !important;
+}
+div[data-baseweb="popover"] [role="option"][aria-selected="true"],
+ul[role="listbox"] [role="option"][aria-selected="true"],
+[role="listbox"] [role="option"][aria-selected="true"],
+div[data-baseweb="menu"] li[aria-selected="true"] {
+  background-color: transparent !important;
+}
+div[data-baseweb="popover"] [role="option"]:hover *,
+div[data-baseweb="popover"] [role="option"][aria-selected="true"] *,
+div[data-baseweb="popover"] [role="option"][data-highlighted="true"] *,
+div[data-baseweb="popover"] [role="option"][data-focus-visible="true"] *,
+ul[role="listbox"] [role="option"]:hover *,
+ul[role="listbox"] [role="option"][aria-selected="true"] *,
+ul[role="listbox"] [role="option"][data-highlighted="true"] *,
+[role="listbox"] [role="option"]:hover *,
+[role="listbox"] [role="option"][aria-selected="true"] *,
+[role="listbox"] [role="option"][data-highlighted="true"] *,
+div[data-baseweb="menu"] li:hover *,
+div[data-baseweb="menu"] li[aria-selected="true"] * {
+  color: #1CC29F !important;
+  -webkit-text-fill-color: #1CC29F !important;
+}
+li[role="option"][aria-selected="true"],
+div[data-baseweb="popover"] li[aria-selected="true"] {
+  background-color: #DFF5ED !important;
+}
+li[role="option"][aria-selected="true"] *,
+div[data-baseweb="popover"] li[aria-selected="true"] * {
+  color: #1CC29F !important;
+  -webkit-text-fill-color: #1CC29F !important;
+}
 .js-plotly-plot .plotly .modebar-btn.active svg path { fill: #1CC29F !important; stroke: #1CC29F !important; }
 [data-testid="stFileUploaderDropzone"] {
   background: linear-gradient(180deg, #F7FCFA 0%, #FFFFFF 100%);
@@ -908,10 +944,13 @@ else:
     st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
     labels = [f.name for f in run_files[:20]]
     st.markdown("""<style>
-    .st-key-saved_run_select [data-baseweb="select"] > div{
+    .st-key-saved_run_select [data-baseweb="select"] > div,
+    .st-key-saved_run_select [role="group"],
+    .st-key-saved_run_select .react-aria-ComboBox > div {
         border:1px solid #1CC29F !important;
         background:#FFFFFF !important;
         box-shadow:none !important;
+        border-radius:10px !important;
     }
     .st-key-saved_run_select [data-baseweb="select"] *,
     .st-key-saved_run_select [data-baseweb="select"] span,
@@ -923,9 +962,13 @@ else:
         color:#1CC29F !important;
         -webkit-text-fill-color:#1CC29F !important;
     }
-    .st-key-saved_run_select [data-baseweb="select"] svg {
+    .st-key-saved_run_select svg {
         fill:#1CC29F !important;
         color:#1CC29F !important;
+    }
+    .st-key-saved_run_select [role="group"]:focus-within {
+        border-color:#1CC29F !important;
+        box-shadow:0 0 0 1px #1CC29F !important;
     }
     div[data-baseweb="popover"] > div,
     div[data-baseweb="menu"] {
