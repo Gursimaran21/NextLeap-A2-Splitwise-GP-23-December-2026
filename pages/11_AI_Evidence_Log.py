@@ -1,3 +1,4 @@
+import base64
 import json
 from pathlib import Path
 
@@ -8,7 +9,20 @@ from src.discovery import analyze_item, default_discovery_model
 from src.llm import has_api_key
 from src.schemas import FeedbackItem
 
-st.title("11) AI Evidence Log")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "AI Evidence Log Badge.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="AI Evidence Log icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">AI Evidence Log</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">AI Evidence Log</h1>', unsafe_allow_html=True)
 st.caption("Sources, golden set, agreement, failures, and rejected/corrected AI outputs. Share with view access.")
 
 GOLDEN_PATH = Path("data/golden_set.csv")
