@@ -629,7 +629,7 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 max_rows_cap = max(1, min(50, len(df_work)))
 if "rows_to_analyze_val" not in st.session_state:
-    st.session_state["rows_to_analyze_val"] = min(10, max_rows_cap)
+    st.session_state["rows_to_analyze_val"] = min(17, max_rows_cap)
 st.session_state["rows_to_analyze_val"] = max(1, min(max_rows_cap, int(st.session_state["rows_to_analyze_val"])))
 if max_rows_cap == 1:
     max_rows = 1
