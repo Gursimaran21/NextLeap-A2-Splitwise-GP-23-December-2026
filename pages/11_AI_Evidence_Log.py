@@ -532,7 +532,47 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
         c1.metric("Theme agreement", f"{valid['theme_match'].mean() * 100:.1f}%")
         c2.metric("Stage agreement", f"{valid['stage_match'].mean() * 100:.1f}%")
         c3.metric("Settlement-signal agreement", f"{valid['signal_match'].mean() * 100:.1f}%")
-    st.dataframe(res, use_container_width=True)
+    def _agreement_table_html(df: pd.DataFrame) -> str:
+        if df is None or df.empty:
+            return "<div style='color:#5F7C76;font-size:13px;'>No agreement results yet.</div>"
+        cols = list(df.columns)
+        # friendly headers
+        rows_html = []
+        for _, r in df.fillna("").iterrows():
+            tds = []
+            for c in cols:
+                v = r.get(c, "")
+                if isinstance(v, bool):
+                    txt = "PASS" if v else "FAIL"
+                    bg = "#EAF9F3" if v else "#FFF1F1"
+                    fg = "#127A63" if v else "#B42318"
+                    bd = "#CFEDE2" if v else "#F5CFCF"
+                    cell = f"<span style='display:inline-block;background:{bg};color:{fg};border:1px solid {bd};border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;'>{txt}</span>"
+                else:
+                    safe = str(v).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+                    if c in ("ai_pain_point","ai_quote","error") and safe:
+                        cell = f"<div style='min-width:220px;color:#163B33;font-size:12px;line-height:1.6;'>{safe}</div>"
+                    elif c == "id":
+                        cell = f"<span style='color:#127A63;font-weight:800;font-size:12px;'>{safe}</span>"
+                    else:
+                        cell = f"<span style='color:#163B33;font-size:12px;line-height:1.5;'>{safe}</span>"
+                tds.append(f"<td style='padding:10px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'>{cell}</td>")
+            rows_html.append("<tr>" + "".join(tds) + "</tr>")
+        head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;'>{str(c).replace('_',' ')}</th>" for c in cols])
+        return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Agreement results</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Row-level comparison between human labels and AI output.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:1200px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows_html)}</tbody>
+    </table>
+  </div>
+</div>"""
+    st.markdown(_agreement_table_html(res), unsafe_allow_html=True)
 
     with st.expander("Agreement analytics (breakdown)", expanded=False):
         if not valid.empty:
