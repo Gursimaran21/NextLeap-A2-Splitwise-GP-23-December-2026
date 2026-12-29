@@ -496,9 +496,15 @@ div.stButton > button[kind="primary"], div.stButton > button[data-testid="stBase
 }
 </style>
 """, unsafe_allow_html=True)
-run_col, _ = st.columns([0.35, 1.65])
+run_col, _gap, clear_col, _ = st.columns([0.35, 0.02, 0.35, 1.28])
 with run_col:
     run_agreement = st.button("Run agreement check", type="primary", use_container_width=True)
+with clear_col:
+    clear_agreement = st.button("Clear Run agreement check", type="primary", use_container_width=True)
+if clear_agreement:
+    st.session_state["agreement_results"] = pd.DataFrame()
+    st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
+    st.rerun()
 if run_agreement:
     if not has_api_key():
         st.error("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml.")
