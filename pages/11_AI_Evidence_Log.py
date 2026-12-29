@@ -257,18 +257,18 @@ _sources_csv_b64 = _b64.b64encode(_sources_csv).decode()
 st.markdown("<style>div[data-testid='stHorizontalBlock']{gap:0.25rem !important;}</style>", unsafe_allow_html=True)
 st.markdown(f"""
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:2px 0 10px 0;">
-  <a download="evidence_sources.json" href="data:application/json;base64,{_sources_json_b64}" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
-      <span>Download sources JSON</span>
-      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
-    </div>
-  </a>
   <a download="evidence_sources.csv" href="data:text/csv;base64,{_sources_csv_b64}" style="text-decoration:none;">
     <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
       <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
       <span>Download sources CSV</span>
       <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="evidence_sources.json" href="data:application/json;base64,{_sources_json_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download sources JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
     </div>
   </a>
 </div>
@@ -306,7 +306,56 @@ for col in expected_cols:
     if col not in golden.columns:
         golden[col] = ""
 golden = golden[expected_cols]
-golden_edit = st.data_editor(golden, num_rows="dynamic", use_container_width=True, key="golden_editor")
+
+def _golden_table_html(df: pd.DataFrame) -> str:
+    if df is None or df.empty:
+        return "<div style='color:#5F7C76;font-size:13px;'>No golden set rows yet.</div>"
+    headers = ["ID", "Text", "Source", "Theme", "Stage", "Settlement signal", "Notes"]
+    rows_html = []
+    for _, r in df.fillna("").iterrows():
+        text = str(r.get("text", "")).strip().replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+        source = str(r.get("source", "")).strip().replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+        notes = str(r.get("notes", "")).strip().replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+        theme = str(r.get("human_theme", "")).strip().replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+        stage = str(r.get("human_stage", "")).strip().replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+        signal = str(r.get("human_settlement_signal", "")).strip().replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+        url = str(r.get("evidence_url", "")).strip()
+        src_cell = f"<div style='font-weight:700;color:#163B33;'>{source}</div>"
+        if url.lower().startswith("https://"):
+            safe_url = url.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+            src_cell += f"<div style='margin-top:4px;'><a href='{safe_url}' target='_blank' style='color:#127A63;font-size:11px;text-decoration:none;font-weight:700;'>Evidence link</a></div>"
+        signal_color = "#127A63" if signal.lower() in ["slow","settles_slowly","slow_settlement"] else ("#8A6508" if signal.lower() in ["mixed","unclear"] else "#5F7C76")
+        signal_bg = "#EAF9F3" if signal.lower() in ["slow","settles_slowly","slow_settlement"] else ("#FFF8E8" if signal.lower() in ["mixed","unclear"] else "#F6FAF9")
+        signal_bd = "#CFEDE2" if signal.lower() in ["slow","settles_slowly","slow_settlement"] else ("#F3E2A8" if signal.lower() in ["mixed","unclear"] else "#E7F2EE")
+        rows_html.append(f"""
+<tr>
+  <td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;color:#127A63;font-weight:800;font-size:12px;'>{str(r.get('id','')).strip()}</td>
+  <td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;color:#163B33;font-size:12px;line-height:1.65;min-width:320px;'>{text}</td>
+  <td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;font-size:12px;line-height:1.5;min-width:140px;'>{src_cell}</td>
+  <td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'><span style='display:inline-block;background:#F3FBF8;color:#127A63;border:1px solid #D7EFE7;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;'>{theme}</span></td>
+  <td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'><span style='display:inline-block;background:#F7FCFA;color:#355B52;border:1px solid #E3EFEB;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;'>{stage}</span></td>
+  <td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'><span style='display:inline-block;background:{signal_bg};color:{signal_color};border:1px solid {signal_bd};border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;'>{signal}</span></td>
+  <td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;color:#5F7C76;font-size:12px;line-height:1.6;min-width:180px;'>{notes}</td>
+</tr>""")
+    head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;'>{h}</th>" for h in headers])
+    return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Golden set table</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Human-labeled ground truth (20 items). Public/anonymized evidence only.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:1100px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows_html)}</tbody>
+    </table>
+  </div>
+</div>
+"""
+
+st.markdown(_golden_table_html(golden), unsafe_allow_html=True)
+golden_edit = golden.copy()
+
 # validation
 g_issues = []
 if isinstance(golden_edit, pd.DataFrame):
@@ -340,15 +389,28 @@ if g_issues:
         st.info(msg)
 else:
     st.success("Golden set checklist passed (basic).")
-col1, col2, col3 = st.columns(3)
-with col1:
-    if st.button("Save golden set", type="primary"):
-        golden_edit.to_csv(GOLDEN_PATH, index=False)
-        st.success("Saved to data/golden_set.csv")
-with col2:
-    st.download_button("Download golden set CSV", data=golden_edit.to_csv(index=False), file_name="golden_set.csv", mime="text/csv")
-with col3:
-    st.download_button("Download golden set JSON", data=json.dumps(golden_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="golden_set.json", mime="application/json")
+
+import base64 as _b64
+_g_csv = golden_edit.to_csv(index=False).encode('utf-8')
+_g_json = json.dumps(golden_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2).encode('utf-8')
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:2px 0 10px 0;">
+  <a download="golden_set.csv" href="data:text/csv;base64,{_b64.b64encode(_g_csv).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download golden set CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="golden_set.json" href="data:application/json;base64,{_b64.b64encode(_g_json).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download golden set JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
 # 3) Agreement check
 _styled_section("STEP 3", "Agreement check", "Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
