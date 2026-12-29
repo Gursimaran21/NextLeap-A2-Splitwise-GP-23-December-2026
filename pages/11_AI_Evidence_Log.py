@@ -285,9 +285,9 @@ div[data-testid="stButton"] > button {
   font-size:13px !important;
   font-weight:700 !important;
   box-shadow:0 1px 2px rgba(16,24,40,0.04) !important;
-  min-height:0px !important;
-  height:42px !important;
-  line-height:1 !important;
+  min-height:42px !important;
+  height:auto !important;
+  line-height:1.4 !important;
 }
 div[data-testid="stButton"] > button:hover {
   background:#F3FBF8 !important;
@@ -481,7 +481,25 @@ div[data-testid="stTextInputRootElement"]:has(input[aria-label="Gemini model for
 </div>
 """, unsafe_allow_html=True)
 model_name = st.text_input("Gemini model for evaluation", value=default_discovery_model(), label_visibility="collapsed")
-if st.button("Run agreement check", type="primary"):
+st.markdown("""
+<style>
+div.stButton > button[kind="primary"], div.stButton > button[data-testid="stBaseButton-primary"] {
+  background: #1CC29F !important;
+  color: #FFFFFF !important;
+  border: 1px solid #17AF8F !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  min-height: 42px !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  padding: 10px 14px !important;
+}
+</style>
+""", unsafe_allow_html=True)
+run_col, _ = st.columns([0.35, 1.65])
+with run_col:
+    run_agreement = st.button("Run agreement check", type="primary", use_container_width=True)
+if run_agreement:
     if not has_api_key():
         st.error("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml.")
     else:
