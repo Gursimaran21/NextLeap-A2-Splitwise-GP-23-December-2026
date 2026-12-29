@@ -416,7 +416,13 @@ st.markdown(f"""
 _styled_section("STEP 3", "Agreement check", "Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
 run_files = sorted(AGREEMENT_RUNS_DIR.glob("agreement_run_*.json"), reverse=True)
 if run_files:
-    pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick")
+    st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px 2px 14px;margin:6px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Load previous agreement run (optional)</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.6;margin-bottom:2px;">Open a saved agreement run to review past results and export the JSON.</div>
+</div>
+""", unsafe_allow_html=True)
+    pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick", label_visibility="collapsed")
     if pick != "(none)":
         try:
             payload = json.loads((AGREEMENT_RUNS_DIR / pick).read_text(encoding="utf-8"))
