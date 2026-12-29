@@ -202,15 +202,15 @@ div[data-testid="stNumberInput"] [data-testid="stNumberInputStepUp"]:hover svg {
   color: #FFFFFF !important;
   fill: #FFFFFF !important;
 }
-/* Slider (scoped to actual Streamlit DOM) */
+/* Slider (minimal line style) */
 div[data-testid="stSlider"] {
   margin-top: 8px !important;
-  padding-top: 0px !important;
+  padding-top: 2px !important;
   padding-bottom: 0px !important;
 }
 div[data-testid="stSlider"] div[data-orientation="horizontal"] {
-  min-height: 18px !important;
-  height: 18px !important;
+  min-height: 24px !important;
+  height: 24px !important;
 }
 div[data-testid="stSlider"] div[data-orientation="horizontal"] > div:first-child {
   background: #1CC29F !important;
@@ -218,10 +218,34 @@ div[data-testid="stSlider"] div[data-orientation="horizontal"] > div:first-child
   min-height: 2px !important;
   max-height: 2px !important;
   border-radius: 999px !important;
+  box-shadow: none !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+div[data-testid="stSlider"] div[data-orientation="horizontal"] > div:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #1CC29F;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #1CC29F;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 div[data-testid="stSlider"] div[data-testid="stThumbValue"],
 div[data-testid="stSlider"] div[data-testid="stThumbValue"] * {
   color: #1CC29F !important;
+  font-weight: 600 !important;
+}
+div[data-testid="stSlider"] div[data-testid="stThumbValue"] {
+  margin-bottom: 4px !important;
 }
 div[data-testid="stSlider"] div[data-testid="stSliderTickBar"] p {
   color: #5F7C76 !important;
@@ -232,12 +256,18 @@ div.stButton > button[data-testid="stBaseButton-primary"] {
   background-color: #1CC29F !important;
   border-color: #1CC29F !important;
   color: #FFFFFF !important;
+  transition: none !important;
+  animation: none !important;
 }
 div.stButton > button[kind="primary"]:hover,
 div.stButton > button[data-testid="stBaseButton-primary"]:hover {
   background-color: #18B391 !important;
   border-color: #18B391 !important;
   color: #FFFFFF !important;
+}
+div.stButton > button {
+  transition: none !important;
+  animation: none !important;
 }
 /* Selectbox (match Group type dropdown UI) */
 div[data-baseweb="select"] > div {
@@ -568,11 +598,33 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 </div>""", unsafe_allow_html=True)
 st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 max_rows_cap = max(1, min(50, len(df_work)))
+if "rows_to_analyze_val" not in st.session_state:
+    st.session_state["rows_to_analyze_val"] = min(20, max_rows_cap)
+st.session_state["rows_to_analyze_val"] = max(1, min(max_rows_cap, int(st.session_state["rows_to_analyze_val"])))
 if max_rows_cap == 1:
     max_rows = 1
     st.caption("Rows to analyze: 1 (only 1 row available)")
 else:
-    max_rows = st.slider("Rows to analyze", 1, max_rows_cap, min(20, max_rows_cap), label_visibility="collapsed")
+    def _dec_rows():
+        st.session_state["rows_to_analyze_val"] = max(1, int(st.session_state.get("rows_to_analyze_val", 1)) - 1)
+    def _inc_rows():
+        cap = max(1, min(50, len(df_work)))
+        st.session_state["rows_to_analyze_val"] = min(cap, int(st.session_state.get("rows_to_analyze_val", 1)) + 1)
+
+    c_minus, c_val, c_plus, c_note, _ = st.columns([0.55, 0.9, 0.55, 2.2, 4.8])
+    c_minus.button("-", key="rows_dec", use_container_width=True, type="primary", on_click=_dec_rows)
+    c_plus.button("+", key="rows_inc", use_container_width=True, type="primary", on_click=_inc_rows)
+    with c_val:
+        st.markdown(
+            f"<div style='text-align:center;padding:8px 10px;border:1px solid #BFE3D5;border-radius:10px;background:#FFFFFF;color:#1CC29F;font-weight:800;font-size:16px;min-height:40px;display:flex;align-items:center;justify-content:center;'>{st.session_state['rows_to_analyze_val']}</div>",
+            unsafe_allow_html=True,
+        )
+    with c_note:
+        st.markdown(
+            f"<div style='padding:10px 0;color:#5F7C76;font-size:12px;'>of {max_rows_cap} rows (max 50)</div>",
+            unsafe_allow_html=True,
+        )
+    max_rows = st.session_state["rows_to_analyze_val"]
 st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:8px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
