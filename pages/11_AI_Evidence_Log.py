@@ -438,7 +438,33 @@ if run_files:
         except Exception as e:
             st.warning(f"Could not read selected run: {e}")
 
-    with st.expander("Agreement trend across saved runs", expanded=False):
+    st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px;margin:8px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Agreement trend across saved runs</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.6;">Compare recent saved agreement runs by model and agreement scores.</div>
+</div>
+""", unsafe_allow_html=True)
+    st.markdown("""
+<style>
+div[data-testid="stExpander"] details,
+details[data-testid="stExpander"] {
+  border: 1px solid #D7EFE7 !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04) !important;
+}
+div[data-testid="stExpander"] summary,
+details[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary p {
+  color: #127A63 !important;
+  font-weight: 700 !important;
+}
+div[data-testid="stExpander"] summary:hover {
+  background: #F7FCFA !important;
+}
+</style>
+""", unsafe_allow_html=True)
+    with st.expander("View saved run trend", expanded=False):
         trend_rows = []
         for fp in run_files[:20]:
             try:
@@ -461,7 +487,35 @@ if run_files:
             except Exception:
                 continue
         if trend_rows:
-            st.dataframe(pd.DataFrame(trend_rows), use_container_width=True)
+            tdf = pd.DataFrame(trend_rows)
+            # styled table
+            header = ''.join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;'>{c.replace('_',' ')}</th>" for c in tdf.columns])
+            body = []
+            for _, r in tdf.fillna('').iterrows():
+                cells = []
+                for c in tdf.columns:
+                    v = r.get(c,'')
+                    safe = str(v).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+                    if 'agreement_%' in c and safe not in ('','None'):
+                        try:
+                            num = float(v)
+                            color = '#127A63' if num >= 70 else ('#8A6508' if num >= 40 else '#B42318')
+                            cell = f"<span style='font-weight:800;color:{color};'>{safe}%</span>"
+                        except Exception:
+                            cell = safe
+                    else:
+                        cell = f"<span style='color:#163B33;font-size:12px;'>{safe}</span>"
+                    cells.append(f"<td style='padding:10px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;font-size:12px;'>{cell}</td>")
+                body.append('<tr>' + ''.join(cells) + '</tr>')
+            st.markdown(f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:6px 0 10px 0;">
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:900px;">
+      <thead><tr style="background:#F7FCFA;">{header}</tr></thead>
+      <tbody>{''.join(body)}</tbody>
+    </table>
+  </div>
+</div>""", unsafe_allow_html=True)
         else:
             st.caption("No valid saved run summaries yet.")
 st.markdown("""
