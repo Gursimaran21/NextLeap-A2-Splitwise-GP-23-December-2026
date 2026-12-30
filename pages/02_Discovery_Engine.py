@@ -886,24 +886,16 @@ if last.exists() and last not in run_files:
     run_files = [last] + run_files
 if not run_files:
     st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:12px 14px;color:#5F7C76;font-size:13px;">No saved runs yet.</div>""", unsafe_allow_html=True)
-    d_load, d_clear, _ = st.columns([1.2, 1.2, 3.6])
+    d_load, _ = st.columns([1.2, 4.8])
     with d_load:
         if st.button("Load demo result", type="primary", key="load_demo_result_no_runs", use_container_width=True):
             st.session_state["discovery_result"] = DEMO_DISCOVERY_RESULT
             st.rerun()
-    with d_clear:
-        if st.button("Clear Load demo result", type="primary", key="clear_demo_result_no_runs", use_container_width=True):
-            st.session_state.pop("discovery_result", None)
-            st.rerun()
 else:
-    d_load, d_clear, _ = st.columns([1.2, 1.2, 3.6])
+    d_load, _ = st.columns([1.2, 4.8])
     with d_load:
         if st.button("Load demo result", type="primary", key="load_demo_result_saved_runs", use_container_width=True):
             st.session_state["discovery_result"] = DEMO_DISCOVERY_RESULT
-            st.rerun()
-    with d_clear:
-        if st.button("Clear Load demo result", type="primary", key="clear_demo_result_saved_runs", use_container_width=True):
-            st.session_state.pop("discovery_result", None)
             st.rerun()
     st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
     st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:4px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
@@ -1022,18 +1014,12 @@ else:
   </div>
 </a>""", unsafe_allow_html=True)
         with d2:
-            b_load, b_clear = st.columns(2)
-            with b_load:
-                if st.button("Load selected run into view", type="primary", use_container_width=True):
-                    try:
-                        st.session_state["discovery_result"] = json.loads(run_bytes.decode("utf-8"))
-                        st.success(f"Loaded {sel}")
-                    except Exception as e:
-                        st.error(f"Could not load run: {e}")
-            with b_clear:
-                if st.button("Clear Load selected run into view", type="primary", use_container_width=True):
-                    st.session_state.pop("discovery_result", None)
-                    st.rerun()
+            if st.button("Load selected run into view", type="primary", use_container_width=True):
+                try:
+                    st.session_state["discovery_result"] = json.loads(run_bytes.decode("utf-8"))
+                    st.success(f"Loaded {sel}")
+                except Exception as e:
+                    st.error(f"Could not load run: {e}")
 
 # Demo/sample result for no-key mode
 if "discovery_result" not in st.session_state:
