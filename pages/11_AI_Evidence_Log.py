@@ -314,6 +314,18 @@ div[data-testid="stButton"] > button:hover {
 
 # 2) Golden set
 _styled_section("STEP 2", "Golden set (20 items, labeled by hand)", "Load/edit the golden set. Labels are your human ground truth for evaluating the engine.")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:12px;padding:14px 16px;margin:0 0 12px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:6px;">What this step means</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">
+    Step 2 is the <b>human-labeled benchmark</b>. You manually label a small set of real public feedback items so you can check whether the AI is classifying them correctly.
+  </div>
+  <div style="margin-top:8px;font-size:12px;color:#5F7C76;line-height:1.7;">
+    <b>For each row, confirm:</b> the text is real/public, the source/evidence URL is valid, and the human labels (theme, stage, settlement signal) are filled consistently.<br/>
+    <b>Why it matters:</b> this becomes the ground truth for the agreement check in Step 3.
+  </div>
+</div>
+""", unsafe_allow_html=True)
 golden = pd.read_csv(GOLDEN_PATH).fillna("")
 expected_cols = ["id", "text", "source", "evidence_url", "human_theme", "human_stage", "human_settlement_signal", "notes"]
 for col in expected_cols:
