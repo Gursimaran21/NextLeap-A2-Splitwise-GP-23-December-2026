@@ -419,6 +419,7 @@ run_files = sorted(AGREEMENT_RUNS_DIR.glob("agreement_run_*.json"), reverse=True
 if run_files:
     if st.session_state.get("_reset_run_selection"):
         st.session_state["agreement_run_pick"] = "(none)"
+        st.session_state["loaded_run_message"] = ""
         st.session_state["_reset_run_selection"] = False
     st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px 2px 14px;margin:6px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
@@ -441,14 +442,12 @@ if run_files:
                 if rows and st.button("Load selected agreement run into view", key="load_agreement_run", type="primary", use_container_width=True):
                     st.session_state["agreement_results"] = pd.DataFrame(rows)
                     st.session_state["agreement_results_source"] = "loaded_run"
+                    st.session_state["loaded_run_message"] = f"Loaded {pick}"
                     _save_json_df(AGREEMENT_PATH, st.session_state["agreement_results"])
-                    st.success(f"Loaded {pick}")
+                    st.rerun()
             with c_load2:
                 if st.button("Clear Load selected agreement run into view", key="clear_loaded_agreement_run", type="primary", use_container_width=True):
-                    if st.session_state.get("agreement_results_source") == "loaded_run":
-                        st.session_state["agreement_results"] = pd.DataFrame()
-                        st.session_state["agreement_results_source"] = ""
-                        st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
+                    st.session_state["loaded_run_message"] = ""
                     st.rerun()
             with c_load3:
                 import base64 as _b64
@@ -462,6 +461,8 @@ if run_files:
   </div>
 </a>
 """, unsafe_allow_html=True)
+            if st.session_state.get("loaded_run_message"):
+                st.success(st.session_state["loaded_run_message"])
 
         except Exception as e:
             st.warning(f"Could not read selected run: {e}")
@@ -590,10 +591,9 @@ with run_col:
 with clear_col:
     clear_agreement = st.button("Clear Run agreement check", type="primary", use_container_width=True)
 if clear_agreement:
-    if st.session_state.get("agreement_results_source") in ("", "run_check"):
-        st.session_state["agreement_results"] = pd.DataFrame()
-        st.session_state["agreement_results_source"] = ""
-        st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
+    st.session_state["agreement_results"] = pd.DataFrame()
+    st.session_state["agreement_results_source"] = ""
+    st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
     st.rerun()
 if run_agreement:
     if not has_api_key():
