@@ -73,6 +73,49 @@ st.markdown("""
 - Keep notes anonymized and remove any accidental PII/payment details.
 """)
 
+st.subheader("Primary survey synthesis (real responses, n=11)")
+st.caption("Source: Google Form responses (anonymized). Collected Dec 2026. Small sample; directional insights only.")
+
+c1,c2,c3,c4 = st.columns(4)
+c1.metric("Responses", "11")
+c2.metric("Use Splitwise", "6/11")
+c3.metric("Paid outside but forgot to update", "6/11")
+c4.metric("Confusion/disagreement", "5/11")
+
+st.markdown("""
+**Who responded**
+- Groups: Friends (5), Flatmates/roommates (2), Colleagues (2), Travel group (1), Couple/partner (1)
+- Frequency: Occasionally (5), Monthly (3), Several times/week (2), Daily (1)
+- Tracking: Splitwise (6), plus manual/WhatsApp/sheets/payment apps (5)
+
+**Key findings (from responses)**
+- **Settlement is not always immediate:** 4/11 settle within 2–3 days, 1/11 within 4–7 days, 4/11 within 8–15 days, 2/11 within 24 hours.
+- **Tracking drift is common:** 6/11 reported paying via UPI/cash but forgetting to update the app (Sometimes/Frequently); 3/11 don’t use an expense-sharing app.
+- **Confusion/disagreement exists:** 5/11 reported confusion/disagreement at least sometimes/frequently; 4/11 rarely; 2/11 never.
+- **Trust is mixed but fragile:** confidence in outstanding balance accuracy was 5/5 (6), 4/5 (2), 3/5 (3).
+- **Why balances feel doubtful:** payments made outside the app not updated, incorrect split, missing entries, unclear payment status, multiple expenses hard to track.
+- **What users want:** clear “who owes whom” breakdown, clear outstanding-balance summary, better tracking of external UPI/cash payments, better payment history visibility, easier reconciliation.
+
+**Representative anonymized quotes (from open responses)**
+- “Had a Diwali party... expenses were added... I was tagged on a different id and was completely unaware... later got to know.”
+- “Groceries bill, when some of the group members were lazy.”
+- “Everyone pay their part at a specific time frame and must not delay settling the payment.”
+
+**Implication for MVP (constraint-safe)**
+Focus on **clarity + trust + recording** for the current user: show what is owed, why, what changed, and make it easy to record/confirm settlement status. No nudges to others, no incentives, no payment-flow changes.
+
+**Hypothesis check (directional, n=11)**
+- H1 (unsure split delays settling): **Supported partially** — confusion/disagreement reported by 5/11; incorrect split/missing entries cited.
+- H2 (paid outside but not recorded): **Supported** — 6/11 reported paying outside and forgetting to update.
+- H3 (small amounts/fatigue delay): **Mixed** — delays exist (8–15 days for 4/11), but reasons vary; needs interview validation.
+- H4 (social awkwardness): **Not directly measured** in survey; validate in interviews.
+
+**Limitations / next steps**
+- Small sample (n=11), self-reported responses.
+- Add 5–6 interviews for deeper "why" and timeline evidence.
+- Avoid collecting any PII/payment details in future research.
+""")
+
 st.subheader("Capture findings (paste/summarize)")
 interviews = st.text_area("Interview synthesis (5-6 interviews)", height=180, placeholder="Participant A (flatmate, slow settler): ...")
 survey = st.text_area("Survey synthesis (optional)", height=120)
