@@ -887,11 +887,27 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
 """, unsafe_allow_html=True)
 
     # Export selected/current agreement run only
-    ar1, ar2 = st.columns(2)
-    with ar1:
-        st.download_button("Download agreement results JSON", data=json.dumps(res.fillna("").to_dict(orient='records'), ensure_ascii=False, indent=2), file_name="agreement_results.json", mime="application/json")
-    with ar2:
-        st.download_button("Download agreement results CSV", data=res.fillna("").to_csv(index=False), file_name="agreement_results.csv", mime="text/csv")
+    import base64 as _b64
+    _ar_json = json.dumps(res.fillna("").to_dict(orient='records'), ensure_ascii=False, indent=2).encode('utf-8')
+    _ar_csv = res.fillna("").to_csv(index=False).encode('utf-8')
+    st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px 0;">
+  <a download="agreement_results.csv" href="data:text/csv;base64,{_b64.b64encode(_ar_csv).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download agreement results CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="agreement_results.json" href="data:application/json;base64,{_b64.b64encode(_ar_json).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download agreement results JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
     # 4) Failures
     _styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatches and mark accepted/rejected/corrected with reason.")
