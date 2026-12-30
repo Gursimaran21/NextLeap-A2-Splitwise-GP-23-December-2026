@@ -428,16 +428,11 @@ if run_files:
 </div>
 """, unsafe_allow_html=True)
     pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick", label_visibility="collapsed")
-    rr1, _ = st.columns([0.25, 1.75])
-    with rr1:
-        if st.button("Reset run selection", key="reset_run_selection_btn", type="primary", use_container_width=True):
-            st.session_state["_reset_run_selection"] = True
-            st.rerun()
     if pick != "(none)":
         try:
             payload = json.loads((AGREEMENT_RUNS_DIR / pick).read_text(encoding="utf-8"))
             rows = payload.get("rows", [])
-            c_load1, c_load2, c_load3, _ = st.columns([0.85,0.95,0.75,0.45])
+            c_load1, c_load2, c_load3, _ = st.columns([0.85,0.95,0.45,0.75])
             with c_load1:
                 if rows and st.button("Load selected agreement run into view", key="load_agreement_run", type="primary", use_container_width=True):
                     st.session_state["agreement_results"] = pd.DataFrame(rows)
@@ -463,9 +458,13 @@ if run_files:
 """, unsafe_allow_html=True)
             if st.session_state.get("loaded_run_message"):
                 st.success(st.session_state["loaded_run_message"])
-
         except Exception as e:
             st.warning(f"Could not read selected run: {e}")
+    rr1, _ = st.columns([0.25, 1.75])
+    with rr1:
+        if st.button("Reset run selection", key="reset_run_selection_btn", type="primary", use_container_width=True):
+            st.session_state["_reset_run_selection"] = True
+            st.rerun()
 
     st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px;margin:8px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
