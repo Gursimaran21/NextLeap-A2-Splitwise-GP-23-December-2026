@@ -992,9 +992,35 @@ if isinstance(res, pd.DataFrame) and not res.empty:
         .st-key-failure_filter svg { fill:#1CC29F !important; color:#1CC29F !important; }
         </style>""", unsafe_allow_html=True)
         filter_status = st.selectbox("Filter failure rows", ["all","needs_review","accepted","rejected","corrected"], key="failure_filter", label_visibility="collapsed")
+
+        st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:6px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Bulk set status for filtered rows</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.6;margin-bottom:2px;">Apply one review status to all rows in the current filter.</div>
+</div>
+""", unsafe_allow_html=True)
+        st.markdown("""<style>
+        .st-key-bulk_failure_status [data-baseweb="select"] > div,
+        .st-key-bulk_failure_status [role="group"],
+        .st-key-bulk_failure_status .react-aria-ComboBox > div {
+            border:1px solid #1CC29F !important;
+            background:#FFFFFF !important;
+            box-shadow:none !important;
+            border-radius:10px !important;
+        }
+        .st-key-bulk_failure_status [data-baseweb="select"] *,
+        .st-key-bulk_failure_status [data-baseweb="select"] span,
+        .st-key-bulk_failure_status [data-baseweb="select"] input,
+        .st-key-bulk_failure_status input,
+        .st-key-bulk_failure_status div {
+            color:#1CC29F !important;
+            -webkit-text-fill-color:#1CC29F !important;
+        }
+        .st-key-bulk_failure_status svg { fill:#1CC29F !important; color:#1CC29F !important; }
+        </style>""", unsafe_allow_html=True)
         bulk1, bulk2 = st.columns([2,1])
         with bulk1:
-            bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)","needs_review","accepted","rejected","corrected"], key="bulk_failure_status")
+            bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)","needs_review","accepted","rejected","corrected"], key="bulk_failure_status", label_visibility="collapsed")
         with bulk2:
             if st.button("Apply bulk status") and bulk_status != "(no change)":
                 if not fr_df.empty:
