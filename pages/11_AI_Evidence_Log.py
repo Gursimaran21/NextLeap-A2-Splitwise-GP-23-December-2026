@@ -912,8 +912,69 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
 </div>
 """, unsafe_allow_html=True)
 
-
-
+    # 4) Failures
+    _styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatches and mark accepted/rejected/corrected with reason.")
+    mismatches = res[(res.get("theme_match") == False) | (res.get("stage_match") == False) | (res.get("signal_match") == False)].copy()
+    if mismatches.empty:
+        st.success("No mismatches found in this run.")
+    else:
+        mismatches["review_status"] = "needs_review"
+        mismatches["reason"] = ""
+        if "failure_reviews" not in st.session_state or st.session_state["failure_reviews"].empty:
+            needed = ["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"]
+            for c in needed:
+                if c not in mismatches.columns:
+                    mismatches[c] = ""
+            st.session_state["failure_reviews"] = mismatches[needed].copy()
+        fr_df = st.session_state["failure_reviews"].copy()
+        cA, cB, cC, cD = st.columns(4)
+        cA.metric("Mismatches", len(fr_df))
+        cB.metric("Needs review", int((fr_df.get("review_status","needs_review") == "needs_review").sum()) if not fr_df.empty else 0)
+        cC.metric("Corrected", int((fr_df.get("review_status","") == "corrected").sum()) if not fr_df.empty else 0)
+        cD.metric("Rejected", int((fr_df.get("review_status","") == "rejected").sum()) if not fr_df.empty else 0)
+        filter_status = st.selectbox("Filter failure rows", ["all","needs_review","accepted","rejected","corrected"], key="failure_filter")
+        bulk1, bulk2 = st.columns([2,1])
+        with bulk1:
+            bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)","needs_review","accepted","rejected","corrected"], key="bulk_failure_status")
+        with bulk2:
+            if st.button("Apply bulk status") and bulk_status != "(no change)":
+                if not fr_df.empty:
+                    mask = pd.Series([True]*len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status','') == filter_status)
+                    fr_df.loc[mask, 'review_status'] = bulk_status
+                    fr_df.loc[mask, 'reviewed_at_utc'] = _now_iso()
+                    st.session_state["failure_reviews"] = fr_df
+                    st.rerun()
+        view_df = fr_df if filter_status == "all" else fr_df[fr_df.get("review_status","") == filter_status]
+        edited = st.data_editor(
+            view_df, num_rows="dynamic", use_container_width=True, key="failure_editor",
+            column_config={"review_status": st.column_config.SelectboxColumn("review_status", options=["needs_review", "accepted", "rejected", "corrected"])}
+        )
+        # merge edits back by id when possible
+        if not fr_df.empty and "id" in fr_df.columns and "id" in edited.columns:
+            fr_df = fr_df.set_index("id", drop=False)
+            for _, r in edited.iterrows():
+                rid = r.get("id")
+                if rid in fr_df.index:
+                    for col in edited.columns:
+                        fr_df.loc[rid, col] = r.get(col)
+            st.session_state["failure_reviews"] = fr_df.reset_index(drop=True)
+        else:
+            st.session_state["failure_reviews"] = edited
+        fr1, fr2, fr3 = st.columns(3)
+        with fr1:
+            if st.button("Save failure reviews", type="primary"):
+                frs = st.session_state["failure_reviews"].copy()
+                if 'last_updated_utc' not in frs.columns:
+                    frs['last_updated_utc'] = _now_iso()
+                else:
+                    frs['last_updated_utc'] = frs['last_updated_utc'].replace('', _now_iso())
+                st.session_state["failure_reviews"] = frs
+                _save_json_df(FAILURE_REVIEWS_PATH, frs)
+                st.success(f"Saved to {FAILURE_REVIEWS_PATH.as_posix()}")
+        with fr2:
+            st.download_button("Download failure reviews JSON", data=json.dumps(st.session_state["failure_reviews"].fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_failure_reviews.json", mime="application/json")
+        with fr3:
+            st.download_button("Download failure reviews CSV", data=st.session_state["failure_reviews"].fillna("").to_csv(index=False), file_name="evidence_failure_reviews.csv", mime="text/csv")
 else:
     st.markdown("""
 <div style="background:#F7FCFA;border:1px dashed #BFE3D5;border-radius:14px;padding:16px 18px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.02);">
@@ -926,78 +987,6 @@ else:
   </div>
 </div>
 """, unsafe_allow_html=True)
-
-# 4) Failures
-_styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatches and mark accepted/rejected/corrected with reason.")
-
-fr_df = st.session_state.get("failure_reviews", pd.DataFrame(columns=["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"])).copy()
-if not isinstance(fr_df, pd.DataFrame):
-    fr_df = pd.DataFrame(columns=["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"])
-
-res = st.session_state.get("agreement_results")
-if isinstance(res, pd.DataFrame) and not res.empty:
-    mismatches = res[(res.get("theme_match") == False) | (res.get("stage_match") == False) | (res.get("signal_match") == False)].copy()
-    if not mismatches.empty and fr_df.empty:
-        mismatches["review_status"] = "needs_review"
-        mismatches["reason"] = ""
-        needed = ["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"]
-        for c in needed:
-            if c not in mismatches.columns:
-                mismatches[c] = ""
-        st.session_state["failure_reviews"] = mismatches[needed].copy()
-        fr_df = st.session_state["failure_reviews"].copy()
-
-cA, cB, cC, cD = st.columns(4)
-cA.metric("Mismatches", len(fr_df))
-cB.metric("Needs review", int((fr_df.get("review_status", "needs_review") == "needs_review").sum()) if not fr_df.empty else 0)
-cC.metric("Corrected", int((fr_df.get("review_status", "") == "corrected").sum()) if not fr_df.empty else 0)
-cD.metric("Rejected", int((fr_df.get("review_status", "") == "rejected").sum()) if not fr_df.empty else 0)
-
-filter_status = st.selectbox("Filter failure rows", ["all", "needs_review", "accepted", "rejected", "corrected"], key="failure_filter")
-bulk1, bulk2 = st.columns([2, 1])
-with bulk1:
-    bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)", "needs_review", "accepted", "rejected", "corrected"], key="bulk_failure_status")
-with bulk2:
-    if st.button("Apply bulk status") and bulk_status != "(no change)":
-        mask = pd.Series([True] * len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status', '') == filter_status)
-        if not fr_df.empty:
-            fr_df.loc[mask, 'review_status'] = bulk_status
-            fr_df.loc[mask, 'reviewed_at_utc'] = _now_iso()
-            st.session_state["failure_reviews"] = fr_df
-            st.rerun()
-
-view_df = fr_df if filter_status == "all" else fr_df[fr_df.get("review_status", "") == filter_status]
-edited = st.data_editor(
-    view_df, num_rows="dynamic", use_container_width=True, key="failure_editor",
-    column_config={"review_status": st.column_config.SelectboxColumn("review_status", options=["needs_review", "accepted", "rejected", "corrected"])}
-)
-# merge edits back by id when possible
-if isinstance(edited, pd.DataFrame) and not edited.empty and not fr_df.empty and "id" in fr_df.columns and "id" in edited.columns:
-    fr_df = fr_df.set_index("id", drop=False)
-    for _, r in edited.iterrows():
-        rid = r.get("id")
-        if rid in fr_df.index:
-            for col in edited.columns:
-                fr_df.loc[rid, col] = r.get(col)
-    st.session_state["failure_reviews"] = fr_df.reset_index(drop=True)
-else:
-    st.session_state["failure_reviews"] = edited if isinstance(edited, pd.DataFrame) else fr_df
-
-fr1, fr2, fr3 = st.columns(3)
-with fr1:
-    if st.button("Save failure reviews", type="primary"):
-        frs = st.session_state.get("failure_reviews", fr_df).copy()
-        if 'last_updated_utc' not in frs.columns:
-            frs['last_updated_utc'] = _now_iso()
-        else:
-            frs['last_updated_utc'] = frs['last_updated_utc'].replace('', _now_iso())
-        st.session_state["failure_reviews"] = frs
-        _save_json_df(FAILURE_REVIEWS_PATH, frs)
-        st.success(f"Saved to {FAILURE_REVIEWS_PATH.as_posix()}")
-with fr2:
-    st.download_button("Download failure reviews JSON", data=json.dumps(st.session_state.get("failure_reviews", fr_df).fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_failure_reviews.json", mime="application/json")
-with fr3:
-    st.download_button("Download failure reviews CSV", data=st.session_state.get("failure_reviews", fr_df).fillna("").to_csv(index=False), file_name="evidence_failure_reviews.csv", mime="text/csv")
 
 # 5) Rejected/corrected AI outputs
 _styled_section("STEP 5", "Rejected/corrected AI outputs (2-3+ examples)", "Document where you rejected or corrected AI output and why.")
