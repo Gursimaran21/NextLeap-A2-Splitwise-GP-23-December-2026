@@ -415,6 +415,24 @@ st.markdown(f"""
 
 # 3) Agreement check
 _styled_section("STEP 3", "Agreement check", "Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
+st.markdown("""
+<style>
+input[aria-label="Load previous agreement run (optional)"],
+input[aria-label="Load previous agreement run (optional)"] * {
+  color:#1CC29F !important;
+  -webkit-text-fill-color:#1CC29F !important;
+}
+[role="listbox"] [role="option"],
+[role="listbox"] [role="option"] *,
+[role="option"],
+[role="option"] *,
+div[data-baseweb="popover"] *,
+div[data-baseweb="menu"] * {
+  color:#1CC29F !important;
+  -webkit-text-fill-color:#1CC29F !important;
+}
+</style>
+""", unsafe_allow_html=True)
 run_files = sorted(AGREEMENT_RUNS_DIR.glob("agreement_run_*.json"), reverse=True)
 if run_files:
     if st.session_state.get("_reset_run_selection"):
@@ -463,8 +481,12 @@ if run_files:
     ul[role="listbox"] li *,
     li[role="option"],
     li[role="option"] *,
+    li[role="option"] span,
+    li[role="option"] div,
     div[data-baseweb="menu"] *,
-    div[data-baseweb="select"] div {
+    div[data-baseweb="select"] div,
+    div[data-baseweb="popover"] [role="option"] *,
+    div[data-baseweb="popover"] [role="listbox"] * {
         color:#1CC29F !important;
         -webkit-text-fill-color:#1CC29F !important;
     }
@@ -472,6 +494,11 @@ if run_files:
         color:#1CC29F !important;
         -webkit-text-fill-color:#1CC29F !important;
         font-weight:400 !important;
+    }
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] * {
+        color:#1CC29F !important;
+        -webkit-text-fill-color:#1CC29F !important;
     }
     </style>""", unsafe_allow_html=True)
     pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick", label_visibility="collapsed")
