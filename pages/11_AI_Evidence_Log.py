@@ -427,6 +427,34 @@ if run_files:
   <div style="font-size:12px;color:#5F7C76;line-height:1.6;margin-bottom:2px;">Open a saved agreement run to review past results and export the JSON.</div>
 </div>
 """, unsafe_allow_html=True)
+    st.markdown("""<style>
+    .st-key-agreement_run_pick [data-baseweb="select"] > div,
+    .st-key-agreement_run_pick [role="group"],
+    .st-key-agreement_run_pick .react-aria-ComboBox > div {
+        border:1px solid #1CC29F !important;
+        background:#FFFFFF !important;
+        box-shadow:none !important;
+        border-radius:10px !important;
+    }
+    .st-key-agreement_run_pick [data-baseweb="select"] *,
+    .st-key-agreement_run_pick [data-baseweb="select"] span,
+    .st-key-agreement_run_pick [data-baseweb="select"] input,
+    .st-key-agreement_run_pick [data-baseweb="select"] [class*="singleValue"],
+    .st-key-agreement_run_pick [data-baseweb="select"] [class*="placeholder"],
+    .st-key-agreement_run_pick input,
+    .st-key-agreement_run_pick div {
+        color:#1CC29F !important;
+        -webkit-text-fill-color:#1CC29F !important;
+    }
+    .st-key-agreement_run_pick svg {
+        fill:#1CC29F !important;
+        color:#1CC29F !important;
+    }
+    .st-key-agreement_run_pick [role="group"]:focus-within {
+        border-color:#1CC29F !important;
+        box-shadow:0 0 0 1px #1CC29F !important;
+    }
+    </style>""", unsafe_allow_html=True)
     pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick", label_visibility="collapsed")
     if pick != "(none)":
         try:
