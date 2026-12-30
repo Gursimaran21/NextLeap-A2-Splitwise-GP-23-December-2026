@@ -416,6 +416,9 @@ st.markdown(f"""
 _styled_section("STEP 3", "Agreement check", "Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
 run_files = sorted(AGREEMENT_RUNS_DIR.glob("agreement_run_*.json"), reverse=True)
 if run_files:
+    if st.session_state.get("_reset_run_selection"):
+        st.session_state["agreement_run_pick"] = "(none)"
+        st.session_state["_reset_run_selection"] = False
     st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px 2px 14px;margin:6px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
   <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Load previous agreement run (optional)</div>
@@ -423,6 +426,11 @@ if run_files:
 </div>
 """, unsafe_allow_html=True)
     pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick", label_visibility="collapsed")
+    rr1, _ = st.columns([0.25, 1.75])
+    with rr1:
+        if st.button("Reset run selection", key="reset_run_selection_btn", type="primary", use_container_width=True):
+            st.session_state["_reset_run_selection"] = True
+            st.rerun()
     if pick != "(none)":
         try:
             payload = json.loads((AGREEMENT_RUNS_DIR / pick).read_text(encoding="utf-8"))
@@ -431,12 +439,15 @@ if run_files:
             with c_load1:
                 if rows and st.button("Load selected agreement run into view", key="load_agreement_run", type="primary", use_container_width=True):
                     st.session_state["agreement_results"] = pd.DataFrame(rows)
+                    st.session_state["agreement_results_source"] = "loaded_run"
                     _save_json_df(AGREEMENT_PATH, st.session_state["agreement_results"])
                     st.success(f"Loaded {pick}")
             with c_load2:
                 if st.button("Clear Load selected agreement run into view", key="clear_loaded_agreement_run", type="primary", use_container_width=True):
-                    st.session_state["agreement_results"] = pd.DataFrame()
-                    st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
+                    if st.session_state.get("agreement_results_source") == "loaded_run":
+                        st.session_state["agreement_results"] = pd.DataFrame()
+                        st.session_state["agreement_results_source"] = ""
+                        st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
                     st.rerun()
             with c_load3:
                 import base64 as _b64
@@ -450,6 +461,7 @@ if run_files:
   </div>
 </a>
 """, unsafe_allow_html=True)
+
         except Exception as e:
             st.warning(f"Could not read selected run: {e}")
 
@@ -577,8 +589,10 @@ with run_col:
 with clear_col:
     clear_agreement = st.button("Clear Run agreement check", type="primary", use_container_width=True)
 if clear_agreement:
-    st.session_state["agreement_results"] = pd.DataFrame()
-    st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
+    if st.session_state.get("agreement_results_source") in ("", "run_check"):
+        st.session_state["agreement_results"] = pd.DataFrame()
+        st.session_state["agreement_results_source"] = ""
+        st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
     st.rerun()
 if run_agreement:
     if not has_api_key():
@@ -617,6 +631,7 @@ if run_agreement:
             prog.progress(i / max(total, 1))
         res_df = pd.DataFrame(rows)
         st.session_state["agreement_results"] = res_df
+        st.session_state["agreement_results_source"] = "run_check"
         _save_json_df(AGREEMENT_PATH, res_df)
         ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
         run_payload = {"run_at_utc": datetime.now(timezone.utc).isoformat(), "model": model_name, "rows": rows}
