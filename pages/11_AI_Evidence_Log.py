@@ -1022,11 +1022,10 @@ if isinstance(res, pd.DataFrame) and not res.empty:
         }
         .st-key-bulk_failure_status svg { fill:#1CC29F !important; color:#1CC29F !important; }
         </style>""", unsafe_allow_html=True)
-        bulk1, bulk2 = st.columns([2,1])
+        bulk1, bulk2, _sp = st.columns([2.6, 0.7, 0.7], vertical_alignment="bottom")
         with bulk1:
             bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)","needs_review","accepted","rejected","corrected"], key="bulk_failure_status", label_visibility="collapsed")
         with bulk2:
-            st.markdown("<div style='height:2px'></div>", unsafe_allow_html=True)
             if st.button("Apply bulk status", type="primary", use_container_width=True) and bulk_status != "(no change)":
                 if not fr_df.empty:
                     mask = pd.Series([True]*len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status','') == filter_status)
@@ -1036,33 +1035,61 @@ if isinstance(res, pd.DataFrame) and not res.empty:
                     _save_json_df(FAILURE_REVIEWS_PATH, fr_df)
                     st.rerun()
 
-        st.markdown("""
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px;margin:8px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
-  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Failure review rows</div>
-  <div style="font-size:12px;color:#5F7C76;line-height:1.6;">Review mismatched rows and update review status/reason as needed.</div>
-</div>
-""", unsafe_allow_html=True)
         view_df = fr_df if filter_status == "all" else fr_df[fr_df.get("review_status","") == filter_status]
-        edited = st.data_editor(
-            view_df, num_rows="dynamic", use_container_width=True, key="failure_editor",
-            column_config={"review_status": st.column_config.SelectboxColumn("review_status", options=["needs_review", "accepted", "rejected", "corrected"])}
-        )
-        # merge edits back by id when possible
-        if not fr_df.empty and "id" in fr_df.columns and "id" in edited.columns:
-            fr_df = fr_df.set_index("id", drop=False)
-            for _, r in edited.iterrows():
-                rid = r.get("id")
-                if rid in fr_df.index:
-                    for col in edited.columns:
-                        fr_df.loc[rid, col] = r.get(col)
-            st.session_state["failure_reviews"] = fr_df.reset_index(drop=True)
-        else:
-            st.session_state["failure_reviews"] = edited
-        # persist edits
-        try:
-            _save_json_df(FAILURE_REVIEWS_PATH, st.session_state.get("failure_reviews", fr_df))
-        except Exception:
-            pass
+        def _status_badge(val):
+            v = str(val or "").strip().lower()
+            if v == "corrected":
+                bg, fg, bd = "#EAF9F3", "#127A63", "#CFEDE2"
+            elif v == "rejected":
+                bg, fg, bd = "#FFF1F1", "#B42318", "#F5CFCF"
+            elif v == "accepted":
+                bg, fg, bd = "#EEF6FF", "#1D4ED8", "#D6E6FF"
+            else:
+                bg, fg, bd = "#FFF8E8", "#C47A12", "#F3E2B8"
+                v = v or "needs_review"
+            return f"<span style='display:inline-block;background:{bg};color:{fg};border:1px solid {bd};border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap;'>{v}</span>"
+
+        def _fr_table_html(df):
+            if df is None or df.empty:
+                return """
+<div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px 18px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);'>
+  <div style='font-size:13px;font-weight:800;color:#163B33;margin-bottom:4px;'>Failure review rows</div>
+  <div style='font-size:12px;color:#5F7C76;'>No rows for the selected filter.</div>
+</div>"""
+            cols = list(df.columns)
+            rows_html = []
+            for _, row in df.iterrows():
+                tds = []
+                for c in cols:
+                    v = row.get(c, "")
+                    if c == "review_status":
+                        cell = _status_badge(v)
+                    else:
+                        safe = str(v).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+                        if c in ("human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","reason") and safe:
+                            cell = f"<div style='min-width:180px;color:#163B33;font-size:12px;line-height:1.6;'>{safe}</div>"
+                        elif c == "id":
+                            cell = f"<span style='color:#127A63;font-weight:800;font-size:12px;'>{safe}</span>"
+                        else:
+                            cell = f"<span style='color:#163B33;font-size:12px;line-height:1.5;'>{safe}</span>"
+                    tds.append(f"<td style='padding:10px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'>{cell}</td>")
+                rows_html.append("<tr>" + "".join(tds) + "</tr>")
+            head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;'>{str(c).replace('_',' ')}</th>" for c in cols])
+            return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Failure review rows</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Review mismatched rows and update review status/reason as needed.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:1200px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows_html)}</tbody>
+    </table>
+  </div>
+</div>"""
+
+        st.markdown(_fr_table_html(view_df), unsafe_allow_html=True)
 
         import base64 as _b64
         _fr_df = st.session_state.get("failure_reviews", fr_df).fillna("")
