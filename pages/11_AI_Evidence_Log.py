@@ -1238,6 +1238,18 @@ else:
 
 # 5) Rejected/corrected AI outputs
 _styled_section("STEP 5", "Rejected/corrected AI outputs (2-3+ examples)", "Document where you rejected or corrected AI output and why.")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:12px;padding:14px 16px;margin:0 0 12px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:6px;">What this step means</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">
+    Step 5 documents concrete examples where the AI output was <b>wrong, incomplete, or misleading</b> and what the correct interpretation should be.
+  </div>
+  <div style="margin-top:8px;font-size:12px;color:#5F7C76;line-height:1.7;">
+    <b>Include:</b> the original text, AI output, your corrected output, and a short reason.<br/>
+    <b>Why it matters:</b> this shows human-in-the-loop judgment and gives clear evidence for improving prompts, schema, or product decisions.
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 corr_df = st.session_state.get("corrections", pd.DataFrame()).copy()
 if not isinstance(corr_df, pd.DataFrame):
@@ -1249,7 +1261,7 @@ def _corrections_table_html(df):
         return """
 <div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px 18px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);'>
   <div style='font-size:13px;font-weight:800;color:#163B33;margin-bottom:4px;'>Rejected/corrected AI outputs</div>
-  <div style='font-size:12px;color:#5F7C76;'>No correction examples yet. Add rows in the editor below.</div>
+  <div style='font-size:12px;color:#5F7C76;'>No correction examples yet. Add rejected/corrected AI output examples to your evidence corrections data.</div>
 </div>"""
     cols = list(df.columns)
     rows_html = []
