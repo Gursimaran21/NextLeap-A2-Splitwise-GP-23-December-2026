@@ -772,9 +772,12 @@ if run_agreement:
     else:
         rows = []
         prog = st.progress(0)
+        status = st.empty()
         total = len(golden_edit)
         for i, (_, r) in enumerate(golden_edit.iterrows(), start=1):
             item = FeedbackItem(id=str(r["id"]), source=str(r.get("source", "other")).strip() or "other", text=str(r["text"]))
+            status.caption(f"Analyzing {i}/{total}: {item.id}")
+            prog.progress((i - 1) / max(total, 1))
             try:
                 pred, raw = analyze_item(item, model_name=model_name)
                 ai_theme = pred.themes[0] if pred.themes else ""
@@ -801,6 +804,7 @@ if run_agreement:
             except Exception as e:
                 rows.append({"id": str(r["id"]), "error": str(e), "theme_match": False, "stage_match": False, "signal_match": False})
             prog.progress(i / max(total, 1))
+        status.empty()
         res_df = pd.DataFrame(rows)
         st.session_state["agreement_results"] = res_df
         st.session_state["agreement_results_source"] = "run_check"
@@ -1022,13 +1026,22 @@ if isinstance(res, pd.DataFrame) and not res.empty:
         with bulk1:
             bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)","needs_review","accepted","rejected","corrected"], key="bulk_failure_status", label_visibility="collapsed")
         with bulk2:
-            if st.button("Apply bulk status") and bulk_status != "(no change)":
+            st.markdown("<div style='height:2px'></div>", unsafe_allow_html=True)
+            if st.button("Apply bulk status", type="primary", use_container_width=True) and bulk_status != "(no change)":
                 if not fr_df.empty:
                     mask = pd.Series([True]*len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status','') == filter_status)
                     fr_df.loc[mask, 'review_status'] = bulk_status
                     fr_df.loc[mask, 'reviewed_at_utc'] = _now_iso()
                     st.session_state["failure_reviews"] = fr_df
+                    _save_json_df(FAILURE_REVIEWS_PATH, fr_df)
                     st.rerun()
+
+        st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px;margin:8px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Failure review rows</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.6;">Review mismatched rows and update review status/reason as needed.</div>
+</div>
+""", unsafe_allow_html=True)
         view_df = fr_df if filter_status == "all" else fr_df[fr_df.get("review_status","") == filter_status]
         edited = st.data_editor(
             view_df, num_rows="dynamic", use_container_width=True, key="failure_editor",
@@ -1045,21 +1058,34 @@ if isinstance(res, pd.DataFrame) and not res.empty:
             st.session_state["failure_reviews"] = fr_df.reset_index(drop=True)
         else:
             st.session_state["failure_reviews"] = edited
-        fr1, fr2, fr3 = st.columns(3)
-        with fr1:
-            if st.button("Save failure reviews", type="primary"):
-                frs = st.session_state["failure_reviews"].copy()
-                if 'last_updated_utc' not in frs.columns:
-                    frs['last_updated_utc'] = _now_iso()
-                else:
-                    frs['last_updated_utc'] = frs['last_updated_utc'].replace('', _now_iso())
-                st.session_state["failure_reviews"] = frs
-                _save_json_df(FAILURE_REVIEWS_PATH, frs)
-                st.success(f"Saved to {FAILURE_REVIEWS_PATH.as_posix()}")
-        with fr2:
-            st.download_button("Download failure reviews JSON", data=json.dumps(st.session_state["failure_reviews"].fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_failure_reviews.json", mime="application/json")
-        with fr3:
-            st.download_button("Download failure reviews CSV", data=st.session_state["failure_reviews"].fillna("").to_csv(index=False), file_name="evidence_failure_reviews.csv", mime="text/csv")
+        # persist edits
+        try:
+            _save_json_df(FAILURE_REVIEWS_PATH, st.session_state.get("failure_reviews", fr_df))
+        except Exception:
+            pass
+
+        import base64 as _b64
+        _fr_df = st.session_state.get("failure_reviews", fr_df).fillna("")
+        _fr_csv = _fr_df.to_csv(index=False).encode('utf-8')
+        _fr_json = json.dumps(_fr_df.to_dict(orient="records"), ensure_ascii=False, indent=2).encode('utf-8')
+        st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px 0;">
+  <a download="evidence_failure_reviews.csv" href="data:text/csv;base64,{_b64.b64encode(_fr_csv).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download failure reviews CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="evidence_failure_reviews.json" href="data:application/json;base64,{_b64.b64encode(_fr_json).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download failure reviews JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 else:
     st.markdown("""
 <div style="background:#F7FCFA;border:1px dashed #BFE3D5;border-radius:14px;padding:16px 18px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.02);">
