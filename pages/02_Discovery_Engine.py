@@ -777,7 +777,7 @@ b1, b2, b3 = st.columns([1.2, 1.2, 2.6])
 with b1:
     run = st.button("Analyze sample/batch", type="primary", use_container_width=True)
 with b2:
-    clear_run = st.button("Clear Analyze sample/batch", type="primary", use_container_width=True)
+    clear_run = st.button("Clear analysis view", type="primary", use_container_width=True)
 
 if clear_run:
     st.session_state.pop("discovery_result", None)
