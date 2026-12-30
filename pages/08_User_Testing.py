@@ -4,6 +4,11 @@ import streamlit as st
 st.title("8) MVP User Testing")
 st.caption("Test with at least 3 users from the target segment on a real task.")
 
+st.markdown("""
+### What this page is for
+Validate whether Settle Smart helps a real user understand a shared expense, trust the split, and choose a clear next step — without using reminders, incentives, or payment-flow changes.
+""")
+
 st.subheader("Test plan (>= 3 users from target segment)")
 st.markdown("""
 - **Who:** at least 3 users from your chosen segment; include both fast settlers and slow settlers where possible.
@@ -13,6 +18,60 @@ st.markdown("""
 - **Privacy:** no UPI IDs, bank details, payment screenshots, phone numbers, or group-member names.
 """)
 
+st.subheader("Test objectives")
+st.markdown("""
+- Can users enter a real expense without confusion?
+- Do users understand the AI summary/breakdown?
+- Do users trust the output, or can they spot what feels wrong?
+- Does the MVP help them decide a personal next step?
+- Does this feel useful for settling/recording within 7 days?
+""")
+
+st.subheader("Session structure (10–15 min)")
+st.markdown("""
+1. **Intro (1 min):** explain goal, get consent to take anonymized notes.
+2. **Context (2 min):** ask for a recent real shared-expense scenario (anonymized).
+3. **Task (5–8 min):** user uses Settle Smart while thinking aloud.
+4. **Follow-up (3–4 min):** trust, clarity, next step, 7-day settlement relevance.
+5. **Wrap-up (1 min):** capture top confusion and one improvement suggestion.
+""")
+
+st.subheader("Moderator checklist")
+st.markdown("""
+- Remind user not to share PII/payment details.
+- Do not lead the user; observe first.
+- Note exact confusion moments and quotes (anonymized).
+- Ask “what would you do next?” before suggesting anything.
+- Record whether the issue is AI quality, UX clarity, or missing information.
+""")
+
+st.subheader("What to measure")
+st.markdown("""
+- **Task success:** completed / partial / failed
+- **Time taken:** minutes to complete task
+- **Comprehension:** user can explain who owes what and why
+- **Trust/calibration:** user accepts correct output and flags unclear/wrong output
+- **Action clarity:** user can state their next step
+- **Comfort:** feels helpful vs awkward/risky/confusing
+""")
+
+st.subheader("Success / partial / fail criteria")
+st.markdown("""
+- **Success:** user completes task, understands output, and states a clear next step.
+- **Partial:** user completes task but has confusion or low trust in part of the output.
+- **Fail:** user cannot complete task or misunderstands who owes what / what to do next.
+""")
+
+st.subheader("Survey-informed test focus (real responses, n=11)")
+st.caption("Source: anonymized Google Form survey (Dec 2026). Used to prioritize what to test; not a substitute for usability testing.")
+st.markdown("""
+- **Test recording/confirmation clarity:** 6/11 reported paying outside the app but forgetting to update.
+- **Test balance/split understanding:** 5/11 reported confusion/disagreement at least sometimes/frequently.
+- **Test trust in displayed balance:** confidence was mixed (5/5: 6, 4/5: 2, 3/5: 3).
+- **Test delayed-settlement scenarios:** 4/11 reported settling in 8–15 days (outside 7-day window).
+- **Test real contexts:** friends/flatmates/travel/office scenarios; include both Splitwise users and non-app/manual trackers.
+""")
+
 st.subheader("Task script")
 st.markdown("""
 1. "Think of a real shared expense from the last 3 months (trip/flat/office etc.)."
@@ -20,6 +79,22 @@ st.markdown("""
 3. "Read the output and tell me what you think it says."
 4. "What would you do next? Would this help you settle within 7 days?"
 5. "What felt confusing, unhelpful, or risky?"
+""")
+
+st.subheader("Follow-up questions")
+st.markdown("""
+- What part of the output was most useful?
+- What did you not trust? Why?
+- Was anything missing that you needed before settling?
+- Would you use this for a real trip/flatmate/office expense?
+- If this was paid outside the app (UPI/cash), would this help you record/confirm it?
+""")
+
+st.subheader("Issue severity tags (for notes)")
+st.markdown("""
+- **High:** wrong/misleading money understanding, trust-breaking AI output, PII risk
+- **Medium:** confusing copy/UI, unclear next step, extra effort
+- **Low:** cosmetic/layout/copy polish
 """)
 
 template = pd.DataFrame([
@@ -34,6 +109,16 @@ if "testing_table" not in st.session_state:
 st.subheader("Observation table")
 edited = st.data_editor(st.session_state["testing_table"], num_rows="dynamic", use_container_width=True)
 st.session_state["testing_table"] = edited
+
+st.subheader("Synthesis template")
+st.markdown("""
+- **What worked well:** 
+- **Top confusion points (by severity):** 
+- **Trust issues / wrong or unclear AI outputs:** 
+- **Did users identify a clear next step?** 
+- **Evidence related to 7-day settlement:** 
+- **Changes for next iteration (priority order):** 
+""")
 
 st.subheader("What we learned / next iteration")
 learnings = st.text_area("What we learned", height=140, value=st.session_state.get("testing_notes", {}).get("learnings", ""))
