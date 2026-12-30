@@ -421,6 +421,14 @@ input[aria-label="Load previous agreement run (optional)"],
 input[aria-label="Load previous agreement run (optional)"] * {
   color:#1CC29F !important;
   -webkit-text-fill-color:#1CC29F !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+.st-key-agreement_run_pick [data-baseweb="select"] > div,
+.st-key-agreement_run_pick [data-baseweb="select"] div {
+  background:#FFFFFF !important;
+  background-color:#FFFFFF !important;
 }
 [role="listbox"] [role="option"],
 [role="listbox"] [role="option"] *,
@@ -430,6 +438,21 @@ div[data-baseweb="popover"] *,
 div[data-baseweb="menu"] * {
   color:#1CC29F !important;
   -webkit-text-fill-color:#1CC29F !important;
+}
+[role="listbox"],
+[role="listbox"] *,
+[role="option"],
+[role="option"] *,
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] *,
+div[data-baseweb="menu"],
+div[data-baseweb="menu"] * {
+  background-color:#FFFFFF !important;
+}
+[role="option"]:hover,
+[role="option"][aria-selected="true"],
+[role="option"][data-focused="true"] {
+  background-color:#FFFFFF !important;
 }
 </style>
 """, unsafe_allow_html=True)
