@@ -124,6 +124,69 @@ st.markdown("""
 - **Constraint-safe action:** improve clarity/trust and user-side next steps; do not add nudges to owers, incentives, or payment-flow changes.
 """)
 
+st.subheader("Survey-backed directional signals (real, n=11)")
+st.caption("Source: anonymized Google Form responses (Dec 2026). Directional only; not a product-event baseline.")
+survey_signal = pd.DataFrame([
+    {"signal":"Settled within 2–3 days","value":"4/11","why_it_matters":"Some groups settle quickly"},
+    {"signal":"Settled within 4–7 days","value":"1/11","why_it_matters":"Within north-star window but not immediate"},
+    {"signal":"Settled within 8–15 days","value":"4/11","why_it_matters":"Falls outside 7-day north-star window"},
+    {"signal":"Settled within 24 hours","value":"2/11","why_it_matters":"Fast-settler segment exists"},
+    {"signal":"Paid outside app but forgot to update","value":"6/11","why_it_matters":"Supports Step 6 (recording/confirmation) gap"},
+    {"signal":"Experienced confusion/disagreement (sometimes/frequently)","value":"5/11","why_it_matters":"Supports Steps 2–3 (understanding/trust)"},
+    {"signal":"Balance confidence 3/5 (not fully confident)","value":"3/11","why_it_matters":"Trust/clarity issue for a meaningful minority"},
+    {"signal":"Use Splitwise for tracking","value":"6/11","why_it_matters":"Product context is relevant; others use mixed/manual tracking"},
+])
+st.dataframe(survey_signal, use_container_width=True)
+
+st.subheader("Metric definition details (rules)")
+st.markdown("""
+- **Eligible expense (denominator):** shared expense with >=2 participants, not canceled/test.
+- **Settled within 7 days (numerator):** all participant shares are paid/marked paid within 7 days of expense creation.
+- **Partial settlement:** does not count as fully settled.
+- **Outside-app payment (UPI/cash):** counts only when recorded/confirmed in app (since north-star includes “recorded as paid”).
+- **Canceled/duplicate expense:** exclude from denominator.
+- **Edits after creation:** expense remains in denominator; edit events are tracked as a quality/clarity proxy.
+- **Refunds/reversals:** treat as not settled until final net state is resolved and recorded.
+""")
+
+st.subheader("Proposed event instrumentation (for product analytics)")
+events = pd.DataFrame([
+    {"event":"expense_created","key_properties":"expense_id, group_id, creator_role, participants_count, split_type, amount_bucket, created_at","funnel_step":"1 / denominator"},
+    {"event":"expense_edited","key_properties":"expense_id, field_changed, editor_role, time_since_create","funnel_step":"1"},
+    {"event":"expense_viewed","key_properties":"expense_id, viewer_role, time_since_create","funnel_step":"2"},
+    {"event":"balance_checked","key_properties":"group_id/user_id, source_screen, time_since_create","funnel_step":"2"},
+    {"event":"settle_intent_started","key_properties":"expense_id, user_role, amount_bucket","funnel_step":"4"},
+    {"event":"marked_paid_outside_app","key_properties":"expense_id, actor_role, time_since_create","funnel_step":"5-6"},
+    {"event":"settlement_recorded","key_properties":"expense_id, method_type(cash/upi/other/unknown), recorded_by, time_since_create","funnel_step":"6 / numerator"},
+    {"event":"expense_reopened_or_disputed","key_properties":"expense_id, reason_type, time_since_settlement","funnel_step":"3/6 quality guardrail"},
+])
+st.dataframe(events, use_container_width=True)
+
+st.subheader("Counter-metrics / guardrails")
+st.markdown("""
+- **Split edit rate (24h):** should not increase after clarity changes.
+- **Dispute/reopen rate:** should not increase.
+- **Accidental mark-as-paid rate:** monitor when making recording easier.
+- **Support/contact complaints about confusion:** qualitative guardrail.
+- **Constraint guardrails:** no nudges/reminders to owers, no incentives/gamification, no payment/UPI flow changes.
+""")
+
+st.subheader("Experiment linkage (MVP -> metric)")
+link = pd.DataFrame([
+    {"mvp_change":"Settle Smart clarity summary (who owes what/why)","funnel_step":"2-3","leading_indicator":"time to first view-to-action; confusion reports","north_star_link":"faster confident settlement"},
+    {"mvp_change":"User-side next-step checklist (no nudges to others)","funnel_step":"4","leading_indicator":"settle/mark-paid action rate after view","north_star_link":"more settlements within 7 days"},
+    {"mvp_change":"Easier record/confirm outside-app settlement","funnel_step":"6","leading_indicator":"same-day recording rate","north_star_link":"more completed/recorded settlements"},
+])
+st.dataframe(link, use_container_width=True)
+
+st.subheader("Data confidence notes")
+st.markdown("""
+- **Real (survey, n=11):** directional user behavior/perception signals (settlement timing, tracking drift, confusion, balance confidence).
+- **Defined (spec):** metric rules, event instrumentation, and experiment linkage are proposed product-analytics definitions.
+- **Not claimed as product baseline:** survey percentages are not the same as Splitwise product-event north-star baseline.
+- **Next step for real baseline:** compute 7-day settlement rate from product events using the rules above.
+""")
+
 st.subheader("Pick highest-potential opportunity (from discovery evidence)")
 st.write("Use discovery evidence to choose where to focus. This feeds the MVP/problem definition.")
 opp = pd.DataFrame([
