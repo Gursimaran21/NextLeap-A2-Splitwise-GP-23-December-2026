@@ -912,8 +912,23 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
 </div>
 """, unsafe_allow_html=True)
 
-    # 4) Failures
-    _styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatches and mark accepted/rejected/corrected with reason.")
+else:
+    st.markdown("""
+<div style="background:#F7FCFA;border:1px dashed #BFE3D5;border-radius:14px;padding:16px 18px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.02);">
+  <div style="display:flex;align-items:flex-start;gap:10px;">
+    <div style="width:28px;height:28px;border-radius:8px;background:#EAF9F3;color:#127A63;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 28px;">i</div>
+    <div>
+      <div style="font-size:13px;font-weight:800;color:#163B33;margin-bottom:4px;">No agreement results yet</div>
+      <div style="font-size:12px;color:#5F7C76;line-height:1.7;">Run agreement check to see mismatches/failures.</div>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+
+# 4) Failures
+_styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatches and mark accepted/rejected/corrected with reason.")
+if isinstance(res, pd.DataFrame) and not res.empty:
     mismatches = res[(res.get("theme_match") == False) | (res.get("stage_match") == False) | (res.get("signal_match") == False)].copy()
     if mismatches.empty:
         st.success("No mismatches found in this run.")
@@ -981,8 +996,8 @@ else:
   <div style="display:flex;align-items:flex-start;gap:10px;">
     <div style="width:28px;height:28px;border-radius:8px;background:#EAF9F3;color:#127A63;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 28px;">i</div>
     <div>
-      <div style="font-size:13px;font-weight:800;color:#163B33;margin-bottom:4px;">No agreement results yet</div>
-      <div style="font-size:12px;color:#5F7C76;line-height:1.7;">Run agreement check to see mismatches/failures.</div>
+      <div style="font-size:13px;font-weight:800;color:#163B33;margin-bottom:4px;">No failure review data yet</div>
+      <div style="font-size:12px;color:#5F7C76;line-height:1.7;">Run <b>STEP 3: Agreement check</b> first to generate mismatch rows, then review them here.</div>
     </div>
   </div>
 </div>
