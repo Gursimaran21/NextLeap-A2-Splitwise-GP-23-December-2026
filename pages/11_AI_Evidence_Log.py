@@ -441,6 +441,18 @@ st.markdown(f"""
 # 3) Agreement check
 _styled_section("STEP 3", "Agreement check", "Run the engine on the golden set and compute % agreement for theme/stage/settlement signal.")
 st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:12px;padding:14px 16px;margin:0 0 12px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:6px;">What this step means</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">
+    Step 3 tests the AI against your human-labeled golden set. It runs the engine on each item and compares AI output with your labels for <b>theme</b>, <b>journey stage</b>, and <b>settlement signal</b>.
+  </div>
+  <div style="margin-top:8px;font-size:12px;color:#5F7C76;line-height:1.7;">
+    <b>What to look for:</b> agreement %, mismatches, and error rows.<br/>
+    <b>Why it matters:</b> this shows where the AI is reliable and where it needs review before using insights in the PRD.
+  </div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("""
 <style>
 input[aria-label="Load previous agreement run (optional)"],
 input[aria-label="Load previous agreement run (optional)"] * {
