@@ -425,6 +425,11 @@ input[aria-label="Load previous agreement run (optional)"] * {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+input[aria-label="Load previous agreement run (optional)"]::placeholder {
+  color:#1CC29F !important;
+  -webkit-text-fill-color:#1CC29F !important;
+  opacity:1 !important;
+}
 .st-key-agreement_run_pick [data-baseweb="select"] > div,
 .st-key-agreement_run_pick [data-baseweb="select"] div {
   background:#FFFFFF !important;
@@ -463,15 +468,24 @@ div[role="listbox"] {
 }
 [role="option"]:hover,
 [role="option"][aria-selected="true"],
-[role="option"][data-focused="true"] {
-  background-color:#FFFFFF !important;
+[role="option"][data-focused="true"],
+[role="option"]:hover *,
+[role="option"][aria-selected="true"] *,
+[role="option"][data-focused="true"] * {
+  background-color:#E8F8F2 !important;
+}
+.st-key-agreement_run_pick [data-baseweb="select"] > div:hover,
+.st-key-agreement_run_pick [data-baseweb="select"] > div:hover * {
+  background-color:#E8F8F2 !important;
 }
 </style>
 """, unsafe_allow_html=True)
 run_files = sorted(AGREEMENT_RUNS_DIR.glob("agreement_run_*.json"), reverse=True)
 if run_files:
+    if st.session_state.get("agreement_run_pick") == "(none)":
+        st.session_state["agreement_run_pick"] = None
     if st.session_state.get("_reset_run_selection"):
-        st.session_state["agreement_run_pick"] = "(none)"
+        st.session_state["agreement_run_pick"] = None
         st.session_state["loaded_run_message"] = ""
         st.session_state["_reset_run_selection"] = False
     st.markdown("""
@@ -536,8 +550,8 @@ if run_files:
         -webkit-text-fill-color:#1CC29F !important;
     }
     </style>""", unsafe_allow_html=True)
-    pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick", label_visibility="collapsed")
-    if pick != "(none)":
+    pick = st.selectbox("Load previous agreement run (optional)", [f.name for f in run_files[:20]], key="agreement_run_pick", index=None, placeholder="(none)", label_visibility="collapsed")
+    if pick:
         try:
             payload = json.loads((AGREEMENT_RUNS_DIR / pick).read_text(encoding="utf-8"))
             rows = payload.get("rows", [])
