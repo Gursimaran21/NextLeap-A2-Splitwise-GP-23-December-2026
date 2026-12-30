@@ -18,6 +18,33 @@ st.markdown("""
 **Do not collect:** UPI IDs, bank details, screenshots, phone numbers, names of group members.
 """)
 
+st.markdown("""
+### Research goals
+- Validate the top discovery pain points with real user stories.
+- Understand what happens between **expense added** and **settlement recorded**.
+- Identify why settlement is delayed beyond 7 days (confusion, trust, timing, social friction, forgetting to record).
+- Learn what the user checks before settling and what would help them act confidently.
+
+### Hypotheses to validate
+1. Users delay settling when they are unsure the split is correct.
+2. Users sometimes pay outside the app but do not record/confirm it quickly.
+3. Small amounts and post-trip fatigue reduce “settle now” behavior.
+4. Users avoid reminding others because it feels socially awkward (context only; product must not nudge others).
+
+### Participant mix (recommended)
+| Segment | Why include | Target |
+|---|---|---:|
+| Trip group members | High-complexity splits, post-trip delays | 2 |
+| Flatmates | Recurring shared expenses, partial settlements | 2 |
+| Office/friends one-off | Small amounts, informal settlement | 1–2 |
+
+### What to capture (evidence)
+- Context: group type, expense type, rough amount band (not exact sensitive details)
+- Timeline: when added, when viewed, when settled/recorded
+- Behavior: what they checked, what confused them, what they did next
+- Outcome: settled within 7 days? if not, why
+- Quotes/paraphrases (anonymized)
+""")
 st.markdown("### Interview guide")
 st.markdown("""
 1. Tell me about a recent shared expense. How did it come about? Who paid?
@@ -28,6 +55,22 @@ st.markdown("""
 6. What did you say to others in the group? What did you leave unsaid?
 7. What would have made settling happen sooner for you?
 8. Was this settled within 7 days? If not, what blocked it?
+""")
+
+st.markdown("""
+### Synthesis template (use after interviews)
+- **Top pain points (ranked):**  
+- **What blocks settlement within 7 days:**  
+- **What users checked before paying:**  
+- **What built/destroyed trust in the split:**  
+- **Behaviors Splitwise can influence (without nudging others):**  
+- **Out of scope (by constraint):** reminders to owers, incentives, payment/UPI changes
+
+### Quality & bias checks
+- Avoid leading questions ("Did you hate reminders?"); ask for real stories.
+- Separate observed behavior from opinions.
+- Cover both fast and slow settlers to avoid survivorship bias.
+- Keep notes anonymized and remove any accidental PII/payment details.
 """)
 
 st.subheader("Capture findings (paste/summarize)")
