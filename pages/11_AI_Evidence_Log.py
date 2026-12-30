@@ -466,17 +466,41 @@ div[role="listbox"] {
 .st-key-agreement_run_pick .react-aria-ComboBox > div {
   border:1px solid #1CC29F !important;
 }
-[role="option"]:hover,
-[role="option"][aria-selected="true"],
-[role="option"][data-focused="true"],
-[role="option"]:hover *,
-[role="option"][aria-selected="true"] *,
-[role="option"][data-focused="true"] * {
+[role="listbox"] [role="option"]:hover,
+[role="listbox"] [role="option"]:hover *,
+[role="listbox"] li:hover,
+[role="listbox"] li:hover *,
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"]:hover *,
+div[data-baseweb="popover"] li:hover,
+div[data-baseweb="popover"] li:hover *,
+[role="listbox"] [role="option"][data-highlighted="true"],
+[role="listbox"] [role="option"][data-highlighted="true"] *,
+[role="listbox"] li[data-highlighted="true"],
+[role="listbox"] li[data-highlighted="true"] *,
+div[data-baseweb="popover"] [role="option"][data-highlighted="true"],
+div[data-baseweb="popover"] [role="option"][data-highlighted="true"] *,
+div[data-baseweb="popover"] li[data-highlighted="true"],
+div[data-baseweb="popover"] li[data-highlighted="true"] * {
+  background-color:#E8F8F2 !important;
+  background:#E8F8F2 !important;
+}
+[role="listbox"] [role="option"]:not(:hover):not([data-highlighted="true"]),
+[role="listbox"] li:not(:hover):not([data-highlighted="true"]),
+div[data-baseweb="popover"] [role="option"]:not(:hover):not([data-highlighted="true"]),
+div[data-baseweb="popover"] li:not(:hover):not([data-highlighted="true"]),
+[role="listbox"] [role="option"]:not(:hover):not([data-highlighted="true"]) *,
+[role="listbox"] li:not(:hover):not([data-highlighted="true"]) *,
+div[data-baseweb="popover"] [role="option"]:not(:hover):not([data-highlighted="true"]) *,
+div[data-baseweb="popover"] li:not(:hover):not([data-highlighted="true"]) * {
+  background-color:transparent !important;
+  background:transparent !important;
+}
+.st-key-agreement_run_pick [data-baseweb="select"] > div:hover {
   background-color:#E8F8F2 !important;
 }
-.st-key-agreement_run_pick [data-baseweb="select"] > div:hover,
 .st-key-agreement_run_pick [data-baseweb="select"] > div:hover * {
-  background-color:#E8F8F2 !important;
+  background-color:transparent !important;
 }
 </style>
 """, unsafe_allow_html=True)
