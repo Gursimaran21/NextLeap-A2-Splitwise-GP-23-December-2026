@@ -692,7 +692,12 @@ div[data-testid="stExpander"] summary:hover {
   </div>
 </div>""", unsafe_allow_html=True)
         else:
-            st.caption("No valid saved run summaries yet.")
+            st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:12px;padding:12px 14px;margin:6px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">No valid saved run summaries yet</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">Run an agreement check to create saved run summaries and see the trend here.</div>
+</div>
+""", unsafe_allow_html=True)
 st.markdown("""
 <style>
 div[data-testid="stTextInputRootElement"]:has(input[aria-label="Gemini model for evaluation"]) {
