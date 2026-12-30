@@ -942,11 +942,30 @@ if isinstance(res, pd.DataFrame) and not res.empty:
                     mismatches[c] = ""
             st.session_state["failure_reviews"] = mismatches[needed].copy()
         fr_df = st.session_state["failure_reviews"].copy()
-        cA, cB, cC, cD = st.columns(4)
-        cA.metric("Mismatches", len(fr_df))
-        cB.metric("Needs review", int((fr_df.get("review_status","needs_review") == "needs_review").sum()) if not fr_df.empty else 0)
-        cC.metric("Corrected", int((fr_df.get("review_status","") == "corrected").sum()) if not fr_df.empty else 0)
-        cD.metric("Rejected", int((fr_df.get("review_status","") == "rejected").sum()) if not fr_df.empty else 0)
+        _m_total = len(fr_df)
+        _m_needs = int((fr_df.get("review_status","needs_review") == "needs_review").sum()) if not fr_df.empty else 0
+        _m_corr = int((fr_df.get("review_status","") == "corrected").sum()) if not fr_df.empty else 0
+        _m_rej = int((fr_df.get("review_status","") == "rejected").sum()) if not fr_df.empty else 0
+        st.markdown(f"""
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 10px 0;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Mismatches</div>
+    <div style="font-size:28px;font-weight:800;color:#163B33;line-height:1;">{_m_total}</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Needs review</div>
+    <div style="font-size:28px;font-weight:800;color:#C47A12;line-height:1;">{_m_needs}</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Corrected</div>
+    <div style="font-size:28px;font-weight:800;color:#127A63;line-height:1;">{_m_corr}</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+    <div style="font-size:11px;font-weight:800;color:#5F7C76;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Rejected</div>
+    <div style="font-size:28px;font-weight:800;color:#B42318;line-height:1;">{_m_rej}</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
         filter_status = st.selectbox("Filter failure rows", ["all","needs_review","accepted","rejected","corrected"], key="failure_filter")
         bulk1, bulk2 = st.columns([2,1])
         with bulk1:
