@@ -874,7 +874,12 @@ if isinstance(res, pd.DataFrame) and not res.empty and "error" in res.columns:
                 cm = pd.crosstab(valid['human_signal'].fillna('').astype(str), valid['ai_signal'].fillna('').astype(str))
                 st.dataframe(cm, use_container_width=True)
         else:
-            st.info("No valid rows to analyze.")
+            st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:12px;padding:14px 16px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">No valid rows to analyze</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">Check that the golden set has rows with non-empty <b>text</b> and expected labels, then run the agreement check again.</div>
+</div>
+""", unsafe_allow_html=True)
 
     # Export selected/current agreement run only
     ar1, ar2 = st.columns(2)
