@@ -10,8 +10,14 @@ st.markdown("""
 ## North-star metric
 **Shared expenses fully settled within 7 days of being added**
 
+**Why this metric:** It captures real closure, not just expense creation. A split is only successful when money is actually settled and the group no longer carries pending dues.
+
 **Denominator:** shared expenses added (with >= 2 participants).  
-**Numerator:** expenses where *every participant’s share* is paid/marked paid within 7 days of being added (in-app or recorded as paid outside it).
+**Numerator:** expenses where *every participant's share* is paid/marked paid within 7 days of being added (in-app or recorded as paid outside it).
+
+**How to read it:** If the numerator is low, the issue can come from capture errors, confusion, trust gaps, delayed decisions, payment friction outside the app, or missing settlement confirmation.
+
+**Guardrails (aligned to constraints):** no reminders/nudges to people who owe money, no rewards/gamification, no payment/UPI flow changes, and no messaging others on the user's behalf.
 """)
 
 # Funnel
@@ -50,6 +56,27 @@ fig2 = px.bar(plot_df, x="step", y="influence_score", color="depends_on_group_be
               title="Product influence by step (higher = more product-influenceable)", height=450)
 fig2.update_layout(xaxis_tickangle=-20)
 st.plotly_chart(fig2, use_container_width=True)
+
+st.subheader("How to use this decomposition")
+st.markdown("""
+- **Start with the biggest drop-off** between funnel steps, then validate it with discovery evidence.
+- **Prefer high product-influence steps** that do not depend on nagging others or changing payment rails.
+- **Separate user problem vs system problem:** confusion/trust is a user-understanding problem; unrecorded cash/UPI is a tracking problem.
+- **Use proxies when event data is missing:** edits, reopen rate, time-to-first-view, and self-reported confusion are acceptable early signals.
+""")
+
+st.subheader("Measurement plan (practical)")
+meas = pd.DataFrame([
+    {"step":"Capture accuracy","primary_metric":"% expenses edited within 24h","supporting_signal":"split-change rate; wrong-person/amount corrections","decision_use":"If high, improve add-expense clarity/templates"},
+    {"step":"Understand balance","primary_metric":"% participants with viewed-expense before 7 days (proxy)","supporting_signal":"time to first view; 'what do I owe?' confusion mentions","decision_use":"If low, improve balance clarity and next-step visibility"},
+    {"step":"Trust/agreement","primary_metric":"% expenses with dispute/edit after view","supporting_signal":"delay between view and settlement; trust feedback","decision_use":"If high, add user-side explanation/trust check"},
+    {"step":"Decide to settle","primary_metric":"median time from view to settle/mark-paid action","supporting_signal":"self-reported reason for delay","decision_use":"If long, show clear next action for current user"},
+    {"step":"Settlement recorded","primary_metric":"% settlements recorded within 24h of payment","supporting_signal":"stale-open balances; reopen rate","decision_use":"If low, simplify 'mark as paid/recorded' flow"},
+])
+st.dataframe(meas, use_container_width=True)
+
+st.subheader("Focus decision rule")
+st.info("Choose the step with strong evidence + high product influence + measurable proxy, while respecting constraints (no nudges to owers, no incentives, no payment-flow changes).")
 
 st.subheader("Pick highest-potential opportunity (from discovery evidence)")
 st.write("Use discovery evidence to choose where to focus. This feeds the MVP/problem definition.")
