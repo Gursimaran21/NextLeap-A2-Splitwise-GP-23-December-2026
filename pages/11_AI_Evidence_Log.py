@@ -454,6 +454,25 @@ if run_files:
         border-color:#1CC29F !important;
         box-shadow:0 0 0 1px #1CC29F !important;
     }
+    /* listbox / viewbox text */
+    div[data-baseweb="popover"] li,
+    div[data-baseweb="popover"] li *,
+    div[role="listbox"] li,
+    div[role="listbox"] li *,
+    ul[role="listbox"] li,
+    ul[role="listbox"] li *,
+    li[role="option"],
+    li[role="option"] *,
+    div[data-baseweb="menu"] *,
+    div[data-baseweb="select"] div {
+        color:#1CC29F !important;
+        -webkit-text-fill-color:#1CC29F !important;
+    }
+    input[aria-label="Load previous agreement run (optional)"] {
+        color:#1CC29F !important;
+        -webkit-text-fill-color:#1CC29F !important;
+        font-weight:400 !important;
+    }
     </style>""", unsafe_allow_html=True)
     pick = st.selectbox("Load previous agreement run (optional)", ["(none)"] + [f.name for f in run_files[:20]], key="agreement_run_pick", label_visibility="collapsed")
     if pick != "(none)":
