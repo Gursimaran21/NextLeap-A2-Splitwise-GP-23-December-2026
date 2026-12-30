@@ -3,12 +3,36 @@ import streamlit as st
 st.title("5) Problem Definition")
 st.caption("Define the problem based on discovery + primary research.")
 
+st.markdown("""
+### Problem framing (how to read this)
+A good problem statement explains **who** is struggling, **in what situation**, **what blocks them**, and **why it matters** to users and the business. It should be grounded in evidence and stay within product constraints.
+""")
+
 problem = st.session_state.get("problem", {})
 research = st.session_state.get("research", {})
 
 st.subheader("Context (from research)")
 st.write(f"**Target segment:** {research.get('segment', problem.get('segment', 'Not set yet'))}")
 st.write(f"**Scenario:** {research.get('scenario', problem.get('scenario', 'Not set yet'))}")
+
+st.subheader("Evidence snapshot (from discovery + survey)")
+st.markdown("""
+- **Public discovery signals:** users report confusion about balances/splits, awkwardness around money, and delays in settling/recording.
+- **Survey signals (n=11, directional):** 4/11 settled in 8–15 days, 6/11 paid outside app but forgot to update, 5/11 saw confusion/disagreement at least sometimes/frequently.
+- **What this means:** the problem is not only “payment” — it includes **clarity, trust, and recording** before/after settlement.
+
+### Constraints / non-goals
+- No reminders/nudges to people who owe money.
+- No monetary incentives, rewards, or gamification.
+- No changes to payments/UPI flow.
+- MVP must not move money, hold payment credentials, or contact anyone on the user's behalf.
+
+### Success criteria (problem-level)
+- Users can understand what they owe and why.
+- Users feel confident the amount is fair/correct before acting.
+- Users can complete/record their own settlement loop with less confusion.
+- More shared expenses reach “fully settled/recorded within 7 days” (north-star).
+""")
 
 st.subheader("Problem statement")
 col1, col2 = st.columns(2)
@@ -38,12 +62,52 @@ if st.button("Save problem definition"):
     st.session_state["problem"] = merged
     st.success("Saved to session.")
 
+st.subheader("Problem statement draft (structured)")
+p = st.session_state.get("problem", {})
+seg = p.get("segment", research.get("segment", "Target segment"))
+scen = p.get("scenario", research.get("scenario", "Scenario"))
+st.markdown(f"""
+**For** {seg}  
+**When** {scen}  
+**They struggle to** settle/confirm shared expenses within 7 days because {p.get('root_cause', root_cause)}  
+**Which leads to** open balances, confusion, and delayed closure.  
+**A good solution should** help the current user understand the amount, trust the split, and complete their own next step without nudging others, incentives, or payment-flow changes.
+""")
+
+st.subheader("Why this problem (prioritization)")
+st.markdown("""
+- **High user pain:** confusion + trust doubt + social awkwardness delay closure.
+- **High business relevance:** unresolved balances reduce trust in balances and repeat usage confidence.
+- **High product influence:** Splitwise can improve clarity, explanation, and user-side recording/confirmation without changing payments.
+- **Constraint-safe:** works without nudging others, incentives, or UPI/payment changes.
+""")
+
+st.subheader("Open questions / assumptions to validate")
+st.markdown("""
+- Which step causes the biggest drop-off for the target segment: understanding, trust, or recording?
+- Do users need better split explanation, better status visibility, or easier “record settlement” flow most?
+- How much of the delay is “not paid” vs “paid but not recorded”?
+- Which context (trip vs flatmates vs one-off) should be the first focus for MVP?
+""")
+
 st.subheader("Evolution trail (visual)")
+trail = [
+    ("Business Metric", "Increase % of shared expenses fully settled within 7 days of being added.", "Focused on closure (settled/recorded), not just expense creation."),
+    ("Product Outcomes", "Improve capture accuracy, balance clarity, trust, decision-to-settle, and recording.", "Decomposition showed multiple drop-off points; trust/clarity and recording looked high-influence."),
+    ("AI Discovery", "Public feedback showed confusion, trust/awkwardness, and delayed settlement/recording patterns.", "AI helped cluster themes, but outputs were reviewed against evidence."),
+    ("Primary Research", "Survey (n=11) showed 8–15 day delays (4/11), outside-app paid-but-not-updated (6/11), and confusion/disagreement (5/11).", "Validated tracking drift + clarity/trust issues; sample is directional."),
+    ("Problem Definition", "Users delay settling/recording because they’re unsure the split is correct and lack a clear, low-friction way to close their own loop.", "Scoped to user-side clarity/trust/recording (no nudges, no incentives, no payment changes)."),
+]
 cols = st.columns(5)
-steps = ["Business Metric", "Product Outcomes", "AI Discovery", "Primary Research", "Problem Definition"]
-for col, step in zip(cols, steps):
-    col.markdown(f"<div style='padding:10px;border:1px solid #ddd;border-radius:8px;text-align:center'><b>{step}</b></div>", unsafe_allow_html=True)
-st.caption("Show how evidence changed/refined your understanding at each step.")
+for col, (title, what, learned) in zip(cols, trail):
+    col.markdown(f"""
+<div style='padding:12px;border:1px solid #D7EFE7;border-radius:12px;min-height:210px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,24,40,0.04);'>
+  <div style='font-size:12px;font-weight:800;color:#127A63;margin-bottom:8px;'>{title}</div>
+  <div style='font-size:12px;color:#163B33;line-height:1.6;margin-bottom:8px;'><b>What we saw:</b> {what}</div>
+  <div style='font-size:12px;color:#5F7C76;line-height:1.6;'><b>What changed:</b> {learned}</div>
+</div>
+""", unsafe_allow_html=True)
+st.caption("Evolution summary: evidence refined the problem from a broad settlement issue to a user-side clarity/trust/recording problem.")
 
 if "problem" in st.session_state:
     st.json(st.session_state["problem"])
