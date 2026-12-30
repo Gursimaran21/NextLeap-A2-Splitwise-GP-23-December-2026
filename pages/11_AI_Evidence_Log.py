@@ -845,7 +845,7 @@ if run_agreement:
             prog.progress(i / max(total, 1))
         status.empty()
         res_df = pd.DataFrame(rows)
-        st.caption(f"Run complete: {called} Gemini calls, {reused} reused from previous results.")
+        st.markdown(f"<div style='font-size:13px;color:#1CC29F;font-weight:600;margin:4px 0 8px 0;'>Run complete: {called} Gemini calls, {reused} reused from previous results.</div>", unsafe_allow_html=True)
         st.session_state["agreement_results"] = res_df
         st.session_state["agreement_results_source"] = "run_check"
         _save_json_df(AGREEMENT_PATH, res_df)
