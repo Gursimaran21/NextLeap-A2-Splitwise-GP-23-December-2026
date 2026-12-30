@@ -108,7 +108,8 @@ if "corrections" not in st.session_state:
 if "failure_reviews" not in st.session_state:
     st.session_state["failure_reviews"] = _load_json_df(FAILURE_REVIEWS_PATH, pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"]))
 if "agreement_results" not in st.session_state:
-    st.session_state["agreement_results"] = _load_json_df(AGREEMENT_PATH, pd.DataFrame())
+    # Do not auto-display previous results on page load; show only after explicit run/load action.
+    st.session_state["agreement_results"] = pd.DataFrame()
 if "evidence_meta" not in st.session_state:
     default_meta = {"share_url": "", "reviewer": "", "last_updated_utc": ""}
     # env/secrets default for share URL
