@@ -132,7 +132,20 @@ if "evidence_meta" not in st.session_state:
 
 # 1) Sources & volume
 _styled_section("STEP 1", "Sources & volume", "Document only publicly accessible sources. No logged-in scraping.")
-st.markdown("<div style='color:#5F7C76;font-size:12px;margin-bottom:10px;'>Log where evidence came from, how much you reviewed, and when. Use public URLs/notes only and keep all entries anonymized.</div>", unsafe_allow_html=True)
+st.markdown("""
+<div style='color:#5F7C76;font-size:12px;margin-bottom:10px;'>Log where evidence came from, how much you reviewed, and when. Use public URLs/notes only and keep all entries anonymized.</div>
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:12px;padding:14px 16px;margin:0 0 12px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:6px;">What this step means</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">
+    Step 1 is your evidence trail. It shows <b>which public sources</b> were reviewed, <b>how many items</b> came from each source, <b>how they were collected</b>, and the <b>time window</b>.
+    This helps a mentor verify that the discovery is based on real public evidence (not assumptions) and that the data is safe to use.
+  </div>
+  <div style="margin-top:8px;font-size:12px;color:#5F7C76;line-height:1.7;">
+    <b>Include:</b> source name, number of items, collection method, date range, and a public URL/access note.<br/>
+    <b>Do not include:</b> logged-in/app-scraped data, private screenshots, UPI IDs, bank details, phone numbers, or names.
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 # Styled table view
 def _src_table_html(df: pd.DataFrame) -> str:
