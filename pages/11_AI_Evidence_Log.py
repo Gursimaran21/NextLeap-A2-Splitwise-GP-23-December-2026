@@ -449,6 +449,18 @@ div[data-baseweb="menu"],
 div[data-baseweb="menu"] * {
   background-color:#FFFFFF !important;
 }
+div[data-baseweb="popover"],
+div[data-baseweb="menu"],
+ul[role="listbox"],
+div[role="listbox"] {
+  border: 1px solid #1CC29F !important;
+  border-radius: 10px !important;
+}
+.st-key-agreement_run_pick [data-baseweb="select"] > div,
+.st-key-agreement_run_pick [role="group"],
+.st-key-agreement_run_pick .react-aria-ComboBox > div {
+  border:1px solid #1CC29F !important;
+}
 [role="option"]:hover,
 [role="option"][aria-selected="true"],
 [role="option"][data-focused="true"] {
