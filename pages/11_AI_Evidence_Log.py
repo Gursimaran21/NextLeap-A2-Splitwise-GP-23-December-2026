@@ -776,7 +776,7 @@ if run_agreement:
         total = len(golden_edit)
         for i, (_, r) in enumerate(golden_edit.iterrows(), start=1):
             item = FeedbackItem(id=str(r["id"]), source=str(r.get("source", "other")).strip() or "other", text=str(r["text"]))
-            status.caption(f"Analyzing {i}/{total}: {item.id}")
+            status.markdown(f"<div style='font-size:13px;color:#1CC29F;font-weight:600;'>Analyzing {i}/{total}: {item.id}</div>", unsafe_allow_html=True)
             prog.progress((i - 1) / max(total, 1))
             try:
                 pred, raw = analyze_item(item, model_name=model_name)
@@ -1034,14 +1034,27 @@ if isinstance(res, pd.DataFrame) and not res.empty:
                 margin-top: 0px !important;
             }
             </style>""", unsafe_allow_html=True)
-            if st.button("Apply bulk status", type="primary", use_container_width=True, key="apply_bulk_status_btn") and bulk_status != "(no change)":
-                if not fr_df.empty:
-                    mask = pd.Series([True]*len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status','') == filter_status)
-                    fr_df.loc[mask, 'review_status'] = bulk_status
-                    fr_df.loc[mask, 'reviewed_at_utc'] = _now_iso()
-                    st.session_state["failure_reviews"] = fr_df
-                    _save_json_df(FAILURE_REVIEWS_PATH, fr_df)
-                    st.rerun()
+            apply_bulk = st.button("Apply bulk status", type="primary", use_container_width=True, key="apply_bulk_status_btn")
+
+        if apply_bulk:
+            if bulk_status == "(no change)":
+                st.session_state["bulk_status_msg"] = "Select a status other than (no change) to apply bulk update."
+            elif not fr_df.empty:
+                mask = pd.Series([True]*len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status','') == filter_status)
+                fr_df.loc[mask, 'review_status'] = bulk_status
+                fr_df.loc[mask, 'reviewed_at_utc'] = _now_iso()
+                st.session_state["failure_reviews"] = fr_df
+                _save_json_df(FAILURE_REVIEWS_PATH, fr_df)
+                st.session_state["bulk_status_msg"] = ""
+                st.rerun()
+            else:
+                st.session_state["bulk_status_msg"] = "No failure rows to update."
+        if st.session_state.get("bulk_status_msg"):
+            st.markdown(f"""
+<div style="background:#F7FCFA;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:10px;padding:10px 14px;margin:6px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;color:#127A63;font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{st.session_state.get('bulk_status_msg')}</div>
+</div>
+""", unsafe_allow_html=True)
 
         view_df = fr_df if filter_status == "all" else fr_df[fr_df.get("review_status","") == filter_status]
         def _status_badge(val):
