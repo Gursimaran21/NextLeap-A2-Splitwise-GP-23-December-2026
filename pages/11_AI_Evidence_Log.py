@@ -764,6 +764,7 @@ with clear_col:
 if clear_agreement:
     st.session_state["agreement_results"] = pd.DataFrame()
     st.session_state["agreement_results_source"] = ""
+    st.session_state["failure_reviews"] = pd.DataFrame(columns=["id","human_theme","ai_themes","human_stage","ai_stage","human_signal","ai_signal","review_status","reason"])
     st.rerun()
 if run_agreement:
     if not has_api_key():
@@ -932,6 +933,19 @@ _styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatche
 fr_df = st.session_state.get("failure_reviews", pd.DataFrame(columns=["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"])).copy()
 if not isinstance(fr_df, pd.DataFrame):
     fr_df = pd.DataFrame(columns=["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"])
+
+res = st.session_state.get("agreement_results")
+if isinstance(res, pd.DataFrame) and not res.empty:
+    mismatches = res[(res.get("theme_match") == False) | (res.get("stage_match") == False) | (res.get("signal_match") == False)].copy()
+    if not mismatches.empty and fr_df.empty:
+        mismatches["review_status"] = "needs_review"
+        mismatches["reason"] = ""
+        needed = ["id", "human_theme", "ai_themes", "human_stage", "ai_stage", "human_signal", "ai_signal", "review_status", "reason"]
+        for c in needed:
+            if c not in mismatches.columns:
+                mismatches[c] = ""
+        st.session_state["failure_reviews"] = mismatches[needed].copy()
+        fr_df = st.session_state["failure_reviews"].copy()
 
 cA, cB, cC, cD = st.columns(4)
 cA.metric("Mismatches", len(fr_df))
