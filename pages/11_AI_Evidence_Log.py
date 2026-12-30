@@ -714,6 +714,9 @@ div[data-testid="stTextInputRootElement"]:has(input[aria-label="Gemini model for
 div[data-testid="stTextInputRootElement"]:has(input[aria-label="Gemini model for evaluation"]):focus-within {
   box-shadow: 0 0 0 1px #1CC29F !important;
 }
+div[data-testid="stElementContainer"]:has(input[aria-label="Gemini model for evaluation"]) {
+  margin-bottom: -34px !important;
+}
 </style>
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 14px 2px 14px;margin:6px 0 8px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
   <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:4px;">Gemini model for evaluation</div>
