@@ -1009,6 +1009,18 @@ else:
 
 # 4) Failures
 _styled_section("STEP 4", "Failures (where engine disagreed)", "Review mismatches and mark accepted/rejected/corrected with reason.")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-left:5px solid #1CC29F;border-radius:12px;padding:14px 16px;margin:0 0 12px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="font-size:12px;font-weight:800;color:#127A63;margin-bottom:6px;">What this step means</div>
+  <div style="font-size:12px;color:#5F7C76;line-height:1.7;">
+    Step 4 is where you review the cases where the AI and human labels did not match. These mismatches show the engine’s failure modes and where human judgment is needed.
+  </div>
+  <div style="margin-top:8px;font-size:12px;color:#5F7C76;line-height:1.7;">
+    <b>What to do:</b> review each mismatch, mark it as <b>needs_review / accepted / rejected / corrected</b>, and add a short reason when needed.<br/>
+    <b>Why it matters:</b> this prevents blindly trusting AI and creates evidence for what to fix in the prompt, schema, or product logic.
+  </div>
+</div>
+""", unsafe_allow_html=True)
 if isinstance(res, pd.DataFrame) and not res.empty:
     mismatches = res[(res.get("theme_match") == False) | (res.get("stage_match") == False) | (res.get("signal_match") == False)].copy()
     if mismatches.empty:
