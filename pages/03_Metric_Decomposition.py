@@ -78,6 +78,52 @@ st.dataframe(meas, use_container_width=True)
 st.subheader("Focus decision rule")
 st.info("Choose the step with strong evidence + high product influence + measurable proxy, while respecting constraints (no nudges to owers, no incentives, no payment-flow changes).")
 
+st.subheader("Example calculation")
+st.markdown("""
+- **Expenses added in a week:** 1,000 (denominator)
+- **Fully settled within 7 days:** 380
+- **North-star metric:** 38%
+
+If 380/1,000 settle within 7 days, the next question is: *where did the other 620 drop off?*  
+Use the funnel to localize the loss (capture, understanding, trust, decision, settlement, recording).
+""")
+
+st.subheader("Segment lens (how the metric can differ)")
+seg = pd.DataFrame([
+    {"segment":"Roommates / recurring bills","common_pattern":"Repeat expenses, but settlement/recording drifts","what_to_watch":"stale balances, repeated edits, mark-paid delays"},
+    {"segment":"Trips / large groups","common_pattern":"Complex splits and higher amounts increase confusion","what_to_watch":"edit rate, disputes, time from view to settle"},
+    {"segment":"Friends / one-off outings","common_pattern":"Small amounts get deferred; social hesitation","what_to_watch":"small-balance aging, delay after view"},
+    {"segment":"Couples / informal tracking","common_pattern":"Partial netting and informal settlement","what_to_watch":"unrecorded settlements, trust/clarity issues"},
+])
+st.dataframe(seg, use_container_width=True)
+
+st.subheader("Hypotheses to validate (from decomposition)")
+st.markdown("""
+1. Users delay settlement when they are unsure the split is fair/correct (trust/clarity gap).
+2. Users settle outside the app but don’t record it quickly, making balances look unresolved.
+3. Small amounts and post-trip fatigue reduce “settle now” decisions even when users understand the balance.
+4. Large-group expenses fail more at capture/understanding steps than 1:1 expenses.
+""")
+
+st.subheader("Leading vs lagging indicators")
+ind = pd.DataFrame([
+    {"type":"Lagging (north-star)","metric":"% shared expenses fully settled within 7 days","why_it_matters":"Confirms actual closure/outcome"},
+    {"type":"Leading","metric":"% expenses with no edit after 24h","why_it_matters":"Signals capture accuracy"},
+    {"type":"Leading","metric":"Median time to first balance view","why_it_matters":"Signals awareness/understanding speed"},
+    {"type":"Leading","metric":"% viewed expenses with settle/mark-paid action within 24h","why_it_matters":"Signals decision-to-act momentum"},
+    {"type":"Leading","metric":"% outside-app settlements recorded same day","why_it_matters":"Signals tracking closure quality"},
+])
+st.dataframe(ind, use_container_width=True)
+
+st.subheader("Caveats & interpretation notes")
+st.markdown("""
+- **Correlation is not causation:** a funnel drop-off shows where to investigate, not the final root cause.
+- **Outside-app payments:** settlement can happen in UPI/cash; the metric should count when it is paid/recorded, so recording behavior matters.
+- **Small sample risk:** early evidence may be directional; validate with more public signals and real product data where available.
+- **Segment mix matters:** trips and roommate groups can move the metric differently; avoid one blended conclusion.
+- **Constraint-safe action:** improve clarity/trust and user-side next steps; do not add nudges to owers, incentives, or payment-flow changes.
+""")
+
 st.subheader("Pick highest-potential opportunity (from discovery evidence)")
 st.write("Use discovery evidence to choose where to focus. This feeds the MVP/problem definition.")
 opp = pd.DataFrame([
