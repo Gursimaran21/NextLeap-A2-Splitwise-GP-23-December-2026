@@ -731,6 +731,23 @@ div.stButton > button[kind="primary"], div.stButton > button[data-testid="stBase
 }
 </style>
 """, unsafe_allow_html=True)
+st.markdown("""
+<style>
+/* Agreement progress/status - match Discovery Engine */
+div[data-testid="stProgressBarTrack"] {
+  background-color: #D7EFE7 !important;
+}
+div[data-testid="stProgressBarTrack"] > div {
+  background-color: #1CC29F !important;
+}
+div[data-testid="stProgress"] > div > div > div > div {
+  background-color: #1CC29F !important;
+}
+div[data-testid="stProgress"] p {
+  color: #1CC29F !important;
+}
+</style>
+""", unsafe_allow_html=True)
 run_col, _gap, clear_col, _ = st.columns([0.35, 0.02, 0.35, 1.28])
 with run_col:
     run_agreement = st.button("Run agreement check", type="primary", use_container_width=True)
