@@ -1189,22 +1189,74 @@ else:
 
 # 5) Rejected/corrected AI outputs
 _styled_section("STEP 5", "Rejected/corrected AI outputs (2-3+ examples)", "Document where you rejected or corrected AI output and why.")
-corrections_edit = st.data_editor(st.session_state["corrections"], num_rows="dynamic", use_container_width=True, key="corrections_editor")
-st.session_state["corrections"] = corrections_edit
-c1, c2, c3 = st.columns(3)
-with c1:
-    if st.button("Save corrections", type="primary"):
-        ce = corrections_edit.copy()
-        if 'last_updated_utc' not in ce.columns:
-            ce['last_updated_utc'] = ''
-        ce['last_updated_utc'] = ce['last_updated_utc'].replace('', _now_iso())
-        _save_json_df(CORRECTIONS_PATH, ce)
-        st.session_state['corrections'] = ce
-        st.success(f"Saved to {CORRECTIONS_PATH.as_posix()}")
-with c2:
-    st.download_button("Download corrections JSON", data=json.dumps(corrections_edit.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2), file_name="evidence_corrections.json", mime="application/json")
-with c3:
-    st.download_button("Download corrections CSV", data=corrections_edit.fillna("").to_csv(index=False), file_name="evidence_corrections.csv", mime="text/csv")
+
+corr_df = st.session_state.get("corrections", pd.DataFrame()).copy()
+if not isinstance(corr_df, pd.DataFrame):
+    corr_df = pd.DataFrame()
+corrections_edit = corr_df.copy()
+
+def _corrections_table_html(df):
+    if df is None or df.empty:
+        return """
+<div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px 18px;margin:8px 0 10px 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);'>
+  <div style='font-size:13px;font-weight:800;color:#163B33;margin-bottom:4px;'>Rejected/corrected AI outputs</div>
+  <div style='font-size:12px;color:#5F7C76;'>No correction examples yet. Add rows in the editor below.</div>
+</div>"""
+    cols = list(df.columns)
+    rows_html = []
+    for _, row in df.iterrows():
+        tds = []
+        for c in cols:
+            safe = str(row.get(c, "")).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+            if c == "id":
+                cell = f"<span style='color:#127A63;font-weight:800;font-size:12px;'>{safe}</span>"
+            elif safe:
+                cell = f"<div style='min-width:180px;color:#163B33;font-size:12px;line-height:1.6;'>{safe}</div>"
+            else:
+                cell = "<span style='color:#8AA39B;font-size:12px;'>—</span>"
+            tds.append(f"<td style='padding:10px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'>{cell}</td>")
+        rows_html.append("<tr>" + "".join(tds) + "</tr>")
+    head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;'>{str(c).replace('_',' ')}</th>" for c in cols])
+    return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Rejected/corrected AI outputs</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Examples where AI output was rejected or corrected, with reasoning.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:1200px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows_html)}</tbody>
+    </table>
+  </div>
+</div>"""
+
+st.markdown(_corrections_table_html(corr_df), unsafe_allow_html=True)
+
+corr_export_df = st.session_state.get("corrections", pd.DataFrame())
+if not isinstance(corr_export_df, pd.DataFrame):
+    corr_export_df = pd.DataFrame()
+import base64 as _b64
+_corr_csv = corr_export_df.fillna("").to_csv(index=False).encode('utf-8')
+_corr_json = json.dumps(corr_export_df.fillna("").to_dict(orient="records"), ensure_ascii=False, indent=2).encode('utf-8')
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px 0;">
+  <a download="evidence_corrections.csv" href="data:text/csv;base64,{_b64.b64encode(_corr_csv).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download corrections CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="evidence_corrections.json" href="data:application/json;base64,{_b64.b64encode(_corr_json).decode()}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download corrections JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
 # Export
 _styled_section("EXPORT", "Export evidence log", "Download JSON/Markdown for submission or sharing.")
