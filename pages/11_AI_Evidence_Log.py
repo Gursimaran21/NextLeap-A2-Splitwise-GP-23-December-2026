@@ -774,38 +774,78 @@ if run_agreement:
         prog = st.progress(0)
         status = st.empty()
         total = len(golden_edit)
+        prev = st.session_state.get("agreement_results")
+        prev_map = {}
+        if isinstance(prev, pd.DataFrame) and not prev.empty and "id" in prev.columns:
+            for _, pr in prev.iterrows():
+                prev_map[str(pr.get("id", ""))] = pr.to_dict()
+        reused = 0
+        called = 0
         for i, (_, r) in enumerate(golden_edit.iterrows(), start=1):
             item = FeedbackItem(id=str(r["id"]), source=str(r.get("source", "other")).strip() or "other", text=str(r["text"]))
             status.markdown(f"<div style='font-size:13px;color:#1CC29F;font-weight:600;'>Analyzing {i}/{total}: {item.id}</div>", unsafe_allow_html=True)
             prog.progress((i - 1) / max(total, 1))
-            try:
-                pred, raw = analyze_item(item, model_name=model_name)
-                ai_theme = pred.themes[0] if pred.themes else ""
-                human_theme = str(r.get("human_theme", "")).strip().lower()
-                ai_themes_lower = [t.lower().strip() for t in pred.themes]
-                theme_match = bool(human_theme) and (human_theme in ai_themes_lower or any(human_theme in t for t in ai_themes_lower))
-                stage_match = str(r.get("human_stage", "")).strip().lower() == str(pred.journey_stage).strip().lower()
-                signal_match = str(r.get("human_settlement_signal", "")).strip().lower() == str(pred.settles_fast_signal).strip().lower()
+
+            prev_row = prev_map.get(str(r["id"]))
+            can_reuse = False
+            if prev_row:
+                same_inputs = (
+                    str(prev_row.get("human_theme", "")).strip().lower() == str(r.get("human_theme", "")).strip().lower()
+                    and str(prev_row.get("human_stage", "")).strip().lower() == str(r.get("human_stage", "")).strip().lower()
+                    and str(prev_row.get("human_signal", "")).strip().lower() == str(r.get("human_settlement_signal", "")).strip().lower()
+                    and str(prev_row.get("error", "")).strip() == ""
+                    and str(prev_row.get("ai_themes", "")).strip() != ""
+                )
+                can_reuse = same_inputs
+
+            if can_reuse:
+                reused += 1
                 rows.append({
                     "id": str(r["id"]),
                     "human_theme": r.get("human_theme", ""),
-                    "ai_themes": ", ".join(pred.themes),
-                    "theme_match": theme_match,
+                    "ai_themes": prev_row.get("ai_themes", ""),
+                    "theme_match": bool(prev_row.get("theme_match", False)),
                     "human_stage": r.get("human_stage", ""),
-                    "ai_stage": pred.journey_stage,
-                    "stage_match": stage_match,
+                    "ai_stage": prev_row.get("ai_stage", ""),
+                    "stage_match": bool(prev_row.get("stage_match", False)),
                     "human_signal": r.get("human_settlement_signal", ""),
-                    "ai_signal": pred.settles_fast_signal,
-                    "signal_match": signal_match,
-                    "ai_pain_point": pred.pain_point,
-                    "ai_quote": pred.quote,
+                    "ai_signal": prev_row.get("ai_signal", ""),
+                    "signal_match": bool(prev_row.get("signal_match", False)),
+                    "ai_pain_point": prev_row.get("ai_pain_point", ""),
+                    "ai_quote": prev_row.get("ai_quote", ""),
                     "error": "",
                 })
-            except Exception as e:
-                rows.append({"id": str(r["id"]), "error": str(e), "theme_match": False, "stage_match": False, "signal_match": False})
+            else:
+                called += 1
+                try:
+                    pred, raw = analyze_item(item, model_name=model_name)
+                    ai_theme = pred.themes[0] if pred.themes else ""
+                    human_theme = str(r.get("human_theme", "")).strip().lower()
+                    ai_themes_lower = [t.lower().strip() for t in pred.themes]
+                    theme_match = bool(human_theme) and (human_theme in ai_themes_lower or any(human_theme in t for t in ai_themes_lower))
+                    stage_match = str(r.get("human_stage", "")).strip().lower() == str(pred.journey_stage).strip().lower()
+                    signal_match = str(r.get("human_settlement_signal", "")).strip().lower() == str(pred.settles_fast_signal).strip().lower()
+                    rows.append({
+                        "id": str(r["id"]),
+                        "human_theme": r.get("human_theme", ""),
+                        "ai_themes": ", ".join(pred.themes),
+                        "theme_match": theme_match,
+                        "human_stage": r.get("human_stage", ""),
+                        "ai_stage": pred.journey_stage,
+                        "stage_match": stage_match,
+                        "human_signal": r.get("human_settlement_signal", ""),
+                        "ai_signal": pred.settles_fast_signal,
+                        "signal_match": signal_match,
+                        "ai_pain_point": pred.pain_point,
+                        "ai_quote": pred.quote,
+                        "error": "",
+                    })
+                except Exception as e:
+                    rows.append({"id": str(r["id"]), "error": str(e), "theme_match": False, "stage_match": False, "signal_match": False})
             prog.progress(i / max(total, 1))
         status.empty()
         res_df = pd.DataFrame(rows)
+        st.caption(f"Run complete: {called} Gemini calls, {reused} reused from previous results.")
         st.session_state["agreement_results"] = res_df
         st.session_state["agreement_results_source"] = "run_check"
         _save_json_df(AGREEMENT_PATH, res_df)
