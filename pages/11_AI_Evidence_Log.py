@@ -1026,7 +1026,15 @@ if isinstance(res, pd.DataFrame) and not res.empty:
         with bulk1:
             bulk_status = st.selectbox("Bulk set status for filtered rows", ["(no change)","needs_review","accepted","rejected","corrected"], key="bulk_failure_status", label_visibility="collapsed")
         with bulk2:
-            if st.button("Apply bulk status", type="primary", use_container_width=True) and bulk_status != "(no change)":
+            st.markdown("""<style>
+            .st-key-apply_bulk_status_btn button {
+                min-height: 40px !important;
+                height: 40px !important;
+                padding: 6px 14px !important;
+                margin-top: 0px !important;
+            }
+            </style>""", unsafe_allow_html=True)
+            if st.button("Apply bulk status", type="primary", use_container_width=True, key="apply_bulk_status_btn") and bulk_status != "(no change)":
                 if not fr_df.empty:
                     mask = pd.Series([True]*len(fr_df)) if filter_status == 'all' else (fr_df.get('review_status','') == filter_status)
                     fr_df.loc[mask, 'review_status'] = bulk_status
