@@ -66,18 +66,28 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-### Hypotheses to validate
-1. Users delay settling when they are unsure the split is correct.
-2. Users sometimes pay outside the app but do not record/confirm it quickly.
-3. Small amounts and post-trip fatigue reduce “settle now” behavior.
-4. Users avoid reminding others because it feels socially awkward (context only; product must not nudge others).
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Hypotheses to validate</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Assumptions to test in interviews/survey before deciding the solution.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;display:flex;gap:12px;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;">1</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Users delay settling when they are unsure the split is correct.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;display:flex;gap:12px;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;">2</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Users sometimes pay outside the app but do not record/confirm it quickly.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;display:flex;gap:12px;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;">3</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Small amounts and post-trip fatigue reduce "settle now" behavior.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;display:flex;gap:12px;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;">4</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Users avoid reminding others because it feels socially awkward (context only; product must not nudge others).</div></div>
+</div>
+""", unsafe_allow_html=True)
 
+st.markdown("""
 ### Participant mix (recommended)
 | Segment | Why include | Target |
 |---|---|---:|
 | Trip group members | High-complexity splits, post-trip delays | 2 |
 | Flatmates | Recurring shared expenses, partial settlements | 2 |
-| Office/friends one-off | Small amounts, informal settlement | 1–2 |
+| Office/friends one-off | Small amounts, informal settlement | 1-2 |
 
 ### What to capture (evidence)
 - Context: group type, expense type, rough amount band (not exact sensitive details)
