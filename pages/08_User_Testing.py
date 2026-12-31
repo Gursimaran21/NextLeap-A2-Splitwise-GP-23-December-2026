@@ -267,15 +267,51 @@ template = pd.DataFrame([
 if "testing_table" not in st.session_state:
     st.session_state["testing_table"] = template
 
-st.markdown("""
-<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Observation table</div>
-  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Log session outcomes, confusion points, quotes, and changes. Add/remove rows as needed.</div>
+def _obs_table_html(df: pd.DataFrame) -> str:
+    if df is None or df.empty:
+        return "<div style='color:#5F7C76;font-size:13px;'>No observations added yet.</div>"
+    headers = ["User", "Context", "Task success", "Time taken", "Confusion points", "Quotes (anonymized)", "What changed / next action"]
+    cols = ["user", "context", "task_success", "time_taken", "confusion_points", "quotes", "what_changed"]
+    rows_html = []
+    for _, r in df.fillna("").iterrows():
+        tds = []
+        for c in cols:
+            val = str(r.get(c, "")).strip()
+            safe = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            if c == "task_success":
+                colors = {
+                    "success": ("#EAF8F1", "#1E8E5A", "#BFE8D2"),
+                    "partial": ("#FFF8E8", "#B7791F", "#F2DEA8"),
+                    "fail": ("#FDECEC", "#C44B4B", "#F2CACA"),
+                }
+                bg, fg, bd = colors.get(val.lower(), ("#F7FCFA", "#5F7C76", "#D7EFE7"))
+                label = safe if safe else "—"
+                cell = f"<span style='display:inline-block;background:{bg};color:{fg};border:1px solid {bd};border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;white-space:nowrap;'>{label}</span>"
+            elif c == "user":
+                cell = f"<span style='color:#163B33;font-size:12px;font-weight:700;line-height:1.6;'>{safe or '—'}</span>"
+            elif c == "time_taken":
+                cell = f"<span style='color:#163B33;font-size:12px;line-height:1.6;white-space:nowrap;'>{safe or '—'}</span>"
+            else:
+                cell = f"<span style='color:#163B33;font-size:12px;line-height:1.6;'>{safe or '—'}</span>"
+            tds.append(f"<td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'>{cell}</td>")
+        rows_html.append("<tr>" + "".join(tds) + "</tr>")
+    head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;'>{h}</th>" for h in headers])
+    return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Observation table</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Log session outcomes, confusion points, quotes, and changes. Anonymized notes only.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:980px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows_html)}</tbody>
+    </table>
+  </div>
 </div>
-""", unsafe_allow_html=True)
-st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-edited = st.data_editor(st.session_state["testing_table"], num_rows="dynamic", use_container_width=True)
-st.session_state["testing_table"] = edited
+"""
+
+st.markdown(_obs_table_html(st.session_state["testing_table"]), unsafe_allow_html=True)
 
 st.subheader("Synthesis template")
 st.markdown("""
