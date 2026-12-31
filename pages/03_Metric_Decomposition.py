@@ -56,7 +56,7 @@ chart_config = {
     "toImageButtonOptions": {"format": "png", "filename": "metric_funnel", "height": 500, "width": 900, "scale": 2},
 }
 
-st.markdown("## North-star metric")
+st.markdown("<h2 style='margin-top:-1.8rem;margin-bottom:0.15rem;'>North-star metric</h2>", unsafe_allow_html=True)
 st.markdown(
     """
 <div style="background:linear-gradient(135deg,#E9FBF6 0%,#F7FFFD 100%);border:1px solid #BFEFE2;border-left:6px solid #1CC29F;border-radius:14px;padding:18px 20px;margin:6px 0 14px 0;">
