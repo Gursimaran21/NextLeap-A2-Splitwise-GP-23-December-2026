@@ -73,14 +73,31 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Session structure (10–15 min)")
 st.markdown("""
-1. **Intro (1 min):** explain goal, get consent to take anonymized notes.
-2. **Context (2 min):** ask for a recent real shared-expense scenario (anonymized).
-3. **Task (5–8 min):** user uses Settle Smart while thinking aloud.
-4. **Follow-up (3–4 min):** trust, clarity, next step, 7-day settlement relevance.
-5. **Wrap-up (1 min):** capture top confusion and one improvement suggestion.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Session structure (10-15 min)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A simple moderated flow to keep sessions consistent across participants.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_steps = [
+    ("1", "Intro (1 min)", "Explain goal and get consent to take anonymized notes."),
+    ("2", "Context (2 min)", "Ask for a recent real shared-expense scenario (anonymized)."),
+    ("3", "Task (5-8 min)", "User uses Settle Smart while thinking aloud."),
+    ("4", "Follow-up (3-4 min)", "Trust, clarity, next step, and 7-day settlement relevance."),
+    ("5", "Wrap-up (1 min)", "Capture top confusion and one improvement suggestion."),
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid #E7F2EE;align-items:flex-start;">
+  <div style="min-width:34px;height:34px;border-radius:999px;background:#1CC29F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:0 0 34px;">{n}</div>
+  <div>
+    <div style="color:#163B33;font-size:13px;font-weight:800;margin-bottom:4px;">{title}</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">{desc}</div>
+  </div>
+</div>""" for n,title,desc in _steps
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("Moderator checklist")
 st.markdown("""
