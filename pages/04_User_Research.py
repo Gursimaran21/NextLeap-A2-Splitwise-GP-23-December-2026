@@ -33,7 +33,7 @@ st.markdown(
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Research plan</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📋 Research plan</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How we'll validate discovery insights with primary research.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -51,7 +51,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Research goals</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🎯 Research goals</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What we need to learn from real users to validate the discovery signal.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -67,7 +67,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Hypotheses to validate</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🧪 Hypotheses to validate</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Assumptions to test in interviews/survey before deciding the solution.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -83,7 +83,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Job To Be Done (JTBD)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🧩 Job To Be Done (JTBD)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What users are trying to get done when managing shared expenses (research framing).</div>
 </div>
 """, unsafe_allow_html=True)
@@ -111,7 +111,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Participant mix (recommended)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">👥 Participant mix (recommended)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Suggested mix to cover different group-expense contexts.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -135,7 +135,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">What to capture (evidence)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📝 What to capture (evidence)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Capture the minimum useful evidence without collecting sensitive PII/payment details.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -150,7 +150,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Interview / survey guide</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">💬 Interview / survey guide</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Structured questionnaire for understanding shared-expense behavior, settlement delays, trust, and improvement opportunities.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -231,7 +231,7 @@ for section in guide_sections:
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Synthesis template (use after interviews)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🧠 Synthesis template (use after interviews)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Use this structure to turn interview notes into clear, evidence-based insights.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -249,7 +249,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Quality & bias checks</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">✅ Quality &amp; bias checks</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Guardrails to keep research evidence trustworthy and usable.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -265,7 +265,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Primary survey synthesis (real responses, n=11)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📊 Primary survey synthesis (real responses, n=11)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Source: Google Form responses (anonymized). Collected Dec 2026. Small sample; directional insights only.</div>
 </div>
 """, unsafe_allow_html=True)
