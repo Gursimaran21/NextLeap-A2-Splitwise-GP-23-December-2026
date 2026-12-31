@@ -235,48 +235,85 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.subheader("Primary survey synthesis (real responses, n=11)")
-st.caption("Source: Google Form responses (anonymized). Collected Dec 2026. Small sample; directional insights only.")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Primary survey synthesis (real responses, n=11)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Source: Google Form responses (anonymized). Collected Dec 2026. Small sample; directional insights only.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 c1,c2,c3,c4 = st.columns(4)
-c1.metric("Responses", "11")
-c2.metric("Use Splitwise", "6/11")
-c3.metric("Paid outside but forgot to update", "6/11")
-c4.metric("Confusion/disagreement", "5/11")
+for col, label, val in [(c1,"Responses","11"), (c2,"Use Splitwise","6/11"), (c3,"Paid outside but forgot to update","6/11"), (c4,"Confusion/disagreement","5/11")]:
+    col.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;min-height:92px;">
+<div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:6px;">{label}</div>
+<div style="color:#127A63;font-size:28px;font-weight:800;line-height:1;">{val}</div>
+</div>""", unsafe_allow_html=True)
+
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 
 st.markdown("""
-**Who responded**
-- Groups: Friends (5), Flatmates/roommates (2), Colleagues (2), Travel group (1), Couple/partner (1)
-- Frequency: Occasionally (5), Monthly (3), Several times/week (2), Daily (1)
-- Tracking: Splitwise (6), plus manual/WhatsApp/sheets/payment apps (5)
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px;">
+    <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:8px;">Who responded</div>
+    <div style="color:#35524B;font-size:13px;line-height:1.7;"><b>Groups:</b> Friends (5), Flatmates/roommates (2), Colleagues (2), Travel group (1), Couple/partner (1)<br/>
+    <b>Frequency:</b> Occasionally (5), Monthly (3), Several times/week (2), Daily (1)<br/>
+    <b>Tracking:</b> Splitwise (6), plus manual/WhatsApp/sheets/payment apps (5)</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px;">
+    <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:8px;">Implication for MVP (constraint-safe)</div>
+    <div style="color:#35524B;font-size:13px;line-height:1.7;">Focus on <b>clarity + trust + recording</b> for the current user: show what is owed, why, what changed, and make it easy to record/confirm settlement status. No nudges to others, no incentives, no payment-flow changes.</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
-**Key findings (from responses)**
-- **Settlement is not always immediate:** 4/11 settle within 2–3 days, 1/11 within 4–7 days, 4/11 within 8–15 days, 2/11 within 24 hours.
-- **Tracking drift is common:** 6/11 reported paying via UPI/cash but forgetting to update the app (Sometimes/Frequently); 3/11 don’t use an expense-sharing app.
-- **Confusion/disagreement exists:** 5/11 reported confusion/disagreement at least sometimes/frequently; 4/11 rarely; 2/11 never.
-- **Trust is mixed but fragile:** confidence in outstanding balance accuracy was 5/5 (6), 4/5 (2), 3/5 (3).
-- **Why balances feel doubtful:** payments made outside the app not updated, incorrect split, missing entries, unclear payment status, multiple expenses hard to track.
-- **What users want:** clear “who owes whom” breakdown, clear outstanding-balance summary, better tracking of external UPI/cash payments, better payment history visibility, easier reconciliation.
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:10px;">Key findings (from responses)</div>
+  <div style="display:grid;gap:10px;">
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>Settlement is not always immediate:</b> 4/11 settle within 2-3 days, 1/11 within 4-7 days, 4/11 within 8-15 days, 2/11 within 24 hours.</div>
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>Tracking drift is common:</b> 6/11 reported paying via UPI/cash but forgetting to update the app (Sometimes/Frequently); 3/11 don't use an expense-sharing app.</div>
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>Confusion/disagreement exists:</b> 5/11 reported confusion/disagreement at least sometimes/frequently; 4/11 rarely; 2/11 never.</div>
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>Trust is mixed but fragile:</b> confidence in outstanding balance accuracy was 5/5 (6), 4/5 (2), 3/5 (3).</div>
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>Why balances feel doubtful:</b> payments made outside the app not updated, incorrect split, missing entries, unclear payment status, multiple expenses hard to track.</div>
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>What users want:</b> clear "who owes whom" breakdown, clear outstanding-balance summary, better tracking of external UPI/cash payments, better payment history visibility, easier reconciliation.</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
-**Representative anonymized quotes (from open responses)**
-- “Had a Diwali party... expenses were added... I was tagged on a different id and was completely unaware... later got to know.”
-- “Groceries bill, when some of the group members were lazy.”
-- “Everyone pay their part at a specific time frame and must not delay settling the payment.”
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:10px;">Representative anonymized quotes</div>
+    <div style="display:grid;gap:10px;">
+      <div style="background:#F8FCFB;border-left:4px solid #1CC29F;border-radius:8px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;">"Had a Diwali party... expenses were added... I was tagged on a different id and was completely unaware... later got to know."</div>
+      <div style="background:#F8FCFB;border-left:4px solid #1CC29F;border-radius:8px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;">"Groceries bill, when some of the group members were lazy."</div>
+      <div style="background:#F8FCFB;border-left:4px solid #1CC29F;border-radius:8px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;">"Everyone pay their part at a specific time frame and must not delay settling the payment."</div>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:10px;">Hypothesis check (directional, n=11)</div>
+    <div style="display:grid;gap:10px;">
+      <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>H1 (unsure split delays settling):</b> <span style="color:#127A63;font-weight:700;">Supported partially</span> - confusion/disagreement reported by 5/11; incorrect split/missing entries cited.</div>
+      <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>H2 (paid outside but not recorded):</b> <span style="color:#127A63;font-weight:700;">Supported</span> - 6/11 reported paying outside and forgetting to update.</div>
+      <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>H3 (small amounts/fatigue delay):</b> <span style="color:#9A6700;font-weight:700;">Mixed</span> - delays exist (8-15 days for 4/11), but reasons vary; needs interview validation.</div>
+      <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:10px;padding:10px 12px;color:#35524B;font-size:13px;line-height:1.6;"><b>H4 (social awkwardness):</b> <span style="color:#5F7C76;font-weight:700;">Not directly measured</span> in survey; validate in interviews.</div>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
-**Implication for MVP (constraint-safe)**
-Focus on **clarity + trust + recording** for the current user: show what is owed, why, what changed, and make it easy to record/confirm settlement status. No nudges to others, no incentives, no payment-flow changes.
-
-**Hypothesis check (directional, n=11)**
-- H1 (unsure split delays settling): **Supported partially** — confusion/disagreement reported by 5/11; incorrect split/missing entries cited.
-- H2 (paid outside but not recorded): **Supported** — 6/11 reported paying outside and forgetting to update.
-- H3 (small amounts/fatigue delay): **Mixed** — delays exist (8–15 days for 4/11), but reasons vary; needs interview validation.
-- H4 (social awkwardness): **Not directly measured** in survey; validate in interviews.
-
-**Limitations / next steps**
-- Small sample (n=11), self-reported responses.
-- Add 5–6 interviews for deeper "why" and timeline evidence.
-- Avoid collecting any PII/payment details in future research.
-""")
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background:#FFF9F2;border:1px solid #F2E2CC;border-radius:12px;padding:14px 16px;">
+  <div style="color:#7A4A12;font-size:13px;font-weight:800;margin-bottom:8px;">Limitations / next steps</div>
+  <div style="color:#5C452F;font-size:13px;line-height:1.7;">• Small sample (n=11), self-reported responses.<br/>
+  • Add 5-6 interviews for deeper "why" and timeline evidence.<br/>
+  • Avoid collecting any PII/payment details in future research.</div>
+</div>
+""", unsafe_allow_html=True)
 
 st.subheader("Target segment")
 segment = st.selectbox("Chosen segment", ["Trip groups (friends, 3-8 people)", "Flatmates (2-5 people)", "Office colleagues", "Couples", "Families", "Other"])
