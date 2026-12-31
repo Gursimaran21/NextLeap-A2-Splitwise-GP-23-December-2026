@@ -253,14 +253,28 @@ _items = "".join([
 ])
 st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
-st.subheader("Assumptions & dependencies")
 st.markdown("""
-- **Assumption:** users are willing to use a user-side clarity tool before/after paying.
-- **Assumption:** survey signal (paid outside but forgot to update, 6/11) reflects a real recording gap.
-- **Dependency:** users provide enough input text/details for a useful summary.
-- **Dependency:** Gemini/API availability and quota for live AI mode (fallback/demo mode must still work).
-- **Dependency:** real user testing/interviews to validate root cause beyond survey (n=11).
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Assumptions & dependencies</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What must be true (or available) for this MVP and risk plan to work.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_items = [
+    ("Assumption", "Users are willing to use a user-side clarity tool before/after paying."),
+    ("Assumption", "Survey signal (paid outside but forgot to update, 6/11) reflects a real recording gap."),
+    ("Dependency", "Users provide enough input text/details for a useful summary."),
+    ("Dependency", "Gemini/API availability and quota for live AI mode (fallback/demo mode must still work)."),
+    ("Dependency", "Real user testing/interviews to validate root cause beyond survey (n=11)."),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="display:inline-block;padding:3px 10px;border-radius:999px;background:#EAF9F3;border:1px solid #CFEDE2;color:#127A63;font-size:10px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">{kind}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{text_}</div>
+</div>""" for kind,text_ in _items
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Evidence used for this risk log")
 st.markdown("""
