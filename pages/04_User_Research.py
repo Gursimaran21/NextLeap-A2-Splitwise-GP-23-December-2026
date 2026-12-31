@@ -321,12 +321,20 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 </div>""", unsafe_allow_html=True)
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 st.markdown("""<style>
-.st-key-research_segment [data-baseweb="select"] > div { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; }
-.st-key-research_segment [data-baseweb="select"] *, .st-key-research_segment svg { color:#1CC29F !important; -webkit-text-fill-color:#1CC29F !important; fill:#1CC29F !important; }
+.st-key-research_segment [data-baseweb="select"] > div,
+.st-key-research_segment [role="group"] { border:1px solid #1CC29F !important; background:#FFFFFF !important; box-shadow:none !important; border-radius:10px !important; }
+.st-key-research_segment [data-baseweb="select"] *,
+.st-key-research_segment [data-baseweb="select"] span,
+.st-key-research_segment [data-baseweb="select"] input,
+.st-key-research_segment div { color:#1CC29F !important; -webkit-text-fill-color:#1CC29F !important; }
+.st-key-research_segment svg { fill:#1CC29F !important; color:#1CC29F !important; }
+.st-key-research_segment [role="group"]:focus-within { border-color:#1CC29F !important; box-shadow:0 0 0 1px #1CC29F !important; }
 .st-key-research_scenario [data-testid="stTextAreaRootElement"] { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; background:transparent !important; }
 .st-key-research_scenario [data-testid="stTextAreaRootElement"] textarea { color:#163B33 !important; -webkit-text-fill-color:#163B33 !important; background:transparent !important; border:none !important; }
-div[data-baseweb="popover"] [role="option"], div[data-baseweb="popover"] [role="option"] * { color:#1CC29F !important; -webkit-text-fill-color:#1CC29F !important; }
-[role="listbox"] [role="option"]:hover, [role="listbox"] [role="option"][data-highlighted="true"], div[data-baseweb="popover"] [role="option"]:hover, div[data-baseweb="popover"] [role="option"][data-highlighted="true"] { background-color:#E8F8F2 !important; background:#E8F8F2 !important; }
+div[data-baseweb="popover"] > div, div[data-baseweb="menu"], [role="listbox"], div[data-baseweb="popover"] [role="listbox"], div[data-baseweb="popover"] ul { border:1px solid #1CC29F !important; border-radius:10px !important; }
+div[data-baseweb="popover"] [role="option"], div[data-baseweb="popover"] [role="option"] *, [role="listbox"] [role="option"], [role="listbox"] [role="option"] * { color:#1CC29F !important; -webkit-text-fill-color:#1CC29F !important; background-color: transparent !important; background: transparent !important; background-image: none !important; }
+[role="listbox"] [role="option"]:hover, [role="listbox"] [role="option"]:hover *, [role="listbox"] [role="option"][data-highlighted="true"], [role="listbox"] [role="option"][data-highlighted="true"] *, div[data-baseweb="popover"] [role="option"]:hover, div[data-baseweb="popover"] [role="option"]:hover *, div[data-baseweb="popover"] [role="option"][data-highlighted="true"], div[data-baseweb="popover"] [role="option"][data-highlighted="true"] * { background-color:#E8F8F2 !important; background:#E8F8F2 !important; background-image:none !important; color:#1CC29F !important; -webkit-text-fill-color:#1CC29F !important; }
+div[data-baseweb="popover"] svg { fill:#1CC29F !important; color:#1CC29F !important; }
 </style>""", unsafe_allow_html=True)
 st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:2px 0 0 0;">
 <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Chosen segment</div>
