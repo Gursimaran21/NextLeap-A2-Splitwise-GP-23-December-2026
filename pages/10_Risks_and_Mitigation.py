@@ -20,7 +20,14 @@ else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Risks &amp; Mitigation</h1>', unsafe_allow_html=True)
 st.caption("Constraint-safe risks for a clarity/trust/recording MVP (no nudges to owers, no incentives, no payment-flow changes).")
 
-st.subheader("Risks & mitigation")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Risks & mitigation</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Constraint-safe risks, mitigations, signals to monitor, and validation experiments.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
 risks = pd.DataFrame([
     {"risk":"AI hallucinates amounts, people, or settlement status","category":"AI quality / trust","why_likely":"Messy or incomplete user input","severity":"High","mitigation":"Structured schema, 'do not invent' prompt, ambiguity flags, require user confirmation, show source text used","signal_to_monitor":"Critical error rate on golden set; user-reported wrong summary","experiment":"Golden-set evaluation + messy-input tests"},
     {"risk":"Users trust AI output without checking","category":"AI quality / trust","why_likely":"AI summaries feel authoritative","severity":"High","mitigation":"Show 'review before using' UI, highlight assumptions/unknowns, keep human confirmation step","signal_to_monitor":"% outputs edited/corrected; user trust calibration feedback","experiment":"Usability test: can users spot incorrect summary?"},
@@ -31,7 +38,47 @@ risks = pd.DataFrame([
     {"risk":"Privacy/PII leakage in logs or prompts","category":"Privacy / safety","why_likely":"Users may paste names/UPI/phone numbers","severity":"High","mitigation":"PII checks, clear do-not-enter warnings, anonymize examples, no payment credentials","signal_to_monitor":"PII flags in evidence/log review","experiment":"Red-team test inputs with PII-like text"},
     {"risk":"Solution improves clarity but not 7-day settlement","category":"Outcome risk","why_likely":"Some delays are cash-flow/timing/social, outside product control","severity":"Medium","mitigation":"Track leading indicators (view-to-action, recording rate) and keep scope constraint-safe","signal_to_monitor":"Leading indicators + north-star trend","experiment":"Pilot with before/after directional measurement"},
 ])
-st.dataframe(risks, use_container_width=True)
+
+def _risks_table_html(df: pd.DataFrame) -> str:
+    if df is None or df.empty:
+        return "<div style='color:#5F7C76;font-size:13px;'>No risks added yet.</div>"
+    headers = ["Risk", "Category", "Why likely", "Severity", "Mitigation", "Signal to monitor", "Experiment"]
+    cols = ["risk", "category", "why_likely", "severity", "mitigation", "signal_to_monitor", "experiment"]
+    rows = []
+    for _, r in df.fillna("").iterrows():
+        tds = []
+        for c in cols:
+            val = str(r.get(c, "")).strip()
+            safe = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            if c == "severity":
+                colors = {"high": ("#FDECEC", "#C44B4B", "#F2CACA"), "medium": ("#FFF8E8", "#B7791F", "#F2DEA8"), "low": ("#EEF5FF", "#3A6EA5", "#D6E5F8")}
+                bg, fg, bd = colors.get(val.lower(), ("#F7FCFA", "#5F7C76", "#D7EFE7"))
+                cell = f"<span style='display:inline-block;background:{bg};color:{fg};border:1px solid {bd};border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;white-space:nowrap;'>{safe or '—'}</span>"
+            elif c == "category":
+                cell = f"<span style='display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:3px 10px;font-weight:700;font-size:11px;white-space:nowrap;'>{safe}</span>"
+            elif c == "risk":
+                cell = f"<span style='color:#163B33;font-size:12px;font-weight:700;line-height:1.6;'>{safe}</span>"
+            else:
+                cell = f"<span style='color:#35524B;font-size:12px;line-height:1.6;'>{safe}</span>"
+            tds.append(f"<td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'>{cell}</td>")
+        rows.append("<tr>" + "".join(tds) + "</tr>")
+    head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;'>{h}</th>" for h in headers])
+    return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Risks & mitigation table</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">What could go wrong, why, how we mitigate, and how we validate.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:1200px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table>
+  </div>
+</div>
+"""
+
+st.markdown(_risks_table_html(risks), unsafe_allow_html=True)
 
 st.subheader("Mitigation priorities (now)")
 st.markdown("""
