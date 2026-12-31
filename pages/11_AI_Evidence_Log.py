@@ -37,6 +37,48 @@ else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">AI Evidence Log</h1>', unsafe_allow_html=True)
 st.caption("Sources, golden set, agreement, failures, and rejected/corrected AI outputs. Share with view access.")
 
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">How AI Evidence Log works?</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A transparent record of how AI was used, reviewed, and corrected in this project.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:2px;">
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">
+    The AI Evidence Log documents <b>how AI was used, what data it used, where it failed, and how outputs were reviewed/corrected</b> for this project.
+  </div>
+</div>
+<div style="height:10px;"></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div style="min-width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">1</div><div style="color:#163B33;font-size:13px;font-weight:800;">Collect public evidence</div></div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">Add public sources (Reddit/App Store/Play Store/Splitwise public pages) to the Evidence sources table. Record source, count, method, date range, and public URL/note. <b>No PII, no logged-in scraping.</b></div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div style="min-width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">2</div><div style="color:#163B33;font-size:13px;font-weight:800;">Define the golden set</div></div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">Create a small labeled set of representative inputs with expected fields (theme/stage/intent etc.) so AI outputs can be checked consistently.</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div style="min-width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">3</div><div style="color:#163B33;font-size:13px;font-weight:800;">Run AI and capture outputs</div></div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">Run AI on selected inputs using the configured Gemini model. Save raw output and structured/parsed result for traceability.</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div style="min-width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">4</div><div style="color:#163B33;font-size:13px;font-weight:800;">Check agreement (AI vs expected)</div></div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">Compare AI output with golden-set expectations. Mark match/mismatch/error and review where the model was wrong or missed ambiguity.</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div style="min-width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">5</div><div style="color:#163B33;font-size:13px;font-weight:800;">Log failures and corrections</div></div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">Record failure cases and add rejected/corrected examples: original AI output -> human-corrected version -> reason. This shows human review, not blind trust.</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div style="min-width:28px;height:28px;border-radius:999px;background:#1CC29F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">6</div><div style="color:#163B33;font-size:13px;font-weight:800;">Export and share</div></div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">Export the evidence log (JSON/Markdown) for mentor review or sharing. The export summarizes sources, runs, agreement, failures, and corrected examples.</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
 GOLDEN_PATH = Path("data/golden_set.csv")
 SOURCES_PATH = Path("data/evidence_sources.json")
 CORRECTIONS_PATH = Path("data/evidence_corrections.json")
