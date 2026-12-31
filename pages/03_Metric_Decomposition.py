@@ -1034,9 +1034,10 @@ div[data-testid="stTextArea"] [data-baseweb="base-input"] {
     box-shadow:none !important;
 }
 .st-key-metric_rationale textarea,
-div[data-testid="stTextArea"] textarea {
-    color:#163B33 !important;
-    -webkit-text-fill-color:#163B33 !important;
+div[data-testid="stTextArea"] textarea,
+div[data-testid="stTextAreaRootElement"] textarea {
+    color:#1CC29F !important;
+    -webkit-text-fill-color:#1CC29F !important;
 }
 .st-key-metric_rationale [data-baseweb="textarea"] > div:focus-within,
 .st-key-metric_rationale [data-baseweb="base-input"]:focus-within,
