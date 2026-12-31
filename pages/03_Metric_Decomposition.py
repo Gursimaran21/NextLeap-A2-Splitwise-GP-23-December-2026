@@ -845,13 +845,22 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Pick highest-potential opportunity (from discovery evidence)")
-st.write("Use discovery evidence to choose where to focus. This feeds the MVP/problem definition.")
+st.markdown(
+    """
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Pick highest-potential opportunity (from discovery evidence)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Use discovery evidence to choose where to focus. This feeds the MVP/problem definition.</div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 opp = pd.DataFrame([
     {"opportunity": "Pre-settlement clarity & trust check (user-side)", "metric_step": "2-3", "evidence_strength": "High", "confidence": "Medium-High", "product_influence": "High", "notes": "Confusion/trust delays payment; can act without nudging others"},
     {"opportunity": "Record outside-app settlement friction", "metric_step": "6", "evidence_strength": "Medium", "confidence": "Medium", "product_influence": "High", "notes": "UPI/cash paid but not recorded"},
     {"opportunity": "User-side settle-now decision support", "metric_step": "4", "evidence_strength": "Medium", "confidence": "Medium", "product_influence": "Medium", "notes": "Must not nudge others; help current user act"},
 ])
+st.caption("Review/edit opportunities, then select one focus and save it for the next pages.")
 edited_opp = st.data_editor(opp, num_rows="dynamic", use_container_width=True)
 choice = st.selectbox("Selected focus", edited_opp["opportunity"].tolist() if not edited_opp.empty else ["Pre-settlement clarity & trust check (user-side)"])
 rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.")
