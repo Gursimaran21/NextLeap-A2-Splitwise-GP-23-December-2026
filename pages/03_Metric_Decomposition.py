@@ -487,14 +487,34 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Segment lens (how the metric can differ)")
 seg = pd.DataFrame([
     {"segment":"Roommates / recurring bills","common_pattern":"Repeat expenses, but settlement/recording drifts","what_to_watch":"stale balances, repeated edits, mark-paid delays"},
     {"segment":"Trips / large groups","common_pattern":"Complex splits and higher amounts increase confusion","what_to_watch":"edit rate, disputes, time from view to settle"},
     {"segment":"Friends / one-off outings","common_pattern":"Small amounts get deferred; social hesitation","what_to_watch":"small-balance aging, delay after view"},
     {"segment":"Couples / informal tracking","common_pattern":"Partial netting and informal settlement","what_to_watch":"unrecorded settlements, trust/clarity issues"},
 ])
-st.dataframe(seg, use_container_width=True)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Segment lens (how the metric can differ)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">The same north-star metric can break for different reasons across group contexts.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+seg_cards = []
+for _, row in seg.iterrows():
+    seg_cards.append(
+        "<div style='background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;'>"
+        f"<div style='color:#163B33;font-size:14px;font-weight:800;margin-bottom:8px;'>{row['segment']}</div>"
+        f"<div style='color:#5C6F6A;font-size:12px;font-weight:700;margin-bottom:4px;'>Common pattern</div>"
+        f"<div style='color:#35524B;font-size:13px;line-height:1.6;margin-bottom:10px;'>{row['common_pattern']}</div>"
+        f"<div style='color:#5C6F6A;font-size:12px;font-weight:700;margin-bottom:4px;'>What to watch</div>"
+        f"<div style='display:inline-block;background:#EAF9F3;border:1px solid #BFE3D5;color:#127A63;border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.5;'>{row['what_to_watch']}</div>"
+        "</div>"
+    )
+st.markdown(
+    "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;'>" + "".join(seg_cards) + "</div>",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Hypotheses to validate (from decomposition)")
 st.markdown("""
