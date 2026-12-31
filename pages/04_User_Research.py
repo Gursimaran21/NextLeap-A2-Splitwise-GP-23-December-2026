@@ -328,7 +328,12 @@ st.markdown("""<style>
 div[data-baseweb="popover"] [role="option"], div[data-baseweb="popover"] [role="option"] * { color:#1CC29F !important; -webkit-text-fill-color:#1CC29F !important; }
 [role="listbox"] [role="option"]:hover, [role="listbox"] [role="option"][data-highlighted="true"], div[data-baseweb="popover"] [role="option"]:hover, div[data-baseweb="popover"] [role="option"][data-highlighted="true"] { background-color:#E8F8F2 !important; background:#E8F8F2 !important; }
 </style>""", unsafe_allow_html=True)
-segment = st.selectbox("Chosen segment", ["Trip groups (friends, 3-8 people)", "Flatmates (2-5 people)", "Office colleagues", "Couples", "Families", "Other"], key="research_segment")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:2px 0 0 0;">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Chosen segment</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;">Select the primary group context for this research.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+segment = st.selectbox("Chosen segment", ["Trip groups (friends, 3-8 people)", "Flatmates (2-5 people)", "Office colleagues", "Couples", "Families", "Other"], key="research_segment", label_visibility="collapsed")
 scenario = st.text_area("Scenario in group-expense journey", "After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or socially awkward to resolve.", key="research_scenario")
 
 st.subheader("Capture findings (paste/summarize)")
