@@ -242,8 +242,70 @@ steps = pd.DataFrame([
     {"step": "6. Settlement is recorded/confirmed in app", "product_influenceable": "High", "depends_on_group_behavior": "Medium", "measurable_proxy": "Gap between self-reported payment and recorded status; stale-open balances; reopen rate", "differs_by_group_size_amount": "Outside-UPI/cash settlements often unrecorded; recurring flatmate bills"},
 ])
 
-st.subheader("Decomposition table")
-st.dataframe(steps, use_container_width=True)
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Decomposition table</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Step-by-step view of where the metric can break, how much product can influence it, and what to measure.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+def _pill(val):
+    colors = {
+        "High": ("#EAF9F3", "#127A63", "#BFE3D5"),
+        "Medium": ("#FFF8E8", "#9A6700", "#F2DEA8"),
+        "Low-Med": ("#FFF3EC", "#B54708", "#F7D7C5"),
+        "Low": ("#FDECEC", "#B42318", "#F3CACA"),
+    }
+    bg, fg, bd = colors.get(val, ("#F6F8F7", "#5F7C76", "#DCE8E4"))
+    return f"<span style='display:inline-block;background:{bg};color:{fg};border:1px solid {bd};padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;'>{val}</span>"
+
+step_rows = []
+for _, row in steps.iterrows():
+    step_rows.append(
+        "<tr>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:600;min-width:220px;'>{row['step']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'>{_pill(row['product_influenceable'])}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'>{_pill(row['depends_on_group_behavior'])}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#35524B;font-size:13px;line-height:1.6;min-width:260px;'>{row['measurable_proxy']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;line-height:1.6;min-width:240px;'>{row['differs_by_group_size_amount']}</td>"
+        "</tr>"
+    )
+
+st.markdown(
+    """
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:980px;">
+    <thead>
+      <tr style="background:#F6FCFA;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Step</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Product influence</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Depends on group behavior</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Measurable proxy</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Differs by group size / amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(step_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+
+decomp_csv_b64 = base64.b64encode(steps.to_csv(index=False).encode("utf-8")).decode()
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px 0;">
+  <a download="decomposition_table.csv" href="data:text/csv;base64,{decomp_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Decomposition CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
 plot_df = steps.copy()
 score_map = {"High": 3, "Medium": 2, "Low-Med": 1.5, "Low": 1}
