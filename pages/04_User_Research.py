@@ -349,11 +349,33 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 scenario = st.text_area("Scenario in group-expense journey", "After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or socially awkward to resolve.", key="research_scenario", label_visibility="collapsed")
 
-st.subheader("Capture findings (paste/summarize)")
-interviews = st.text_area("Interview synthesis (5-6 interviews)", height=180, placeholder="Participant A (flatmate, slow settler): ...")
-survey = st.text_area("Survey synthesis (optional)", height=120)
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Capture findings (paste/summarize)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Paste anonymized interview/survey notes to keep research evidence in one place.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""<style>
+.st-key-research_interviews [data-testid="stTextAreaRootElement"],
+.st-key-research_survey [data-testid="stTextAreaRootElement"] { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; background:transparent !important; }
+.st-key-research_interviews [data-testid="stTextAreaRootElement"] textarea,
+.st-key-research_survey [data-testid="stTextAreaRootElement"] textarea { color:#163B33 !important; -webkit-text-fill-color:#163B33 !important; background:transparent !important; border:none !important; }
+.st-key-save_research_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
+.st-key-save_research_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
+</style>""", unsafe_allow_html=True)
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:2px 0 0 0;">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Interview synthesis (5-6 interviews)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;">Summarize anonymized interview notes, patterns, and quotes.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+interviews = st.text_area("Interview synthesis (5-6 interviews)", height=180, placeholder="Participant A (flatmate, slow settler): ...", key="research_interviews", label_visibility="collapsed")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:2px 0 0 0;">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Survey synthesis (optional)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;">Summarize survey patterns and notable responses (anonymized).</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+survey = st.text_area("Survey synthesis (optional)", height=120, key="research_survey", label_visibility="collapsed")
 
-if st.button("Save research notes"):
+if st.button("Save research notes", key="save_research_notes"):
     st.session_state["research"] = {
         "segment": segment,
         "scenario": scenario,
