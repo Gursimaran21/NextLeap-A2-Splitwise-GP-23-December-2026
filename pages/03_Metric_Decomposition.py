@@ -22,6 +22,39 @@ else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Metric Decomposition</h1>', unsafe_allow_html=True)
 st.caption("Trace how the north-star business metric breaks down into product outcomes and user behaviors.")
 
+st.markdown(
+    """
+<style>
+.js-plotly-plot .plotly .modebar { top: 6px !important; right: 8px !important; }
+.js-plotly-plot .plotly .modebar-group {
+  background: rgba(255,255,255,0.96) !important;
+  border: 1px solid #D7EFE7 !important;
+  border-radius: 8px !important;
+  margin-left: 6px !important;
+  padding: 2px 4px !important;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.06);
+}
+.js-plotly-plot .plotly .modebar-btn { color: #127A63 !important; opacity: 1 !important; }
+.js-plotly-plot .plotly .modebar-btn svg path { fill: #127A63 !important; stroke: #127A63 !important; }
+.js-plotly-plot .plotly .modebar-btn svg { width: 16px !important; height: 16px !important; }
+.js-plotly-plot .plotly .modebar-btn:hover { background: #EAF9F3 !important; border-radius: 6px; }
+.js-plotly-plot .plotly .modebar-btn:hover svg path { fill: #0F6B58 !important; stroke: #0F6B58 !important; }
+.js-plotly-plot .plotly .modebar-btn.active svg path { fill: #1CC29F !important; stroke: #1CC29F !important; }
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+chart_config = {
+    "displaylogo": False,
+    "displayModeBar": True,
+    "responsive": True,
+    "scrollZoom": True,
+    "doubleClick": "reset+autosize",
+    "modeBarButtonsToRemove": ["lasso2d", "select2d"],
+    "toImageButtonOptions": {"format": "png", "filename": "metric_funnel", "height": 500, "width": 900, "scale": 2},
+}
+
 st.markdown("## North-star metric")
 st.markdown(
     """
@@ -86,8 +119,11 @@ st.markdown(
 )
 
 # Funnel
-st.markdown("### Metric funnel (illustrative)")
-st.caption("Illustrative decomposition to show where the 7-day settlement metric can leak. Replace with real product data when available.")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Metric funnel (illustrative)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Illustrative decomposition showing where 7-day settlement can leak. Replace with real product data when available.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 funnel = pd.DataFrame({
     "stage": [
@@ -117,14 +153,15 @@ fig = go.Figure(
     )
 )
 fig.update_layout(
-    title={"text": "Where shared expenses drop off before 7-day settlement", "x": 0.0, "font": {"size": 18, "color": "#163B33"}},
+    title={"text": "Where shared expenses drop off before 7-day settlement", "x": 0.0, "font": {"size": 18, "color": "#127A63"}},
     margin=dict(l=10, r=10, t=50, b=10),
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
     font=dict(color="#24413B"),
     height=420,
 )
-st.plotly_chart(fig, use_container_width=True)
+funnel_config = {**chart_config, "toImageButtonOptions": {**chart_config["toImageButtonOptions"], "filename": "metric_funnel"}}
+st.plotly_chart(fig, use_container_width=True, config=funnel_config)
 
 drop_df = funnel.copy()
 drop_df["illustrative_%"] = drop_df["illustrative_%"].map(lambda v: f"{v:.0f}%")
