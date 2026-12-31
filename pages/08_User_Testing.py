@@ -382,77 +382,78 @@ with col_clear:
 
 if save_notes_clicked:
     st.session_state["testing_notes"] = {"learnings": learnings, "next_iteration": next_iter}
+    st.session_state["show_saved_testing_notes"] = True
     st.success("Saved.")
 if clear_notes_clicked:
     st.session_state.pop("testing_notes", None)
+    st.session_state["show_saved_testing_notes"] = False
     st.rerun()
 
-st.download_button("Download testing notes (CSV)", data=st.session_state["testing_table"].to_csv(index=False), file_name="user_testing.csv", mime="text/csv")
-
-st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
-st.markdown("""
+if st.session_state.get("show_saved_testing_notes"):
+    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+    st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
   <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Saved testing notes (current session)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Shows the latest notes saved in this Streamlit session.</div>
 </div>
 """, unsafe_allow_html=True)
-st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
-_saved_notes = st.session_state.get("testing_notes")
-if _saved_notes:
-    def _esc(v):
-        return str(v).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace('"',"&quot;")
-    _l = _esc(str(_saved_notes.get("learnings", "")).strip() or "—")
-    _n = _esc(str(_saved_notes.get("next_iteration", "")).strip() or "—")
-    st.markdown(
-        f"""
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
-  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
-    <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What we learned</div>
-    <div style="color:#35524B;font-size:13px;line-height:1.7;white-space:pre-wrap;">{_l}</div>
-  </div>
-  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
-    <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What we would change in next iteration</div>
-    <div style="color:#35524B;font-size:13px;line-height:1.7;white-space:pre-wrap;">{_n}</div>
-  </div>
-</div>
-""",
-        unsafe_allow_html=True,
-    )
-    import json as _json
-    import base64 as _b64
-    _notes_df = pd.DataFrame([{
-        "learnings": str(_saved_notes.get("learnings", "")),
-        "next_iteration": str(_saved_notes.get("next_iteration", "")),
-    }])
-    notes_csv = _notes_df.to_csv(index=False).encode("utf-8")
-    notes_json = _json.dumps(_saved_notes, ensure_ascii=False, indent=2).encode("utf-8")
-    csv_b64 = _b64.b64encode(notes_csv).decode()
-    json_b64 = _b64.b64encode(notes_json).decode()
-    st.markdown(f"""
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px 0;">
-  <a download="saved_testing_notes_current_session.csv" href="data:text/csv;base64,{csv_b64}" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
-      <span>Download Saved testing notes (current session) CSV</span>
-      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    _saved_notes = st.session_state.get("testing_notes")
+    if _saved_notes:
+        def _esc(v):
+            return str(v).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace('"',"&quot;")
+        _l = _esc(str(_saved_notes.get("learnings", "")).strip() or "—")
+        _n = _esc(str(_saved_notes.get("next_iteration", "")).strip() or "—")
+        st.markdown(
+            f"""
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+      <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+        <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What we learned</div>
+        <div style="color:#35524B;font-size:13px;line-height:1.7;white-space:pre-wrap;">{_l}</div>
+      </div>
+      <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+        <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What we would change in next iteration</div>
+        <div style="color:#35524B;font-size:13px;line-height:1.7;white-space:pre-wrap;">{_n}</div>
+      </div>
     </div>
-  </a>
-  <a download="saved_testing_notes_current_session.json" href="data:application/json;base64,{json_b64}" style="text-decoration:none;">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
-      <span>Download Saved testing notes (current session) JSON</span>
-      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    """,
+            unsafe_allow_html=True,
+        )
+        import json as _json
+        import base64 as _b64
+        _notes_df = pd.DataFrame([{
+            "learnings": str(_saved_notes.get("learnings", "")),
+            "next_iteration": str(_saved_notes.get("next_iteration", "")),
+        }])
+        notes_csv = _notes_df.to_csv(index=False).encode("utf-8")
+        notes_json = _json.dumps(_saved_notes, ensure_ascii=False, indent=2).encode("utf-8")
+        csv_b64 = _b64.b64encode(notes_csv).decode()
+        json_b64 = _b64.b64encode(notes_json).decode()
+        st.markdown(f"""
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px 0;">
+      <a download="saved_testing_notes_current_session.csv" href="data:text/csv;base64,{csv_b64}" style="text-decoration:none;">
+        <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+          <span>Download Saved testing notes (current session) CSV</span>
+          <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+        </div>
+      </a>
+      <a download="saved_testing_notes_current_session.json" href="data:application/json;base64,{json_b64}" style="text-decoration:none;">
+        <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+          <span>Download Saved testing notes (current session) JSON</span>
+          <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+        </div>
+      </a>
     </div>
-  </a>
-</div>
-""", unsafe_allow_html=True)
-else:
-    st.markdown(
-        """
-<div style="background:#F8FCFB;border:1px dashed #D7EFE7;border-radius:12px;padding:14px 16px;color:#5F7C76;font-size:13px;line-height:1.7;">
-  No testing notes saved yet. Add notes above and click <b>Save testing notes</b>.
-</div>
-""",
-        unsafe_allow_html=True,
-    )
+    """, unsafe_allow_html=True)
+    else:
+        st.markdown(
+            """
+    <div style="background:#F8FCFB;border:1px dashed #D7EFE7;border-radius:12px;padding:14px 16px;color:#5F7C76;font-size:13px;line-height:1.7;">
+      No testing notes saved yet. Add notes above and click <b>Save testing notes</b>.
+    </div>
+    """,
+            unsafe_allow_html=True,
+        )
