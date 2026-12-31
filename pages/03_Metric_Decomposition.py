@@ -119,6 +119,38 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Business outcomes and Product outcomes</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How product improvements connect to the business result for Splitwise.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">Business outcomes</div>
+    <ul style="margin:0;padding-left:18px;color:#35524B;font-size:13px;line-height:1.8;">
+      <li><b>Improve 7-day settlement closure (north-star):</b> increase % of shared expenses fully settled/recorded within 7 days of being added.</li>
+      <li><b>Increase trust in balances:</b> reduce confusion and "open clutter" from unclear splits or unpaid/unrecorded balances.</li>
+      <li><b>Improve repeat usage/retention:</b> more users return to Splitwise for trips/flatmates/office groups when closure feels easy and reliable.</li>
+      <li><b>Improve balance-state data quality:</b> reduce "paid outside but not recorded" mismatches so balances reflect reality.</li>
+    </ul>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">Product outcomes</div>
+    <ul style="margin:0;padding-left:18px;color:#35524B;font-size:13px;line-height:1.8;">
+      <li><b>Faster understanding of amount owed:</b> users quickly see what they owe and why.</li>
+      <li><b>Higher confidence/trust before action:</b> users feel the amount is fair/correct (or can flag what looks wrong).</li>
+      <li><b>Faster user-side decision to act:</b> users choose a clear next step (settle now / mark as settled / need to verify).</li>
+      <li><b>Higher settlement/recording completion:</b> users close their own loop, including payments made outside the app.</li>
+      <li><b>Lower confusion/support friction:</b> fewer ambiguous states and fewer manual workarounds (WhatsApp/math/memory).</li>
+    </ul>
+  </div>
+</div>
+<div style="margin-top:10px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:10px;padding:10px 12px;color:#5F7C76;font-size:12px;line-height:1.6;">
+  <b style="color:#127A63;">Outcome linkage:</b> Product outcomes (clarity + trust + decision + recording) -> more expenses closed within 7 days -> better business outcomes (trust, retention, data quality).
+</div>
+""", unsafe_allow_html=True)
+
 # Funnel
 st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
 <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Metric funnel (illustrative)</div>
