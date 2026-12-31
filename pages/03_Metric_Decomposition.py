@@ -1,4 +1,5 @@
 import base64
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -1069,7 +1070,13 @@ with col_save:
 with col_note:
     st.caption("Saves the selected focus to session for the next pages.")
 if save_clicked:
-    st.session_state["metric_focus"] = {"step": choice, "rationale": rationale, "table": current_opp.to_dict(orient="records")}
+    from datetime import datetime
+    st.session_state["metric_focus"] = {
+        "saved_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "step": choice,
+        "rationale": rationale,
+        "table": current_opp.to_dict(orient="records"),
+    }
     st.success("Saved focus to session.")
 
 saved_focus = st.session_state.get("metric_focus")
@@ -1077,10 +1084,13 @@ if saved_focus:
     import html as _html
     _step = _html.escape(str(saved_focus.get("step", "")))
     _rationale = _html.escape(str(saved_focus.get("rationale", "")))
+    _saved_at = _html.escape(str(saved_focus.get("saved_at", "Not available")))
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     st.markdown(
         f"""<div style="background:#F8FCFB;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;">
   <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:8px;">Saved focus (current session)</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Saved at</div>
+  <div style="color:#35524B;font-size:13px;margin-bottom:10px;">{_saved_at}</div>
   <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Selected focus</div>
   <div style="color:#163B33;font-size:14px;font-weight:600;margin-bottom:10px;">{_step}</div>
   <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Rationale</div>
@@ -1088,3 +1098,29 @@ if saved_focus:
 </div>""",
         unsafe_allow_html=True,
     )
+    saved_focus_json = json.dumps(saved_focus, ensure_ascii=False, indent=2)
+    saved_focus_b64 = base64.b64encode(saved_focus_json.encode("utf-8")).decode()
+    saved_focus_csv_df = pd.DataFrame([{
+        "saved_at": saved_focus.get("saved_at", ""),
+        "step": saved_focus.get("step", ""),
+        "rationale": saved_focus.get("rationale", ""),
+    }])
+    saved_focus_csv_b64 = base64.b64encode(saved_focus_csv_df.to_csv(index=False).encode("utf-8")).decode()
+    st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px 0;">
+  <a download="saved_focus_current_session.csv" href="data:text/csv;base64,{saved_focus_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Saved focus (current session) CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="saved_focus_current_session.json" href="data:application/json;base64,{saved_focus_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Saved focus (current session)</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
