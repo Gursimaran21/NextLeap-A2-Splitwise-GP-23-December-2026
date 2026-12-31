@@ -436,8 +436,21 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Focus decision rule")
-st.info("Choose the step with strong evidence + high product influence + measurable proxy, while respecting constraints (no nudges to owers, no incentives, no payment-flow changes).")
+st.markdown(
+    """
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#EAF9F3;color:#127A63;font-size:14px;font-weight:800;border:1px solid #BFE3D5;">&#9678;</span>
+    <div style="color:#127A63;font-size:14px;font-weight:800;">Focus decision rule</div>
+  </div>
+  <div style="color:#24413B;font-size:14px;line-height:1.7;">
+    Choose the step with <b>strong evidence</b> + <b>high product influence</b> + <b>measurable proxy</b>, while respecting constraints
+    <span style="color:#5F7C76;">(no nudges to owers, no incentives, no payment-flow changes)</span>.
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Example calculation")
 st.markdown("""
