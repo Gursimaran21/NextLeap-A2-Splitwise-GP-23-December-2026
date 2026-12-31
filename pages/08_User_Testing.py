@@ -267,7 +267,13 @@ template = pd.DataFrame([
 if "testing_table" not in st.session_state:
     st.session_state["testing_table"] = template
 
-st.subheader("Observation table")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Observation table</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Log session outcomes, confusion points, quotes, and changes. Add/remove rows as needed.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 edited = st.data_editor(st.session_state["testing_table"], num_rows="dynamic", use_container_width=True)
 st.session_state["testing_table"] = edited
 
