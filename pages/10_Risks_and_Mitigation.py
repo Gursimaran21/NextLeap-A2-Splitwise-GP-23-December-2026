@@ -298,12 +298,26 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Severity rubric (simple)")
 st.markdown("""
-- **High:** can mislead users, leak PII, break trust, or invalidate the core metric outcome.
-- **Medium:** degrades adoption/clarity but has a manageable workaround.
-- **Low:** minor UX/content issue with limited impact.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Severity rubric (simple)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How to interpret High / Medium / Low risk severity in this project.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_sev = [
+    ("High", "#FDECEC", "#F2CACA", "#C44B4B", "Can mislead users, leak PII, break trust, or invalidate the core metric outcome."),
+    ("Medium", "#FFF8E8", "#F2DEA8", "#B7791F", "Degrades adoption/clarity but has a manageable workaround."),
+    ("Low", "#EEF5FF", "#D6E5F8", "#3A6EA5", "Minor UX/content issue with limited impact."),
+]
+_cards = "".join([
+    f"""<div style="background:{bg};border:1px solid {border};border-radius:12px;padding:14px 16px;">
+  <div style="display:inline-block;padding:3px 10px;border-radius:999px;background:{border};color:{color};font-size:11px;font-weight:800;margin-bottom:8px;">{label}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{desc}</div>
+</div>""" for label,bg,border,color,desc in _sev
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Review cadence (template)")
 st.markdown("""
