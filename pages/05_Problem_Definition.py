@@ -1,6 +1,22 @@
+import base64
+from pathlib import Path
+
 import streamlit as st
 
-st.title("5) Problem Definition")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "Problem Definition Infographic.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="Problem Definition icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">Problem Definition</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Problem Definition</h1>', unsafe_allow_html=True)
 st.caption("Define the problem based on discovery + primary research.")
 
 st.markdown("""
