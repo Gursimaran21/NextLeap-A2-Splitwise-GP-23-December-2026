@@ -359,8 +359,8 @@ st.markdown("""<style>
 .st-key-research_survey [data-testid="stTextAreaRootElement"] { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; background:transparent !important; }
 .st-key-research_interviews [data-testid="stTextAreaRootElement"] textarea,
 .st-key-research_survey [data-testid="stTextAreaRootElement"] textarea { color:#163B33 !important; -webkit-text-fill-color:#163B33 !important; background:transparent !important; border:none !important; }
-.st-key-save_research_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
-.st-key-save_research_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
+.st-key-save_research_notes button, .st-key-clear_research_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
+.st-key-save_research_notes button:hover, .st-key-clear_research_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
 </style>""", unsafe_allow_html=True)
 st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:2px 0 0 0;">
 <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Interview synthesis (5-6 interviews)</div>
@@ -375,7 +375,13 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 survey = st.text_area("Survey synthesis (optional)", height=120, key="research_survey", label_visibility="collapsed")
 
-if st.button("Save research notes", key="save_research_notes"):
+col_save, col_clear, _ = st.columns([1, 1, 4])
+with col_save:
+    save_clicked = st.button("Save research notes", key="save_research_notes", use_container_width=True)
+with col_clear:
+    clear_clicked = st.button("Clear Save research notes", key="clear_research_notes", use_container_width=True)
+
+if save_clicked:
     from datetime import datetime
     st.session_state["research"] = {
         "saved_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -389,6 +395,9 @@ if st.button("Save research notes", key="save_research_notes"):
     existing.update({"segment": segment, "scenario": scenario, "interviews": interviews, "survey": survey})
     st.session_state["problem"] = existing
     st.success("Saved to session.")
+if clear_clicked:
+    st.session_state.pop("research", None)
+    st.rerun()
 
 if "research" in st.session_state:
     import html as _html
