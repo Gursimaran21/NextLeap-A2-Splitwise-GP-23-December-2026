@@ -955,6 +955,19 @@ div[data-baseweb="popover"] ul {
     border:1px solid #1CC29F !important;
     border-radius:10px !important;
 }
+div[data-baseweb="popover"] [role="option"],
+div[data-baseweb="popover"] [role="option"] *,
+[role="listbox"] [role="option"],
+[role="listbox"] [role="option"] *,
+div[data-baseweb="popover"] li,
+div[data-baseweb="popover"] li * {
+    color:#1CC29F !important;
+    -webkit-text-fill-color:#1CC29F !important;
+}
+div[data-baseweb="popover"] svg {
+    fill:#1CC29F !important;
+    color:#1CC29F !important;
+}
 </style>""", unsafe_allow_html=True)
 
 choice = st.selectbox("Select a focus", options, label_visibility="collapsed", key="selected_focus_select")
