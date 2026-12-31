@@ -912,10 +912,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-with st.expander("Edit opportunities table", expanded=False):
-    edited_opp = st.data_editor(st.session_state["metric_opp_table"], num_rows="dynamic", use_container_width=True, key="metric_opp_editor")
-    st.session_state["metric_opp_table"] = edited_opp
-
 current_opp = st.session_state["metric_opp_table"]
 options = current_opp["opportunity"].dropna().astype(str).tolist() if "opportunity" in current_opp.columns and not current_opp.empty else ["Pre-settlement clarity & trust check (user-side)"]
 choice = st.selectbox("Selected focus", options)
