@@ -750,14 +750,31 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Counter-metrics / guardrails")
-st.markdown("""
-- **Split edit rate (24h):** should not increase after clarity changes.
-- **Dispute/reopen rate:** should not increase.
-- **Accidental mark-as-paid rate:** monitor when making recording easier.
-- **Support/contact complaints about confusion:** qualitative guardrail.
-- **Constraint guardrails:** no nudges/reminders to owers, no incentives/gamification, no payment/UPI flow changes.
-""")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Counter-metrics / guardrails</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What must not get worse while improving 7-day settlement.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+guardrails = [
+    ("Split edit rate (24h)", "Should not increase after clarity changes."),
+    ("Dispute/reopen rate", "Should not increase."),
+    ("Accidental mark-as-paid rate", "Monitor when making recording easier."),
+    ("Support/contact complaints about confusion", "Qualitative guardrail."),
+    ("Constraint guardrails", "No nudges/reminders to owers, no incentives/gamification, no payment/UPI flow changes."),
+]
+guard_rows = []
+for title, desc in guardrails:
+    guard_rows.append(
+        "<div style='background:#FFF9F2;border:1px solid #F2E2CC;border-radius:12px;padding:14px;'>"
+        f"<div style='color:#7A4A12;font-size:13px;font-weight:800;margin-bottom:6px;'>{title}</div>"
+        f"<div style='color:#5C452F;font-size:13px;line-height:1.6;'>{desc}</div>"
+        "</div>"
+    )
+st.markdown(
+    "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;'>" + "".join(guard_rows) + "</div>",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Experiment linkage (MVP -> metric)")
 link = pd.DataFrame([
