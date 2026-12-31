@@ -27,14 +27,28 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.subheader("Test plan (>= 3 users from target segment)")
 st.markdown("""
-- **Who:** at least 3 users from your chosen segment; include both fast settlers and slow settlers where possible.
-- **Task:** use Settle Smart on a real shared expense from the last 3 months (anonymized).
-- **Method:** moderated usability test (10-15 min) + short follow-up questions.
-- **Success criteria:** user understands balance, trusts/flags issues, and identifies a personal next action.
-- **Privacy:** no UPI IDs, bank details, payment screenshots, phone numbers, or group-member names.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Test plan (>= 3 users from target segment)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A lightweight moderated test plan for validating Settle Smart with real users.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_plan = [
+    ("Who", "At least 3 users from your chosen segment; include both fast settlers and slow settlers where possible."),
+    ("Task", "Use Settle Smart on a real shared expense from the last 3 months (anonymized)."),
+    ("Method", "Moderated usability test (10-15 min) + short follow-up questions."),
+    ("Success criteria", "User understands balance, trusts/flags issues, and identifies a personal next action."),
+    ("Privacy", "No UPI IDs, bank details, payment screenshots, phone numbers, or group-member names."),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">{t}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{d}</div>
+</div>""" for t,d in _plan
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Test objectives")
 st.markdown("""
