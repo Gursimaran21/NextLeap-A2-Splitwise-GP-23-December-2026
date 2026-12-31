@@ -915,13 +915,41 @@ st.markdown(
 current_opp = st.session_state["metric_opp_table"]
 options = current_opp["opportunity"].dropna().astype(str).tolist() if "opportunity" in current_opp.columns and not current_opp.empty else ["Pre-settlement clarity & trust check (user-side)"]
 
-st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:10px;">
-<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Selected focus</div>
-<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Pick the one opportunity to carry into problem definition and MVP.</div>
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:4px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Select a focus</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;">Choose the one opportunity to carry into problem definition and MVP.</div>
 </div>""", unsafe_allow_html=True)
-st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown("""<style>
+.st-key-selected_focus_select [data-baseweb="select"] > div,
+.st-key-selected_focus_select [role="group"],
+.st-key-selected_focus_select .react-aria-ComboBox > div {
+    border:1px solid #1CC29F !important;
+    background:#FFFFFF !important;
+    box-shadow:none !important;
+    border-radius:10px !important;
+}
+.st-key-selected_focus_select [data-baseweb="select"] *,
+.st-key-selected_focus_select [data-baseweb="select"] span,
+.st-key-selected_focus_select [data-baseweb="select"] input,
+.st-key-selected_focus_select [data-baseweb="select"] [class*="singleValue"],
+.st-key-selected_focus_select [data-baseweb="select"] [class*="placeholder"],
+.st-key-selected_focus_select input,
+.st-key-selected_focus_select div {
+    color:#1CC29F !important;
+    -webkit-text-fill-color:#1CC29F !important;
+}
+.st-key-selected_focus_select svg {
+    fill:#1CC29F !important;
+    color:#1CC29F !important;
+}
+.st-key-selected_focus_select [role="group"]:focus-within {
+    border-color:#1CC29F !important;
+    box-shadow:0 0 0 1px #1CC29F !important;
+}
+</style>""", unsafe_allow_html=True)
 
-choice = st.selectbox("Selected focus", options, label_visibility="collapsed")
+choice = st.selectbox("Select a focus", options, label_visibility="collapsed", key="selected_focus_select")
 st.markdown(
     f"""<div style="margin:6px 0 10px 0;display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">Current selection: {choice}</div>""",
     unsafe_allow_html=True,
