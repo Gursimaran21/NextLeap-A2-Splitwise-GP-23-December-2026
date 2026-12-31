@@ -1,10 +1,26 @@
+import base64
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-st.title("3) Metric Decomposition")
-st.caption("Business metric → product outcomes → user behaviors (slide-ready)")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "Metric Decomposition Dashboard.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="Metric Decomposition icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">Metric Decomposition</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Metric Decomposition</h1>', unsafe_allow_html=True)
+st.caption("Trace how the north-star business metric breaks down into product outcomes and user behaviors.")
 
 st.markdown("""
 ## North-star metric
