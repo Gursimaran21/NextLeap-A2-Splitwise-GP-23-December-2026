@@ -21,7 +21,7 @@ if _icon.exists():
     )
 else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Metric Decomposition</h1>', unsafe_allow_html=True)
-st.caption("Trace how the north-star business metric breaks down into product outcomes and user behaviors.")
+st.caption("Break down the north-star metric into product outcomes and user behaviors to identify where 7-day settlement drops off.")
 
 st.markdown(
     """
