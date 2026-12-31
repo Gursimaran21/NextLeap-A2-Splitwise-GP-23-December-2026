@@ -337,10 +337,44 @@ _items = "".join([
 ])
 st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:4px 14px;">{_items}</div>""", unsafe_allow_html=True)
 
-st.subheader("What we learned / next iteration")
-learnings = st.text_area("What we learned", height=140, value=st.session_state.get("testing_notes", {}).get("learnings", ""))
-next_iter = st.text_area("What we would change in next iteration", height=140, value=st.session_state.get("testing_notes", {}).get("next_iteration", ""))
-if st.button("Save testing notes"):
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">What we learned / next iteration</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Capture key learnings and the next changes to make after testing.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+.st-key-testing_learnings [data-testid="stTextAreaRootElement"],
+.st-key-testing_next_iteration [data-testid="stTextAreaRootElement"] { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; background:transparent !important; }
+.st-key-testing_learnings [data-testid="stTextAreaRootElement"] textarea,
+.st-key-testing_next_iteration [data-testid="stTextAreaRootElement"] textarea { color:#163B33 !important; -webkit-text-fill-color:#163B33 !important; background:transparent !important; border:none !important; }
+.st-key-save_testing_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
+.st-key-save_testing_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
+</style>
+""", unsafe_allow_html=True)
+
+_notes = st.session_state.get("testing_notes", {})
+if "testing_learnings" not in st.session_state:
+    st.session_state["testing_learnings"] = _notes.get("learnings", "")
+if "testing_next_iteration" not in st.session_state:
+    st.session_state["testing_next_iteration"] = _notes.get("next_iteration", "")
+
+def _note_label(title, desc):
+    st.markdown(f"""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:2px 0 0 0;">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">{title}</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;">{desc}</div>
+</div>""", unsafe_allow_html=True)
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_note_label("What we learned", "Key observations from the sessions (what worked, what confused users, trust issues).")
+learnings = st.text_area("What we learned", height=140, key="testing_learnings", label_visibility="collapsed")
+_note_label("What we would change in next iteration", "Prioritized changes for the next MVP iteration.")
+next_iter = st.text_area("What we would change in next iteration", height=140, key="testing_next_iteration", label_visibility="collapsed")
+
+if st.button("Save testing notes", key="save_testing_notes"):
     st.session_state["testing_notes"] = {"learnings": learnings, "next_iteration": next_iter}
     st.success("Saved.")
 
