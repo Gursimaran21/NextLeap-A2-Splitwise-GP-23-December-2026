@@ -202,14 +202,24 @@ for section in guide_sections:
         )
 
 st.markdown("""
-### Synthesis template (use after interviews)
-- **Top pain points (ranked):**  
-- **What blocks settlement within 7 days:**  
-- **What users checked before paying:**  
-- **What built/destroyed trust in the split:**  
-- **Behaviors Splitwise can influence (without nudging others):**  
-- **Out of scope (by constraint):** reminders to owers, incentives, payment/UPI changes
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Synthesis template (use after interviews)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Use this structure to turn interview notes into clear, evidence-based insights.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Top pain points (ranked)</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">List the most frequent/severe pain points with evidence.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">What blocks settlement within 7 days</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Capture the specific blockers and when they happen.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">What users checked before paying</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Note trust/clarity checks users perform before settling.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">What built/destroyed trust in the split</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Identify cues that increase or reduce confidence.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Behaviors Splitwise can influence (without nudging others)</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Focus on user-side actions product can support.</div></div>
+  <div style="background:#FFF9F2;border:1px solid #F2E2CC;border-radius:12px;padding:14px;"><div style="color:#7A4A12;font-size:13px;font-weight:700;margin-bottom:6px;">Out of scope (by constraint)</div><div style="color:#5C452F;font-size:13px;line-height:1.6;">Reminders to owers, incentives, payment/UPI changes.</div></div>
+</div>
+""", unsafe_allow_html=True)
 
+st.markdown("""
 ### Quality & bias checks
 - Avoid leading questions ("Did you hate reminders?"); ask for real stories.
 - Separate observed behavior from opinions.
