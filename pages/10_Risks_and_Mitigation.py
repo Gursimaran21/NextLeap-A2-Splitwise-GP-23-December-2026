@@ -1,7 +1,23 @@
+import base64
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
-st.title("10) Risks & Mitigation")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "Risks & Mitigation Badge.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="Risks and Mitigation icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">Risks &amp; Mitigation</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Risks &amp; Mitigation</h1>', unsafe_allow_html=True)
 st.caption("Constraint-safe risks for a clarity/trust/recording MVP (no nudges to owers, no incentives, no payment-flow changes).")
 
 st.subheader("Risks & mitigation")
