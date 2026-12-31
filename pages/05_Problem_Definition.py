@@ -76,7 +76,7 @@ st.markdown("""
   <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
     <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What this means</div>
     <div style="color:#163B33;font-size:13px;font-weight:700;line-height:1.5;margin-bottom:6px;">Not only a payment problem</div>
-    <div style="color:#35524B;font-size:12px;line-height:1.7;">The problem includes <b>clarity, trust, and recording</b> before/after settlement — so the MVP should support the user's closure loop.</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">The problem includes <b>clarity, trust, and recording</b> before/after settlement - so the MVP should support the user's closure loop.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -116,7 +116,7 @@ st.markdown("""
   <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
     <div style="color:#163B33;font-size:14px;font-weight:800;margin-bottom:6px;">1. What is the true problem?</div>
     <div style="color:#35524B;font-size:13px;line-height:1.7;">
-      Shared expenses are often not fully <b>settled/recorded within 7 days</b> because the current user cannot confidently close their own loop. The issue is usually <b>not just "payment did not happen"</b> — it is a breakdown across understanding, trust, decision, and recording.
+      Shared expenses are often not fully <b>settled/recorded within 7 days</b> because the current user cannot confidently close their own loop. The issue is usually <b>not just "payment did not happen"</b> - it is a breakdown across understanding, trust, decision, and recording.
       <ul style="margin:8px 0 0 0;padding-left:18px;">
         <li><b>Understanding gap:</b> users are unsure what they owe and how the split was calculated (especially for uneven/custom splits).</li>
         <li><b>Trust gap:</b> users doubt whether the amount is fair/correct, so they delay acting.</li>
