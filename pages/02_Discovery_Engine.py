@@ -55,7 +55,7 @@ if _icon.exists():
     )
 else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">AI Discovery Engine</h1>', unsafe_allow_html=True)
-st.caption("Analyze public user feedback at scale to find why shared expenses settle (or don't) within 7 days.")
+st.caption("Analyze public user feedback at scale to understand what helps - or blocks - shared expenses from being fully settled within 7 days.")
 
 st.markdown(
     """
