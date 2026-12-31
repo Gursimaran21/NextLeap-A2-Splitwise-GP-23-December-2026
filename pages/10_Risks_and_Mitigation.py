@@ -176,7 +176,14 @@ _items = "".join([
 ])
 st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:6px 14px;">{_items}</div>""", unsafe_allow_html=True)
 
-st.subheader("Risk-to-metric mapping")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Risk-to-metric mapping</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How key risks connect to leading signals and the north-star outcome.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
 risk_map = pd.DataFrame([
     {"risk":"AI wrong summary/status","leading_signal":"Correction rate / critical error rate","north_star_impact":"Users lose trust -> delays settlement/recording"},
     {"risk":"Paid outside but not recorded","leading_signal":"% users reporting paid-outside-not-recorded","north_star_impact":"Balances remain unresolved in-app"},
@@ -184,7 +191,41 @@ risk_map = pd.DataFrame([
     {"risk":"Low adoption / extra effort","leading_signal":"Task completion/drop-off","north_star_impact":"No behavior change, metric unchanged"},
     {"risk":"Social awkwardness perception","leading_signal":"Comfort/trust score","north_star_impact":"Users avoid using feature"},
 ])
-st.dataframe(risk_map, use_container_width=True)
+
+def _risk_map_html(df: pd.DataFrame) -> str:
+    headers = ["Risk", "Leading signal", "North-star impact"]
+    cols = ["risk", "leading_signal", "north_star_impact"]
+    rows = []
+    for _, r in df.fillna("").iterrows():
+        tds = []
+        for c in cols:
+            val = str(r.get(c, "")).strip()
+            safe = val.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            if c == "risk":
+                cell = f"<span style='color:#163B33;font-size:12px;font-weight:700;line-height:1.6;'>{safe}</span>"
+            elif c == "leading_signal":
+                cell = f"<span style='display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #CFEDE2;border-radius:999px;padding:4px 10px;font-weight:700;font-size:11px;line-height:1.5;'>{safe}</span>"
+            else:
+                cell = f"<span style='color:#35524B;font-size:12px;line-height:1.6;'>{safe}</span>"
+            tds.append(f"<td style='padding:12px 10px;border-bottom:1px solid #E7F2EE;vertical-align:top;'>{cell}</td>")
+        rows.append("<tr>" + "".join(tds) + "</tr>")
+    head = "".join([f"<th style='text-align:left;padding:10px 10px;border-bottom:2px solid #D7EFE7;color:#127A63;font-size:11px;letter-spacing:0.3px;text-transform:uppercase;'>{h}</th>" for h in headers])
+    return f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
+  <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
+    <div style="font-size:13px;font-weight:800;color:#163B33;">Risk-to-metric mapping table</div>
+    <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Connect each risk to the signal to watch and the expected impact on the north-star metric.</div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;min-width:900px;">
+      <thead><tr style="background:#F7FCFA;">{head}</tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table>
+  </div>
+</div>
+"""
+
+st.markdown(_risk_map_html(risk_map), unsafe_allow_html=True)
 
 st.subheader("If-then response plan")
 st.markdown("""
