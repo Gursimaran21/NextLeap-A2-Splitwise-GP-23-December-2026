@@ -50,14 +50,28 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Test objectives")
 st.markdown("""
-- Can users enter a real expense without confusion?
-- Do users understand the AI summary/breakdown?
-- Do users trust the output, or can they spot what feels wrong?
-- Does the MVP help them decide a personal next step?
-- Does this feel useful for settling/recording within 7 days?
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Test objectives</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What we need to learn from each moderated session.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_objectives = [
+    ("Input clarity", "Can users enter a real expense without confusion?"),
+    ("Understanding", "Do users understand the AI summary/breakdown?"),
+    ("Trust & verification", "Do users trust the output, or can they spot what feels wrong?"),
+    ("Next-step decision", "Does the MVP help them decide a personal next step?"),
+    ("7-day relevance", "Does this feel useful for settling/recording within 7 days?"),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">{t}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{d}</div>
+</div>""" for t,d in _objectives
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Session structure (10–15 min)")
 st.markdown("""
