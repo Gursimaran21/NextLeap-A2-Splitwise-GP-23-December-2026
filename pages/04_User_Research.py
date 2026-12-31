@@ -20,7 +20,15 @@ else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">User Research</h1>', unsafe_allow_html=True)
 st.caption("Validate AI discovery with primary research. No PII/payment details.")
 
-st.warning("Do not collect UPI IDs, bank details, payment screenshots, phone numbers, or names of people in respondents' groups.")
+st.markdown(
+    """
+<div style="background:#FFF8E8;border:1px solid #F2DEA8;border-left:5px solid #E6A700;border-radius:12px;padding:14px 16px;margin:4px 0 10px 0;">
+  <div style="color:#8A5A00;font-size:13px;font-weight:800;margin-bottom:4px;">Privacy reminder</div>
+  <div style="color:#6A4A00;font-size:13px;line-height:1.6;">Do not collect UPI IDs, bank details, payment screenshots, phone numbers, or names of people in respondents' groups.</div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 
 st.subheader("Research plan")
