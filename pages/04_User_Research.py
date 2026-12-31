@@ -1,14 +1,27 @@
+import base64
 import json
+from pathlib import Path
+
 import streamlit as st
 
-st.title("4) User Research")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "User Research Insights Dashboard.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="User Research icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">User Research</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">User Research</h1>', unsafe_allow_html=True)
 st.caption("Validate AI discovery with primary research. No PII/payment details.")
 
 st.warning("Do not collect UPI IDs, bank details, payment screenshots, phone numbers, or names of people in respondents' groups.")
 
-st.subheader("Target segment")
-segment = st.selectbox("Chosen segment", ["Trip groups (friends, 3-8 people)", "Flatmates (2-5 people)", "Office colleagues", "Couples", "Families", "Other"])
-scenario = st.text_area("Scenario in group-expense journey", "After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or socially awkward to resolve.")
 
 st.subheader("Research plan")
 st.markdown("""
@@ -115,6 +128,10 @@ Focus on **clarity + trust + recording** for the current user: show what is owed
 - Add 5–6 interviews for deeper "why" and timeline evidence.
 - Avoid collecting any PII/payment details in future research.
 """)
+
+st.subheader("Target segment")
+segment = st.selectbox("Chosen segment", ["Trip groups (friends, 3-8 people)", "Flatmates (2-5 people)", "Office colleagues", "Couples", "Families", "Other"])
+scenario = st.text_area("Scenario in group-expense journey", "After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or socially awkward to resolve.")
 
 st.subheader("Capture findings (paste/summarize)")
 interviews = st.text_area("Interview synthesis (5-6 interviews)", height=180, placeholder="Participant A (flatmate, slow settler): ...")
