@@ -22,14 +22,14 @@ st.caption("Test Settle Smart with at least 3 target-segment users on a real sha
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:6px;">What this page is for</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:6px;">ℹ️ What this page is for</div>
   <div style="color:#35524B;font-size:13px;line-height:1.7;">Validate whether <b>Settle Smart</b> helps a real user understand a shared expense, trust the split, and choose a clear next step - without using reminders, incentives, or payment-flow changes.</div>
 </div>
 """, unsafe_allow_html=True)
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Test plan (>= 3 users from target segment)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🧪 Test plan (&gt;= 3 users from target segment)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A lightweight moderated test plan for validating Settle Smart with real users.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -52,7 +52,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Test objectives</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🎯 Test objectives</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What we need to learn from each moderated session.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -75,7 +75,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Session structure (10-15 min)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🕒 Session structure (10-15 min)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A simple moderated flow to keep sessions consistent across participants.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -101,7 +101,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Moderator checklist</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">☑️ Moderator checklist</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Guardrails for running sessions consistently and safely.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -124,7 +124,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">What to measure</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📏 What to measure</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Signals to capture in every session (task outcome + user understanding + trust).</div>
 </div>
 """, unsafe_allow_html=True)
@@ -148,7 +148,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Success / partial / fail criteria</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🚦 Success / partial / fail criteria</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How to classify each session outcome consistently.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -169,7 +169,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Survey-informed test focus (real responses, n=11)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📊 Survey-informed test focus (real responses, n=11)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Source: anonymized Google Form survey (Dec 2026). Used to prioritize what to test; not a substitute for usability testing.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -193,7 +193,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Task script</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📜 Task script</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Prompts to guide the moderated task without leading the user.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -216,7 +216,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Follow-up questions</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">❓ Follow-up questions</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Questions to capture trust, usefulness, and what needs improvement.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -239,7 +239,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Issue severity tags (for notes)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🏷️ Issue severity tags (for notes)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Use consistent severity labels when logging usability issues.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -352,7 +352,7 @@ st.markdown(_obs_table_html(st.session_state["testing_table"]), unsafe_allow_htm
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Synthesis template</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🧠 Synthesis template</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Synthesized from the observation table above (illustrative session notes).</div>
 </div>
 """, unsafe_allow_html=True)
