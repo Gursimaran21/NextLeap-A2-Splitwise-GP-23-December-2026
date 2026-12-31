@@ -230,17 +230,36 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Problem statement draft (structured)")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Problem statement draft (structured)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A single structured statement connecting the user, context, struggle, impact, and solution direction.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
 p = st.session_state.get("problem", {})
 seg = p.get("segment", research.get("segment", "Trip groups (friends, 3-8 people)"))
 scen = p.get("scenario", research.get("scenario", "After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or they forget to record payment made outside the app."))
-st.markdown(f"""
-**For** {seg}  
-**When** {scen}  
-**They struggle to** settle/confirm shared expenses within 7 days because {p.get('root_cause', root_cause)}  
-**Which leads to** open balances, confusion, and delayed closure.  
-**A good solution should** help the current user understand the amount, trust the split, and complete their own next step without nudging others, incentives, or payment-flow changes.
-""")
+_root = p.get('root_cause', root_cause)
+
+_rows = [
+    ("For", seg, "#1CC29F"),
+    ("When", scen, "#1CC29F"),
+    ("They struggle to", f"settle/confirm shared expenses within 7 days because {_root}", "#E67E22"),
+    ("Which leads to", "open balances, confusion, and delayed closure.", "#E67E22"),
+    ("A good solution should", "help the current user understand the amount, trust the split, and complete their own next step without nudging others, incentives, or payment-flow changes.", "#127A63"),
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid #E7F2EE;align-items:flex-start;">
+  <div style="min-width:170px;color:{color};font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.03em;padding-top:2px;">{label}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{value}</div>
+</div>""" for label, value, color in _rows
+])
+st.markdown(
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Why this problem (prioritization)")
 st.markdown("""
