@@ -963,6 +963,42 @@ div[data-baseweb="popover"] li,
 div[data-baseweb="popover"] li * {
     color:#1CC29F !important;
     -webkit-text-fill-color:#1CC29F !important;
+    background-color: transparent !important;
+    background: transparent !important;
+    background-image: none !important;
+}
+[role="listbox"] [role="option"]:not(:hover):not([data-highlighted="true"]),
+[role="listbox"] li:not(:hover):not([data-highlighted="true"]),
+div[data-baseweb="popover"] [role="option"]:not(:hover):not([data-highlighted="true"]),
+div[data-baseweb="popover"] li:not(:hover):not([data-highlighted="true"]),
+[role="listbox"] [role="option"]:not(:hover):not([data-highlighted="true"]) *,
+[role="listbox"] li:not(:hover):not([data-highlighted="true"]) *,
+div[data-baseweb="popover"] [role="option"]:not(:hover):not([data-highlighted="true"]) *,
+div[data-baseweb="popover"] li:not(:hover):not([data-highlighted="true"]) * {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+[role="listbox"] [role="option"]:hover,
+[role="listbox"] [role="option"]:hover *,
+[role="listbox"] li:hover,
+[role="listbox"] li:hover *,
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"]:hover *,
+div[data-baseweb="popover"] li:hover,
+div[data-baseweb="popover"] li:hover *,
+[role="listbox"] [role="option"][data-highlighted="true"],
+[role="listbox"] [role="option"][data-highlighted="true"] *,
+[role="listbox"] li[data-highlighted="true"],
+[role="listbox"] li[data-highlighted="true"] *,
+div[data-baseweb="popover"] [role="option"][data-highlighted="true"],
+div[data-baseweb="popover"] [role="option"][data-highlighted="true"] *,
+div[data-baseweb="popover"] li[data-highlighted="true"],
+div[data-baseweb="popover"] li[data-highlighted="true"] * {
+    background-color: #E8F8F2 !important;
+    background: #E8F8F2 !important;
+    background-image: none !important;
+    color:#1CC29F !important;
+    -webkit-text-fill-color:#1CC29F !important;
 }
 div[data-baseweb="popover"] svg {
     fill:#1CC29F !important;
