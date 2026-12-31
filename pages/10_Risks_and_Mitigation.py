@@ -276,13 +276,27 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Evidence used for this risk log")
 st.markdown("""
-- Metric decomposition (drop-off points and high-influence steps)
-- AI discovery themes (public feedback patterns)
-- Primary survey synthesis (n=11, anonymized)
-- Product constraints (no nudges, no incentives, no payment-flow changes, no PII/payment credentials)
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Evidence used for this risk log</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Inputs that informed the risks, mitigations, and monitoring plan.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_evidence = [
+    ("Metric decomposition", "Drop-off points and high-influence steps in the 7-day closure funnel."),
+    ("AI discovery themes", "Public feedback patterns (confusion, trust/awkwardness, delayed settlement/recording)."),
+    ("Primary survey synthesis", "n=11 anonymized responses (directional)."),
+    ("Product constraints", "No nudges, no incentives, no payment-flow changes, no PII/payment credentials."),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#163B33;font-size:13px;font-weight:800;margin-bottom:6px;">{t}</div>
+  <div style="color:#35524B;font-size:12px;line-height:1.7;">{d}</div>
+</div>""" for t,d in _evidence
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Severity rubric (simple)")
 st.markdown("""
