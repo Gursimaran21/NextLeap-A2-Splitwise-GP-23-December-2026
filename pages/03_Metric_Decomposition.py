@@ -776,13 +776,49 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Experiment linkage (MVP -> metric)")
 link = pd.DataFrame([
     {"mvp_change":"Settle Smart clarity summary (who owes what/why)","funnel_step":"2-3","leading_indicator":"time to first view-to-action; confusion reports","north_star_link":"faster confident settlement"},
     {"mvp_change":"User-side next-step checklist (no nudges to others)","funnel_step":"4","leading_indicator":"settle/mark-paid action rate after view","north_star_link":"more settlements within 7 days"},
     {"mvp_change":"Easier record/confirm outside-app settlement","funnel_step":"6","leading_indicator":"same-day recording rate","north_star_link":"more completed/recorded settlements"},
 ])
-st.dataframe(link, use_container_width=True)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Experiment linkage (MVP &rarr; metric)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How each MVP change maps to a funnel step, a leading indicator, and the north-star outcome.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+link_rows = []
+for _, row in link.iterrows():
+    link_rows.append(
+        "<tr>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:600;min-width:220px;'>{row['mvp_change']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'><span style='display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;'>{row['funnel_step']}</span></td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;line-height:1.6;min-width:220px;'>{row['leading_indicator']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#35524B;font-size:13px;line-height:1.6;min-width:180px;'><span style='display:inline-block;background:#F6FCFA;border:1px solid #DCEFEB;border-radius:8px;padding:6px 10px;'>{row['north_star_link']}</span></td>"
+        "</tr>"
+    )
+
+st.markdown(
+    """<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:900px;">
+    <thead>
+      <tr style="background:#F6FCFA;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">MVP change</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Funnel step</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Leading indicator</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">North-star link</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(link_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Data confidence notes")
 st.markdown("""
