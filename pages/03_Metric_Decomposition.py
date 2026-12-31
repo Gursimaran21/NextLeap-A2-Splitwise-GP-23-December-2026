@@ -589,14 +589,38 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Caveats & interpretation notes")
-st.markdown("""
-- **Correlation is not causation:** a funnel drop-off shows where to investigate, not the final root cause.
-- **Outside-app payments:** settlement can happen in UPI/cash; the metric should count when it is paid/recorded, so recording behavior matters.
-- **Small sample risk:** early evidence may be directional; validate with more public signals and real product data where available.
-- **Segment mix matters:** trips and roommate groups can move the metric differently; avoid one blended conclusion.
-- **Constraint-safe action:** improve clarity/trust and user-side next steps; do not add nudges to owers, incentives, or payment-flow changes.
-""")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Caveats & interpretation notes</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Read the metric and funnel as decision support, not proof of causation.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+caveats = [
+    ("Correlation is not causation", "A funnel drop-off shows where to investigate, not the final root cause."),
+    ("Outside-app payments", "Settlement can happen in UPI/cash; the metric should count when it is paid/recorded, so recording behavior matters."),
+    ("Small sample risk", "Early evidence may be directional; validate with more public signals and real product data where available."),
+    ("Segment mix matters", "Trips and roommate groups can move the metric differently; avoid one blended conclusion."),
+    ("Constraint-safe action", "Improve clarity/trust and user-side next steps; do not add nudges to owers, incentives, or payment-flow changes."),
+]
+caveat_rows = []
+for title, desc in caveats:
+    caveat_rows.append(
+        "<div style='display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #EDF4F2;'>"
+        "<span style='display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#FFF8E8;color:#9A6700;font-size:12px;font-weight:800;border:1px solid #F2DEA8;margin-top:1px;'>!</span>"
+        f"<div><div style='color:#163B33;font-size:13px;font-weight:700;margin-bottom:3px;'>{title}</div>"
+        f"<div style='color:#5C6F6A;font-size:13px;line-height:1.6;'>{desc}</div></div>"
+        "</div>"
+    )
+# remove last border
+if caveat_rows:
+    caveat_rows[-1] = caveat_rows[-1].replace("border-bottom:1px solid #EDF4F2;", "border-bottom:none;", 1)
+
+st.markdown(
+    "<div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:6px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);'>"
+    + "".join(caveat_rows) +
+    "</div>",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Survey-backed directional signals (real, n=11)")
 st.caption("Source: anonymized Google Form responses (Dec 2026). Directional only; not a product-event baseline.")
