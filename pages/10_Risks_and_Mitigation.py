@@ -22,7 +22,7 @@ st.caption("Constraint-safe risks for a clarity/trust/recording MVP (no nudges t
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Risks & mitigation</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">⚠️ Risks &amp; mitigation</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Constraint-safe risks, mitigations, signals to monitor, and validation experiments.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -66,7 +66,7 @@ def _risks_table_html(df: pd.DataFrame) -> str:
     return f"""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
   <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
-    <div style="font-size:13px;font-weight:800;color:#163B33;">Risks & mitigation table</div>
+    <div style="font-size:13px;font-weight:800;color:#163B33;">⚠️ Risks &amp; mitigation table</div>
     <div style="font-size:11px;color:#5F7C76;margin-top:3px;">What could go wrong, why, how we mitigate, and how we validate.</div>
   </div>
   <div style="overflow-x:auto;">
@@ -82,7 +82,7 @@ st.markdown(_risks_table_html(risks), unsafe_allow_html=True)
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Mitigation priorities (now)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🛠️ Mitigation priorities (now)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">The highest-priority actions to reduce risk before/while testing the MVP.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -107,7 +107,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">What to monitor after MVP tests</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📡 What to monitor after MVP tests</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Signals to track after testing to judge quality, usability, behavior change, and outcome impact.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -129,7 +129,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Pre-mortem (if this fails, why?)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🧯 Pre-mortem (if this fails, why?)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">If the MVP fails, these are the most likely reasons - and the mitigation for each.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -154,7 +154,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Launch/readiness checklist</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">✅ Launch/readiness checklist</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Minimum checks before sharing the MVP as mentor-ready.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -178,7 +178,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Risk-to-metric mapping</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🗺️ Risk-to-metric mapping</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How key risks connect to leading signals and the north-star outcome.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -213,7 +213,7 @@ def _risk_map_html(df: pd.DataFrame) -> str:
     return f"""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);overflow:hidden;margin:8px 0 10px 0;">
   <div style="padding:12px 14px;border-bottom:1px solid #EAF3F0;background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 100%);">
-    <div style="font-size:13px;font-weight:800;color:#163B33;">Risk-to-metric mapping table</div>
+    <div style="font-size:13px;font-weight:800;color:#163B33;">🗺️ Risk-to-metric mapping table</div>
     <div style="font-size:11px;color:#5F7C76;margin-top:3px;">Connect each risk to the signal to watch and the expected impact on the north-star metric.</div>
   </div>
   <div style="overflow-x:auto;">
@@ -229,7 +229,7 @@ st.markdown(_risk_map_html(risk_map), unsafe_allow_html=True)
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">If-then response plan</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🔁 If-then response plan</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Predefined responses so the team knows what to change when a risk signal appears.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -255,7 +255,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Assumptions & dependencies</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📎 Assumptions &amp; dependencies</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What must be true (or available) for this MVP and risk plan to work.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -278,7 +278,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Evidence used for this risk log</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📚 Evidence used for this risk log</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Inputs that informed the risks, mitigations, and monitoring plan.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -300,7 +300,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Severity rubric (simple)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📐 Severity rubric (simple)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How to interpret High / Medium / Low risk severity in this project.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -321,7 +321,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Review cadence (template)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🗓️ Review cadence (template)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">When to review risks and what to check at each stage.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -345,7 +345,7 @@ st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-r
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Known limitations (current, evidence-based)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">⚑ Known limitations (current, evidence-based)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Current constraints and evidence gaps to keep in mind when interpreting this MVP and risk log.</div>
 </div>
 """, unsafe_allow_html=True)
