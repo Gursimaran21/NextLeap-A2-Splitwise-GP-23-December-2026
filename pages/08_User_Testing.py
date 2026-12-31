@@ -313,15 +313,29 @@ def _obs_table_html(df: pd.DataFrame) -> str:
 
 st.markdown(_obs_table_html(st.session_state["testing_table"]), unsafe_allow_html=True)
 
-st.subheader("Synthesis template")
 st.markdown("""
-- **What worked well:** 
-- **Top confusion points (by severity):** 
-- **Trust issues / wrong or unclear AI outputs:** 
-- **Did users identify a clear next step?** 
-- **Evidence related to 7-day settlement:** 
-- **Changes for next iteration (priority order):** 
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Synthesis template</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Use this structure to summarize what happened across sessions.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_synth = [
+    ("What worked well", "Which parts of the flow/output helped users understand and act?"),
+    ("Top confusion points (by severity)", "List the biggest confusion moments and tag severity (High/Medium/Low)."),
+    ("Trust issues / wrong or unclear AI outputs", "Where did users doubt the output or spot errors/ambiguity?"),
+    ("Did users identify a clear next step?", "Could they confidently say what they would do next?"),
+    ("Evidence related to 7-day settlement", "Any signals that this would help settle/record within 7 days (or not)?"),
+    ("Changes for next iteration (priority order)", "What should be fixed first based on impact and severity."),
+]
+_items = "".join([
+    f"""<div style="padding:12px 0;border-bottom:1px solid #E7F2EE;">
+  <div style="color:#163B33;font-size:13px;font-weight:800;margin-bottom:4px;">{t}</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.7;">{d}</div>
+</div>""" for t,d in _synth
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:4px 14px;">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("What we learned / next iteration")
 learnings = st.text_area("What we learned", height=140, value=st.session_state.get("testing_notes", {}).get("learnings", ""))
@@ -330,4 +344,4 @@ if st.button("Save testing notes"):
     st.session_state["testing_notes"] = {"learnings": learnings, "next_iteration": next_iter}
     st.success("Saved.")
 
-st.download_button("Download testing notes (CSV)", data=edited.to_csv(index=False), file_name="user_testing.csv", mime="text/csv")
+st.download_button("Download testing notes (CSV)", data=st.session_state["testing_table"].to_csv(index=False), file_name="user_testing.csv", mime="text/csv")
