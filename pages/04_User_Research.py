@@ -220,12 +220,20 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-### Quality & bias checks
-- Avoid leading questions ("Did you hate reminders?"); ask for real stories.
-- Separate observed behavior from opinions.
-- Cover both fast and slow settlers to avoid survivorship bias.
-- Keep notes anonymized and remove any accidental PII/payment details.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Quality & bias checks</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Guardrails to keep research evidence trustworthy and usable.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:6px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #EDF4F2;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;margin-top:1px;">1</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Avoid leading questions ("Did you hate reminders?"); ask for real stories.</div></div>
+  <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #EDF4F2;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;margin-top:1px;">2</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Separate observed behavior from opinions.</div></div>
+  <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #EDF4F2;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;margin-top:1px;">3</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Cover both fast and slow settlers to avoid survivorship bias.</div></div>
+  <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;margin-top:1px;">4</span><div style="color:#35524B;font-size:13px;line-height:1.6;">Keep notes anonymized and remove any accidental PII/payment details.</div></div>
+</div>
+""", unsafe_allow_html=True)
 
 st.subheader("Primary survey synthesis (real responses, n=11)")
 st.caption("Source: Google Form responses (anonymized). Collected Dec 2026. Small sample; directional insights only.")
