@@ -18,7 +18,7 @@ if _icon.exists():
     )
 else:
     st.markdown("<h1 style='color:#1CC29F;margin-bottom:0.2rem;'>Splitwise Competitors</h1>", unsafe_allow_html=True)
-st.caption("Competitive landscape in India - context for the 7-day settlement metric and MVP positioning")
+st.caption("Competitive landscape in India: how existing products compare and where Settle Smart fits in improving 7-day settlement.")
 
 st.markdown("""
 <div style="background:linear-gradient(135deg,#F3FBF8 0%,#F7FCFA 100%);border:1px solid #CFEADF;border-left:6px solid #1CC29F;border-radius:14px;padding:16px 18px;margin:8px 0 14px 0;box-shadow:0 2px 8px rgba(18,122,99,0.04);">
