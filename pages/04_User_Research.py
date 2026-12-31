@@ -376,7 +376,9 @@ st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 survey = st.text_area("Survey synthesis (optional)", height=120, key="research_survey", label_visibility="collapsed")
 
 if st.button("Save research notes", key="save_research_notes"):
+    from datetime import datetime
     st.session_state["research"] = {
+        "saved_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "segment": segment,
         "scenario": scenario,
         "interviews": interviews,
@@ -389,4 +391,51 @@ if st.button("Save research notes", key="save_research_notes"):
     st.success("Saved to session.")
 
 if "research" in st.session_state:
-    st.json(st.session_state["research"])
+    import html as _html
+    r = st.session_state["research"]
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+    st.markdown(
+        f"""<div style="background:#F8FCFB;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;">
+  <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:8px;">Saved research notes (current session)</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Saved at</div>
+  <div style="color:#35524B;font-size:13px;margin-bottom:10px;">{_html.escape(str(r.get('saved_at','Not available')))}</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Chosen segment</div>
+  <div style="color:#163B33;font-size:14px;font-weight:600;margin-bottom:10px;">{_html.escape(str(r.get('segment','')))}</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Scenario</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.6;white-space:pre-wrap;margin-bottom:10px;">{_html.escape(str(r.get('scenario','')))}</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Interview synthesis</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.6;white-space:pre-wrap;margin-bottom:10px;">{_html.escape(str(r.get('interviews','')))}</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Survey synthesis</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.6;white-space:pre-wrap;">{_html.escape(str(r.get('survey','')))}</div>
+</div>""",
+        unsafe_allow_html=True,
+    )
+    import pandas as _pd
+    notes_csv = _pd.DataFrame([{
+        "saved_at": r.get("saved_at", ""),
+        "segment": r.get("segment", ""),
+        "scenario": r.get("scenario", ""),
+        "interviews": r.get("interviews", ""),
+        "survey": r.get("survey", ""),
+    }]).to_csv(index=False).encode("utf-8")
+    notes_json = json.dumps(r, ensure_ascii=False, indent=2).encode("utf-8")
+    csv_b64 = base64.b64encode(notes_csv).decode()
+    json_b64 = base64.b64encode(notes_json).decode()
+    st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px 0;">
+  <a download="saved_research_notes_current_session.csv" href="data:text/csv;base64,{csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Saved research notes (current session) CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="saved_research_notes_current_session.json" href="data:application/json;base64,{json_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Saved research notes (current session) JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
