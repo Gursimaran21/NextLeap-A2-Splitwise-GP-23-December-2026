@@ -452,15 +452,40 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Example calculation")
-st.markdown("""
-- **Expenses added in a week:** 1,000 (denominator)
-- **Fully settled within 7 days:** 380
-- **North-star metric:** 38%
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Example calculation</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A simple worked example showing how to read the north-star metric.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
-If 380/1,000 settle within 7 days, the next question is: *where did the other 620 drop off?*  
-Use the funnel to localize the loss (capture, understanding, trust, decision, settlement, recording).
-""")
+st.markdown(
+    """
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;">
+      <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:6px;">Expenses added in a week</div>
+      <div style="color:#163B33;font-size:28px;font-weight:800;line-height:1;">1,000</div>
+      <div style="color:#5F7C76;font-size:12px;margin-top:6px;">Denominator</div>
+    </div>
+    <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;">
+      <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:6px;">Fully settled within 7 days</div>
+      <div style="color:#163B33;font-size:28px;font-weight:800;line-height:1;">380</div>
+      <div style="color:#5F7C76;font-size:12px;margin-top:6px;">Numerator</div>
+    </div>
+    <div style="background:#EAF9F3;border:1px solid #BFE3D5;border-radius:12px;padding:14px;">
+      <div style="color:#127A63;font-size:12px;font-weight:700;margin-bottom:6px;">North-star metric</div>
+      <div style="color:#127A63;font-size:28px;font-weight:800;line-height:1;">38%</div>
+      <div style="color:#4F7A70;font-size:12px;margin-top:6px;">380 / 1,000 settled in 7 days</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;background:#FBFEFD;border:1px solid #E8F1EE;border-radius:10px;padding:12px 14px;color:#35524B;font-size:13px;line-height:1.7;">
+    If 380/1,000 settle within 7 days, the next question is: <b>where did the other 620 drop off?</b><br/>
+    Use the funnel to localize the loss (capture, understanding, trust, decision, settlement, recording).
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Segment lens (how the metric can differ)")
 seg = pd.DataFrame([
