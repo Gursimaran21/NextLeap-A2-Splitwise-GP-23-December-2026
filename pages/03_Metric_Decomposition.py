@@ -166,17 +166,72 @@ funnel_config = {**chart_config, "toImageButtonOptions": {**chart_config["toImag
 st.plotly_chart(fig, use_container_width=True, config=funnel_config)
 
 drop_df = funnel.copy()
-drop_df["illustrative_%"] = drop_df["illustrative_%"].map(lambda v: f"{v:.0f}%")
-drop_df["drop_off_pp"] = drop_df["drop_off_pp"].map(lambda v: f"{v:.0f} pp")
-drop_df["conversion_from_prev_%"] = drop_df["conversion_from_prev_%"].map(lambda v: f"{v:.1f}%")
-drop_df = drop_df.rename(columns={
-    "stage": "Stage",
-    "illustrative_%": "Remaining (illustrative)",
-    "drop_off_pp": "Drop-off vs previous",
-    "conversion_from_prev_%": "Conversion from previous",
-})
-with st.expander("See funnel drop-off table (illustrative)", expanded=False):
-    st.dataframe(drop_df, use_container_width=True, hide_index=True)
+drop_rows = []
+for _, r in drop_df.iterrows():
+    drop_rows.append({
+        "Stage": r["stage"],
+        "Remaining (illustrative)": f"{r['illustrative_%']:.0f}%",
+        "Drop-off vs previous": f"{r['drop_off_pp']:.0f} pp",
+        "Conversion from previous": f"{r['conversion_from_prev_%']:.1f}%",
+        "_drop": float(r["drop_off_pp"]),
+    })
+max_drop = max((r["_drop"] for r in drop_rows), default=0)
+
+table_rows = []
+for r in drop_rows:
+    is_biggest = r["_drop"] == max_drop and max_drop > 0
+    drop_style = "color:#B42318;font-weight:700;" if is_biggest else "color:#5C6F6A;"
+    badge = " <span style='background:#FDECEC;color:#B42318;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;margin-left:6px;'>Largest drop</span>" if is_biggest else ""
+    table_rows.append(
+        "<tr>"
+        f"<td style='padding:10px 12px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;'>{r['Stage']}{badge}</td>"
+        f"<td style='padding:10px 12px;border-bottom:1px solid #E8F1EE;color:#127A63;font-weight:700;font-size:13px;'>{r['Remaining (illustrative)']}</td>"
+        f"<td style='padding:10px 12px;border-bottom:1px solid #E8F1EE;{drop_style}font-size:13px;'>{r['Drop-off vs previous']}</td>"
+        f"<td style='padding:10px 12px;border-bottom:1px solid #E8F1EE;color:#35524B;font-size:13px;'>{r['Conversion from previous']}</td>"
+        "</tr>"
+    )
+
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown(
+    """
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="padding:14px 16px;background:linear-gradient(180deg,#F6FCFA 0%,#FFFFFF 100%);border-bottom:1px solid #D7EFE7;">
+    <div style="color:#127A63;font-size:14px;font-weight:800;">Funnel drop-off table (illustrative)</div>
+    <div style="color:#5F7C76;font-size:12px;margin-top:4px;line-height:1.6;">Stage-by-stage view of where expenses fall out before 7-day settlement. The largest drop is highlighted.</div>
+  </div>
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:720px;">
+    <thead>
+      <tr style="background:#FBFEFD;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Stage</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Remaining</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Drop-off vs previous</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Conversion from previous</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(table_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+
+drop_csv_df = pd.DataFrame([{k: v for k, v in r.items() if not k.startswith("_")} for r in drop_rows])
+drop_csv_b64 = base64.b64encode(drop_csv_df.to_csv(index=False).encode("utf-8")).decode()
+st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px 0;">
+  <a download="funnel_dropoff_illustrative.csv" href="data:text/csv;base64,{drop_csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Funnel drop-off CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 
 steps = pd.DataFrame([
     {"step": "1. Expense captured accurately (right people, amounts, split)", "product_influenceable": "High", "depends_on_group_behavior": "Medium", "measurable_proxy": "% expenses edited after creation; split-change rate; missing-participant corrections; user-reported 'split was wrong'", "differs_by_group_size_amount": "Trips/large groups/high amounts more error-sensitive; flatmates often use recurring templates"},
