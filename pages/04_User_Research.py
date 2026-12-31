@@ -18,7 +18,7 @@ if _icon.exists():
     )
 else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">User Research</h1>', unsafe_allow_html=True)
-st.caption("Validate AI discovery with primary research. No PII/payment details.")
+st.caption("Validate AI discovery insights with primary research while keeping responses anonymous (no PII or payment details).")
 
 st.markdown(
     """
