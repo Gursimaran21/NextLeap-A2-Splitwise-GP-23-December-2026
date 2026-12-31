@@ -820,13 +820,30 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Data confidence notes")
-st.markdown("""
-- **Real (survey, n=11):** directional user behavior/perception signals (settlement timing, tracking drift, confusion, balance confidence).
-- **Defined (spec):** metric rules, event instrumentation, and experiment linkage are proposed product-analytics definitions.
-- **Not claimed as product baseline:** survey percentages are not the same as Splitwise product-event north-star baseline.
-- **Next step for real baseline:** compute 7-day settlement rate from product events using the rules above.
-""")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Data confidence notes</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What is real evidence, what is defined/spec, and what is not claimed yet.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+notes = [
+    ("Real (survey, n=11)", "Directional user behavior/perception signals (settlement timing, tracking drift, confusion, balance confidence).", "#EAF9F3", "#127A63", "#BFE3D5"),
+    ("Defined (spec)", "Metric rules, event instrumentation, and experiment linkage are proposed product-analytics definitions.", "#F3F8FF", "#3A6EA5", "#D6E5F7"),
+    ("Not claimed as product baseline", "Survey percentages are not the same as Splitwise product-event north-star baseline.", "#FFF8E8", "#9A6700", "#F2DEA8"),
+    ("Next step for real baseline", "Compute 7-day settlement rate from product events using the rules above.", "#F8FCFB", "#35524B", "#DCEFEB"),
+]
+note_rows = []
+for title, desc, bg, fg, bd in notes:
+    note_rows.append(
+        "<div style='background:" + bg + ";border:1px solid " + bd + ";border-radius:12px;padding:14px;'>"
+        f"<div style='color:{fg};font-size:13px;font-weight:800;margin-bottom:6px;'>{title}</div>"
+        f"<div style='color:#35524B;font-size:13px;line-height:1.6;'>{desc}</div>"
+        "</div>"
+    )
+st.markdown(
+    "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;'>" + "".join(note_rows) + "</div>",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Pick highest-potential opportunity (from discovery evidence)")
 st.write("Use discovery evidence to choose where to focus. This feeds the MVP/problem definition.")
