@@ -390,7 +390,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Measurement plan (practical)")
 meas = pd.DataFrame([
     {"step":"Capture accuracy","primary_metric":"% expenses edited within 24h","supporting_signal":"split-change rate; wrong-person/amount corrections","decision_use":"If high, improve add-expense clarity/templates"},
     {"step":"Understand balance","primary_metric":"% participants with viewed-expense before 7 days (proxy)","supporting_signal":"time to first view; 'what do I owe?' confusion mentions","decision_use":"If low, improve balance clarity and next-step visibility"},
@@ -398,7 +397,44 @@ meas = pd.DataFrame([
     {"step":"Decide to settle","primary_metric":"median time from view to settle/mark-paid action","supporting_signal":"self-reported reason for delay","decision_use":"If long, show clear next action for current user"},
     {"step":"Settlement recorded","primary_metric":"% settlements recorded within 24h of payment","supporting_signal":"stale-open balances; reopen rate","decision_use":"If low, simplify 'mark as paid/recorded' flow"},
 ])
-st.dataframe(meas, use_container_width=True)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Measurement plan (practical)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What to measure at each step, which signal supports it, and how to use it for decisions.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+meas_rows = []
+for _, row in meas.iterrows():
+    meas_rows.append(
+        "<tr>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:700;min-width:160px;'>{row['step']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#127A63;font-size:13px;font-weight:600;min-width:220px;'>{row['primary_metric']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;line-height:1.6;min-width:240px;'>{row['supporting_signal']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#35524B;font-size:13px;line-height:1.6;min-width:240px;'><span style='display:inline-block;background:#F6FCFA;border:1px solid #DCEFEB;border-radius:8px;padding:6px 10px;'>{row['decision_use']}</span></td>"
+        "</tr>"
+    )
+
+st.markdown(
+    """<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:980px;">
+    <thead>
+      <tr style="background:#F6FCFA;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Step</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Primary metric</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Supporting signal</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Decision use</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(meas_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Focus decision rule")
 st.info("Choose the step with strong evidence + high product influence + measurable proxy, while respecting constraints (no nudges to owers, no incentives, no payment-flow changes).")
