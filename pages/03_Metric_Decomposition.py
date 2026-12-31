@@ -56,11 +56,11 @@ chart_config = {
     "toImageButtonOptions": {"format": "png", "filename": "metric_funnel", "height": 500, "width": 900, "scale": 2},
 }
 
-st.markdown("<h2 style='margin-top:-1.8rem;margin-bottom:0.15rem;'>North-star metric</h2>", unsafe_allow_html=True)
+st.markdown("<h2 style='margin-top:-1.8rem;margin-bottom:0.15rem;'>🎯 North-star metric</h2>", unsafe_allow_html=True)
 st.markdown(
     """
 <div style="background:linear-gradient(135deg,#E9FBF6 0%,#F7FFFD 100%);border:1px solid #BFEFE2;border-left:6px solid #1CC29F;border-radius:14px;padding:18px 20px;margin:6px 0 14px 0;">
-  <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0F8F73;text-transform:uppercase;margin-bottom:6px;">North-star metric</div>
+  <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0F8F73;text-transform:uppercase;margin-bottom:6px;">🎯 North-star metric</div>
   <div style="font-size:28px;font-weight:800;color:#163B33;line-height:1.25;">% of shared expenses fully settled within 7 days of being added</div>
   <div style="margin-top:10px;color:#35524B;font-size:14px;">Measures real closure: an expense succeeds only when every participant's share is settled and recorded.</div>
 </div>
@@ -73,7 +73,7 @@ with c1:
     st.markdown(
         """
 <div style="background:#FFFFFF;border:1px solid #E6ECEA;border-radius:12px;padding:14px;min-height:150px;">
-  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">DENOMINATOR</div>
+  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">📊 DENOMINATOR</div>
   <div style="color:#1F2D2A;font-size:14px;">Shared expenses added (with <b>&ge; 2 participants</b>).</div>
 </div>
 """,
@@ -83,7 +83,7 @@ with c2:
     st.markdown(
         """
 <div style="background:#FFFFFF;border:1px solid #E6ECEA;border-radius:12px;padding:14px;min-height:150px;">
-  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">NUMERATOR</div>
+  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">✅ NUMERATOR</div>
   <div style="color:#1F2D2A;font-size:14px;">Expenses where <b>every participant's share</b> is paid/marked paid within <b>7 days</b> of being added (in-app or recorded as paid outside it).</div>
 </div>
 """,
@@ -93,7 +93,7 @@ with c3:
     st.markdown(
         """
 <div style="background:#FFFFFF;border:1px solid #E6ECEA;border-radius:12px;padding:14px;min-height:150px;">
-  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">WHY THIS METRIC</div>
+  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">💡 WHY THIS METRIC</div>
   <div style="color:#1F2D2A;font-size:14px;">Captures real closure, not just expense creation. A split succeeds only when money is actually settled and no pending dues remain.</div>
 </div>
 """,
@@ -103,7 +103,7 @@ with c3:
 st.markdown(
     """
 <div style="background:#F8FAF9;border:1px solid #E6ECEA;border-radius:12px;padding:14px 16px;margin-top:4px;">
-  <div style="font-weight:700;color:#163B33;margin-bottom:6px;">How to read it</div>
+  <div style="font-weight:700;color:#163B33;margin-bottom:6px;">📖 How to read it</div>
   <div style="color:#334542;font-size:14px;">If the numerator is low, the issue can come from capture errors, confusion, trust gaps, delayed decisions, payment friction outside the app, or missing settlement confirmation.</div>
 </div>
 """,
@@ -112,7 +112,7 @@ st.markdown(
 st.markdown(
     """
 <div style="background:#FFF9F2;border:1px solid #F2E2CC;border-radius:12px;padding:14px 16px;margin-top:10px;">
-  <div style="font-weight:700;color:#7A4A12;margin-bottom:6px;">Guardrails (aligned to constraints)</div>
+  <div style="font-weight:700;color:#7A4A12;margin-bottom:6px;">🛡️ Guardrails (aligned to constraints)</div>
   <div style="color:#5C452F;font-size:14px;">No reminders/nudges to people who owe money, no rewards/gamification, no payment/UPI flow changes, and no messaging others on the user's behalf.</div>
 </div>
 """,
@@ -120,14 +120,14 @@ st.markdown(
 )
 
 st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Business outcomes and Product outcomes</div>
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📈 Business outcomes and Product outcomes</div>
 <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How product improvements connect to the business result for Splitwise.</div>
 </div>""", unsafe_allow_html=True)
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 st.markdown("""
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
   <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
-    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">Business outcomes</div>
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">💼 Business outcomes</div>
     <ul style="margin:0;padding-left:18px;color:#35524B;font-size:13px;line-height:1.8;">
       <li><b>Improve 7-day settlement closure (north-star):</b> increase % of shared expenses fully settled/recorded within 7 days of being added.</li>
       <li><b>Increase trust in balances:</b> reduce confusion and "open clutter" from unclear splits or unpaid/unrecorded balances.</li>
@@ -136,7 +136,7 @@ st.markdown("""
     </ul>
   </div>
   <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
-    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">Product outcomes</div>
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">🧩 Product outcomes</div>
     <ul style="margin:0;padding-left:18px;color:#35524B;font-size:13px;line-height:1.8;">
       <li><b>Faster understanding of amount owed:</b> users quickly see what they owe and why.</li>
       <li><b>Higher confidence/trust before action:</b> users feel the amount is fair/correct (or can flag what looks wrong).</li>
