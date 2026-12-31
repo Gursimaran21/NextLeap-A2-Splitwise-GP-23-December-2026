@@ -353,18 +353,18 @@ st.markdown(_obs_table_html(st.session_state["testing_table"]), unsafe_allow_htm
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
   <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Synthesis template</div>
-  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Use this structure to summarize what happened across sessions.</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Synthesized from the observation table above (illustrative session notes).</div>
 </div>
 """, unsafe_allow_html=True)
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 _synth = [
-    ("What worked well", "Which parts of the flow/output helped users understand and act?"),
-    ("Top confusion points (by severity)", "List the biggest confusion moments and tag severity (High/Medium/Low)."),
-    ("Trust issues / wrong or unclear AI outputs", "Where did users doubt the output or spot errors/ambiguity?"),
-    ("Did users identify a clear next step?", "Could they confidently say what they would do next?"),
-    ("Evidence related to 7-day settlement", "Any signals that this would help settle/record within 7 days (or not)?"),
-    ("Changes for next iteration (priority order)", "What should be fixed first based on impact and severity."),
+    ("What worked well", "Users could generally understand the pending amount and settlement summary. User 2 (flatmates/fast settler, 3 people) completed the task successfully and found the summary useful. Users also tried to identify what action was needed next (confirm payment / understand who still owes)."),
+    ("Top confusion points (by severity)", "Medium: external payment confirmation step was unclear (User 1 could see pending amount but not which payment needed confirmation). Medium: status labels were ambiguous ('Reviewed' vs 'Settled') (User 2). Medium/High: participant-wise payment status matrix was hard to interpret in a 6-person trip scenario (User 3 could not clearly see who paid vs pending)."),
+    ("Trust issues / wrong or unclear AI outputs", "No clear wrong-amount AI output was reported in these illustrative notes. The main trust/clarity issues were UI/state clarity: confirmation status, settlement labels, and participant-level payment visibility. Users hesitated when they could not map the output to a concrete next action."),
+    ("Did users identify a clear next step?", "Partially. User 2 identified the next step successfully. User 1 and User 3 identified the issue (pending amount/discrepancy) but needed help understanding the exact next confirmation/action. Overall: 1/3 clear next step, 2/3 partial."),
+    ("Evidence related to 7-day settlement", "Directional/illustrative signal: clearer confirmation and participant-status visibility could help reduce delay caused by confusion. But 2/3 sessions were only partially successful, suggesting the current flow may still slow closure/recording within 7 days for slower-settler/trip cases."),
+    ("Changes for next iteration (priority order)", "1) Make external payment confirmation step more prominent and explain why it is required (High impact). 2) Improve participant-wise payment visibility and highlight pending confirmations, especially for larger trip groups (High impact). 3) Clarify labels and distinguish Reviewed, Payment Recorded, and Settled (Medium impact, quick copy/UI fix)."),
 ]
 _items = "".join([
     f"""<div style="padding:12px 0;border-bottom:1px solid #E7F2EE;">
