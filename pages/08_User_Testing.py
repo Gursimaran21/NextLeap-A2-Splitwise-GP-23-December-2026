@@ -21,9 +21,11 @@ else:
 st.caption("Test with at least 3 users from the target segment on a real task.")
 
 st.markdown("""
-### What this page is for
-Validate whether Settle Smart helps a real user understand a shared expense, trust the split, and choose a clear next step — without using reminders, incentives, or payment-flow changes.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:6px;">What this page is for</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">Validate whether <b>Settle Smart</b> helps a real user understand a shared expense, trust the split, and choose a clear next step &mdash; without using reminders, incentives, or payment-flow changes.</div>
+</div>
+""", unsafe_allow_html=True)
 
 st.subheader("Test plan (>= 3 users from target segment)")
 st.markdown("""
