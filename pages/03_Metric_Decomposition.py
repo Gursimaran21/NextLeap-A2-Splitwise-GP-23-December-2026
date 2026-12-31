@@ -1016,7 +1016,48 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 <div style="color:#5F7C76;font-size:12px;line-height:1.6;">Explain why this focus has the strongest evidence and product leverage.</div>
 </div>""", unsafe_allow_html=True)
 st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
-rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.", label_visibility="collapsed")
+st.markdown("""<style>
+.st-key-metric_rationale textarea,
+.st-key-metric_rationale [data-baseweb="textarea"] > div,
+.st-key-metric_rationale [data-baseweb="base-input"],
+div[data-testid="stTextArea"] textarea,
+div[data-testid="stTextArea"] [data-baseweb="textarea"] > div,
+div[data-testid="stTextArea"] [data-baseweb="base-input"] {
+    border-color:#1CC29F !important;
+}
+.st-key-metric_rationale [data-baseweb="textarea"] > div,
+.st-key-metric_rationale [data-baseweb="base-input"],
+div[data-testid="stTextArea"] [data-baseweb="textarea"] > div,
+div[data-testid="stTextArea"] [data-baseweb="base-input"] {
+    border:1px solid #1CC29F !important;
+    border-radius:10px !important;
+    box-shadow:none !important;
+}
+.st-key-metric_rationale textarea,
+div[data-testid="stTextArea"] textarea {
+    color:#163B33 !important;
+    -webkit-text-fill-color:#163B33 !important;
+}
+.st-key-metric_rationale [data-baseweb="textarea"] > div:focus-within,
+.st-key-metric_rationale [data-baseweb="base-input"]:focus-within,
+div[data-testid="stTextArea"] [data-baseweb="textarea"] > div:focus-within,
+div[data-testid="stTextArea"] [data-baseweb="base-input"]:focus-within {
+    box-shadow:0 0 0 1px #1CC29F !important;
+}
+div[data-testid="stTextAreaRootElement"] {
+    border: 1px solid #1CC29F !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+div[data-testid="stTextAreaRootElement"]:focus-within {
+    box-shadow: 0 0 0 1px #1CC29F !important;
+}
+div[data-testid="stTextAreaRootElement"] textarea {
+    border: none !important;
+    box-shadow: none !important;
+}
+</style>""", unsafe_allow_html=True)
+rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.", label_visibility="collapsed", key="metric_rationale")
 col_save, col_note = st.columns([1, 3])
 with col_save:
     save_clicked = st.button("Save focus", use_container_width=True)
