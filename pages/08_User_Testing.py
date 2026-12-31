@@ -146,12 +146,26 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Success / partial / fail criteria")
 st.markdown("""
-- **Success:** user completes task, understands output, and states a clear next step.
-- **Partial:** user completes task but has confusion or low trust in part of the output.
-- **Fail:** user cannot complete task or misunderstands who owes what / what to do next.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Success / partial / fail criteria</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How to classify each session outcome consistently.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_criteria = [
+    ("Success", "#EAF8F1", "#BFE8D2", "#1E8E5A", "User completes the task, understands the output, and states a clear next step."),
+    ("Partial", "#FFF8E8", "#F2DEA8", "#B7791F", "User completes the task but has confusion or low trust in part of the output."),
+    ("Fail", "#FDECEC", "#F2CACA", "#C44B4B", "User cannot complete the task or misunderstands who owes what / what to do next."),
+]
+_cards = "".join([
+    f"""<div style="background:{bg};border:1px solid {border};border-radius:12px;padding:14px 16px;">
+  <div style="color:{color};font-size:13px;font-weight:800;margin-bottom:6px;">{label}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{desc}</div>
+</div>""" for label,bg,border,color,desc in _criteria
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Survey-informed test focus (real responses, n=11)")
 st.caption("Source: anonymized Google Form survey (Dec 2026). Used to prioritize what to test; not a substitute for usability testing.")
