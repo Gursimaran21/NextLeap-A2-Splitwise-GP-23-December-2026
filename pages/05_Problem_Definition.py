@@ -283,13 +283,27 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Open questions / assumptions to validate")
 st.markdown("""
-- Which step causes the biggest drop-off for the target segment: understanding, trust, or recording?
-- Do users need better split explanation, better status visibility, or easier "record settlement" flow most?
-- How much of the delay is "not paid" vs "paid but not recorded"?
-- Which context (trip vs flatmates vs one-off) should be the first focus for MVP?
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Open questions / assumptions to validate</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What we still need to learn before treating this problem framing as fully validated.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_questions = [
+    ("Drop-off point", "Which step causes the biggest drop-off for the target segment: understanding, trust, or recording?"),
+    ("Best intervention", "Do users need better split explanation, better status visibility, or an easier \"record settlement\" flow most?"),
+    ("Delay type", "How much of the delay is \"not paid\" vs \"paid but not recorded\"?"),
+    ("Best first context", "Which context (trip vs flatmates vs one-off) should be the first focus for MVP?"),
+]
+_q_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">{t}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{q}</div>
+</div>""" for t,q in _questions
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_q_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Evolution trail (visual)")
 trail = [
