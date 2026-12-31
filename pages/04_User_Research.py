@@ -82,13 +82,30 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-### Participant mix (recommended)
-| Segment | Why include | Target |
-|---|---|---:|
-| Trip group members | High-complexity splits, post-trip delays | 2 |
-| Flatmates | Recurring shared expenses, partial settlements | 2 |
-| Office/friends one-off | Small amounts, informal settlement | 1-2 |
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Participant mix (recommended)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Suggested mix to cover different group-expense contexts.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <table style="width:100%;border-collapse:collapse;">
+    <thead><tr style="background:#F6FCFA;">
+      <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Segment</th>
+      <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Why include</th>
+      <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Target</th>
+    </tr></thead>
+    <tbody>
+      <tr><td style="padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:600;">Trip group members</td><td style="padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;">High-complexity splits, post-trip delays</td><td style="padding:12px 14px;border-bottom:1px solid #E8F1EE;"><span style="background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">2</span></td></tr>
+      <tr><td style="padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:600;">Flatmates</td><td style="padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;">Recurring shared expenses, partial settlements</td><td style="padding:12px 14px;border-bottom:1px solid #E8F1EE;"><span style="background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">2</span></td></tr>
+      <tr><td style="padding:12px 14px;color:#1F2D2A;font-size:13px;font-weight:600;">Office/friends one-off</td><td style="padding:12px 14px;color:#5C6F6A;font-size:13px;">Small amounts, informal settlement</td><td style="padding:12px 14px;"><span style="background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">1-2</span></td></tr>
+    </tbody>
+  </table>
+</div>
+""", unsafe_allow_html=True)
 
+st.markdown("""
 ### What to capture (evidence)
 - Context: group type, expense type, rough amount band (not exact sensitive details)
 - Timeline: when added, when viewed, when settled/recorded
