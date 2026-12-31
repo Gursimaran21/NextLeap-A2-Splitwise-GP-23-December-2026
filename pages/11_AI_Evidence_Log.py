@@ -1320,7 +1320,7 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # Export
-_styled_section("EXPORT", "Export evidence log", "Download JSON/Markdown for submission or sharing.")
+_styled_section("EXPORT", "Export evidence log", "Download the evidence log as JSON or Markdown for mentor review or sharing.")
 export = {
     "meta": st.session_state.get("evidence_meta", {}),
     "sources": sources_edit.fillna("").to_dict(orient="records"),
