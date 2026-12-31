@@ -1,7 +1,23 @@
+import base64
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
-st.title("8) MVP User Testing")
+_icon = Path(__file__).resolve().parents[1] / "assets" / "User Testing Feedback Infographic.png"
+if _icon.exists():
+    _b64 = base64.b64encode(_icon.read_bytes()).decode()
+    st.markdown(
+        f"""
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+  <img src="data:image/png;base64,{_b64}" alt="User Testing icon" style="width:56px;height:56px;object-fit:contain;" />
+  <h1 style="color:#1CC29F;margin:0;">Settle Smart User Testing</h1>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Settle Smart User Testing</h1>', unsafe_allow_html=True)
 st.caption("Test with at least 3 users from the target segment on a real task.")
 
 st.markdown("""
