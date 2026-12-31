@@ -86,6 +86,9 @@ st.markdown(
 )
 
 # Funnel
+st.markdown("### Metric funnel (illustrative)")
+st.caption("Illustrative decomposition to show where the 7-day settlement metric can leak. Replace with real product data when available.")
+
 funnel = pd.DataFrame({
     "stage": [
         "Expenses added (denominator)",
@@ -98,9 +101,43 @@ funnel = pd.DataFrame({
     ],
     "illustrative_%": [100, 92, 80, 68, 52, 45, 38],
 })
-fig = go.Figure(go.Funnel(y=funnel["stage"], x=funnel["illustrative_%"], textinfo="value+percent initial"))
-fig.update_layout(title="Illustrative decomposition funnel (replace with real data where available)")
+funnel["drop_off_pp"] = funnel["illustrative_%"].shift(1).fillna(funnel["illustrative_%"]) - funnel["illustrative_%"]
+funnel["conversion_from_prev_%"] = (funnel["illustrative_%"] / funnel["illustrative_%"].shift(1).fillna(funnel["illustrative_%"]) * 100).round(1)
+
+funnel_colors = ["#0F8F73", "#1CC29F", "#43D0B2", "#74DCC7", "#A6E8D9", "#CDEFE7", "#EAF8F4"]
+fig = go.Figure(
+    go.Funnel(
+        y=funnel["stage"],
+        x=funnel["illustrative_%"],
+        textposition="inside",
+        textinfo="value+percent initial",
+        marker={"color": funnel_colors, "line": {"width": 1, "color": "#FFFFFF"}},
+        connector={"line": {"color": "#D7EDEA", "width": 1}},
+        hovertemplate="<b>%{y}</b><br>Illustrative: %{x}% of expenses added<extra></extra>",
+    )
+)
+fig.update_layout(
+    title={"text": "Where shared expenses drop off before 7-day settlement", "x": 0.0, "font": {"size": 18, "color": "#163B33"}},
+    margin=dict(l=10, r=10, t=50, b=10),
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(color="#24413B"),
+    height=420,
+)
 st.plotly_chart(fig, use_container_width=True)
+
+drop_df = funnel.copy()
+drop_df["illustrative_%"] = drop_df["illustrative_%"].map(lambda v: f"{v:.0f}%")
+drop_df["drop_off_pp"] = drop_df["drop_off_pp"].map(lambda v: f"{v:.0f} pp")
+drop_df["conversion_from_prev_%"] = drop_df["conversion_from_prev_%"].map(lambda v: f"{v:.1f}%")
+drop_df = drop_df.rename(columns={
+    "stage": "Stage",
+    "illustrative_%": "Remaining (illustrative)",
+    "drop_off_pp": "Drop-off vs previous",
+    "conversion_from_prev_%": "Conversion from previous",
+})
+with st.expander("See funnel drop-off table (illustrative)", expanded=False):
+    st.dataframe(drop_df, use_container_width=True, hide_index=True)
 
 steps = pd.DataFrame([
     {"step": "1. Expense captured accurately (right people, amounts, split)", "product_influenceable": "High", "depends_on_group_behavior": "Medium", "measurable_proxy": "% expenses edited after creation; split-change rate; missing-participant corrections; user-reported 'split was wrong'", "differs_by_group_size_amount": "Trips/large groups/high amounts more error-sensitive; flatmates often use recurring templates"},
