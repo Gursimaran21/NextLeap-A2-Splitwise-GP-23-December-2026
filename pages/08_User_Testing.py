@@ -191,14 +191,28 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Task script")
 st.markdown("""
-1. "Think of a real shared expense from the last 3 months (trip/flat/office etc.)."
-2. "Enter the details into Settle Smart (use role labels like Me/Friend A)."
-3. "Read the output and tell me what you think it says."
-4. "What would you do next? Would this help you settle within 7 days?"
-5. "What felt confusing, unhelpful, or risky?"
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Task script</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Prompts to guide the moderated task without leading the user.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_script = [
+    "Think of a real shared expense from the last 3 months (trip/flat/office etc.).",
+    "Enter the details into Settle Smart (use role labels like Me/Friend A).",
+    "Read the output and tell me what you think it says.",
+    "What would you do next? Would this help you settle within 7 days?",
+    "What felt confusing, unhelpful, or risky?",
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid #E7F2EE;align-items:flex-start;">
+  <div style="min-width:34px;height:34px;border-radius:999px;background:#1CC29F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:0 0 34px;">{i}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">"{s}"</div>
+</div>""" for i,s in enumerate(_script, start=1)
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("Follow-up questions")
 st.markdown("""
