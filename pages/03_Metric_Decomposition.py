@@ -622,19 +622,52 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Survey-backed directional signals (real, n=11)")
-st.caption("Source: anonymized Google Form responses (Dec 2026). Directional only; not a product-event baseline.")
 survey_signal = pd.DataFrame([
-    {"signal":"Settled within 2–3 days","value":"4/11","why_it_matters":"Some groups settle quickly"},
-    {"signal":"Settled within 4–7 days","value":"1/11","why_it_matters":"Within north-star window but not immediate"},
-    {"signal":"Settled within 8–15 days","value":"4/11","why_it_matters":"Falls outside 7-day north-star window"},
+    {"signal":"Settled within 2-3 days","value":"4/11","why_it_matters":"Some groups settle quickly"},
+    {"signal":"Settled within 4-7 days","value":"1/11","why_it_matters":"Within north-star window but not immediate"},
+    {"signal":"Settled within 8-15 days","value":"4/11","why_it_matters":"Falls outside 7-day north-star window"},
     {"signal":"Settled within 24 hours","value":"2/11","why_it_matters":"Fast-settler segment exists"},
     {"signal":"Paid outside app but forgot to update","value":"6/11","why_it_matters":"Supports Step 6 (recording/confirmation) gap"},
-    {"signal":"Experienced confusion/disagreement (sometimes/frequently)","value":"5/11","why_it_matters":"Supports Steps 2–3 (understanding/trust)"},
+    {"signal":"Experienced confusion/disagreement (sometimes/frequently)","value":"5/11","why_it_matters":"Supports Steps 2-3 (understanding/trust)"},
     {"signal":"Balance confidence 3/5 (not fully confident)","value":"3/11","why_it_matters":"Trust/clarity issue for a meaningful minority"},
     {"signal":"Use Splitwise for tracking","value":"6/11","why_it_matters":"Product context is relevant; others use mixed/manual tracking"},
 ])
-st.dataframe(survey_signal, use_container_width=True)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Survey-backed directional signals (real, n=11)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Source: anonymized Google Form responses (Dec 2026). Directional only; not a product-event baseline.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+signal_rows = []
+for _, row in survey_signal.iterrows():
+    signal_rows.append(
+        "<tr>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:600;'>{row['signal']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'><span style='display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;'>{row['value']}</span></td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;line-height:1.6;'>{row['why_it_matters']}</td>"
+        "</tr>"
+    )
+
+st.markdown(
+    """<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:720px;">
+    <thead>
+      <tr style="background:#F6FCFA;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Signal</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Value (n=11)</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Why it matters</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(signal_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Metric definition details (rules)")
 st.markdown("""
