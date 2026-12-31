@@ -190,33 +190,45 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.subheader("Problem statement")
-col1, col2 = st.columns(2)
-with col1:
-    product_outcome = st.text_input("Product outcome to influence", value=problem.get("product_outcome", "Increase % of expenses where all shares are settled/recorded within 7 days"))
-    root_cause = st.text_area("Root cause", value=problem.get("root_cause", "Users delay settling when they are unsure the split is correct and feel social friction in clarifying; they lack a personal, low-friction way to validate and act on their own share."), height=140)
-    workarounds = st.text_area("Existing workarounds", value=problem.get("workarounds", "Manual WhatsApp calculations, UPI screenshots in chat, paying outside app and forgetting to record, waiting for payer to ask, settling in bulk later."), height=140)
-with col2:
-    user_value = st.text_area("Why meaningful user value", value=problem.get("user_value", "Reduces confusion and awkwardness, gives confidence the amount is fair, helps users close their own loop faster."), height=140)
-    business_value = st.text_area("Why business sense", value=problem.get("business_value", "Faster settlement increases trust and repeat use of Splitwise for group expenses; reduces 'open clutter' that makes balances feel unreliable."), height=140)
-    evolution = st.text_area("How thinking evolved (discovery vs research)", value=problem.get("evolution", "Metric -> decomposition showed trust/clarity + recording gaps -> AI discovery surfaced trust/awkwardness/recording themes -> research validated/challenged..."), height=140)
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Problem statement</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A structured summary of the problem, grounded in evidence and project constraints.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
-if st.button("Save problem definition"):
-    merged = dict(problem)
-    merged.update({
-        "segment": research.get("segment", problem.get("segment", "")),
-        "scenario": research.get("scenario", problem.get("scenario", "")),
-        "interviews": research.get("interviews", problem.get("interviews", "")),
-        "survey": research.get("survey", problem.get("survey", "")),
-        "product_outcome": product_outcome,
-        "root_cause": root_cause,
-        "workarounds": workarounds,
-        "user_value": user_value,
-        "business_value": business_value,
-        "evolution": evolution,
-    })
-    st.session_state["problem"] = merged
-    st.success("Saved to session.")
+_ps = st.session_state.get("problem", {})
+_product_outcome = _ps.get("product_outcome", "Increase % of expenses where all shares are settled/recorded within 7 days")
+_root_cause = _ps.get("root_cause", "Users delay settling when they are unsure the split is correct and feel social friction in clarifying; they lack a personal, low-friction way to validate and act on their own share.")
+_workarounds = _ps.get("workarounds", "Manual WhatsApp calculations, UPI screenshots in chat, paying outside app and forgetting to record, waiting for payer to ask, settling in bulk later.")
+_user_value = _ps.get("user_value", "Reduces confusion and awkwardness, gives confidence the amount is fair, helps users close their own loop faster.")
+_business_value = _ps.get("business_value", "Faster settlement increases trust and repeat use of Splitwise for group expenses; reduces 'open clutter' that makes balances feel unreliable.")
+_evolution = _ps.get("evolution", "Metric -> decomposition showed trust/clarity + recording gaps -> AI discovery surfaced trust/awkwardness/recording themes -> research validated/challenged...")
+# aliases for draft section below
+product_outcome, root_cause, workarounds, user_value, business_value, evolution = _product_outcome, _root_cause, _workarounds, _user_value, _business_value, _evolution
+
+def _ps_card(label, value, accent=False):
+    bg = "#F3FBF8" if accent else "#F8FCFB"
+    border = "#BFE8D8" if accent else "#DCEFEB"
+    return f"""<div style="background:{bg};border:1px solid {border};border-radius:12px;padding:14px 16px;height:100%;">
+  <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">{label}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{value}</div>
+</div>"""
+
+st.markdown(
+    f"""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  {_ps_card("Product outcome to influence", _product_outcome, accent=True)}
+  {_ps_card("Root cause", _root_cause)}
+  {_ps_card("Existing workarounds", _workarounds)}
+  {_ps_card("Why meaningful user value", _user_value)}
+  {_ps_card("Why business sense", _business_value)}
+  {_ps_card("How thinking evolved (discovery vs research)", _evolution)}
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Problem statement draft (structured)")
 p = st.session_state.get("problem", {})
