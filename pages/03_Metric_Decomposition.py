@@ -362,13 +362,33 @@ fig2.update_layout(
 influence_config = {**chart_config, "toImageButtonOptions": {**chart_config["toImageButtonOptions"], "filename": "product_influence_by_step"}}
 st.plotly_chart(fig2, use_container_width=True, config=influence_config)
 
-st.subheader("How to use this decomposition")
-st.markdown("""
-- **Start with the biggest drop-off** between funnel steps, then validate it with discovery evidence.
-- **Prefer high product-influence steps** that do not depend on nagging others or changing payment rails.
-- **Separate user problem vs system problem:** confusion/trust is a user-understanding problem; unrecorded cash/UPI is a tracking problem.
-- **Use proxies when event data is missing:** edits, reopen rate, time-to-first-view, and self-reported confusion are acceptable early signals.
-""")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">How to use this decomposition</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Use the funnel and table to pick the highest-leverage, measurable problem to solve first.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+how_items = [
+    ("1", "Start with the biggest drop-off", "Find the largest funnel gap first, then validate it with discovery evidence before building."),
+    ("2", "Prefer high product-influence steps", "Focus where the product can help without nagging others or changing payment rails."),
+    ("3", "Separate user vs system problems", "Confusion/trust is a user-understanding problem; unrecorded cash/UPI is a tracking problem."),
+    ("4", "Use proxies when data is missing", "Edits, reopen rate, time-to-first-view, and self-reported confusion are acceptable early signals."),
+]
+how_cards = []
+for num, title, desc in how_items:
+    how_cards.append(
+        "<div style='background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;'>"
+        f"<div style='display:flex;align-items:center;gap:10px;margin-bottom:8px;'>"
+        f"<span style='display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;'>{num}</span>"
+        f"<div style='color:#163B33;font-size:14px;font-weight:700;line-height:1.4;'>{title}</div>"
+        "</div>"
+        f"<div style='color:#5C6F6A;font-size:13px;line-height:1.6;'>{desc}</div>"
+        "</div>"
+    )
+st.markdown(
+    "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;'>" + "".join(how_cards) + "</div>",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Measurement plan (practical)")
 meas = pd.DataFrame([
