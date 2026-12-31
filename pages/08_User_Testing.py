@@ -258,11 +258,48 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-template = pd.DataFrame([
-    {"user": "User 1", "context": "trip / slow settler / 4 people", "task_success": "", "time_taken": "", "confusion_points": "", "quotes": "", "what_changed": ""},
-    {"user": "User 2", "context": "flatmates / fast settler / 3 people", "task_success": "", "time_taken": "", "confusion_points": "", "quotes": "", "what_changed": ""},
-    {"user": "User 3", "context": "trip / slow settler / 6 people", "task_success": "", "time_taken": "", "confusion_points": "", "quotes": "", "what_changed": ""},
-])
+def _clean_text(v):
+    s = str(v) if v is not None else ""
+    repl = {
+        "\u2013": "-", "\u2014": "-", "\u2018": "'", "\u2019": "'",
+        "\u201c": '"', "\u201d": '"', "\xa0": " ",
+    }
+    for a,b in repl.items():
+        s = s.replace(a,b)
+    # handle U+FFFD mojibake from CSV (used for dash and quotes)
+    import re as _re
+    s = _re.sub(r'(\d)\ufffd(\d)', r'\1-\2', s)          # 3-5
+    s = _re.sub(r'\s\ufffd\s', ' - ', s)                 # word - word
+    s = _re.sub(r'(^|[\s\(])\ufffd', r'\1"', s)          # opening quote
+    s = _re.sub(r'\ufffd([\s\.,\)\!]*)$', r'"\1', s)     # closing quote at end
+    s = s.replace('\ufffd', '-')                          # fallback
+    return s.strip()
+
+_default_csv = Path(__file__).resolve().parents[1] / "data" / "Settle_Smart_Illustrative_User_Testing.csv"
+if _default_csv.exists():
+    _src = pd.read_csv(_default_csv).fillna("")
+    _src.columns = [str(c).strip() for c in _src.columns]
+    _col_map = {
+        "User": "user",
+        "Context": "context",
+        "Task success": "task_success",
+        "Time taken": "time_taken",
+        "Confusion points": "confusion_points",
+        "Quotes (anonymized)": "quotes",
+        "What changed / next action": "what_changed",
+    }
+    _src = _src.rename(columns=_col_map)
+    for c in ["user","context","task_success","time_taken","confusion_points","quotes","what_changed"]:
+        if c not in _src.columns:
+            _src[c] = ""
+        _src[c] = _src[c].map(_clean_text)
+    template = _src[["user","context","task_success","time_taken","confusion_points","quotes","what_changed"]].copy()
+else:
+    template = pd.DataFrame([
+        {"user": "User 1", "context": "trip / slow settler / 4 people", "task_success": "", "time_taken": "", "confusion_points": "", "quotes": "", "what_changed": ""},
+        {"user": "User 2", "context": "flatmates / fast settler / 3 people", "task_success": "", "time_taken": "", "confusion_points": "", "quotes": "", "what_changed": ""},
+        {"user": "User 3", "context": "trip / slow settler / 6 people", "task_success": "", "time_taken": "", "confusion_points": "", "quotes": "", "what_changed": ""},
+    ])
 
 if "testing_table" not in st.session_state:
     st.session_state["testing_table"] = template
