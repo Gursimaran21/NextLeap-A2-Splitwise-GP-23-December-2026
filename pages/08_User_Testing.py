@@ -122,15 +122,29 @@ _items = "".join([
 ])
 st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:6px 14px;">{_items}</div>""", unsafe_allow_html=True)
 
-st.subheader("What to measure")
 st.markdown("""
-- **Task success:** completed / partial / failed
-- **Time taken:** minutes to complete task
-- **Comprehension:** user can explain who owes what and why
-- **Trust/calibration:** user accepts correct output and flags unclear/wrong output
-- **Action clarity:** user can state their next step
-- **Comfort:** feels helpful vs awkward/risky/confusing
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">What to measure</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Signals to capture in every session (task outcome + user understanding + trust).</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_metrics = [
+    ("Task success", "Completed / partial / failed."),
+    ("Time taken", "Minutes to complete the task."),
+    ("Comprehension", "User can explain who owes what and why."),
+    ("Trust / calibration", "User accepts correct output and flags unclear/wrong output."),
+    ("Action clarity", "User can state their next step."),
+    ("Comfort", "Feels helpful vs awkward/risky/confusing."),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">{t}</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{d}</div>
+</div>""" for t,d in _metrics
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Success / partial / fail criteria")
 st.markdown("""
