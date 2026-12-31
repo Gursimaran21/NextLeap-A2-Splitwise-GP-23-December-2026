@@ -17,7 +17,7 @@ if _icon.exists():
     )
 else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Problem Definition</h1>', unsafe_allow_html=True)
-st.caption("Define the problem based on discovery + primary research.")
+st.caption("Define the core problem using evidence from discovery and primary research.")
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
