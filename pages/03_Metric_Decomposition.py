@@ -1086,7 +1086,7 @@ st.markdown("""<style>
     box-shadow: 0 0 0 2px rgba(28,194,159,0.2) !important;
 }
 </style>""", unsafe_allow_html=True)
-col_save, col_clear, col_note = st.columns([0.9, 1.1, 4.0])
+col_save, col_clear, col_note = st.columns([1, 1, 4])
 with col_save:
     save_clicked = st.button("Save focus", use_container_width=True, key="save_metric_focus")
 with col_clear:
