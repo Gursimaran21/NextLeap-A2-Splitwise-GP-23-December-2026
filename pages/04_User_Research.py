@@ -50,12 +50,22 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-### Research goals
-- Validate the top discovery pain points with real user stories.
-- Understand what happens between **expense added** and **settlement recorded**.
-- Identify why settlement is delayed beyond 7 days (confusion, trust, timing, social friction, forgetting to record).
-- Learn what the user checks before settling and what would help them act confidently.
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Research goals</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What we need to learn from real users to validate the discovery signal.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Validate pain points</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Validate the top discovery pain points with real user stories.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Map the delay window</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Understand what happens between <b>expense added</b> and <b>settlement recorded</b>.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Find delay causes</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Identify why settlement is delayed beyond 7 days (confusion, trust, timing, social friction, forgetting to record).</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Learn confidence triggers</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Learn what the user checks before settling and what would help them act confidently.</div></div>
+</div>
+""", unsafe_allow_html=True)
 
+st.markdown("""
 ### Hypotheses to validate
 1. Users delay settling when they are unsure the split is correct.
 2. Users sometimes pay outside the app but do not record/confirm it quickly.
