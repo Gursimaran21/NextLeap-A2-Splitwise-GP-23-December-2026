@@ -703,7 +703,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Proposed event instrumentation (for product analytics)")
 events = pd.DataFrame([
     {"event":"expense_created","key_properties":"expense_id, group_id, creator_role, participants_count, split_type, amount_bucket, created_at","funnel_step":"1 / denominator"},
     {"event":"expense_edited","key_properties":"expense_id, field_changed, editor_role, time_since_create","funnel_step":"1"},
@@ -714,7 +713,42 @@ events = pd.DataFrame([
     {"event":"settlement_recorded","key_properties":"expense_id, method_type(cash/upi/other/unknown), recorded_by, time_since_create","funnel_step":"6 / numerator"},
     {"event":"expense_reopened_or_disputed","key_properties":"expense_id, reason_type, time_since_settlement","funnel_step":"3/6 quality guardrail"},
 ])
-st.dataframe(events, use_container_width=True)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Proposed event instrumentation (for product analytics)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Suggested events and properties to measure the funnel and north-star metric in product analytics.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+event_rows = []
+for _, row in events.iterrows():
+    event_rows.append(
+        "<tr>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#163B33;font-size:13px;font-weight:700;font-family:Consolas,monospace;min-width:220px;'>{row['event']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;line-height:1.6;min-width:320px;'>{row['key_properties']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'><span style='display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;'>{row['funnel_step']}</span></td>"
+        "</tr>"
+    )
+
+st.markdown(
+    """<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:860px;">
+    <thead>
+      <tr style="background:#F6FCFA;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Event</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Key properties</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Funnel step</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(event_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Counter-metrics / guardrails")
 st.markdown("""
