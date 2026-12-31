@@ -541,7 +541,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Leading vs lagging indicators")
 ind = pd.DataFrame([
     {"type":"Lagging (north-star)","metric":"% shared expenses fully settled within 7 days","why_it_matters":"Confirms actual closure/outcome"},
     {"type":"Leading","metric":"% expenses with no edit after 24h","why_it_matters":"Signals capture accuracy"},
@@ -549,7 +548,46 @@ ind = pd.DataFrame([
     {"type":"Leading","metric":"% viewed expenses with settle/mark-paid action within 24h","why_it_matters":"Signals decision-to-act momentum"},
     {"type":"Leading","metric":"% outside-app settlements recorded same day","why_it_matters":"Signals tracking closure quality"},
 ])
-st.dataframe(ind, use_container_width=True)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Leading vs lagging indicators</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Lagging confirms the outcome; leading indicators show where to act earlier.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+ind_rows = []
+for _, row in ind.iterrows():
+    is_lag = str(row["type"]).lower().startswith("lag")
+    badge_bg = "#EAF9F3" if is_lag else "#F3F8FF"
+    badge_fg = "#127A63" if is_lag else "#3A6EA5"
+    badge_bd = "#BFE3D5" if is_lag else "#D6E5F7"
+    ind_rows.append(
+        "<tr>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'><span style='display:inline-block;background:{badge_bg};color:{badge_fg};border:1px solid {badge_bd};padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;'>{row['type']}</span></td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:600;min-width:260px;'>{row['metric']}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;line-height:1.6;'>{row['why_it_matters']}</td>"
+        "</tr>"
+    )
+
+st.markdown(
+    """<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:760px;">
+    <thead>
+      <tr style="background:#F6FCFA;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Type</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Metric</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Why it matters</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(ind_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Caveats & interpretation notes")
 st.markdown("""
