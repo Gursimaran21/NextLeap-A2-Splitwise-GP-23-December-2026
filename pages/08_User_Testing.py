@@ -381,7 +381,12 @@ with col_clear:
     clear_notes_clicked = st.button("Clear Save testing notes", key="clear_testing_notes", use_container_width=True)
 
 if save_notes_clicked:
-    st.session_state["testing_notes"] = {"learnings": learnings, "next_iteration": next_iter}
+    from datetime import datetime
+    st.session_state["testing_notes"] = {
+        "learnings": learnings,
+        "next_iteration": next_iter,
+        "saved_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
     st.session_state["show_saved_testing_notes"] = True
     st.success("Saved.")
 if clear_notes_clicked:
@@ -405,6 +410,16 @@ if st.session_state.get("show_saved_testing_notes"):
             return str(v).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace('"',"&quot;")
         _l = _esc(str(_saved_notes.get("learnings", "")).strip() or "—")
         _n = _esc(str(_saved_notes.get("next_iteration", "")).strip() or "—")
+        _saved_at = _esc(str(_saved_notes.get("saved_at", "")).strip() or "—")
+        st.markdown(
+            f"""
+<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:12px 14px;margin-bottom:12px;">
+  <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;">Last saved</div>
+  <div style="color:#163B33;font-size:13px;font-weight:600;line-height:1.6;">{_saved_at}</div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
         st.markdown(
             f"""
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
@@ -423,6 +438,7 @@ if st.session_state.get("show_saved_testing_notes"):
         import json as _json
         import base64 as _b64
         _notes_df = pd.DataFrame([{
+            "saved_at": str(_saved_notes.get("saved_at", "")),
             "learnings": str(_saved_notes.get("learnings", "")),
             "next_iteration": str(_saved_notes.get("next_iteration", "")),
         }])
