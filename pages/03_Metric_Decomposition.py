@@ -947,6 +947,14 @@ st.markdown("""<style>
     border-color:#1CC29F !important;
     box-shadow:0 0 0 1px #1CC29F !important;
 }
+div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
+[role="listbox"],
+div[data-baseweb="popover"] [role="listbox"],
+div[data-baseweb="popover"] ul {
+    border:1px solid #1CC29F !important;
+    border-radius:10px !important;
+}
 </style>""", unsafe_allow_html=True)
 
 choice = st.selectbox("Select a focus", options, label_visibility="collapsed", key="selected_focus_select")
