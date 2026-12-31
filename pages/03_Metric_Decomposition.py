@@ -1071,3 +1071,20 @@ with col_note:
 if save_clicked:
     st.session_state["metric_focus"] = {"step": choice, "rationale": rationale, "table": current_opp.to_dict(orient="records")}
     st.success("Saved focus to session.")
+
+saved_focus = st.session_state.get("metric_focus")
+if saved_focus:
+    import html as _html
+    _step = _html.escape(str(saved_focus.get("step", "")))
+    _rationale = _html.escape(str(saved_focus.get("rationale", "")))
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+    st.markdown(
+        f"""<div style="background:#F8FCFB;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;">
+  <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:8px;">Saved focus (current session)</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Selected focus</div>
+  <div style="color:#163B33;font-size:14px;font-weight:600;margin-bottom:10px;">{_step}</div>
+  <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:4px;">Rationale</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.6;white-space:pre-wrap;">{_rationale}</div>
+</div>""",
+        unsafe_allow_html=True,
+    )
