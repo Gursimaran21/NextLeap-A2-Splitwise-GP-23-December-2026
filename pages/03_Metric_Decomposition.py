@@ -310,10 +310,57 @@ st.markdown(f"""
 plot_df = steps.copy()
 score_map = {"High": 3, "Medium": 2, "Low-Med": 1.5, "Low": 1}
 plot_df["influence_score"] = plot_df["product_influenceable"].map(score_map)
-fig2 = px.bar(plot_df, x="step", y="influence_score", color="depends_on_group_behavior",
-              title="Product influence by step (higher = more product-influenceable)", height=450)
-fig2.update_layout(xaxis_tickangle=-20)
-st.plotly_chart(fig2, use_container_width=True)
+plot_df["step_short"] = [
+    "1. Capture accurately",
+    "2. Understand balance",
+    "3. Trust/agreement",
+    "4. Decide to settle",
+    "5. Settlement happens",
+    "6. Record/confirm",
+]
+plot_df["depends_on_group_behavior"] = pd.Categorical(
+    plot_df["depends_on_group_behavior"], categories=["Low", "Medium", "High"], ordered=True
+)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Product influence by step</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Higher bars = more product-influenceable steps (illustrative scoring). Hover a bar for step details.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+fig2 = px.bar(
+    plot_df,
+    x="step_short",
+    y="influence_score",
+    text="product_influenceable",
+    custom_data=["step", "product_influenceable", "depends_on_group_behavior"],
+    color_discrete_sequence=["#1CC29F"],
+)
+fig2.update_traces(
+    textposition="outside",
+    cliponaxis=False,
+    marker_color=["#0F8F73", "#1CC29F", "#43D0B2", "#74DCC7", "#A6E8D9", "#9ADFCC"],
+    marker_line_color="#17B08F",
+    marker_line_width=1,
+    hovertemplate="<b>%{customdata[0]}</b><br>Product influence: %{customdata[1]}<br>Depends on group behavior: %{customdata[2]}<extra></extra>",
+)
+fig2.update_layout(
+    title={"text": "Where product can influence 7-day settlement most", "x": 0.0, "font": {"size": 18, "color": "#127A63"}},
+    margin=dict(l=10, r=10, t=50, b=10),
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(color="#24413B"),
+    height=430,
+    xaxis_title="",
+    yaxis_title="Product influence (illustrative score)",
+    yaxis=dict(range=[0, 3.6], tickvals=[1, 1.5, 2, 3], ticktext=["Low", "Low-Med", "Medium", "High"], gridcolor="#E8F3EF"),
+    xaxis=dict(tickfont=dict(color="#5F7C76")),
+    showlegend=False,
+    dragmode="zoom",
+    modebar=dict(color="#127A63", activecolor="#1CC29F", bgcolor="rgba(255,255,255,0.96)"),
+)
+influence_config = {**chart_config, "toImageButtonOptions": {**chart_config["toImageButtonOptions"], "filename": "product_influence_by_step"}}
+st.plotly_chart(fig2, use_container_width=True, config=influence_config)
 
 st.subheader("How to use this decomposition")
 st.markdown("""
