@@ -1064,9 +1064,28 @@ div[data-testid="stTextAreaRootElement"] textarea {
 }
 </style>""", unsafe_allow_html=True)
 rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.", label_visibility="collapsed", key="metric_rationale")
-col_save, col_note = st.columns([1, 3])
+st.markdown("""<style>
+.st-key-save_metric_focus button {
+    background: #1CC29F !important;
+    color: #FFFFFF !important;
+    border: 1px solid #1CC29F !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    padding: 0.6rem 1rem !important;
+    box-shadow: 0 1px 2px rgba(16,24,40,0.06) !important;
+}
+.st-key-save_metric_focus button:hover {
+    background: #17B08F !important;
+    border-color: #17B08F !important;
+    color: #FFFFFF !important;
+}
+.st-key-save_metric_focus button:focus {
+    box-shadow: 0 0 0 2px rgba(28,194,159,0.2) !important;
+}
+</style>""", unsafe_allow_html=True)
+col_save, col_note = st.columns([0.8, 5.2])
 with col_save:
-    save_clicked = st.button("Save focus", use_container_width=True)
+    save_clicked = st.button("Save focus", use_container_width=True, key="save_metric_focus")
 with col_note:
     st.caption("Saves the selected focus to session for the next pages.")
 if save_clicked:
