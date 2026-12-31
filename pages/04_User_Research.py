@@ -106,13 +106,20 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-### What to capture (evidence)
-- Context: group type, expense type, rough amount band (not exact sensitive details)
-- Timeline: when added, when viewed, when settled/recorded
-- Behavior: what they checked, what confused them, what they did next
-- Outcome: settled within 7 days? if not, why
-- Quotes/paraphrases (anonymized)
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">What to capture (evidence)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Capture the minimum useful evidence without collecting sensitive PII/payment details.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Context</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Group type, expense type, rough amount band (not exact sensitive details).</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Timeline</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">When added, when viewed, when settled/recorded.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Behavior</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">What they checked, what confused them, what they did next.</div></div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Outcome & quotes</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Settled within 7 days? If not, why. Capture anonymized quotes/paraphrases.</div></div>
+</div>
+""", unsafe_allow_html=True)
 st.markdown("### Interview guide")
 st.markdown("""
 1. Tell me about a recent shared expense. How did it come about? Who paid?
