@@ -1011,7 +1011,12 @@ st.markdown(
     f"""<div style="margin:6px 0 10px 0;display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">Current selection: {choice}</div>""",
     unsafe_allow_html=True,
 )
-rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:12px 16px 2px 16px;margin:4px 0 0 0;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+<div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Rationale (tie to discovery evidence)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;">Explain why this focus has the strongest evidence and product leverage.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.", label_visibility="collapsed")
 col_save, col_note = st.columns([1, 3])
 with col_save:
     save_clicked = st.button("Save focus", use_container_width=True)
