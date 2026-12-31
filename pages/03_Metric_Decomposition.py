@@ -516,13 +516,30 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Hypotheses to validate (from decomposition)")
-st.markdown("""
-1. Users delay settlement when they are unsure the split is fair/correct (trust/clarity gap).
-2. Users settle outside the app but don’t record it quickly, making balances look unresolved.
-3. Small amounts and post-trip fatigue reduce “settle now” decisions even when users understand the balance.
-4. Large-group expenses fail more at capture/understanding steps than 1:1 expenses.
-""")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Hypotheses to validate (from decomposition)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Assumptions to test with discovery evidence and user research before committing to a solution.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+hypotheses = [
+    "Users delay settlement when they are unsure the split is fair/correct (trust/clarity gap).",
+    "Users settle outside the app but don't record it quickly, making balances look unresolved.",
+    "Small amounts and post-trip fatigue reduce \"settle now\" decisions even when users understand the balance.",
+    "Large-group expenses fail more at capture/understanding steps than 1:1 expenses.",
+]
+hyp_cards = []
+for i, h in enumerate(hypotheses, start=1):
+    hyp_cards.append(
+        "<div style='background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:flex-start;'>"
+        f"<span style='display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;'>{i}</span>"
+        f"<div style='color:#35524B;font-size:13px;line-height:1.7;'>{h}</div>"
+        "</div>"
+    )
+st.markdown(
+    "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;'>" + "".join(hyp_cards) + "</div>",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Leading vs lagging indicators")
 ind = pd.DataFrame([
