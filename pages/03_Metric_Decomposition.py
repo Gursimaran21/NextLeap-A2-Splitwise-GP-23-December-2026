@@ -22,19 +22,68 @@ else:
     st.markdown('<h1 style="color:#1CC29F;margin-bottom:0;">Metric Decomposition</h1>', unsafe_allow_html=True)
 st.caption("Trace how the north-star business metric breaks down into product outcomes and user behaviors.")
 
-st.markdown("""
-## North-star metric
-**Shared expenses fully settled within 7 days of being added**
+st.markdown("## North-star metric")
+st.markdown(
+    """
+<div style="background:linear-gradient(135deg,#E9FBF6 0%,#F7FFFD 100%);border:1px solid #BFEFE2;border-left:6px solid #1CC29F;border-radius:14px;padding:18px 20px;margin:6px 0 14px 0;">
+  <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0F8F73;text-transform:uppercase;margin-bottom:6px;">North-star metric</div>
+  <div style="font-size:28px;font-weight:800;color:#163B33;line-height:1.25;">% of shared expenses fully settled within 7 days of being added</div>
+  <div style="margin-top:10px;color:#35524B;font-size:14px;">Measures real closure: an expense succeeds only when every participant's share is settled and recorded.</div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
-**Why this metric:** It captures real closure, not just expense creation. A split is only successful when money is actually settled and the group no longer carries pending dues.
+c1, c2, c3 = st.columns(3)
+with c1:
+    st.markdown(
+        """
+<div style="background:#FFFFFF;border:1px solid #E6ECEA;border-radius:12px;padding:14px;min-height:150px;">
+  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">DENOMINATOR</div>
+  <div style="color:#1F2D2A;font-size:14px;">Shared expenses added (with <b>&ge; 2 participants</b>).</div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+with c2:
+    st.markdown(
+        """
+<div style="background:#FFFFFF;border:1px solid #E6ECEA;border-radius:12px;padding:14px;min-height:150px;">
+  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">NUMERATOR</div>
+  <div style="color:#1F2D2A;font-size:14px;">Expenses where <b>every participant's share</b> is paid/marked paid within <b>7 days</b> of being added (in-app or recorded as paid outside it).</div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+with c3:
+    st.markdown(
+        """
+<div style="background:#FFFFFF;border:1px solid #E6ECEA;border-radius:12px;padding:14px;min-height:150px;">
+  <div style="color:#1CC29F;font-weight:700;font-size:13px;margin-bottom:6px;">WHY THIS METRIC</div>
+  <div style="color:#1F2D2A;font-size:14px;">Captures real closure, not just expense creation. A split succeeds only when money is actually settled and no pending dues remain.</div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
 
-**Denominator:** shared expenses added (with >= 2 participants).  
-**Numerator:** expenses where *every participant's share* is paid/marked paid within 7 days of being added (in-app or recorded as paid outside it).
-
-**How to read it:** If the numerator is low, the issue can come from capture errors, confusion, trust gaps, delayed decisions, payment friction outside the app, or missing settlement confirmation.
-
-**Guardrails (aligned to constraints):** no reminders/nudges to people who owe money, no rewards/gamification, no payment/UPI flow changes, and no messaging others on the user's behalf.
-""")
+st.markdown(
+    """
+<div style="background:#F8FAF9;border:1px solid #E6ECEA;border-radius:12px;padding:14px 16px;margin-top:4px;">
+  <div style="font-weight:700;color:#163B33;margin-bottom:6px;">How to read it</div>
+  <div style="color:#334542;font-size:14px;">If the numerator is low, the issue can come from capture errors, confusion, trust gaps, delayed decisions, payment friction outside the app, or missing settlement confirmation.</div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+st.markdown(
+    """
+<div style="background:#FFF9F2;border:1px solid #F2E2CC;border-radius:12px;padding:14px 16px;margin-top:10px;">
+  <div style="font-weight:700;color:#7A4A12;margin-bottom:6px;">Guardrails (aligned to constraints)</div>
+  <div style="color:#5C452F;font-size:14px;">No reminders/nudges to people who owe money, no rewards/gamification, no payment/UPI flow changes, and no messaging others on the user's behalf.</div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 # Funnel
 funnel = pd.DataFrame({
