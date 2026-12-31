@@ -319,12 +319,29 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Review cadence (template)")
 st.markdown("""
-- **Before user test:** check AI errors, PII guardrails, constraint compliance.
-- **After each test round:** update risks, mitigations, and if-then actions based on evidence.
-- **Before submission/demo:** confirm launch/readiness checklist and known limitations.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Review cadence (template)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">When to review risks and what to check at each stage.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_cadence = [
+    ("Before user test", "Check AI errors, PII guardrails, and constraint compliance."),
+    ("After each test round", "Update risks, mitigations, and if-then actions based on evidence."),
+    ("Before submission/demo", "Confirm launch/readiness checklist and known limitations."),
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid #E7F2EE;align-items:flex-start;">
+  <div style="min-width:34px;height:34px;border-radius:999px;background:#1CC29F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 34px;">{i}</div>
+  <div>
+    <div style="color:#163B33;font-size:13px;font-weight:800;margin-bottom:4px;">{t}</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">{d}</div>
+  </div>
+</div>""" for i,(t,d) in enumerate(_cadence, start=1)
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("Known limitations (current, evidence-based)")
 st.markdown("""
