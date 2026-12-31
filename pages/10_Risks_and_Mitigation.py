@@ -152,15 +152,29 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Launch/readiness checklist")
 st.markdown("""
-- [ ] Golden-set evaluation reviewed (including error cases)
-- [ ] PII warning and no-payment-credentials rule visible in MVP
-- [ ] AI outputs labeled as suggestions; user confirmation required
-- [ ] No nudges to others, no incentives, no payment/UPI changes
-- [ ] User test completed (task completion + trust/comfort feedback)
-- [ ] Clear plan for what metric/signal to monitor next
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Launch/readiness checklist</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Minimum checks before sharing the MVP as mentor-ready.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_checks = [
+    "Golden-set evaluation reviewed (including error cases)",
+    "PII warning and no-payment-credentials rule visible in MVP",
+    "AI outputs labeled as suggestions; user confirmation required",
+    "No nudges to others, no incentives, no payment/UPI changes",
+    "User test completed (task completion + trust/comfort feedback)",
+    "Clear plan for what metric/signal to monitor next",
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #E7F2EE;">
+  <div style="width:18px;height:18px;border-radius:5px;border:1px solid #BFE3D5;background:#FFFFFF;flex:0 0 18px;margin-top:1px;"></div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{c}</div>
+</div>""" for c in _checks
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:6px 14px;">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("Risk-to-metric mapping")
 risk_map = pd.DataFrame([
