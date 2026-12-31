@@ -21,7 +21,7 @@ st.caption("Define the core problem using evidence from discovery and primary re
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:6px;">Problem framing (what makes a strong problem statement)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:6px;">🧭 Problem framing (what makes a strong problem statement)</div>
   <div style="color:#35524B;font-size:13px;line-height:1.7;">A good problem statement explains <b>who</b> is struggling, <b>in what situation</b>, <b>what blocks them</b>, and <b>why it matters</b> to users and the business. It should be grounded in evidence and stay within product constraints.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -31,7 +31,7 @@ research = st.session_state.get("research", {})
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Context (from research)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🔎 Context (from research)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">The target user and situation this problem focuses on.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -56,7 +56,7 @@ st.markdown(
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Evidence snapshot (from discovery + survey)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📌 Evidence snapshot (from discovery + survey)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Signals used to define the problem (directional where noted).</div>
 </div>
 """, unsafe_allow_html=True)
@@ -106,7 +106,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Problem definition (core questions)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">❓ Problem definition (core questions)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Evidence-based answers grounded in discovery, survey signals (n=11), and project constraints.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -192,7 +192,7 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Problem statement</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📣 Problem statement</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A structured summary of the problem, grounded in evidence and project constraints.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -232,7 +232,7 @@ st.markdown(
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Problem statement draft (structured)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">📝 Problem statement draft (structured)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">A single structured statement connecting the user, context, struggle, impact, and solution direction.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -263,7 +263,7 @@ st.markdown(
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Why this problem (prioritization)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">⚖️ Why this problem (prioritization)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Why this problem is worth solving now compared with other possible Splitwise opportunities.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -285,7 +285,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Open questions / assumptions to validate</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">❔ Open questions / assumptions to validate</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What we still need to learn before treating this problem framing as fully validated.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -307,7 +307,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
-  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Evolution trail (visual)</div>
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">🛤️ Evolution trail (visual)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How the problem framing narrowed as evidence moved from metric to discovery to research.</div>
 </div>
 """, unsafe_allow_html=True)
