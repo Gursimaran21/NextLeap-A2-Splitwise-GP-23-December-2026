@@ -159,6 +159,8 @@ fig.update_layout(
     plot_bgcolor="rgba(0,0,0,0)",
     font=dict(color="#24413B"),
     height=420,
+    dragmode="zoom",
+    modebar=dict(color="#127A63", activecolor="#1CC29F", bgcolor="rgba(255,255,255,0.96)"),
 )
 funnel_config = {**chart_config, "toImageButtonOptions": {**chart_config["toImageButtonOptions"], "filename": "metric_funnel"}}
 st.plotly_chart(fig, use_container_width=True, config=funnel_config)
