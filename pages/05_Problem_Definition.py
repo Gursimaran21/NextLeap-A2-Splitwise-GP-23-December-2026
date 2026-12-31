@@ -29,9 +29,30 @@ st.markdown("""
 problem = st.session_state.get("problem", {})
 research = st.session_state.get("research", {})
 
-st.subheader("Context (from research)")
-st.write(f"**Target segment:** {research.get('segment', problem.get('segment', 'Not set yet'))}")
-st.write(f"**Scenario:** {research.get('scenario', problem.get('scenario', 'Not set yet'))}")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Context (from research)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">The target user and situation this problem focuses on.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+_seg = research.get('segment', problem.get('segment', 'Trip groups (friends, 3-8 people)'))
+_scen = research.get('scenario', problem.get('scenario', 'After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or they forget to record payment made outside the app.'))
+st.markdown(
+    f"""
+<div style="display:grid;grid-template-columns:1fr;gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:6px;">Target segment</div>
+    <div style="color:#163B33;font-size:14px;font-weight:600;line-height:1.6;">{_seg}</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#5F7C76;font-size:12px;font-weight:700;margin-bottom:6px;">Scenario</div>
+    <div style="color:#35524B;font-size:13px;line-height:1.7;">{_scen}</div>
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Evidence snapshot (from discovery + survey)")
 st.markdown("""
@@ -139,8 +160,8 @@ if st.button("Save problem definition"):
 
 st.subheader("Problem statement draft (structured)")
 p = st.session_state.get("problem", {})
-seg = p.get("segment", research.get("segment", "Target segment"))
-scen = p.get("scenario", research.get("scenario", "Scenario"))
+seg = p.get("segment", research.get("segment", "Trip groups (friends, 3-8 people)"))
+scen = p.get("scenario", research.get("scenario", "After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or they forget to record payment made outside the app."))
 st.markdown(f"""
 **For** {seg}  
 **When** {scen}  
