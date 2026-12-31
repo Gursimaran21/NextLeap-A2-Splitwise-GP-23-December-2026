@@ -1049,6 +1049,8 @@ div[data-testid="stTextAreaRootElement"] {
     border: 1px solid #1CC29F !important;
     border-radius: 10px !important;
     box-shadow: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
 }
 div[data-testid="stTextAreaRootElement"]:focus-within {
     box-shadow: 0 0 0 1px #1CC29F !important;
@@ -1056,6 +1058,8 @@ div[data-testid="stTextAreaRootElement"]:focus-within {
 div[data-testid="stTextAreaRootElement"] textarea {
     border: none !important;
     box-shadow: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
 }
 </style>""", unsafe_allow_html=True)
 rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.", label_visibility="collapsed", key="metric_rationale")
