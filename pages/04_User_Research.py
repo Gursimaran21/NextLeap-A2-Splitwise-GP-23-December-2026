@@ -83,6 +83,34 @@ st.markdown("""
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Job To Be Done (JTBD)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">What users are trying to get done when managing shared expenses (research framing).</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">Primary JTBD</div>
+    <div style="color:#35524B;font-size:13px;line-height:1.8;">
+      <b>When</b> I share an expense with friends/flatmates/trip group,<br/>
+      <b>I want to</b> understand what I owe and whether the split is correct,<br/>
+      <b>so I can</b> confidently settle or record my share within 7 days without awkward follow-ups.
+    </div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;">Related JTBD (recording drift)</div>
+    <div style="color:#35524B;font-size:13px;line-height:1.8;">
+      <b>When</b> I have already paid someone outside the app (UPI/cash),<br/>
+      <b>I want to</b> quickly record or confirm that payment for myself,<br/>
+      <b>so I can</b> close the loop and keep the shared balance accurate.
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
   <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Participant mix (recommended)</div>
   <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Suggested mix to cover different group-expense contexts.</div>
 </div>
