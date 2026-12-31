@@ -54,24 +54,55 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Evidence snapshot (from discovery + survey)")
 st.markdown("""
-- **Public discovery signals:** users report confusion about balances/splits, awkwardness around money, and delays in settling/recording.
-- **Survey signals (n=11, directional):** 4/11 settled in 8–15 days, 6/11 paid outside app but forgot to update, 5/11 saw confusion/disagreement at least sometimes/frequently.
-- **What this means:** the problem is not only “payment” — it includes **clarity, trust, and recording** before/after settlement.
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Evidence snapshot (from discovery + survey)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Signals used to define the problem (directional where noted).</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">Public discovery</div>
+    <div style="color:#163B33;font-size:13px;font-weight:700;line-height:1.5;margin-bottom:6px;">Confusion + awkwardness + delayed closure</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">Users report confusion about balances/splits, awkwardness around money, and delays in settling/recording.</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">Primary survey (n=11)</div>
+    <div style="color:#163B33;font-size:13px;font-weight:700;line-height:1.5;margin-bottom:6px;">Delay + drift + confusion signals</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">4/11 settled in 8-15 days, 6/11 paid outside app but forgot to update, 5/11 saw confusion/disagreement at least sometimes/frequently.</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What this means</div>
+    <div style="color:#163B33;font-size:13px;font-weight:700;line-height:1.5;margin-bottom:6px;">Not only a payment problem</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">The problem includes <b>clarity, trust, and recording</b> before/after settlement — so the MVP should support the user's closure loop.</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
-### Constraints / non-goals
-- No reminders/nudges to people who owe money.
-- No monetary incentives, rewards, or gamification.
-- No changes to payments/UPI flow.
-- MVP must not move money, hold payment credentials, or contact anyone on the user's behalf.
-
-### Success criteria (problem-level)
-- Users can understand what they owe and why.
-- Users feel confident the amount is fair/correct before acting.
-- Users can complete/record their own settlement loop with less confusion.
-- More shared expenses reach "fully settled/recorded within 7 days" (north-star).
-""")
+st.markdown("""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:8px;">Constraints / non-goals</div>
+    <ul style="margin:0;padding-left:18px;color:#35524B;font-size:12px;line-height:1.7;">
+      <li>No reminders/nudges to people who owe money.</li>
+      <li>No monetary incentives, rewards, or gamification.</li>
+      <li>No changes to payments/UPI flow.</li>
+      <li>MVP must not move money, hold payment credentials, or contact anyone on the user's behalf.</li>
+    </ul>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:14px 16px;">
+    <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:8px;">Success criteria (problem-level)</div>
+    <ul style="margin:0;padding-left:18px;color:#35524B;font-size:12px;line-height:1.7;">
+      <li>Users can understand what they owe and why.</li>
+      <li>Users feel confident the amount is fair/correct before acting.</li>
+      <li>Users can complete/record their own settlement loop with less confusion.</li>
+      <li>More shared expenses reach "fully settled/recorded within 7 days" (north-star).</li>
+    </ul>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
