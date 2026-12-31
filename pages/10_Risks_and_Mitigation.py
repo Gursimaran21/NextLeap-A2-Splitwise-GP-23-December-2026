@@ -130,7 +130,7 @@ st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0
 st.markdown("""
 <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
   <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Pre-mortem (if this fails, why?)</div>
-  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">If the MVP fails, these are the most likely reasons — and the mitigation for each.</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">If the MVP fails, these are the most likely reasons - and the mitigation for each.</div>
 </div>
 """, unsafe_allow_html=True)
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
