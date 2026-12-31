@@ -31,13 +31,23 @@ st.markdown(
 )
 
 
-st.subheader("Research plan")
 st.markdown("""
-**Method (suggested):** 5–6 user interviews + short survey.  
-**Recruiting criteria:** shared at least one expense with a group in last 3 months.  
-**Coverage:** include fast settlers and slow settlers; cover more than one group type.  
-**Do not collect:** UPI IDs, bank details, screenshots, phone numbers, names of group members.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Research plan</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How we'll validate discovery insights with primary research.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="display:grid;grid-template-columns:180px 1fr;gap:10px 14px;font-size:13px;line-height:1.6;">
+    <div style="color:#5F7C76;font-weight:700;">Method (suggested)</div><div style="color:#1F2D2A;">5-6 user interviews + short survey</div>
+    <div style="color:#5F7C76;font-weight:700;">Recruiting criteria</div><div style="color:#1F2D2A;">Shared at least one expense with a group in last 3 months</div>
+    <div style="color:#5F7C76;font-weight:700;">Coverage</div><div style="color:#1F2D2A;">Include fast settlers and slow settlers; cover more than one group type</div>
+    <div style="color:#5F7C76;font-weight:700;">Do not collect</div><div style="color:#1F2D2A;">UPI IDs, bank details, screenshots, phone numbers, names of group members</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 st.markdown("""
 ### Research goals
