@@ -167,15 +167,29 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Survey-informed test focus (real responses, n=11)")
-st.caption("Source: anonymized Google Form survey (Dec 2026). Used to prioritize what to test; not a substitute for usability testing.")
 st.markdown("""
-- **Test recording/confirmation clarity:** 6/11 reported paying outside the app but forgetting to update.
-- **Test balance/split understanding:** 5/11 reported confusion/disagreement at least sometimes/frequently.
-- **Test trust in displayed balance:** confidence was mixed (5/5: 6, 4/5: 2, 3/5: 3).
-- **Test delayed-settlement scenarios:** 4/11 reported settling in 8–15 days (outside 7-day window).
-- **Test real contexts:** friends/flatmates/travel/office scenarios; include both Splitwise users and non-app/manual trackers.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Survey-informed test focus (real responses, n=11)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Source: anonymized Google Form survey (Dec 2026). Used to prioritize what to test; not a substitute for usability testing.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_focus = [
+    ("Recording / confirmation clarity", "6/11 reported paying outside the app but forgetting to update.", "Test whether Settle Smart makes it easy to record or confirm what happened next."),
+    ("Balance / split understanding", "5/11 reported confusion/disagreement at least sometimes/frequently.", "Test whether the summary and breakdown reduce confusion about who owes what."),
+    ("Trust in displayed balance", "Confidence was mixed (5/5: 6, 4/5: 2, 3/5: 3).", "Test whether users trust the output and can flag what feels unclear or wrong."),
+    ("Delayed-settlement scenarios", "4/11 reported settling in 8-15 days (outside 7-day window).", "Test scenarios where closure is delayed and see if the MVP supports a clear next step."),
+    ("Real contexts", "Friends/flatmates/travel/office scenarios; Splitwise + manual trackers.", "Include both Splitwise users and non-app/manual trackers in realistic contexts."),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#127A63;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">{t}</div>
+  <div style="color:#163B33;font-size:13px;font-weight:700;line-height:1.5;margin-bottom:6px;">{signal}</div>
+  <div style="color:#35524B;font-size:12px;line-height:1.7;">{why}</div>
+</div>""" for t,signal,why in _focus
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Task script")
 st.markdown("""
