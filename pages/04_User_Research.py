@@ -120,17 +120,86 @@ st.markdown("""
   <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px;"><div style="color:#163B33;font-size:13px;font-weight:700;margin-bottom:6px;">Outcome & quotes</div><div style="color:#5C6F6A;font-size:13px;line-height:1.6;">Settled within 7 days? If not, why. Capture anonymized quotes/paraphrases.</div></div>
 </div>
 """, unsafe_allow_html=True)
-st.markdown("### Interview guide")
 st.markdown("""
-1. Tell me about a recent shared expense. How did it come about? Who paid?
-2. When was it added to the app? What happened after that?
-3. What did you do (or not do) about the balance? Why?
-4. What did you check in the app? What did you trust or doubt?
-5. How did settling actually happen (in-app / UPI / cash)? What was recorded?
-6. What did you say to others in the group? What did you leave unsaid?
-7. What would have made settling happen sooner for you?
-8. Was this settled within 7 days? If not, what blocked it?
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Interview / survey guide</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Structured questionnaire for understanding shared-expense behavior, settlement delays, trust, and improvement opportunities.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+guide_sections = [
+    {
+        "title": "Section 1: Respondent Background",
+        "questions": [
+            ("Q1. Which type of group do you most frequently share expenses with?", "Multiple choice", ["Flatmates / Roommates", "Friends", "Colleagues", "Family members", "Travel groups", "Couples / Partners", "Other"]),
+            ("Q2. How frequently do you share expenses with others?", "Multiple choice", ["Daily", "Several times a week", "Weekly", "Monthly", "Occasionally"]),
+            ("Q3. When did you last share an expense with a group?", "Multiple choice", ["Within the last 7 days", "Within the last 30 days", "Within the last 2 months", "Within the last 3 months", "More than 3 months ago"]),
+            ("Q4. Which types of expenses do you commonly share?", "Checkboxes", ["Rent", "Groceries", "Electricity / Water bills", "Internet / Wi-Fi", "Restaurant / Food bills", "Travel / Transportation", "Hotel / Accommodation", "Shopping", "Entertainment", "Other"]),
+        ],
+    },
+    {
+        "title": "Section 2: Expense Management Behaviour",
+        "questions": [
+            ("Q5. How do you usually track shared expenses?", "Multiple choice", ["Splitwise", "Google Pay", "PhonePe", "Excel / Google Sheets", "WhatsApp messages", "Manual calculations", "I don't track expenses", "Other"]),
+            ("Q6. Who usually pays for shared expenses initially?", "Multiple choice", ["I usually pay first.", "Another group member usually pays.", "Different people take turns paying.", "Everyone pays their individual share.", "It depends on the situation."]),
+            ("Q7. How does your group usually divide expenses?", "Multiple choice", ["Equally among everyone.", "Based on individual consumption.", "Based on agreed percentages.", "One person calculates and shares the amounts.", "It varies depending on the expense."]),
+        ],
+    },
+    {
+        "title": "Section 3: Payment Settlement Behaviour",
+        "questions": [
+            ("Q8. How quickly does your group usually settle shared expenses?", "Multiple choice", ["Immediately / Within 24 hours", "Within 2-3 days", "Within 4-7 days", "Within 8-15 days", "Within a month", "More than a month", "Some expenses are never settled."]),
+            ("Q9. What are the main reasons why people delay settling shared expenses?", "Checkboxes - Select all that apply", ["They forget to make the payment.", "They are unsure about the outstanding amount.", "They have already paid outside the expense-sharing application.", "They disagree with the expense calculation.", "They are waiting for other expenses to accumulate.", "They prefer settling everything together.", "They feel uncomfortable discussing money.", "They are waiting for someone else to settle first.", "They are facing temporary financial constraints.", "Other."]),
+            ("Q10. Have you ever paid someone through UPI or cash but forgotten to update the expense-sharing application?", "Multiple choice", ["Frequently", "Sometimes", "Rarely", "Never", "I don't use an expense-sharing application."]),
+            ("Q11. Have you ever experienced confusion or disagreement about an outstanding expense?", "Multiple choice", ["Frequently", "Sometimes", "Rarely", "Never"]),
+            ("Q12. What do you usually do when an expense remains unsettled?", "Multiple choice", ["Personally contact the person.", "Discuss it in the group.", "Wait until the next shared expense.", "Check payment history.", "Recalculate the expenses manually.", "Ignore it temporarily.", "Other."]),
+        ],
+    },
+    {
+        "title": "Section 4: Trust and Challenges",
+        "questions": [
+            ("Q13. How confident are you that the outstanding balance shown in your expense tracker is accurate?", "Linear scale (1-5)", ["1 - Not confident", "2 - Slightly confident", "3 - Neutral", "4 - Confident", "5 - Very confident"]),
+            ("Q14. What makes you question the outstanding balance?", "Checkboxes", ["Payments made outside the application are not updated.", "Incorrect expense splitting.", "Missing expense entries.", "Multiple expenses are difficult to track.", "Unclear payment status.", "Differences between my records and the application's records.", "I generally trust the displayed balance.", "Other."]),
+            ("Q15. What would help your group settle shared expenses sooner?", "Checkboxes - Select up to 3", ["Clear breakdown of who owes whom.", "Better tracking of external UPI and cash payments.", "Ability to identify incorrect expense calculations.", "Clear summary of outstanding balances.", "Better visibility of payment history.", "Easier reconciliation of multiple expenses.", "Clear agreement between group members.", "Other."]),
+        ],
+    },
+    {
+        "title": "Section 5: Open Feedback",
+        "questions": [
+            ("Q16. Can you describe a recent situation where a shared expense remained unsettled longer than expected?", "Paragraph", []),
+            ("Q17. What is the biggest difficulty you experience when managing shared expenses?", "Paragraph", []),
+            ("Q18. Is there anything else you would like to improve about the way shared expenses are managed?", "Paragraph", []),
+        ],
+    },
+]
+
+for section in guide_sections:
+    st.markdown(
+        f"""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:10px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">{section["title"]}</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">{len(section["questions"])} question(s)</div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+    for q, qtype, options in section["questions"]:
+        opts_html = ""
+        if options:
+            chips = "".join([f"<span style='display:inline-block;background:#F6FCFA;border:1px solid #DCEFEB;color:#35524B;padding:4px 10px;border-radius:999px;font-size:12px;margin:3px 6px 0 0;'>{o}</span>" for o in options])
+            opts_html = f"<div style='margin-top:8px;'>{chips}</div>"
+        st.markdown(
+            f"""
+<div style="background:#FFFFFF;border:1px solid #E8F1EE;border-radius:12px;padding:14px;margin-bottom:10px;">
+  <div style="color:#163B33;font-size:13px;font-weight:700;line-height:1.6;">{q}</div>
+  <div style="margin-top:6px;"><span style="display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">{qtype}</span></div>
+  {opts_html}
+</div>
+""",
+            unsafe_allow_html=True,
+        )
 
 st.markdown("""
 ### Synthesis template (use after interviews)
