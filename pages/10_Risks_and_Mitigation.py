@@ -227,14 +227,31 @@ def _risk_map_html(df: pd.DataFrame) -> str:
 
 st.markdown(_risk_map_html(risk_map), unsafe_allow_html=True)
 
-st.subheader("If-then response plan")
 st.markdown("""
-- **If AI error rate is high:** tighten schema/prompt, add more ambiguity flags, reduce unsupported outputs.
-- **If users don’t trust output:** show evidence/assumptions more clearly and require explicit confirmation.
-- **If recording drift is the main issue:** prioritize “record/confirm settlement” UX over explanation-only features.
-- **If users complete task but metric doesn’t move:** revisit problem framing (timing/cash-flow vs clarity) using interviews.
-- **If users drop off:** simplify inputs and shorten flow to under 2 minutes.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">If-then response plan</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Predefined responses so the team knows what to change when a risk signal appears.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_plans = [
+    ("If AI error rate is high", "Tighten schema/prompt, add more ambiguity flags, and reduce unsupported outputs."),
+    ("If users don't trust output", "Show evidence/assumptions more clearly and require explicit confirmation."),
+    ("If recording drift is the main issue", "Prioritize \"record/confirm settlement\" UX over explanation-only features."),
+    ("If users complete task but metric doesn't move", "Revisit problem framing (timing/cash-flow vs clarity) using interviews."),
+    ("If users drop off", "Simplify inputs and shorten the flow to under 2 minutes."),
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid #E7F2EE;align-items:flex-start;">
+  <div style="min-width:34px;height:34px;border-radius:999px;background:#EAF8F3;border:1px solid #BFE8D8;color:#127A63;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 34px;">IF</div>
+  <div>
+    <div style="color:#163B33;font-size:13px;font-weight:800;margin-bottom:4px;">{cond}</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;"><b style="color:#127A63;">Then:</b> {action}</div>
+  </div>
+</div>""" for cond,action in _plans
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("Assumptions & dependencies")
 st.markdown("""
