@@ -305,7 +305,14 @@ _q_cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_q_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Evolution trail (visual)")
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Evolution trail (visual)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">How the problem framing narrowed as evidence moved from metric to discovery to research.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
 trail = [
     ("Business Metric", "Increase % of shared expenses fully settled within 7 days of being added.", "Focused on closure (settled/recorded), not just expense creation."),
     ("Product Outcomes", "Improve capture accuracy, balance clarity, trust, decision-to-settle, and recording.", "Decomposition showed multiple drop-off points; trust/clarity and recording looked high-influence."),
@@ -314,15 +321,22 @@ trail = [
     ("Problem Definition", "Users delay settling/recording because they're unsure the split is correct and lack a clear, low-friction way to close their own loop.", "Scoped to user-side clarity/trust/recording (no nudges, no incentives, no payment changes)."),
 ]
 cols = st.columns(5)
-for col, (title, what, learned) in zip(cols, trail):
+for i, (col, (title, what, learned)) in enumerate(zip(cols, trail), start=1):
     col.markdown(f"""
-<div style='padding:12px;border:1px solid #D7EFE7;border-radius:12px;min-height:210px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,24,40,0.04);'>
-  <div style='font-size:12px;font-weight:800;color:#127A63;margin-bottom:8px;'>{title}</div>
-  <div style='font-size:12px;color:#163B33;line-height:1.6;margin-bottom:8px;'><b>What we saw:</b> {what}</div>
-  <div style='font-size:12px;color:#5F7C76;line-height:1.6;'><b>What changed:</b> {learned}</div>
+<div style='padding:14px 14px;border:1px solid #D7EFE7;border-radius:14px;min-height:235px;background:#F8FCFB;box-shadow:0 1px 2px rgba(16,24,40,0.04);position:relative;'>
+  <div style='display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#1CC29F;color:#FFFFFF;font-size:12px;font-weight:800;margin-bottom:10px;'>{i}</div>
+  <div style='font-size:12px;font-weight:800;color:#127A63;margin-bottom:10px;line-height:1.4;'>{title}</div>
+  <div style='font-size:11px;color:#5F7C76;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;'>What we saw</div>
+  <div style='font-size:12px;color:#163B33;line-height:1.6;margin-bottom:10px;'>{what}</div>
+  <div style='font-size:11px;color:#5F7C76;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;'>What changed</div>
+  <div style='font-size:12px;color:#5F7C76;line-height:1.6;'>{learned}</div>
 </div>
 """, unsafe_allow_html=True)
-st.caption("Evolution summary: evidence refined the problem from a broad settlement issue to a user-side clarity/trust/recording problem.")
+st.markdown("""
+<div style="margin-top:10px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:10px;padding:10px 12px;color:#5F7C76;font-size:12px;line-height:1.6;">
+  <b style="color:#127A63;">Evolution summary:</b> evidence refined the problem from a broad settlement issue to a user-side clarity/trust/recording problem.
+</div>
+""", unsafe_allow_html=True)
 
 if "problem" in st.session_state:
     st.json(st.session_state["problem"])
