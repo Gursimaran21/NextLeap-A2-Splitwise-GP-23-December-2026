@@ -669,16 +669,39 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.subheader("Metric definition details (rules)")
-st.markdown("""
-- **Eligible expense (denominator):** shared expense with >=2 participants, not canceled/test.
-- **Settled within 7 days (numerator):** all participant shares are paid/marked paid within 7 days of expense creation.
-- **Partial settlement:** does not count as fully settled.
-- **Outside-app payment (UPI/cash):** counts only when recorded/confirmed in app (since north-star includes “recorded as paid”).
-- **Canceled/duplicate expense:** exclude from denominator.
-- **Edits after creation:** expense remains in denominator; edit events are tracked as a quality/clarity proxy.
-- **Refunds/reversals:** treat as not settled until final net state is resolved and recorded.
-""")
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Metric definition details (rules)</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Clear counting rules so the north-star metric is measured consistently.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+rules = [
+    ("Eligible expense (denominator)", "Shared expense with >=2 participants, not canceled/test."),
+    ("Settled within 7 days (numerator)", "All participant shares are paid/marked paid within 7 days of expense creation."),
+    ("Partial settlement", "Does not count as fully settled."),
+    ("Outside-app payment (UPI/cash)", 'Counts only when recorded/confirmed in app (since north-star includes "recorded as paid").'),
+    ("Canceled/duplicate expense", "Exclude from denominator."),
+    ("Edits after creation", "Expense remains in denominator; edit events are tracked as a quality/clarity proxy."),
+    ("Refunds/reversals", "Treat as not settled until final net state is resolved and recorded."),
+]
+rule_rows = []
+for title, desc in rules:
+    rule_rows.append(
+        "<div style='display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #EDF4F2;'>"
+        "<span style='display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#EAF9F3;color:#127A63;font-size:12px;font-weight:800;border:1px solid #BFE3D5;margin-top:1px;'>&#10003;</span>"
+        f"<div><div style='color:#163B33;font-size:13px;font-weight:700;margin-bottom:3px;'>{title}</div>"
+        f"<div style='color:#5C6F6A;font-size:13px;line-height:1.6;'>{desc}</div></div>"
+        "</div>"
+    )
+if rule_rows:
+    rule_rows[-1] = rule_rows[-1].replace("border-bottom:1px solid #EDF4F2;", "border-bottom:none;", 1)
+
+st.markdown(
+    "<div style='background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:6px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);'>"
+    + "".join(rule_rows) +
+    "</div>",
+    unsafe_allow_html=True,
+)
 
 st.subheader("Proposed event instrumentation (for product analytics)")
 events = pd.DataFrame([
