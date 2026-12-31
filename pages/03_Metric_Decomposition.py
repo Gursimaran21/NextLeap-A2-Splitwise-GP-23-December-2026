@@ -855,15 +855,71 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-opp = pd.DataFrame([
+opp_default = pd.DataFrame([
     {"opportunity": "Pre-settlement clarity & trust check (user-side)", "metric_step": "2-3", "evidence_strength": "High", "confidence": "Medium-High", "product_influence": "High", "notes": "Confusion/trust delays payment; can act without nudging others"},
     {"opportunity": "Record outside-app settlement friction", "metric_step": "6", "evidence_strength": "Medium", "confidence": "Medium", "product_influence": "High", "notes": "UPI/cash paid but not recorded"},
     {"opportunity": "User-side settle-now decision support", "metric_step": "4", "evidence_strength": "Medium", "confidence": "Medium", "product_influence": "Medium", "notes": "Must not nudge others; help current user act"},
 ])
-st.caption("Review/edit opportunities, then select one focus and save it for the next pages.")
-edited_opp = st.data_editor(opp, num_rows="dynamic", use_container_width=True)
-choice = st.selectbox("Selected focus", edited_opp["opportunity"].tolist() if not edited_opp.empty else ["Pre-settlement clarity & trust check (user-side)"])
+if "metric_opp_table" not in st.session_state:
+    st.session_state["metric_opp_table"] = opp_default.copy()
+
+st.caption("Review opportunities, edit if needed, then select one focus and save it for the next pages.")
+
+def _pill(val):
+    colors = {
+        "High": ("#EAF9F3", "#127A63", "#BFE3D5"),
+        "Medium-High": ("#EAF9F3", "#127A63", "#BFE3D5"),
+        "Medium": ("#FFF8E8", "#9A6700", "#F2DEA8"),
+        "Low": ("#FDECEC", "#B42318", "#F3CACA"),
+    }
+    bg, fg, bd = colors.get(str(val), ("#F6F8F7", "#5F7C76", "#DCE8E4"))
+    return f"<span style='display:inline-block;background:{bg};color:{fg};border:1px solid {bd};padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;'>{val}</span>"
+
+opp_view = st.session_state["metric_opp_table"].copy()
+opp_rows = []
+for _, row in opp_view.iterrows():
+    opp_rows.append(
+        "<tr>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#1F2D2A;font-size:13px;font-weight:600;min-width:220px;'>{row.get('opportunity','')}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'><span style='display:inline-block;background:#F6FCFA;color:#127A63;border:1px solid #DCEFEB;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;'>{row.get('metric_step','')}</span></td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'>{_pill(row.get('evidence_strength',''))}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'>{_pill(row.get('confidence',''))}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;'>{_pill(row.get('product_influence',''))}</td>"
+        f"<td style='padding:12px 14px;border-bottom:1px solid #E8F1EE;color:#5C6F6A;font-size:13px;line-height:1.6;min-width:220px;'>{row.get('notes','')}</td>"
+        "</tr>"
+    )
+
+st.markdown(
+    """<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;min-width:980px;">
+    <thead>
+      <tr style="background:#F6FCFA;">
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Opportunity</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Metric step</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Evidence strength</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Confidence</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Product influence</th>
+        <th style="text-align:left;padding:11px 14px;border-bottom:1px solid #D7EFE7;color:#5F7C76;font-size:12px;font-weight:700;">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      """ + "".join(opp_rows) + """
+    </tbody>
+  </table>
+  </div>
+</div>""",
+    unsafe_allow_html=True,
+)
+
+with st.expander("Edit opportunities table", expanded=False):
+    edited_opp = st.data_editor(st.session_state["metric_opp_table"], num_rows="dynamic", use_container_width=True, key="metric_opp_editor")
+    st.session_state["metric_opp_table"] = edited_opp
+
+current_opp = st.session_state["metric_opp_table"]
+options = current_opp["opportunity"].dropna().astype(str).tolist() if "opportunity" in current_opp.columns and not current_opp.empty else ["Pre-settlement clarity & trust check (user-side)"]
+choice = st.selectbox("Selected focus", options)
 rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.")
 if st.button("Save focus"):
-    st.session_state["metric_focus"] = {"step": choice, "rationale": rationale, "table": edited_opp.to_dict(orient="records")}
+    st.session_state["metric_focus"] = {"step": choice, "rationale": rationale, "table": current_opp.to_dict(orient="records")}
     st.success("Saved focus to session.")
