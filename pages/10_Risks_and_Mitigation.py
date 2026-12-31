@@ -343,14 +343,28 @@ _items = "".join([
 ])
 st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
-st.subheader("Known limitations (current, evidence-based)")
 st.markdown("""
-- **Small primary sample:** survey insights are based on **n=11** anonymized responses (directional, not statistically generalizable).
-- **No interview synthesis yet:** deeper “why/timeline” evidence is still limited.
-- **Public-data bias:** discovery relies on public feedback sources, which can over-represent complaints/friction.
-- **AI output limits:** Gemini results can be wrong/incomplete; live checks depend on API key/quota/model availability.
-- **No real product-event baseline:** north-star baseline/target is not yet measured from Splitwise product analytics in this project.
-- **Prototype scope:** MVP is user-side only (no money movement, no nudges, no payment-flow changes), so some delays remain outside product control.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Known limitations (current, evidence-based)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Current constraints and evidence gaps to keep in mind when interpreting this MVP and risk log.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_limits = [
+    ("Small primary sample", "Survey insights are based on n=11 anonymized responses (directional, not statistically generalizable)."),
+    ("No interview synthesis yet", "Deeper \"why/timeline\" evidence is still limited."),
+    ("Public-data bias", "Discovery relies on public feedback sources, which can over-represent complaints/friction."),
+    ("AI output limits", "Gemini results can be wrong/incomplete; live checks depend on API key/quota/model availability."),
+    ("No real product-event baseline", "North-star baseline/target is not yet measured from Splitwise product analytics in this project."),
+    ("Prototype scope", "MVP is user-side only (no money movement, no nudges, no payment-flow changes), so some delays remain outside product control."),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#163B33;font-size:13px;font-weight:800;margin-bottom:6px;">{t}</div>
+  <div style="color:#35524B;font-size:12px;line-height:1.7;">{d}</div>
+</div>""" for t,d in _limits
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.caption("Add/adjust risks based on your own MVP tests and research findings.")
