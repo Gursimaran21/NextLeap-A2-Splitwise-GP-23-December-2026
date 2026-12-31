@@ -351,8 +351,8 @@ st.markdown("""
 .st-key-testing_next_iteration [data-testid="stTextAreaRootElement"] { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; background:transparent !important; }
 .st-key-testing_learnings [data-testid="stTextAreaRootElement"] textarea,
 .st-key-testing_next_iteration [data-testid="stTextAreaRootElement"] textarea { color:#163B33 !important; -webkit-text-fill-color:#163B33 !important; background:transparent !important; border:none !important; }
-.st-key-save_testing_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
-.st-key-save_testing_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
+.st-key-save_testing_notes button, .st-key-clear_testing_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
+.st-key-save_testing_notes button:hover, .st-key-clear_testing_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -374,9 +374,18 @@ learnings = st.text_area("What we learned", height=140, key="testing_learnings",
 _note_label("What we would change in next iteration", "Prioritized changes for the next MVP iteration.")
 next_iter = st.text_area("What we would change in next iteration", height=140, key="testing_next_iteration", label_visibility="collapsed")
 
-if st.button("Save testing notes", key="save_testing_notes"):
+col_save, col_clear, _ = st.columns([1, 1, 4])
+with col_save:
+    save_notes_clicked = st.button("Save testing notes", key="save_testing_notes", use_container_width=True)
+with col_clear:
+    clear_notes_clicked = st.button("Clear Save testing notes", key="clear_testing_notes", use_container_width=True)
+
+if save_notes_clicked:
     st.session_state["testing_notes"] = {"learnings": learnings, "next_iteration": next_iter}
     st.success("Saved.")
+if clear_notes_clicked:
+    st.session_state.pop("testing_notes", None)
+    st.rerun()
 
 st.download_button("Download testing notes (CSV)", data=st.session_state["testing_table"].to_csv(index=False), file_name="user_testing.csv", mime="text/csv")
 
@@ -410,6 +419,34 @@ if _saved_notes:
 """,
         unsafe_allow_html=True,
     )
+    import json as _json
+    import base64 as _b64
+    _notes_df = pd.DataFrame([{
+        "learnings": str(_saved_notes.get("learnings", "")),
+        "next_iteration": str(_saved_notes.get("next_iteration", "")),
+    }])
+    notes_csv = _notes_df.to_csv(index=False).encode("utf-8")
+    notes_json = _json.dumps(_saved_notes, ensure_ascii=False, indent=2).encode("utf-8")
+    csv_b64 = _b64.b64encode(notes_csv).decode()
+    json_b64 = _b64.b64encode(notes_json).decode()
+    st.markdown(f"""
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px 0;">
+  <a download="saved_testing_notes_current_session.csv" href="data:text/csv;base64,{csv_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Saved testing notes (current session) CSV</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.csv)</span>
+    </div>
+  </a>
+  <a download="saved_testing_notes_current_session.json" href="data:application/json;base64,{json_b64}" style="text-decoration:none;">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#127A63;border:1px solid #BFE3D5;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin:2px 0 10px 0;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#EAF9F3;color:#127A63;font-size:12px;">&#8681;</span>
+      <span>Download Saved testing notes (current session) JSON</span>
+      <span style="color:#5F7C76;font-size:11px;font-weight:600;">(.json)</span>
+    </div>
+  </a>
+</div>
+""", unsafe_allow_html=True)
 else:
     st.markdown(
         """
