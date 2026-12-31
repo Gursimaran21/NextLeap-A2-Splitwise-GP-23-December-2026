@@ -379,3 +379,43 @@ if st.button("Save testing notes", key="save_testing_notes"):
     st.success("Saved.")
 
 st.download_button("Download testing notes (CSV)", data=st.session_state["testing_table"].to_csv(index=False), file_name="user_testing.csv", mime="text/csv")
+
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Saved testing notes (current session)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Shows the latest notes saved in this Streamlit session.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_saved_notes = st.session_state.get("testing_notes")
+if _saved_notes:
+    def _esc(v):
+        return str(v).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace('"',"&quot;")
+    _l = _esc(str(_saved_notes.get("learnings", "")).strip() or "—")
+    _n = _esc(str(_saved_notes.get("next_iteration", "")).strip() or "—")
+    st.markdown(
+        f"""
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What we learned</div>
+    <div style="color:#35524B;font-size:13px;line-height:1.7;white-space:pre-wrap;">{_l}</div>
+  </div>
+  <div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+    <div style="color:#5F7C76;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">What we would change in next iteration</div>
+    <div style="color:#35524B;font-size:13px;line-height:1.7;white-space:pre-wrap;">{_n}</div>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown(
+        """
+<div style="background:#F8FCFB;border:1px dashed #D7EFE7;border-radius:12px;padding:14px 16px;color:#5F7C76;font-size:13px;line-height:1.7;">
+  No testing notes saved yet. Add notes above and click <b>Save testing notes</b>.
+</div>
+""",
+        unsafe_allow_html=True,
+    )
