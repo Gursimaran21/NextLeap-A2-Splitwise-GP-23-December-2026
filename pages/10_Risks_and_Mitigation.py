@@ -80,13 +80,30 @@ def _risks_table_html(df: pd.DataFrame) -> str:
 
 st.markdown(_risks_table_html(risks), unsafe_allow_html=True)
 
-st.subheader("Mitigation priorities (now)")
 st.markdown("""
-1. **Prevent harmful AI errors** (schema + no-invent + confirmation + ambiguity flags).
-2. **Protect privacy** (no PII/payment details; anonymized evidence).
-3. **Validate real root cause** (clarity/trust vs recording drift vs timing).
-4. **Keep UX low-friction and user-side only** (no nudges/incentives/payment changes).
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Mitigation priorities (now)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">The highest-priority actions to reduce risk before/while testing the MVP.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_priorities = [
+    ("Prevent harmful AI errors", "Schema + no-invent + confirmation + ambiguity flags."),
+    ("Protect privacy", "No PII/payment details; anonymized evidence and inputs."),
+    ("Validate real root cause", "Clarity/trust vs recording drift vs timing."),
+    ("Keep UX low-friction and user-side only", "No nudges/incentives/payment changes; keep the task simple."),
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid #E7F2EE;align-items:flex-start;">
+  <div style="min-width:34px;height:34px;border-radius:999px;background:#1CC29F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:0 0 34px;">{i}</div>
+  <div>
+    <div style="color:#163B33;font-size:13px;font-weight:800;margin-bottom:4px;">{t}</div>
+    <div style="color:#35524B;font-size:12px;line-height:1.7;">{d}</div>
+  </div>
+</div>""" for i,(t,d) in enumerate(_priorities, start=1)
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("What to monitor after MVP tests")
 st.markdown("""
