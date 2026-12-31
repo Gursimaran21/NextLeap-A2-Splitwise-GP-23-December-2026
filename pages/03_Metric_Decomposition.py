@@ -914,8 +914,24 @@ st.markdown(
 
 current_opp = st.session_state["metric_opp_table"]
 options = current_opp["opportunity"].dropna().astype(str).tolist() if "opportunity" in current_opp.columns and not current_opp.empty else ["Pre-settlement clarity & trust check (user-side)"]
-choice = st.selectbox("Selected focus", options)
+
+st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:10px;">
+<div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Selected focus</div>
+<div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Pick the one opportunity to carry into problem definition and MVP.</div>
+</div>""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+choice = st.selectbox("Selected focus", options, label_visibility="collapsed")
+st.markdown(
+    f"""<div style="margin:6px 0 10px 0;display:inline-block;background:#EAF9F3;color:#127A63;border:1px solid #BFE3D5;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">Current selection: {choice}</div>""",
+    unsafe_allow_html=True,
+)
 rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.")
-if st.button("Save focus"):
+col_save, col_note = st.columns([1, 3])
+with col_save:
+    save_clicked = st.button("Save focus", use_container_width=True)
+with col_note:
+    st.caption("Saves the selected focus to session for the next pages.")
+if save_clicked:
     st.session_state["metric_focus"] = {"step": choice, "rationale": rationale, "table": current_opp.to_dict(orient="records")}
     st.success("Saved focus to session.")
