@@ -99,14 +99,28 @@ _items = "".join([
 ])
 st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.03);">{_items}</div>""", unsafe_allow_html=True)
 
-st.subheader("Moderator checklist")
 st.markdown("""
-- Remind user not to share PII/payment details.
-- Do not lead the user; observe first.
-- Note exact confusion moments and quotes (anonymized).
-- Ask “what would you do next?” before suggesting anything.
-- Record whether the issue is AI quality, UX clarity, or missing information.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Moderator checklist</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">Guardrails for running sessions consistently and safely.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_checks = [
+    "Remind user not to share PII/payment details.",
+    "Do not lead the user; observe first.",
+    "Note exact confusion moments and quotes (anonymized).",
+    "Ask \"what would you do next?\" before suggesting anything.",
+    "Record whether the issue is AI quality, UX clarity, or missing information.",
+]
+_items = "".join([
+    f"""<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #E7F2EE;">
+  <div style="width:20px;height:20px;border-radius:999px;background:#EAF8F3;border:1px solid #BFE8D8;color:#127A63;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 20px;">✓</div>
+  <div style="color:#35524B;font-size:13px;line-height:1.7;">{c}</div>
+</div>""" for c in _checks
+])
+st.markdown(f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:6px 14px;">{_items}</div>""", unsafe_allow_html=True)
 
 st.subheader("What to measure")
 st.markdown("""
