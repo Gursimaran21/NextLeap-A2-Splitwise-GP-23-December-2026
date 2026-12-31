@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import os
@@ -22,7 +22,7 @@ def has_api_key() -> bool:
     return bool(key and key != "your-gemini-api-key-here")
 
 
-def get_model_name(default: str = "gemini-2.0-flash-lite") -> str:
+def get_model_name(default: str = "gemini-3.5-flash-lite") -> str:
     try:
         name = st.secrets.get("GEMINI_MODEL")
     except Exception:
@@ -30,14 +30,14 @@ def get_model_name(default: str = "gemini-2.0-flash-lite") -> str:
     return (name or os.getenv("GEMINI_MODEL") or default).strip()
 
 
-def _get_model(system: str, model_name: str = "gemini-2.0-flash-lite"):
+def _get_model(system: str, model_name: str = "gemini-3.5-flash-lite"):
     import google.generativeai as genai
 
     genai.configure(api_key=get_api_key())
     return genai.GenerativeModel(model_name=model_name, system_instruction=system)
 
 
-def generate_text(prompt: str, system: str = "", model: str = "gemini-2.0-flash-lite", temperature: float = 0.3) -> str:
+def generate_text(prompt: str, system: str = "", model: str = "gemini-3.5-flash-lite", temperature: float = 0.3) -> str:
     """Generate plain text from Gemini."""
     if not has_api_key():
         raise RuntimeError("Missing GEMINI_API_KEY. Add it to .streamlit/secrets.toml or environment.")
@@ -50,7 +50,7 @@ def generate_structured(
     prompt: str,
     system: str,
     schema_model: Type[BaseModel],
-    model: str = "gemini-2.0-flash-lite",
+    model: str = "gemini-3.5-flash-lite",
     model_name: str | None = None,
     temperature: float = 0.2,
 ) -> Tuple[BaseModel, str]:
@@ -116,3 +116,5 @@ def safe_json_loads(text: str) -> Any:
         if text.lower().startswith("json"):
             text = text[4:].strip()
     return json.loads(text)
+
+
