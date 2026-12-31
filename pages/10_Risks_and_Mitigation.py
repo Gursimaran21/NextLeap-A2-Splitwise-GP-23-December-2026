@@ -127,14 +127,30 @@ _cards = "".join([
 ])
 st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
-st.subheader("Pre-mortem (if this fails, why?)")
 st.markdown("""
-- **AI was wrong but looked confident** -> users lost trust. *Mitigation:* show assumptions, require confirmation, evaluate with golden set.
-- **We solved the wrong problem** (it was timing/cash-flow, not clarity) -> no metric movement. *Mitigation:* validate with interviews and segment by reason.
-- **Users still didn’t record outside-app payments** -> balances stayed stale. *Mitigation:* make recording/confirmation easier in user-side flow.
-- **Solution felt like effort** -> low adoption. *Mitigation:* keep flow under 2 minutes and show immediate clarity value.
-- **Privacy slip** (PII entered/shared) -> trust/compliance risk. *Mitigation:* PII warnings/checks and anonymized logs.
-""")
+<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px 4px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);margin-top:6px;">
+  <div style="color:#127A63;font-size:14px;font-weight:800;margin-bottom:2px;">Pre-mortem (if this fails, why?)</div>
+  <div style="color:#5F7C76;font-size:12px;line-height:1.6;margin-bottom:6px;">If the MVP fails, these are the most likely reasons — and the mitigation for each.</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+_premortem = [
+    ("AI was wrong but looked confident", "Users lost trust.", "Show assumptions, require confirmation, evaluate with golden set."),
+    ("We solved the wrong problem", "It was timing/cash-flow, not clarity, so no metric movement.", "Validate with interviews and segment by reason."),
+    ("Users still didn't record outside-app payments", "Balances stayed stale.", "Make recording/confirmation easier in user-side flow."),
+    ("Solution felt like effort", "Low adoption.", "Keep flow under 2 minutes and show immediate clarity value."),
+    ("Privacy slip (PII entered/shared)", "Trust/compliance risk.", "PII warnings/checks and anonymized logs."),
+]
+_cards = "".join([
+    f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
+  <div style="color:#C44B4B;font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;">Failure mode</div>
+  <div style="color:#163B33;font-size:13px;font-weight:800;line-height:1.5;margin-bottom:8px;">{f}</div>
+  <div style="color:#35524B;font-size:12px;line-height:1.7;margin-bottom:8px;"><b style="color:#5F7C76;">Impact:</b> {impact}</div>
+  <div style="color:#35524B;font-size:12px;line-height:1.7;"><b style="color:#127A63;">Mitigation:</b> {mit}</div>
+</div>""" for f,impact,mit in _premortem
+])
+st.markdown(f"""<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">{_cards}</div>""", unsafe_allow_html=True)
 
 st.subheader("Launch/readiness checklist")
 st.markdown("""
