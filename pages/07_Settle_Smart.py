@@ -186,6 +186,8 @@ lang = st.selectbox(
     ["English", "Hindi (हिंदी)", "Hinglish", "Marathi (phase-wise)", "Bengali (phase-wise)", "Tamil (phase-wise)", "Telugu (phase-wise)", "Kannada (phase-wise)", "Malayalam (phase-wise)", "Gujarati (phase-wise)", "Punjabi (phase-wise)", "Odia (phase-wise)", "Assamese (phase-wise)", "Urdu (phase-wise)", "Konkani (phase-wise)", "Manipuri/Meitei (phase-wise)", "Nepali (phase-wise)", "Sanskrit (phase-wise)", "Sindhi (phase-wise)", "Kashmiri (phase-wise)", "Dogri (phase-wise)", "Maithili (phase-wise)", "Santali (phase-wise)", "Bodo (phase-wise)", "Other Indian languages (phase-wise)"],
     index=0,
     help="Demo localization: English/Hindi/Hinglish supported now; other Indian languages listed for phase-wise rollout."
+,
+    key="language_demo_select"
 )
 _LANG = {
     "English": {"needs_review":"Needs review", "settled":"Settled", "not_ready":"Not ready", "ready":"Ready", "generate":"Generate live plan"},
@@ -617,6 +619,7 @@ else:
         st.caption("AI will only structure what you entered. It may flag missing info, but it will not guess or contact anyone.")
 
         def _reset_generate_live_plan_defaults():
+            st.session_state["language_demo_select"] = "English"
             st.session_state["group_type_select"] = "Trip"
             st.session_state["expense_description_input"] = DEMO_CASE["description"]
             st.session_state["total_amount_input"] = float(DEMO_CASE["total_amount"])
