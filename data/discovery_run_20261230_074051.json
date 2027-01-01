@@ -1,0 +1,656 @@
+{
+  "run_at_utc": "2026-12-30T07:40:51.882193+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "source": "data/sample_feedback.csv (synthetic sample)",
+  "rows_loaded": 20,
+  "rows_ready": 17,
+  "rows_analyzed": 17,
+  "analyses": [
+    {
+      "item_id": "1",
+      "themes": [
+        "social_awkwardness",
+        "delayed_settlement"
+      ],
+      "user_role": "payer",
+      "group_type": "trip",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "Social awkwardness of repeatedly asking friends to settle large trip expenses past the 7-day window.",
+      "quote": "It's awkward to keep asking.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "2",
+      "themes": [
+        "premature_settlement_marking",
+        "chat_app_coordination_friction",
+        "balance_confusion"
+      ],
+      "user_role": "both",
+      "group_type": "flatmates",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "Flatmates mark expenses as settled in chat and forget to actually pay, causing ongoing balance confusion.",
+      "quote": "my flatmates mark things as settled in chat and forget to actually pay",
+      "confidence_0_1": 0.9
+    },
+    {
+      "item_id": "4",
+      "themes": [
+        "expense_accuracy_blocker",
+        "duplicate_participant_error"
+      ],
+      "user_role": "unknown",
+      "group_type": "trip",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "Settlement was delayed past 7 days because an error in the expense split (someone added twice) caused confusion and halted payments until fixed.",
+      "quote": "Took days to figure out and nobody paid till it was fixed.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "5",
+      "themes": [
+        "unrecorded_payments",
+        "balance_accuracy",
+        "upi_external_settlement"
+      ],
+      "user_role": "both",
+      "group_type": "flatmates",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "Users settle outside the app via direct UPI, but forget to record the payment in the app, causing incorrect balances to persist.",
+      "quote": "when someone pays by UPI directly they don't always record it in the app so balances look wrong",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "6",
+      "themes": [
+        "manual_follow_up",
+        "delayed_settlement",
+        "external_payment_friction"
+      ],
+      "user_role": "payer",
+      "group_type": "colleagues",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "Expenses remain unsettled indefinitely after being added because participants promise external payment later and the payer must manually follow up.",
+      "quote": "People say I'll GPay later and then it stays open forever unless the payer follows up.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "7",
+      "themes": [
+        "social_awkwardness",
+        "reminder_hesitation"
+      ],
+      "user_role": "payer",
+      "group_type": "trip",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "User avoids asking friends for money after a trip due to fear of looking cheap, leading to delayed settlement beyond 7 days without explicit app-driven visibility.",
+      "quote": "I don't want to look cheap reminding friends after a trip",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "8",
+      "themes": [
+        "settlement_timing_mismatch",
+        "social_tension"
+      ],
+      "user_role": "both",
+      "group_type": "flatmates",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "One roommate delays settlement until month end while another pays same day, creating social tension.",
+      "quote": "Another waits until month end and says he'll do it together. Creates tension.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "10",
+      "themes": [
+        "post_trip_engagement",
+        "unsettled_balances",
+        "app_avoidance"
+      ],
+      "user_role": "payer",
+      "group_type": "trip",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "Users stop opening the app after a trip ends, leaving expenses unsettled and forcing the payer to bear the costs.",
+      "quote": "Worst part is after trip nobody opens the app again and I end up paying for everyone's drinks.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "11",
+      "themes": [
+        "manual_settlement_delay",
+        "record_keeping_friction"
+      ],
+      "user_role": "ower",
+      "group_type": "flatmates",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "The ower paid offline via UPI immediately, but the payer forgot to mark the expense as settled in the app, causing the app to reflect unpaid status past the 7-day threshold.",
+      "quote": "he forgot to mark settled for 10 days so app kept showing I owe",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "12",
+      "themes": [
+        "small_amounts_ignored",
+        "group_clutter"
+      ],
+      "user_role": "unknown",
+      "group_type": "colleagues",
+      "amount_band": "low",
+      "settles_fast_signal": "slow",
+      "pain_point": "Small amounts are ignored by participants, leading to delayed or unfulfilled settlement past 7 days and cluttering the group view.",
+      "quote": "when amount is small like 120 rupees people ignore it and it clutters the group",
+      "confidence_0_1": 0.9
+    },
+    {
+      "item_id": "13",
+      "themes": [
+        "trust_issue",
+        "memory_gap",
+        "unequal_splits"
+      ],
+      "user_role": "ower",
+      "group_type": "trip",
+      "amount_band": "medium",
+      "settles_fast_signal": "slow",
+      "pain_point": "User delayed payment because they did not trust the calculated total due to unequal splits and poor memory of specific expenses.",
+      "quote": "I didn't trust the number because some expenses were split unequally and I couldn't remember.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "14",
+      "themes": [
+        "amount_salience",
+        "expense_fragmentation",
+        "delay_small_spends"
+      ],
+      "user_role": "unknown",
+      "group_type": "flatmates",
+      "amount_band": "high",
+      "settles_fast_signal": "slow",
+      "pain_point": "Large, clear expenses like rent settle quickly, whereas small, random grocery and daily spends linger uncollected for months, dragging down the 7-day settlement rate.",
+      "quote": "Groceries and small random spends stay open for months.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "16",
+      "themes": [
+        "transparency_drives_speed",
+        "upfront_breakdown"
+      ],
+      "user_role": "payer",
+      "group_type": "trip",
+      "amount_band": "unknown",
+      "settles_fast_signal": "fast",
+      "pain_point": "None present as settlement happened quickly due to clear breakdown sharing.",
+      "quote": "Everyone paid me back within 2 days because I shared the full breakdown in the group and amounts were clear.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "17",
+      "themes": [
+        "notifications",
+        "balance_clarity",
+        "split_trust"
+      ],
+      "user_role": "ower",
+      "group_type": "flatmates",
+      "amount_band": "unknown",
+      "settles_fast_signal": "unknown",
+      "pain_point": "User wants clarity on personal balance and split accuracy without being overwhelmed by annoying notifications.",
+      "quote": "I do want a clear view of what I personally still owe and whether the split is right.",
+      "confidence_0_1": 0.9
+    },
+    {
+      "item_id": "18",
+      "themes": [
+        "external_communication",
+        "payment_prompting",
+        "whatsapp_coordination"
+      ],
+      "user_role": "ower",
+      "group_type": "colleagues",
+      "amount_band": "unknown",
+      "settles_fast_signal": "fast",
+      "pain_point": "App balance is treated as secondary when external WhatsApp reminders with payment details and proof are used to drive settlement.",
+      "quote": "he posted screenshot and UPI in WhatsApp. App balance was secondary.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "19",
+      "themes": [
+        "trust",
+        "receipt_verification",
+        "split_accuracy",
+        "settlement_speed"
+      ],
+      "user_role": "unknown",
+      "group_type": "trip",
+      "amount_band": "unknown",
+      "settles_fast_signal": "fast",
+      "pain_point": "Missing receipts and complex or weird splits cause users to delay settlement past 7 days, whereas trust and obvious amounts enable fast settlement.",
+      "quote": "If there are missing receipts or weird splits they delay.",
+      "confidence_0_1": 0.95
+    },
+    {
+      "item_id": "20",
+      "themes": [
+        "bill_confusion",
+        "participant_allocation"
+      ],
+      "user_role": "both",
+      "group_type": "flatmates",
+      "amount_band": "unknown",
+      "settles_fast_signal": "slow",
+      "pain_point": "Delay in settlement due to confusion about who was included in specific bills like rent or utilities.",
+      "quote": "The delay usually comes from confusion about who was included in which bill.",
+      "confidence_0_1": 0.9
+    }
+  ],
+  "synthesis": {
+    "themes": [
+      {
+        "theme_id": "T1",
+        "theme_name": "Social Awkwardness & Reminder Hesitation",
+        "description": "Users avoid asking friends for money after trips due to social awkwardness and fear of looking cheap.",
+        "journey_stage": "reminder",
+        "sentiment": "negative",
+        "settlement_impact_hypothesis": "Delays settlement past 7 days as payers hesitate to follow up proactively.",
+        "confidence_0_1": 0.95
+      },
+      {
+        "theme_id": "T2",
+        "theme_name": "Record-Keeping & Balance Friction",
+        "description": "External payments or verbal agreements occur, but participants forget to record them in the app.",
+        "journey_stage": "confirm",
+        "sentiment": "negative",
+        "settlement_impact_hypothesis": "Keeps balances showing as unsettled past 7 days despite actual offline payment.",
+        "confidence_0_1": 0.95
+      },
+      {
+        "theme_id": "T3",
+        "theme_name": "Expense Accuracy & Trust Issues",
+        "description": "Confusion over duplicate participants, complex splits, or missing receipts causes users to withhold payment.",
+        "journey_stage": "check_balance",
+        "sentiment": "negative",
+        "settlement_impact_hypothesis": "Stalls settlement while participants investigate and argue over correctness.",
+        "confidence_0_1": 0.95
+      }
+    ],
+    "opportunity_areas": [
+      {
+        "name": "Frictionless Record-Keeping & Balance Clarity",
+        "affected_metric_step": "confirm",
+        "evidence_count": 5,
+        "why_it_matters": "When users settle outside the app but forget to mark it, the system shows balances as unpaid past 7 days, dragging down the settlement rate.",
+        "confidence_0_1": 0.95,
+        "sample_quotes": [
+          "my flatmates mark things as settled in chat and forget to actually pay",
+          "when someone pays by UPI directly they don't always record it in the app so balances look wrong",
+          "he forgot to mark settled for 10 days so app kept showing I owe"
+        ]
+      },
+      {
+        "name": "Upfront Split Clarity and Accuracy",
+        "affected_metric_step": "check_balance",
+        "evidence_count": 4,
+        "why_it_matters": "Errors, duplicate participants, or opaque splits cause distrust in the total, halting payments until resolved.",
+        "confidence_0_1": 0.95,
+        "sample_quotes": [
+          "Took days to figure out and nobody paid till it was fixed.",
+          "I didn't trust the number because some expenses were split unequally and I couldn't remember.",
+          "If there are missing receipts or weird splits they delay."
+        ]
+      },
+      {
+        "name": "Group Settlement Visibility & Post-Trip Closure",
+        "affected_metric_step": "settle",
+        "evidence_count": 3,
+        "why_it_matters": "Users abandon the app after trips or ignore small amounts, leaving open balances uncollected past 7 days.",
+        "confidence_0_1": 0.95,
+        "sample_quotes": [
+          "Worst part is after trip nobody opens the app again and I end up paying for everyone's drinks.",
+          "when amount is small like 120 rupees people ignore it and it clutters the group"
+        ]
+      }
+    ],
+    "segments": [
+      "Trip groups: Prone to post-trip app abandonment and social awkwardness around reminding friends of large expenses.",
+      "Flatmates: Deal with recurring friction from mixing chat app coordination with app records, small grocery spends lingering, and month-end settlement habits.",
+      "Colleagues: Often involve low amount bands and delayed promises to pay externally ('I'll GPay later')."
+    ],
+    "unknowns_and_biases": [
+      "Public posts heavily over-represent complaints, friction, and extreme cases of delayed settlements.",
+      "Quietly and quickly settled expenses (within 24-48 hours) leave little trace in public feedback.",
+      "Missing in-app behavioral data such as exact timestamp logs, user session frequencies, and representative sample sizes across different group types and amount bands."
+    ],
+    "recommended_focus": "Focus on Frictionless Record-Keeping & Balance Clarity by making it exceptionally easy to reconcile external payments without violating constraints (no payment changes, no ower reminders, no incentives). Streamlining how offline settlements are reflected accurately ensures expenses are properly marked as settled within the 7-day window."
+  },
+  "synthesis_raw": "{\n  \"themes\": [\n    {\n      \"theme_id\": \"T1\",\n      \"theme_name\": \"Social Awkwardness & Reminder Hesitation\",\n      \"description\": \"Users avoid asking friends for money after trips due to social awkwardness and fear of looking cheap.\",\n      \"journey_stage\": \"reminder\",\n      \"sentiment\": \"negative\",\n      \"settlement_impact_hypothesis\": \"Delays settlement past 7 days as payers hesitate to follow up proactively.\",\n      \"confidence_0_1\": 0.95\n    },\n    {\n      \"theme_id\": \"T2\",\n      \"theme_name\": \"Record-Keeping & Balance Friction\",\n      \"description\": \"External payments or verbal agreements occur, but participants forget to record them in the app.\",\n      \"journey_stage\": \"confirm\",\n      \"sentiment\": \"negative\",\n      \"settlement_impact_hypothesis\": \"Keeps balances showing as unsettled past 7 days despite actual offline payment.\",\n      \"confidence_0_1\": 0.95\n    },\n    {\n      \"theme_id\": \"T3\",\n      \"theme_name\": \"Expense Accuracy & Trust Issues\",\n      \"description\": \"Confusion over duplicate participants, complex splits, or missing receipts causes users to withhold payment.\",\n      \"journey_stage\": \"check_balance\",\n      \"sentiment\": \"negative\",\n      \"settlement_impact_hypothesis\": \"Stalls settlement while participants investigate and argue over correctness.\",\n      \"confidence_0_1\": 0.95\n    }\n  ],\n  \"opportunity_areas\": [\n    {\n      \"name\": \"Frictionless Record-Keeping & Balance Clarity\",\n      \"affected_metric_step\": \"confirm\",\n      \"evidence_count\": 5,\n      \"why_it_matters\": \"When users settle outside the app but forget to mark it, the system shows balances as unpaid past 7 days, dragging down the settlement rate.\",\n      \"confidence_0_1\": 0.95,\n      \"sample_quotes\": [\n        \"my flatmates mark things as settled in chat and forget to actually pay\",\n        \"when someone pays by UPI directly they don't always record it in the app so balances look wrong\",\n        \"he forgot to mark settled for 10 days so app kept showing I owe\"\n      ]\n    },\n    {\n      \"name\": \"Upfront Split Clarity and Accuracy\",\n      \"affected_metric_step\": \"check_balance\",\n      \"evidence_count\": 4,\n      \"why_it_matters\": \"Errors, duplicate participants, or opaque splits cause distrust in the total, halting payments until resolved.\",\n      \"confidence_0_1\": 0.95,\n      \"sample_quotes\": [\n        \"Took days to figure out and nobody paid till it was fixed.\",\n        \"I didn't trust the number because some expenses were split unequally and I couldn't remember.\",\n        \"If there are missing receipts or weird splits they delay.\"\n      ]\n    },\n    {\n      \"name\": \"Group Settlement Visibility & Post-Trip Closure\",\n      \"affected_metric_step\": \"settle\",\n      \"evidence_count\": 3,\n      \"why_it_matters\": \"Users abandon the app after trips or ignore small amounts, leaving open balances uncollected past 7 days.\",\n      \"confidence_0_1\": 0.95,\n      \"sample_quotes\": [\n        \"Worst part is after trip nobody opens the app again and I end up paying for everyone's drinks.\",\n        \"when amount is small like 120 rupees people ignore it and it clutters the group\"\n      ]\n    }\n  ],\n  \"segments\": [\n    \"Trip groups: Prone to post-trip app abandonment and social awkwardness around reminding friends of large expenses.\",\n    \"Flatmates: Deal with recurring friction from mixing chat app coordination with app records, small grocery spends lingering, and month-end settlement habits.\",\n    \"Colleagues: Often involve low amount bands and delayed promises to pay externally ('I'll GPay later').\"\n  ],\n  \"unknowns_and_biases\": [\n    \"Public posts heavily over-represent complaints, friction, and extreme cases of delayed settlements.\",\n    \"Quietly and quickly settled expenses (within 24-48 hours) leave little trace in public feedback.\",\n    \"Missing in-app behavioral data such as exact timestamp logs, user session frequencies, and representative sample sizes across different group types and amount bands.\"\n  ],\n  \"recommended_focus\": \"Focus on Frictionless Record-Keeping & Balance Clarity by making it exceptionally easy to reconcile external payments without violating constraints (no payment changes, no ower reminders, no incentives). Streamlining how offline settlements are reflected accurately ensures expenses are properly marked as settled within the 7-day window.\"\n}",
+  "item_raw": [
+    {
+      "id": "1",
+      "raw": "{\n  \"item_id\": \"1\",\n  \"themes\": [\n    \"social_awkwardness\",\n    \"delayed_settlement\"\n  ],\n  \"user_role\": \"payer\",\n  \"group_type\": \"trip\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Social awkwardness of repeatedly asking friends to settle large trip expenses past the 7-day window.\",\n  \"quote\": \"It's awkward to keep asking.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "1",
+        "themes": [
+          "social_awkwardness",
+          "delayed_settlement"
+        ],
+        "user_role": "payer",
+        "group_type": "trip",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "Social awkwardness of repeatedly asking friends to settle large trip expenses past the 7-day window.",
+        "quote": "It's awkward to keep asking.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "2",
+      "raw": "{\n  \"item_id\": \"2\",\n  \"themes\": [\n    \"premature_settlement_marking\",\n    \"chat_app_coordination_friction\",\n    \"balance_confusion\"\n  ],\n  \"user_role\": \"both\",\n  \"group_type\": \"flatmates\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Flatmates mark expenses as settled in chat and forget to actually pay, causing ongoing balance confusion.\",\n  \"quote\": \"my flatmates mark things as settled in chat and forget to actually pay\",\n  \"confidence_0_1\": 0.9\n}",
+      "parsed": {
+        "item_id": "2",
+        "themes": [
+          "premature_settlement_marking",
+          "chat_app_coordination_friction",
+          "balance_confusion"
+        ],
+        "user_role": "both",
+        "group_type": "flatmates",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "Flatmates mark expenses as settled in chat and forget to actually pay, causing ongoing balance confusion.",
+        "quote": "my flatmates mark things as settled in chat and forget to actually pay",
+        "confidence_0_1": 0.9
+      }
+    },
+    {
+      "id": "4",
+      "raw": "{\n  \"item_id\": \"4\",\n  \"themes\": [\n    \"expense_accuracy_blocker\",\n    \"duplicate_participant_error\"\n  ],\n  \"user_role\": \"unknown\",\n  \"group_type\": \"trip\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Settlement was delayed past 7 days because an error in the expense split (someone added twice) caused confusion and halted payments until fixed.\",\n  \"quote\": \"Took days to figure out and nobody paid till it was fixed.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "4",
+        "themes": [
+          "expense_accuracy_blocker",
+          "duplicate_participant_error"
+        ],
+        "user_role": "unknown",
+        "group_type": "trip",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "Settlement was delayed past 7 days because an error in the expense split (someone added twice) caused confusion and halted payments until fixed.",
+        "quote": "Took days to figure out and nobody paid till it was fixed.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "5",
+      "raw": "{\n  \"item_id\": \"5\",\n  \"themes\": [\n    \"unrecorded_payments\",\n    \"balance_accuracy\",\n    \"upi_external_settlement\"\n  ],\n  \"user_role\": \"both\",\n  \"group_type\": \"flatmates\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Users settle outside the app via direct UPI, but forget to record the payment in the app, causing incorrect balances to persist.\",\n  \"quote\": \"when someone pays by UPI directly they don't always record it in the app so balances look wrong\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "5",
+        "themes": [
+          "unrecorded_payments",
+          "balance_accuracy",
+          "upi_external_settlement"
+        ],
+        "user_role": "both",
+        "group_type": "flatmates",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "Users settle outside the app via direct UPI, but forget to record the payment in the app, causing incorrect balances to persist.",
+        "quote": "when someone pays by UPI directly they don't always record it in the app so balances look wrong",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "6",
+      "raw": "{\n  \"item_id\": \"6\",\n  \"themes\": [\n    \"manual_follow_up\",\n    \"delayed_settlement\",\n    \"external_payment_friction\"\n  ],\n  \"user_role\": \"payer\",\n  \"group_type\": \"colleagues\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Expenses remain unsettled indefinitely after being added because participants promise external payment later and the payer must manually follow up.\",\n  \"quote\": \"People say I'll GPay later and then it stays open forever unless the payer follows up.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "6",
+        "themes": [
+          "manual_follow_up",
+          "delayed_settlement",
+          "external_payment_friction"
+        ],
+        "user_role": "payer",
+        "group_type": "colleagues",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "Expenses remain unsettled indefinitely after being added because participants promise external payment later and the payer must manually follow up.",
+        "quote": "People say I'll GPay later and then it stays open forever unless the payer follows up.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "7",
+      "raw": "{\n  \"item_id\": \"7\",\n  \"themes\": [\n    \"social_awkwardness\",\n    \"reminder_hesitation\"\n  ],\n  \"user_role\": \"payer\",\n  \"group_type\": \"trip\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"User avoids asking friends for money after a trip due to fear of looking cheap, leading to delayed settlement beyond 7 days without explicit app-driven visibility.\",\n  \"quote\": \"I don't want to look cheap reminding friends after a trip\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "7",
+        "themes": [
+          "social_awkwardness",
+          "reminder_hesitation"
+        ],
+        "user_role": "payer",
+        "group_type": "trip",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "User avoids asking friends for money after a trip due to fear of looking cheap, leading to delayed settlement beyond 7 days without explicit app-driven visibility.",
+        "quote": "I don't want to look cheap reminding friends after a trip",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "8",
+      "raw": "{\n  \"item_id\": \"8\",\n  \"themes\": [\n    \"settlement_timing_mismatch\",\n    \"social_tension\"\n  ],\n  \"user_role\": \"both\",\n  \"group_type\": \"flatmates\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"One roommate delays settlement until month end while another pays same day, creating social tension.\",\n  \"quote\": \"Another waits until month end and says he'll do it together. Creates tension.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "8",
+        "themes": [
+          "settlement_timing_mismatch",
+          "social_tension"
+        ],
+        "user_role": "both",
+        "group_type": "flatmates",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "One roommate delays settlement until month end while another pays same day, creating social tension.",
+        "quote": "Another waits until month end and says he'll do it together. Creates tension.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "10",
+      "raw": "{\n  \"item_id\": \"10\",\n  \"themes\": [\n    \"post_trip_engagement\",\n    \"unsettled_balances\",\n    \"app_avoidance\"\n  ],\n  \"user_role\": \"payer\",\n  \"group_type\": \"trip\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Users stop opening the app after a trip ends, leaving expenses unsettled and forcing the payer to bear the costs.\",\n  \"quote\": \"Worst part is after trip nobody opens the app again and I end up paying for everyone's drinks.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "10",
+        "themes": [
+          "post_trip_engagement",
+          "unsettled_balances",
+          "app_avoidance"
+        ],
+        "user_role": "payer",
+        "group_type": "trip",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "Users stop opening the app after a trip ends, leaving expenses unsettled and forcing the payer to bear the costs.",
+        "quote": "Worst part is after trip nobody opens the app again and I end up paying for everyone's drinks.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "11",
+      "raw": "{\n  \"item_id\": \"11\",\n  \"themes\": [\n    \"manual_settlement_delay\",\n    \"record_keeping_friction\"\n  ],\n  \"user_role\": \"ower\",\n  \"group_type\": \"flatmates\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"The ower paid offline via UPI immediately, but the payer forgot to mark the expense as settled in the app, causing the app to reflect unpaid status past the 7-day threshold.\",\n  \"quote\": \"he forgot to mark settled for 10 days so app kept showing I owe\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "11",
+        "themes": [
+          "manual_settlement_delay",
+          "record_keeping_friction"
+        ],
+        "user_role": "ower",
+        "group_type": "flatmates",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "The ower paid offline via UPI immediately, but the payer forgot to mark the expense as settled in the app, causing the app to reflect unpaid status past the 7-day threshold.",
+        "quote": "he forgot to mark settled for 10 days so app kept showing I owe",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "12",
+      "raw": "{\n  \"item_id\": \"12\",\n  \"themes\": [\n    \"small_amounts_ignored\",\n    \"group_clutter\"\n  ],\n  \"user_role\": \"unknown\",\n  \"group_type\": \"colleagues\",\n  \"amount_band\": \"low\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Small amounts are ignored by participants, leading to delayed or unfulfilled settlement past 7 days and cluttering the group view.\",\n  \"quote\": \"when amount is small like 120 rupees people ignore it and it clutters the group\",\n  \"confidence_0_1\": 0.9\n}",
+      "parsed": {
+        "item_id": "12",
+        "themes": [
+          "small_amounts_ignored",
+          "group_clutter"
+        ],
+        "user_role": "unknown",
+        "group_type": "colleagues",
+        "amount_band": "low",
+        "settles_fast_signal": "slow",
+        "pain_point": "Small amounts are ignored by participants, leading to delayed or unfulfilled settlement past 7 days and cluttering the group view.",
+        "quote": "when amount is small like 120 rupees people ignore it and it clutters the group",
+        "confidence_0_1": 0.9
+      }
+    },
+    {
+      "id": "13",
+      "raw": "{\n  \"item_id\": \"13\",\n  \"themes\": [\n    \"trust_issue\",\n    \"memory_gap\",\n    \"unequal_splits\"\n  ],\n  \"user_role\": \"ower\",\n  \"group_type\": \"trip\",\n  \"amount_band\": \"medium\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"User delayed payment because they did not trust the calculated total due to unequal splits and poor memory of specific expenses.\",\n  \"quote\": \"I didn't trust the number because some expenses were split unequally and I couldn't remember.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "13",
+        "themes": [
+          "trust_issue",
+          "memory_gap",
+          "unequal_splits"
+        ],
+        "user_role": "ower",
+        "group_type": "trip",
+        "amount_band": "medium",
+        "settles_fast_signal": "slow",
+        "pain_point": "User delayed payment because they did not trust the calculated total due to unequal splits and poor memory of specific expenses.",
+        "quote": "I didn't trust the number because some expenses were split unequally and I couldn't remember.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "14",
+      "raw": "{\n  \"item_id\": \"14\",\n  \"themes\": [\n    \"amount_salience\",\n    \"expense_fragmentation\",\n    \"delay_small_spends\"\n  ],\n  \"user_role\": \"unknown\",\n  \"group_type\": \"flatmates\",\n  \"amount_band\": \"high\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Large, clear expenses like rent settle quickly, whereas small, random grocery and daily spends linger uncollected for months, dragging down the 7-day settlement rate.\",\n  \"quote\": \"Groceries and small random spends stay open for months.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "14",
+        "themes": [
+          "amount_salience",
+          "expense_fragmentation",
+          "delay_small_spends"
+        ],
+        "user_role": "unknown",
+        "group_type": "flatmates",
+        "amount_band": "high",
+        "settles_fast_signal": "slow",
+        "pain_point": "Large, clear expenses like rent settle quickly, whereas small, random grocery and daily spends linger uncollected for months, dragging down the 7-day settlement rate.",
+        "quote": "Groceries and small random spends stay open for months.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "16",
+      "raw": "{\n  \"item_id\": \"16\",\n  \"themes\": [\n    \"transparency_drives_speed\",\n    \"upfront_breakdown\"\n  ],\n  \"user_role\": \"payer\",\n  \"group_type\": \"trip\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"fast\",\n  \"pain_point\": \"None present as settlement happened quickly due to clear breakdown sharing.\",\n  \"quote\": \"Everyone paid me back within 2 days because I shared the full breakdown in the group and amounts were clear.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "16",
+        "themes": [
+          "transparency_drives_speed",
+          "upfront_breakdown"
+        ],
+        "user_role": "payer",
+        "group_type": "trip",
+        "amount_band": "unknown",
+        "settles_fast_signal": "fast",
+        "pain_point": "None present as settlement happened quickly due to clear breakdown sharing.",
+        "quote": "Everyone paid me back within 2 days because I shared the full breakdown in the group and amounts were clear.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "17",
+      "raw": "{\n  \"item_id\": \"17\",\n  \"themes\": [\n    \"notifications\",\n    \"balance_clarity\",\n    \"split_trust\"\n  ],\n  \"user_role\": \"ower\",\n  \"group_type\": \"flatmates\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"unknown\",\n  \"pain_point\": \"User wants clarity on personal balance and split accuracy without being overwhelmed by annoying notifications.\",\n  \"quote\": \"I do want a clear view of what I personally still owe and whether the split is right.\",\n  \"confidence_0_1\": 0.9\n}",
+      "parsed": {
+        "item_id": "17",
+        "themes": [
+          "notifications",
+          "balance_clarity",
+          "split_trust"
+        ],
+        "user_role": "ower",
+        "group_type": "flatmates",
+        "amount_band": "unknown",
+        "settles_fast_signal": "unknown",
+        "pain_point": "User wants clarity on personal balance and split accuracy without being overwhelmed by annoying notifications.",
+        "quote": "I do want a clear view of what I personally still owe and whether the split is right.",
+        "confidence_0_1": 0.9
+      }
+    },
+    {
+      "id": "18",
+      "raw": "{\n  \"item_id\": \"18\",\n  \"themes\": [\n    \"external_communication\",\n    \"payment_prompting\",\n    \"whatsapp_coordination\"\n  ],\n  \"user_role\": \"ower\",\n  \"group_type\": \"colleagues\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"fast\",\n  \"pain_point\": \"App balance is treated as secondary when external WhatsApp reminders with payment details and proof are used to drive settlement.\",\n  \"quote\": \"he posted screenshot and UPI in WhatsApp. App balance was secondary.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "18",
+        "themes": [
+          "external_communication",
+          "payment_prompting",
+          "whatsapp_coordination"
+        ],
+        "user_role": "ower",
+        "group_type": "colleagues",
+        "amount_band": "unknown",
+        "settles_fast_signal": "fast",
+        "pain_point": "App balance is treated as secondary when external WhatsApp reminders with payment details and proof are used to drive settlement.",
+        "quote": "he posted screenshot and UPI in WhatsApp. App balance was secondary.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "19",
+      "raw": "{\n  \"item_id\": \"19\",\n  \"themes\": [\n    \"trust\",\n    \"receipt_verification\",\n    \"split_accuracy\",\n    \"settlement_speed\"\n  ],\n  \"user_role\": \"unknown\",\n  \"group_type\": \"trip\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"fast\",\n  \"pain_point\": \"Missing receipts and complex or weird splits cause users to delay settlement past 7 days, whereas trust and obvious amounts enable fast settlement.\",\n  \"quote\": \"If there are missing receipts or weird splits they delay.\",\n  \"confidence_0_1\": 0.95\n}",
+      "parsed": {
+        "item_id": "19",
+        "themes": [
+          "trust",
+          "receipt_verification",
+          "split_accuracy",
+          "settlement_speed"
+        ],
+        "user_role": "unknown",
+        "group_type": "trip",
+        "amount_band": "unknown",
+        "settles_fast_signal": "fast",
+        "pain_point": "Missing receipts and complex or weird splits cause users to delay settlement past 7 days, whereas trust and obvious amounts enable fast settlement.",
+        "quote": "If there are missing receipts or weird splits they delay.",
+        "confidence_0_1": 0.95
+      }
+    },
+    {
+      "id": "20",
+      "raw": "{\n  \"item_id\": \"20\",\n  \"themes\": [\n    \"bill_confusion\",\n    \"participant_allocation\"\n  ],\n  \"user_role\": \"both\",\n  \"group_type\": \"flatmates\",\n  \"amount_band\": \"unknown\",\n  \"settles_fast_signal\": \"slow\",\n  \"pain_point\": \"Delay in settlement due to confusion about who was included in specific bills like rent or utilities.\",\n  \"quote\": \"The delay usually comes from confusion about who was included in which bill.\",\n  \"confidence_0_1\": 0.9\n}",
+      "parsed": {
+        "item_id": "20",
+        "themes": [
+          "bill_confusion",
+          "participant_allocation"
+        ],
+        "user_role": "both",
+        "group_type": "flatmates",
+        "amount_band": "unknown",
+        "settles_fast_signal": "slow",
+        "pain_point": "Delay in settlement due to confusion about who was included in specific bills like rent or utilities.",
+        "quote": "The delay usually comes from confusion about who was included in which bill.",
+        "confidence_0_1": 0.9
+      }
+    }
+  ]
+}
