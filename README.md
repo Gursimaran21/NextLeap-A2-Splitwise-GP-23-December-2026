@@ -52,6 +52,29 @@ docs/       # slide-content .docx drafts and supporting docs
 .streamlit/ # local secrets example/config
 ```
 
+## Architecture
+
+```text
+User (browser)
+  -> Streamlit multipage app (app.py + pages/*)
+      -> UI/pages:
+         - Discovery Engine: feedback input + theme synthesis
+         - Settle Smart: user-provided expense input + decision-support output
+         - AI Evidence Log: sources, golden set, agreement, failures, corrections, export
+      -> src/ logic:
+         - prompts.py      : prompt/context instructions
+         - schemas.py      : Pydantic schemas for structured outputs
+         - llm.py          : Gemini API wrapper (key check, retries, structured parsing)
+         - discovery.py    : discovery pipeline helpers
+         - evidence_log.py : evidence-log utilities (validation/save/load/summary)
+      -> Data/assets:
+         - data/*          : sample feedback, golden set, evidence JSON/CSV artifacts
+         - assets/*        : prototype HTML/images
+      -> External (optional):
+         - Gemini API (when GEMINI_API_KEY is configured)
+         - Fallback/demo behavior when API key is missing or live call fails
+```
+
 ## Setup (Windows PowerShell)
 
 ```powershell
