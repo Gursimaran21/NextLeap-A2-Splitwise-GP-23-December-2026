@@ -387,8 +387,8 @@ st.markdown("""<style>
 .st-key-research_survey [data-testid="stTextAreaRootElement"] { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; background:transparent !important; }
 .st-key-research_interviews [data-testid="stTextAreaRootElement"] textarea,
 .st-key-research_survey [data-testid="stTextAreaRootElement"] textarea { color:#163B33 !important; -webkit-text-fill-color:#163B33 !important; background:transparent !important; border:none !important; }
-.st-key-save_research_notes button, .st-key-clear_research_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
-.st-key-save_research_notes button:hover, .st-key-clear_research_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
+.st-key-save_research_notes button, .st-key-clear_research_notes button, .st-key-reset_research_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
+.st-key-save_research_notes button:hover, .st-key-clear_research_notes button:hover, .st-key-reset_research_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
 </style>""", unsafe_allow_html=True)
 st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:12px;padding:10px 14px 2px 14px;margin:2px 0 0 0;">
 <div style="color:#127A63;font-size:13px;font-weight:800;margin-bottom:2px;">Interview synthesis (5-6 interviews)</div>
@@ -403,11 +403,19 @@ st.markdown("""<div style="background:#FFFFFF;border:1px solid #D7EFE7;border-ra
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 survey = st.text_area("Survey synthesis (optional)", height=120, key="research_survey", label_visibility="collapsed")
 
-col_save, col_clear, _ = st.columns([1, 1, 4])
+def _reset_research_notes_defaults():
+    st.session_state["research_segment"] = "Trip groups (friends, 3-8 people)"
+    st.session_state["research_scenario"] = "After a weekend trip, expenses are added during/after the trip but some participants delay settling their share because the split feels unclear or socially awkward to resolve."
+    st.session_state["research_interviews"] = ""
+    st.session_state["research_survey"] = ""
+
+col_save, col_clear, col_reset, _ = st.columns([1, 1, 1, 3])
 with col_save:
     save_clicked = st.button("Save research notes", key="save_research_notes", use_container_width=True)
 with col_clear:
     clear_clicked = st.button("Clear Save research notes", key="clear_research_notes", use_container_width=True)
+with col_reset:
+    st.button("Reset Save research notes", key="reset_research_notes", use_container_width=True, on_click=_reset_research_notes_defaults)
 
 if save_clicked:
     from datetime import datetime
