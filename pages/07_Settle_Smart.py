@@ -592,7 +592,7 @@ else:
               box-shadow:none !important;
             }
             </style>""", unsafe_allow_html=True)
-            external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0, help="Payment outside the app (e.g., cash/UPI) may need record confirmation.")
+            external_payment_made = st.selectbox("External payment made?", ["Not sure", "Yes", "No"], index=0, help="Payment outside the app (e.g., cash/UPI) may need record confirmation.", key="external_payment_made_select")
 
         st.markdown('''
         <div style="background:#FBFFFD;border:2px solid #BFE8DB;border-radius:16px;padding:16px 16px 6px 16px;margin:10px 0 12px 0;">
@@ -602,9 +602,9 @@ else:
         ''', unsafe_allow_html=True)
         c3, c4 = st.columns([1,1])
         with c3:
-            shares = st.text_area("Individual shares (one per line)", value=DEMO_CASE["shares"], height=140, placeholder="Me: 3000\nFriend A: 3000\nFriend B: 3000")
+            shares = st.text_area("Individual shares (one per line)", value=DEMO_CASE["shares"], height=140, placeholder="Me: 3000\nFriend A: 3000\nFriend B: 3000", key="shares_input")
         with c4:
-            current_status = st.selectbox("Current status", ["Not sure / needs review", "Unsettled", "Partially settled", "Settled (all paid/recorded)"], index=0)
+            current_status = st.selectbox("Current status", ["Not sure / needs review", "Unsettled", "Partially settled", "Settled (all paid/recorded)"], index=0, key="current_status_select")
             st.markdown('<div style="background:#E8F8F2;border:1px solid #BFE8DB;border-radius:12px;padding:12px 13px;color:#4F7A74;font-size:12px;line-height:1.7;"><strong style="color:#1B8F73;">Tip</strong><br>Include amounts per person if known. If split is disputed or unclear, mention it in notes below.</div>', unsafe_allow_html=True)
 
         st.markdown('''
@@ -613,18 +613,33 @@ else:
           <div style="color:#5F7C78;font-size:12px;line-height:1.7;margin-bottom:10px;">Add messy notes or missing context (role labels only).</div>
         </div>
         ''', unsafe_allow_html=True)
-        notes = st.text_area("Messy notes / what happened (role labels only)", value=DEMO_CASE["notes"], height=120, placeholder="Example: Friend A paid by UPI but not recorded. Friend C disputes cab split. Receipt missing.")
+        notes = st.text_area("Messy notes / what happened (role labels only)", value=DEMO_CASE["notes"], height=120, placeholder="Example: Friend A paid by UPI but not recorded. Friend C disputes cab split. Receipt missing.", key="notes_input")
         st.caption("AI will only structure what you entered. It may flag missing info, but it will not guess or contact anyone.")
 
-        b1, b2, b3 = st.columns([1.2,1.2,2.6])
+        def _reset_generate_live_plan_defaults():
+            st.session_state["group_type_select"] = "Trip"
+            st.session_state["expense_description_input"] = DEMO_CASE["description"]
+            st.session_state["total_amount_input"] = float(DEMO_CASE["total_amount"])
+            st.session_state["who_paid_input"] = DEMO_CASE["who_paid"]
+            st.session_state["participants_input"] = DEMO_CASE["participants"]
+            st.session_state["external_payment_made_select"] = "Not sure"
+            st.session_state["shares_input"] = DEMO_CASE["shares"]
+            st.session_state["current_status_select"] = "Not sure / needs review"
+            st.session_state["notes_input"] = DEMO_CASE["notes"]
+
+        b1, b2, b3, b4 = st.columns([1.2,1.2,1.2,2.0])
         with b1:
             submitted = st.form_submit_button(L["generate"], type="primary", use_container_width=True)
         with b2:
             clear_plan = st.form_submit_button("Clear Generate live plan", type="primary", use_container_width=True)
         with b3:
+            reset_plan = st.form_submit_button("Reset Generate live plan", type="primary", use_container_width=True, on_click=_reset_generate_live_plan_defaults)
+        with b4:
             st.caption("Tip: start with the prefilled mentor test task, then edit inputs and regenerate.")
 
     if clear_plan:
+        st.session_state.pop("live_plan_result", None)
+    if reset_plan:
         st.session_state.pop("live_plan_result", None)
 
     if submitted:
