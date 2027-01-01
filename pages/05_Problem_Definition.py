@@ -320,18 +320,18 @@ trail = [
     ("Primary Research", "Survey (n=11) showed 8-15 day delays (4/11), outside-app paid-but-not-updated (6/11), and confusion/disagreement (5/11).", "Validated tracking drift + clarity/trust issues; sample is directional."),
     ("Problem Definition", "Users delay settling/recording because they're unsure the split is correct and lack a clear, low-friction way to close their own loop.", "Scoped to user-side clarity/trust/recording (no nudges, no incentives, no payment changes)."),
 ]
-cols = st.columns(5)
-for i, (col, (title, what, learned)) in enumerate(zip(cols, trail), start=1):
-    col.markdown(f"""
-<div style='padding:14px 14px;border:1px solid #D7EFE7;border-radius:14px;min-height:235px;background:#F8FCFB;box-shadow:0 1px 2px rgba(16,24,40,0.04);position:relative;'>
+cards = []
+for i, (title, what, learned) in enumerate(trail, start=1):
+    cards.append(f"""
+<div style='padding:14px 14px;border:1px solid #D7EFE7;border-radius:14px;background:#F8FCFB;box-shadow:0 1px 2px rgba(16,24,40,0.04);position:relative;height:100%;box-sizing:border-box;'>
   <div style='display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#1CC29F;color:#FFFFFF;font-size:12px;font-weight:800;margin-bottom:10px;'>{i}</div>
   <div style='font-size:12px;font-weight:800;color:#127A63;margin-bottom:10px;line-height:1.4;'>{title}</div>
   <div style='font-size:11px;color:#5F7C76;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;'>What we saw</div>
   <div style='font-size:12px;color:#163B33;line-height:1.6;margin-bottom:10px;'>{what}</div>
   <div style='font-size:11px;color:#5F7C76;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;'>What changed</div>
   <div style='font-size:12px;color:#5F7C76;line-height:1.6;'>{learned}</div>
-</div>
-""", unsafe_allow_html=True)
+</div>""")
+st.markdown("<div style='display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch;'>" + "".join(cards) + "</div>", unsafe_allow_html=True)
 st.markdown("""
 <div style="margin-top:10px;background:#FFFFFF;border:1px solid #D7EFE7;border-radius:10px;padding:10px 12px;color:#5F7C76;font-size:12px;line-height:1.6;">
   <b style="color:#127A63;">Evolution summary:</b> evidence refined the problem from a broad settlement issue to a user-side clarity/trust/recording problem.
