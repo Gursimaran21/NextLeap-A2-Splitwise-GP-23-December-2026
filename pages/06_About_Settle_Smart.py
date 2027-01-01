@@ -20,7 +20,7 @@ else:
 st.caption("Product overview for the AI-native MVP - before you open the interactive Settle Smart page")
 
 from pathlib import Path as _Path
-_ss_dir = _Path("assets/Settle Smart Mobile Version Images_2026/from_chatgpt/Settle_Smart_4_Mobile_Wireframes")
+_ss_dir = _Path("assets/Settle Smart Mobile Version Images_2026/from_chatgpt/Settle_Smart_4_Mobile_Wireframes_Versions/Version_2/version_2_correct")
 _ss_imgs = [
     ("Home Dashboard", _ss_dir / "01_Home_Dashboard.png"),
     ("Add Expense Information", _ss_dir / "02_Add_Expense_Information.png"),
