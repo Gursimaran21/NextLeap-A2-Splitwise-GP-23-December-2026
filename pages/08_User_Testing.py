@@ -36,11 +36,11 @@ st.markdown("""
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 _plan = [
-    ("Who", "At least 3 users from your chosen segment; include both fast settlers and slow settlers where possible."),
-    ("Task", "Use Settle Smart on a real shared expense from the last 3 months (anonymized)."),
-    ("Method", "Moderated usability test (10-15 min) + short follow-up questions."),
-    ("Success criteria", "User understands balance, trusts/flags issues, and identifies a personal next action."),
-    ("Privacy", "No UPI IDs, bank details, payment screenshots, phone numbers, or group-member names."),
+    ("👤 Who", "At least 3 users from your chosen segment; include both fast settlers and slow settlers where possible."),
+    ("📝 Task", "Use Settle Smart on a real shared expense from the last 3 months (anonymized)."),
+    ("🧪 Method", "Moderated usability test (10-15 min) + short follow-up questions."),
+    ("🎯 Success criteria", "User understands balance, trusts/flags issues, and identifies a personal next action."),
+    ("🔒 Privacy", "No UPI IDs, bank details, payment screenshots, phone numbers, or group-member names."),
 ]
 _cards = "".join([
     f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
@@ -59,11 +59,11 @@ st.markdown("""
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 _objectives = [
-    ("Input clarity", "Can users enter a real expense without confusion?"),
-    ("Understanding", "Do users understand the AI summary/breakdown?"),
-    ("Trust & verification", "Do users trust the output, or can they spot what feels wrong?"),
-    ("Next-step decision", "Does the MVP help them decide a personal next step?"),
-    ("7-day relevance", "Does this feel useful for settling/recording within 7 days?"),
+    ("✍️ Input clarity", "Can users enter a real expense without confusion?"),
+    ("💡 Understanding", "Do users understand the AI summary/breakdown?"),
+    ("🔍 Trust & verification", "Do users trust the output, or can they spot what feels wrong?"),
+    ("🧭 Next-step decision", "Does the MVP help them decide a personal next step?"),
+    ("📅 7-day relevance", "Does this feel useful for settling/recording within 7 days?"),
 ]
 _cards = "".join([
     f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
@@ -131,12 +131,12 @@ st.markdown("""
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 _metrics = [
-    ("Task success", "Completed / partial / failed."),
-    ("Time taken", "Minutes to complete the task."),
-    ("Comprehension", "User can explain who owes what and why."),
-    ("Trust / calibration", "User accepts correct output and flags unclear/wrong output."),
-    ("Action clarity", "User can state their next step."),
-    ("Comfort", "Feels helpful vs awkward/risky/confusing."),
+    ("✅ Task success", "Completed / partial / failed."),
+    ("⏱️ Time taken", "Minutes to complete the task."),
+    ("🧠 Comprehension", "User can explain who owes what and why."),
+    ("⚖️ Trust / calibration", "User accepts correct output and flags unclear/wrong output."),
+    ("🧭 Action clarity", "User can state their next step."),
+    ("🙂 Comfort", "Feels helpful vs awkward/risky/confusing."),
 ]
 _cards = "".join([
     f"""<div style="background:#F8FCFB;border:1px solid #DCEFEB;border-radius:12px;padding:14px 16px;">
