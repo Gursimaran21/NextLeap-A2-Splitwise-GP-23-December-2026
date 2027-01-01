@@ -388,8 +388,8 @@ st.markdown("""
 .st-key-testing_next_iteration [data-testid="stTextAreaRootElement"] { border:1px solid #1CC29F !important; border-radius:10px !important; box-shadow:none !important; background:transparent !important; }
 .st-key-testing_learnings [data-testid="stTextAreaRootElement"] textarea,
 .st-key-testing_next_iteration [data-testid="stTextAreaRootElement"] textarea { color:#163B33 !important; -webkit-text-fill-color:#163B33 !important; background:transparent !important; border:none !important; }
-.st-key-save_testing_notes button, .st-key-clear_testing_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
-.st-key-save_testing_notes button:hover, .st-key-clear_testing_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
+.st-key-save_testing_notes button, .st-key-clear_testing_notes button, .st-key-reset_testing_notes button { background:#1CC29F !important; color:#FFFFFF !important; border:1px solid #1CC29F !important; border-radius:10px !important; font-weight:700 !important; }
+.st-key-save_testing_notes button:hover, .st-key-clear_testing_notes button:hover, .st-key-reset_testing_notes button:hover { background:#17B08F !important; border-color:#17B08F !important; color:#FFFFFF !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -411,11 +411,17 @@ learnings = st.text_area("What we learned", height=140, key="testing_learnings",
 _note_label("What we would change in next iteration", "Prioritized changes for the next MVP iteration.")
 next_iter = st.text_area("What we would change in next iteration", height=140, key="testing_next_iteration", label_visibility="collapsed")
 
-col_save, col_clear, _ = st.columns([1, 1, 4])
+def _reset_testing_notes_defaults():
+    st.session_state["testing_learnings"] = ""
+    st.session_state["testing_next_iteration"] = ""
+
+col_save, col_clear, col_reset, _ = st.columns([1, 1, 1, 3])
 with col_save:
     save_notes_clicked = st.button("Save testing notes", key="save_testing_notes", use_container_width=True)
 with col_clear:
     clear_notes_clicked = st.button("Clear Save testing notes", key="clear_testing_notes", use_container_width=True)
+with col_reset:
+    st.button("Reset Save testing notes", key="reset_testing_notes", use_container_width=True, on_click=_reset_testing_notes_defaults)
 
 if save_notes_clicked:
     from datetime import datetime
