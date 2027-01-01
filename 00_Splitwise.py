@@ -24,7 +24,7 @@ st.markdown(
     '<div style="color:#2F5E57;font-size:15px;line-height:1.7;margin-bottom:14px;">Splitwise is a shared-expense app that helps people split bills, track balances, and settle up with less stress across trips, homes, and everyday groups.</div>',
     unsafe_allow_html=True,
 )
-_android_dir = Path(__file__).resolve().parent / "assets" / "android_2026" / "Android"
+_android_dir = Path("assets") / "android_2026" / "Android"
 _android_imgs = [
     ("Groups tab", _android_dir / "Android_Groups tab.png"),
     ("Group details", _android_dir / "Android_Group details.png"),
