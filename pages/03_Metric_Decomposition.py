@@ -1098,7 +1098,8 @@ div[data-testid="stTextAreaRootElement"] textarea {
 rationale = st.text_area("Rationale (tie to discovery evidence)", value="Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes.", label_visibility="collapsed", key="metric_rationale")
 st.markdown("""<style>
 .st-key-save_metric_focus button,
-.st-key-clear_metric_focus button {
+.st-key-clear_metric_focus button,
+.st-key-reset_metric_focus button {
     background: #1CC29F !important;
     color: #FFFFFF !important;
     border: 1px solid #1CC29F !important;
@@ -1108,21 +1109,29 @@ st.markdown("""<style>
     box-shadow: 0 1px 2px rgba(16,24,40,0.06) !important;
 }
 .st-key-save_metric_focus button:hover,
-.st-key-clear_metric_focus button:hover {
+.st-key-clear_metric_focus button:hover,
+.st-key-reset_metric_focus button:hover {
     background: #17B08F !important;
     border-color: #17B08F !important;
     color: #FFFFFF !important;
 }
 .st-key-save_metric_focus button:focus,
-.st-key-clear_metric_focus button:focus {
+.st-key-clear_metric_focus button:focus,
+.st-key-reset_metric_focus button:focus {
     box-shadow: 0 0 0 2px rgba(28,194,159,0.2) !important;
 }
 </style>""", unsafe_allow_html=True)
-col_save, col_clear, col_note = st.columns([1, 1, 4])
+def _reset_metric_focus_defaults():
+    st.session_state["selected_focus_select"] = options[0]
+    st.session_state["metric_rationale"] = "Discovery shows users delay when they doubt splits or don't know their exact next action; product can improve clarity/trust for the current user without reminders, incentives, or payment changes."
+
+col_save, col_clear, col_reset, col_note = st.columns([1, 1, 1, 3])
 with col_save:
     save_clicked = st.button("Save focus", use_container_width=True, key="save_metric_focus")
 with col_clear:
     clear_clicked = st.button("Clear Save focus", use_container_width=True, key="clear_metric_focus")
+with col_reset:
+    st.button("Reset Save focus", use_container_width=True, key="reset_metric_focus", on_click=_reset_metric_focus_defaults)
 with col_note:
     st.caption("Saves the selected focus to session for the next pages.")
 if save_clicked:
