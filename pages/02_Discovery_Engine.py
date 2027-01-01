@@ -1050,7 +1050,11 @@ if result:
     _m_rows = result.get("rows_analyzed", 0)
     _m_model = str(result.get("model", "n/a"))
     _m_source = str(result.get("source", "n/a"))
-    _m_run = str(result.get("run_at_utc", "n/a"))[:19]
+    _m_run_raw = str(result.get("run_at_utc", "n/a"))
+    if _m_run_raw and _m_run_raw != "n/a" and _m_run_raw != "demo":
+        _m_run = _m_run_raw.replace("T", " ")[:19] + " UTC"
+    else:
+        _m_run = _m_run_raw
     st.markdown(f"""
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 10px 0;">
   <div style="background:#FFFFFF;border:1px solid #D7EFE7;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,0.04);">
