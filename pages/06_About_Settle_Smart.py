@@ -20,18 +20,35 @@ else:
 st.caption("Product overview for the AI-native MVP - before you open the interactive Settle Smart page")
 
 from pathlib import Path as _Path
-_ss_dir = _Path("assets/Settle Smart Mobile Version Images_2026/from_chatgpt/Settle_Smart_4_Mobile_Wireframes_Versions/Version_2/version_2_correct")
+_ss_dir = _Path(__file__).resolve().parents[1] / "assets" / "Settle Smart Mobile Version Images_2026" / "from_google"
 _ss_imgs = [
-    ("Home Dashboard", _ss_dir / "01_Home_Dashboard.png"),
-    ("Add Expense Information", _ss_dir / "02_Add_Expense_Information.png"),
-    ("AI Expense Analysis", _ss_dir / "03_AI_Expense_Analysis.png"),
-    ("Settlement Summary", _ss_dir / "04_Settlement_Summary.png"),
+    ("Home Dashboard", _ss_dir / "01_Home_Dashboard_correct.png"),
+    ("Add Expense Information", _ss_dir / "02_Add_Expense_Information_correct.png"),
+    ("AI Expense Analysis", _ss_dir / "03_AI_Expense_Analysis_correct.png"),
+    ("Settlement Summary", _ss_dir / "04_Settlement_Summary_correct.png"),
 ]
+import base64 as _b64
 _ss_cols = st.columns(4)
 for _col, (_label, _img_path) in zip(_ss_cols, _ss_imgs):
     with _col:
         if _img_path.exists():
-            st.image(str(_img_path), caption=_label, use_container_width=True)
+            try:
+                _img_b64 = _b64.b64encode(_img_path.read_bytes()).decode()
+                _ext = _img_path.suffix.lower().lstrip('.')
+                _mime = "image/jpeg" if _ext in ("jpg","jpeg") else "image/png"
+                st.markdown(
+                    f"""
+<div style="background:#FFFFFF;padding:8px;border-radius:8px;">
+  <img src="data:{_mime};base64,{_img_b64}" alt="{_label}" style="width:100%;display:block;background:#FFFFFF;border-radius:4px;" />
+  <div style="color:#5F7C76;font-size:12px;line-height:1.5;margin-top:8px;text-align:center;background:#FFFFFF;">{_label}</div>
+</div>
+""",
+                    unsafe_allow_html=True,
+                )
+            except Exception:
+                st.caption(f"{_label} (image could not be loaded)")
+        else:
+            st.caption(f"{_label} (image not found)")
 
 st.markdown('<h2 style="color:#1CC29F;margin-bottom:10px;">What is Settle Smart?</h2>', unsafe_allow_html=True)
 st.markdown(
